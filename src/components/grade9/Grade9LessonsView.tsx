@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   FileQuestion,
   FlaskConical,
@@ -76,6 +77,7 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
 
   const [studyTab, setStudyTab] = useState<(typeof STUDY_TABS)[number]['id']>('objectives');
   const [miniAnswers, setMiniAnswers] = useState<Record<string, number>>({});
+  const [mobileListOpen, setMobileListOpen] = useState(false);
 
   const markLessonCompleted = useCallback(
     (lessonId: string) => {
@@ -128,96 +130,110 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      {/* Sol: ders listesi */}
+      {/* Sol: ders listesi (Mobilde katlanabilir, video her zaman üstte kalır) */}
       <aside className="lg:col-span-4 bio-panel p-3 lg:sticky lg:top-20">
         <div className="flex items-center justify-between gap-2 px-1">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
-            <BookOpen className="w-4 h-4 text-teal-700 dark:text-teal-300" />
-            Ders listesi
-          </h2>
-          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-            {watchedCount}/{GRADE9_LESSONS.length}
-          </span>
+          <button
+            type="button"
+            onClick={() => setMobileListOpen((v) => !v)}
+            className="flex-1 lg:pointer-events-none flex items-center justify-between gap-2 text-start"
+          >
+            <span className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <BookOpen className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+              <span className="lg:hidden truncate">{activeLesson.title}</span>
+              <span className="hidden lg:inline">Konular</span>
+            </span>
+            <span className="flex items-center gap-2 shrink-0">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                {watchedCount}/{GRADE9_LESSONS.length}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-slate-400 lg:hidden transition-transform ${mobileListOpen ? 'rotate-180' : ''}`}
+              />
+            </span>
+          </button>
         </div>
 
-        <div className="mt-2 mx-1 h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
-          <div className="h-full rounded-full bg-teal-600 dark:bg-teal-400 transition-all" style={{ width: `${progressPct}%` }} />
-        </div>
+        <div className={`${mobileListOpen ? 'block' : 'hidden'} lg:block`}>
+          <div className="mt-2.5 mx-1 h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+            <div className="h-full rounded-full bg-blue-600 dark:bg-blue-400 transition-all" style={{ width: `${progressPct}%` }} />
+          </div>
 
-        <div className="mt-2.5 relative">
-          <Search className="w-3.5 h-3.5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Konu ara"
-            className="w-full ps-8 pe-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-teal-600"
-          />
-        </div>
+          <div className="mt-2.5 relative">
+            <Search className="w-3.5 h-3.5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Konu ara"
+              className="w-full ps-8 pe-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-slate-500"
+            />
+          </div>
 
-        <div className="mt-2 flex flex-wrap gap-1">
-          {EXAM_FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setExamFilter(f.id)}
-              className={`px-2 py-1 rounded-md text-[10px] font-semibold transition ${
-                examFilter === f.id
-                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                  : 'text-slate-500 dark:text-slate-400 hover:bg-slate-900/5 dark:hover:bg-white/5'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-2 space-y-0.5 max-h-[540px] overflow-y-auto pe-1">
-          {filteredLessons.length === 0 && (
-            <p className="px-2 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-              Bu filtrede ders yok.
-            </p>
-          )}
-          {filteredLessons.map((lesson) => {
-            const active = lesson.id === activeLesson.id;
-            const done = grade9Progress.watchedLessonIds.includes(lesson.id);
-            const order = GRADE9_LESSONS.findIndex((l) => l.id === lesson.id) + 1;
-            return (
+          <div className="mt-2 flex gap-1 overflow-x-auto pb-1">
+            {EXAM_FILTERS.map((f) => (
               <button
-                key={lesson.id}
+                key={f.id}
                 type="button"
-                onClick={() => setSelectedLessonId(lesson.id)}
-                className={`group flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-start transition ${
-                  active
-                    ? 'bg-teal-700/10 dark:bg-teal-500/15'
-                    : 'hover:bg-slate-100 dark:hover:bg-white/5'
+                onClick={() => setExamFilter(f.id)}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition shrink-0 ${
+                  examFilter === f.id
+                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                    : 'text-slate-500 dark:text-slate-400 hover:bg-slate-900/5 dark:hover:bg-white/5'
                 }`}
               >
-                <span
-                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-bold tabular-nums ${
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-2 space-y-0.5 max-h-[340px] lg:max-h-[520px] overflow-y-auto pe-1">
+            {filteredLessons.length === 0 && (
+              <p className="px-2 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+                Bu filtrede ders yok.
+              </p>
+            )}
+            {filteredLessons.map((lesson) => {
+              const active = lesson.id === activeLesson.id;
+              const done = grade9Progress.watchedLessonIds.includes(lesson.id);
+              const order = GRADE9_LESSONS.findIndex((l) => l.id === lesson.id) + 1;
+              return (
+                <button
+                  key={lesson.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedLessonId(lesson.id);
+                    setMobileListOpen(false);
+                  }}
+                  className={`group flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-start transition ${
                     active
-                      ? 'bg-teal-700 dark:bg-teal-500 text-white dark:text-slate-950'
-                      : done
-                        ? 'bg-teal-700/15 text-teal-700 dark:text-teal-300'
-                        : 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400'
+                      ? 'bg-blue-700/10 dark:bg-blue-500/15'
+                      : 'hover:bg-slate-100 dark:hover:bg-white/5'
                   }`}
                 >
-                  {done && !active ? <CheckCircle2 className="w-3.5 h-3.5" /> : String(order).padStart(2, '0')}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className={`block text-[12px] font-medium leading-snug ${active ? 'text-teal-900 dark:text-teal-100' : 'text-slate-800 dark:text-slate-100'}`}>
-                    {lesson.title}
+                  <span
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[11px] font-bold tabular-nums ${
+                      active
+                        ? 'bg-blue-700 dark:bg-blue-500 text-white'
+                        : done
+                          ? 'bg-blue-700/15 text-blue-700 dark:text-blue-300'
+                          : 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    {done && !active ? <CheckCircle2 className="w-3.5 h-3.5" /> : String(order).padStart(2, '0')}
                   </span>
-                  <span className="mt-0.5 block text-[10px] font-mono text-slate-400 dark:text-slate-500">
-                    {OUTCOME_MAP[lesson.outcomeId]?.codeLabel ?? lesson.outcomeId}
+                  <span className="min-w-0 flex-1">
+                    <span className={`block text-[13px] font-medium leading-snug truncate ${active ? 'text-blue-900 dark:text-blue-100' : 'text-slate-800 dark:text-slate-100'}`}>
+                      {lesson.title}
+                    </span>
                   </span>
-                </span>
-                <ChevronRight
-                  className={`mt-1 w-3.5 h-3.5 shrink-0 ${active ? 'text-teal-700 dark:text-teal-300' : 'text-slate-300 dark:text-slate-600'}`}
-                />
-              </button>
-            );
-          })}
+                  <ChevronRight
+                    className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-blue-700 dark:text-blue-300' : 'text-slate-300 dark:text-slate-600'}`}
+                  />
+                </button>
+              );
+            })}
+          </div>
         </div>
       </aside>
 
@@ -246,8 +262,8 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
               onClick={() => markLessonCompleted(activeLesson.id)}
               className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                 isWatched
-                  ? 'bg-teal-700 dark:bg-teal-500 text-white dark:text-slate-950'
-                  : 'border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-teal-600/60'
+                  ? 'bg-blue-700 dark:bg-blue-600 text-white'
+                  : 'border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-slate-400'
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -286,7 +302,7 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
             <button
               type="button"
               onClick={() => onJumpSubSection(activeLesson.examSlotId)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline ms-auto"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline ms-auto"
             >
               Bu konunun yazılısı
               <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
@@ -295,7 +311,7 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
         </section>
 
         <section className="bio-panel p-4 sm:p-5">
-          <div className="flex flex-wrap gap-1 border-b border-slate-200 dark:border-white/5 pb-2">
+          <div className="flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-white/5 pb-2">
             {STUDY_TABS.map((tb) => {
               const Icon = tb.icon;
               return (

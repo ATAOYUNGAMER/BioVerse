@@ -7,6 +7,7 @@ import {
   CheckSquare,
   ClipboardCheck,
   FileSpreadsheet,
+  RotateCcw,
   Sparkles,
 } from 'lucide-react';
 import { useBioverse } from '../../context/BioverseContext';
@@ -23,36 +24,32 @@ import { Grade9StudyView } from './Grade9StudyView';
 import { Grade9TestCenterView } from './Grade9TestCenterView';
 import { Grade9WrittenExamsView } from './Grade9WrittenExamsView';
 
-const SUB_ICONS: Record<Grade9SubSectionId, React.ReactNode> = {
-  lessons: <BookOpen className="w-3.5 h-3.5" />,
-  'exam-1-1': <FileSpreadsheet className="w-3.5 h-3.5" />,
-  'exam-1-2': <FileSpreadsheet className="w-3.5 h-3.5" />,
-  'exam-2-1': <FileSpreadsheet className="w-3.5 h-3.5" />,
-  'exam-2-2': <FileSpreadsheet className="w-3.5 h-3.5" />,
-  test: <CheckSquare className="w-3.5 h-3.5" />,
-  'activities-3d': <Box className="w-3.5 h-3.5" />,
-  'fun-learning': <Sparkles className="w-3.5 h-3.5" />,
-  study: <ClipboardCheck className="w-3.5 h-3.5" />,
-  review: <ClipboardCheck className="w-3.5 h-3.5" />,
-  progress: <BarChart3 className="w-3.5 h-3.5" />,
-};
+const EXAM_SLOTS: Array<{ id: Grade9ExamSlotId; label: string }> = [
+  { id: 'exam-1-1', label: '1. Dönem 1. Yazılı' },
+  { id: 'exam-1-2', label: '1. Dönem 2. Yazılı' },
+  { id: 'exam-2-1', label: '2. Dönem 1. Yazılı' },
+  { id: 'exam-2-2', label: '2. Dönem 2. Yazılı' },
+];
 
-const SHORT_LABEL: Partial<Record<Grade9SubSectionId, string>> = {
-  'exam-1-1': '1. Dönem 1. Yazılı',
-  'exam-1-2': '1. Dönem 2. Yazılı',
-  'exam-2-1': '2. Dönem 1. Yazılı',
-  'exam-2-2': '2. Dönem 2. Yazılı',
-};
+type PrimaryTabId = 'lessons' | 'test' | 'exams' | 'activities-3d' | 'fun-learning' | 'study' | 'review' | 'progress';
 
-const NAV_ROWS: Array<{ label: string; ids: Grade9SubSectionId[] }> = [
-  { label: 'Öğren', ids: ['lessons', 'fun-learning'] },
-  { label: 'Pratik', ids: ['test', 'activities-3d'] },
-  { label: 'Sınav', ids: ['exam-1-1', 'exam-1-2', 'exam-2-1', 'exam-2-2', 'study', 'review'] },
-  { label: 'Takip', ids: ['progress'] },
+const PRIMARY_TABS: Array<{ id: PrimaryTabId; label: string; icon: React.ReactNode }> = [
+  { id: 'lessons', label: 'Dersler', icon: <BookOpen className="w-4 h-4" /> },
+  { id: 'test', label: 'Testler', icon: <CheckSquare className="w-4 h-4" /> },
+  { id: 'exams', label: 'Yazılılar', icon: <FileSpreadsheet className="w-4 h-4" /> },
+  { id: 'activities-3d', label: '3D Etkinlik', icon: <Box className="w-4 h-4" /> },
+  { id: 'fun-learning', label: 'Oyunlar', icon: <Sparkles className="w-4 h-4" /> },
+  { id: 'study', label: 'Çalışma', icon: <ClipboardCheck className="w-4 h-4" /> },
+  { id: 'review', label: 'Tekrar', icon: <RotateCcw className="w-4 h-4" /> },
+  { id: 'progress', label: 'İlerleme', icon: <BarChart3 className="w-4 h-4" /> },
 ];
 
 function isValidSubSection(val: string | null | undefined): val is Grade9SubSectionId {
   return Boolean(val && GRADE9_SUBSECTIONS.some((s) => s.id === val));
+}
+
+function isExamSlot(sub: Grade9SubSectionId): sub is Grade9ExamSlotId {
+  return sub === 'exam-1-1' || sub === 'exam-1-2' || sub === 'exam-2-1' || sub === 'exam-2-2';
 }
 
 export const Grade9HubPage: React.FC = () => {
@@ -61,17 +58,34 @@ export const Grade9HubPage: React.FC = () => {
   const [activeSub, setActiveSub] = useState<Grade9SubSectionId>(() =>
     isValidSubSection(selectedId) ? selectedId : 'lessons',
   );
+  const [lastExamSlot, setLastExamSlot] = useState<Grade9ExamSlotId>('exam-1-1');
   const [targetLessonId, setTargetLessonId] = useState<string | null>(null);
   const [targetActivityId, setTargetActivityId] = useState<string | null>(null);
   const [targetReviewSlot, setTargetReviewSlot] = useState<Grade9ExamSlotId>('exam-1-1');
 
   useEffect(() => {
-    if (isValidSubSection(selectedId)) setActiveSub(selectedId);
+    if (isValidSubSection(selectedId)) {
+      setActiveSub(selectedId);
+      if (isExamSlot(selectedId)) {
+        setLastExamSlot(selectedId);
+      }
+    }
   }, [selectedId]);
 
   const handleSelectSub = (sub: Grade9SubSectionId) => {
     setActiveSub(sub);
+    if (isExamSlot(sub)) {
+      setLastExamSlot(sub);
+    }
     navigate('grade9', sub);
+  };
+
+  const handlePrimaryTab = (tabId: PrimaryTabId) => {
+    if (tabId === 'exams') {
+      handleSelectSub(lastExamSlot);
+      return;
+    }
+    handleSelectSub(tabId);
   };
 
   const handleJumpToLesson = (lessonId: string) => {
@@ -89,90 +103,80 @@ export const Grade9HubPage: React.FC = () => {
   };
 
   const levelInfo = useMemo(() => computeLevelFromXp(grade9Progress.xp), [grade9Progress.xp]);
-  const activeMeta = GRADE9_SUBSECTIONS.find((s) => s.id === activeSub) ?? GRADE9_SUBSECTIONS[0];
-
-  const pillClass = (active: boolean) =>
-    `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors whitespace-nowrap ${
-      active
-        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
-    }`;
+  const activePrimaryTab: PrimaryTabId = isExamSlot(activeSub) ? 'exams' : activeSub;
 
   return (
-    <div className="space-y-5 pb-12">
+    <div className="space-y-4 sm:space-y-5 pb-12">
       {/* Başlık */}
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="bio-label">{loc({ tr: 'TYMM · 9. sınıf biyoloji', en: 'TYMM · Grade 9 biology' })}</span>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            {loc({ tr: '9. Sınıf Biyoloji', en: 'Grade 9 Biology' })}
-          </h1>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-            {loc({
-              tr: 'Konu anlatım videoları, testler, yazılı provaları ve 3D etkinlikler tek akışta.',
-              en: 'Lesson videos, tests, written exam practice and 3D activities in one flow.',
-            })}
-          </p>
-        </div>
+      <section className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          {loc({ tr: '9. Sınıf Biyoloji', en: 'Grade 9 Biology' })}
+        </h1>
 
-        <div className="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-white/10 px-4 py-3">
-          <div>
-            <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
-              {loc({ tr: 'Seviye', en: 'Level' })} {levelInfo.level}
-            </div>
-            <div className="text-sm font-semibold text-slate-900 dark:text-white">{levelInfo.title}</div>
-          </div>
-          <div className="w-px h-8 bg-slate-200 dark:bg-white/10" />
-          <div className="flex items-center gap-1.5 text-sm font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
-            <Award className="w-4 h-4" />
+        <div className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151b21] px-3.5 py-2">
+          <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            {loc({ tr: `Seviye ${levelInfo.level}`, en: `Level ${levelInfo.level}` })} · {levelInfo.title}
+          </span>
+          <span className="w-px h-4 bg-slate-200 dark:bg-white/10" />
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
+            <Award className="w-3.5 h-3.5" />
             {grade9Progress.xp} XP
-          </div>
+          </span>
         </div>
       </section>
 
-      {/* Bölüm gezinmesi */}
-      <nav className="bio-panel p-2.5 space-y-1.5" aria-label="9. sınıf bölümleri">
-        {NAV_ROWS.map((row) => (
-          <div key={row.label} className="flex items-start gap-2">
-            <span className="w-14 shrink-0 pt-1.5 text-[10px] font-mono uppercase tracking-[0.1em] text-slate-400 dark:text-slate-500">
-              {row.label}
-            </span>
-            <div className="flex flex-wrap gap-1">
-              {row.ids.map((id) => {
-                const label = SHORT_LABEL[id] ?? GRADE9_SUBSECTIONS.find((s) => s.id === id)?.label ?? id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => handleSelectSub(id)}
-                    aria-current={activeSub === id ? 'page' : undefined}
-                    className={pillClass(activeSub === id)}
-                  >
-                    {SUB_ICONS[id]}
-                    <span>{label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+      {/* Tek Satır Yatay Kaydırılabilir Sekme Çubuğu */}
+      <nav
+        className="bio-panel p-1.5 flex items-center gap-1 overflow-x-auto"
+        aria-label="9. sınıf bölümleri"
+      >
+        {PRIMARY_TABS.map((tab) => {
+          const active = activePrimaryTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => handlePrimaryTab(tab.id)}
+              aria-current={active ? 'page' : undefined}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors shrink-0 ${
+                active
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
       </nav>
 
-      {/* Aktif bölüm başlığı */}
-      <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-white">{activeMeta.label}</h2>
-        <p className="text-[12px] text-slate-500 dark:text-slate-400 max-w-2xl">{activeMeta.description}</p>
-      </div>
+      {/* Yazılı Dönem Seçici (Sadece Yazılılar sekmesinde görünür) */}
+      {isExamSlot(activeSub) && (
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          {EXAM_SLOTS.map((slot) => (
+            <button
+              key={slot.id}
+              type="button"
+              onClick={() => handleSelectSub(slot.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition shrink-0 ${
+                activeSub === slot.id
+                  ? 'border-blue-700 bg-blue-700 text-white dark:border-blue-500 dark:bg-blue-600'
+                  : 'border-slate-200 dark:border-white/10 bg-white dark:bg-[#151b21] text-slate-600 dark:text-slate-300 hover:border-slate-300'
+              }`}
+            >
+              {slot.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div>
         {activeSub === 'lessons' && (
           <Grade9LessonsView initialLessonId={targetLessonId} onJumpSubSection={handleSelectSub} />
         )}
 
-        {(activeSub === 'exam-1-1' ||
-          activeSub === 'exam-1-2' ||
-          activeSub === 'exam-2-1' ||
-          activeSub === 'exam-2-2') && (
+        {isExamSlot(activeSub) && (
           <Grade9WrittenExamsView
             key={activeSub}
             examSlotId={activeSub}
@@ -207,8 +211,8 @@ export const Grade9HubPage: React.FC = () => {
         )}
       </div>
 
-      <p className="text-[11px] text-slate-400 dark:text-slate-500 px-1">
-        {GRADE9_LESSONS.length} {loc({ tr: 'konu anlatımı · Milli Eğitim Bakanlığı Türkiye Yüzyılı Maarif Modeli kazanımlarına göre düzenlenmiştir.', en: 'lessons · aligned with the Turkish Century Education Model outcomes.' })}
+      <p className="text-xs text-slate-400 dark:text-slate-500 px-1">
+        {GRADE9_LESSONS.length} {loc({ tr: 'konu · MEB Türkiye Yüzyılı Maarif Modeli', en: 'lessons · MEB Maarif Model' })}
       </p>
     </div>
   );
