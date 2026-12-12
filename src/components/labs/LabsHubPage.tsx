@@ -126,31 +126,18 @@ export const LabsHubPage: React.FC = () => {
 
   return (
     <div className="space-y-5 pb-16">
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="bio-label">{L(lang, 'Biyoloji laboratuvarı', 'Biology laboratory', 'مختبر', 'مختبر')}</span>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            {L(lang, '3D Laboratuvarlar', '3D Laboratories', 'مختبرات ثلاثية الأبعاد', 'مختبرات ثلاثية الأبعاد')}
-          </h1>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-            {L(
-              lang,
-              'Hücreden insan anatomisine kadar gerçek zamanlı, döndürülebilir ve kesit alınabilir modeller.',
-              'Real-time, rotatable and sliceable models from cells to human anatomy.',
-              'نماذج تفاعلية قابلة للدوران.',
-              'نماذج تفاعلية قابلة للدوران.',
-            )}
-          </p>
-        </div>
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
-          WebGL · 9 {L(lang, 'laboratuvar', 'labs', 'مختبر', 'مختبر')}
+      <section className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          {L(lang, '3D Laboratuvarlar', '3D Laboratories', 'مختبرات ثلاثية الأبعاد', 'مختبرات ثلاثية الأبعاد')}
+        </h1>
+        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          9 {L(lang, 'etkileşimli laboratuvar', 'interactive labs', 'مختبر', 'مختبر')}
         </span>
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         <aside className="xl:col-span-3">
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-1 gap-1 xl:sticky xl:top-20 bio-panel p-1.5">
+          <div className="flex xl:flex-col gap-1 overflow-x-auto xl:sticky xl:top-20 bio-panel p-1.5">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -162,23 +149,20 @@ export const LabsHubPage: React.FC = () => {
                     navigate('labs', tab.id);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`group flex items-center gap-2.5 xl:gap-3 text-start rounded-lg px-2.5 xl:px-3 py-2.5 transition-colors ${
+                  className={`group flex items-center gap-2.5 text-start rounded-lg px-3 py-2.5 transition-colors shrink-0 xl:shrink ${
                     active
-                      ? 'bg-teal-700/10 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300'
+                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
                       : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
                   }`}
                 >
-                  <span className={`shrink-0 ${active ? 'text-teal-700 dark:text-teal-300' : 'text-slate-400 dark:text-slate-500'}`}>
+                  <span className="shrink-0">
                     {tab.icon}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[12px] font-medium leading-tight truncate">{tab.label}</span>
-                    <span className="hidden xl:block text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    <span className="block text-xs font-semibold leading-tight whitespace-nowrap xl:whitespace-normal xl:truncate">{tab.label}</span>
+                    <span className="hidden xl:block text-[11px] opacity-75 truncate mt-0.5">
                       {tab.blurb}
                     </span>
-                  </span>
-                  <span className="hidden xl:inline text-[9px] font-mono text-slate-400 dark:text-slate-500 tabular-nums">
-                    {tab.badge}
                   </span>
                 </button>
               );

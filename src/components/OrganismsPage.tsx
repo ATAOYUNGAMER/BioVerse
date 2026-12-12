@@ -687,19 +687,12 @@ export const OrganismsPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-16">
       {/* Page Header + View Mode & Domain Comparison Switcher */}
-      <div className="relative overflow-hidden rounded-[2rem] bio-panel-strong px-5 sm:px-6 py-5 flex flex-wrap items-end justify-between gap-4">
-        <div className="absolute -top-24 -end-16 w-64 h-64 rounded-full bg-emerald-400/15 blur-[80px]" aria-hidden="true" />
-        <div className="relative">
-          <span className="bio-chip">
-            {loc({
-              tr: `Filogenetik taksonomi atlası · ${ORGANISMS.length} doğrulanmış tür`,
-              en: `Phylogenetic taxonomy atlas · ${ORGANISMS.length} verified species`,
-            })}
-          </span>
-          <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mt-2.5">
+      <div className="bio-panel px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
             {t('organisms.title')}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 max-w-2xl">{t('organisms.subtitle')}</p>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">{t('organisms.subtitle')}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

@@ -309,18 +309,14 @@ export const VirusesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-16">
-      <div className="relative overflow-hidden rounded-[2rem] bio-panel-strong px-5 sm:px-6 py-5 flex flex-wrap items-end justify-between gap-3">
-        <div className="absolute -top-24 -end-16 w-64 h-64 rounded-full bg-violet-400/15 blur-[80px]" aria-hidden="true" />
-        <div className="relative space-y-1.5">
-          <span className="bio-chip !text-violet-600 dark:!text-violet-300">
-            {loc({ tr: 'Viroloji ve ICTV sınıflandırması', en: 'Virology & ICTV classification', fa: 'ویروس‌شناسی و رده‌بندی ICTV', ar: 'علم الفيروسات وتصنيف ICTV' })}
-          </span>
-          <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+      <div className="bio-panel px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-1">
+          <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
             {t('viruses.title')}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300">{t('viruses.subtitle')}</p>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{t('viruses.subtitle')}</p>
         </div>
-        <span className="px-3 py-1 rounded-full border border-purple-200 dark:border-purple-900/60 bg-purple-50 dark:bg-purple-950/40 text-xs font-mono font-semibold text-purple-700 dark:text-purple-300 tabular-nums">
+        <span className="px-3 py-1 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
           {VIRUSES.length} ICTV · {loc({ tr: '7 Baltimore Grubu', en: '7 Baltimore Groups', fa: '۷ گروه بالتیمور', ar: '7 مجموعات بالتيمور' })}
         </span>
       </div>

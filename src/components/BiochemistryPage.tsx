@@ -44,16 +44,12 @@ export const BiochemistryPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-16">
-      <div className="relative overflow-hidden rounded-[2rem] bio-panel-strong px-5 sm:px-6 py-5 flex flex-wrap items-end justify-between gap-3">
-        <div className="absolute -top-24 -end-16 w-64 h-64 rounded-full bg-sky-400/15 blur-[80px]" aria-hidden="true" />
-        <div className="relative">
-          <span className="bio-chip !text-sky-600 dark:!text-sky-300">
-            {loc({ tr: '3D moleküler biyokimya laboratuvarı', en: '3D molecular biochemistry lab', fa: 'آزمایشگاه بیوشیمی مولکولی سه‌بعدی', ar: 'مختبر الكيمياء الحيوية ثلاثي الأبعاد' })}
-          </span>
-          <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mt-2.5">
+      <div className="bio-panel px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
             {t('molecules.title')}
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5">{t('molecules.subtitle')}</p>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">{t('molecules.subtitle')}</p>
         </div>
 
         <div className="flex items-center gap-1.5">
