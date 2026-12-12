@@ -1,0 +1,125 @@
+{
+  "id": "lesson-living-traits",
+  "title": "Canlıların Ortak Özellikleri ve Virüsler",
+  "grade": 9,
+  "unit": "Yaşam Bilimi",
+  "outcomes": [
+    "BIY.9.1.4"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Canlı mı, Cansız mı?",
+      "subtitle": "Sınırda bir varlık.",
+      "bullets": [
+        "Tanım kanıtla tartışılır."
+      ],
+      "note": "Virüs · Kristal · Konak",
+      "narration": "Virüsler konak dışında kristal gibi durur; hücreye girince çoğalır. Bu ikili davranış canlılık tanımını zorlar. Sınırda bir varlık. Tanım kanıtla tartışılır."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Antibiyotik her enfeksiyona iyi gelmez.",
+      "bullets": [
+        "Doğru ilaç doğru hedefe."
+      ],
+      "note": "Antibiyotik · Antiviral",
+      "narration": "Grip ve soğuk algınlığı virüs kaynaklıdır; antibiyotik işe yaramaz, dinlenme ve destek tedavisi uygulanır. Antibiyotik her enfeksiyona iyi gelmez. Doğru ilaç doğru hedefe."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Ölçütler birlikte kullanılır.",
+      "bullets": [
+        "Tek ölçüt yetmez."
+      ],
+      "note": "Metabolizma · Homeostazi · Üreme",
+      "narration": "Canlılığın ortak özellikleri: hücresel yapı, metabolizma, homeostazi, uyarılara tepki, büyüme-gelişme, üreme, adaptasyon. Ölçütler birlikte kullanılır. Tek ölçüt yetmez."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Üç varlığı yan yana koy.",
+      "bullets": [
+        "Virüsün metabolizması yok."
+      ],
+      "note": "Kapsit · Ribozom yok · Konak",
+      "narration": "Bakteri tam hücredir; bitki ve hayvan ökaryottur; virüs ise kapsit ve genetik materyalden oluşan hücresel olmayan parçacıktır. Üç varlığı yan yana koy. Virüsün metabolizması yok."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "İki kavramı ayırt et.",
+      "bullets": [
+        "Homeostazi canlı içindir."
+      ],
+      "note": "Homeostazi · Zorunlu parazit",
+      "narration": "Homeostazi iç dengeyi koruma, zorunlu parazitlik ise konaksız çoğalamamaktır. İki kavramı ayırt et. Homeostazi canlı içindir."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Hücre biyolojisinden tıbba köprü.",
+      "bullets": [
+        "Virüs bir kimyasal + genetik programdır."
+      ],
+      "note": "Kapsit · Bağışıklık · Aşı",
+      "narration": "Virüslerin yapısı biyokimya (protein kapsit, nükleik asit), bağışıklık ise aşı ve ilaç çalışmalarıyla bağlanır. Hücre biyolojisinden tıbba köprü. Virüs bir kimyasal + genetik programdır."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki yaygın hatayı düzelt.",
+      "bullets": [
+        "Antibiyotik hedefi bakteri yapısıdır."
+      ],
+      "note": "Hücre yok · Ribozom yok",
+      "narration": "“Virüs antibiyotikle ölür” yanlıştır; antibiyotik bakteri duvarı/ribozomunu hedefler. “Virüsün hücresi var” da yanlıştır. İki yaygın hatayı düzelt. Antibiyotik hedefi bakteri yapısıdır."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Üç anahtarı not et.",
+      "bullets": [
+        "İki nükleik asit aynı anda bulunmaz."
+      ],
+      "note": "Konak · DNA veya RNA · Ribozom",
+      "narration": "Virüs sorularında “yalnızca konak içinde çoğalma”, “tek tip nükleik asit”, “ribozom yokluğu” üç anahtar ifadedir. Üç anahtarı not et. İki nükleik asit aynı anda bulunmaz."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Cevabı üç bileşenle yaz.",
+      "bullets": [
+        "Kavram + gerekçe birlikte yazılmalı."
+      ],
+      "note": "Hücresel yapı yok · Metabolizma yok",
+      "narration": "“Virüsler neden hücre sayılmaz?” Yanıt: zar, sitoplazma ve ribozom gibi hücresel bileşenleri yoktur; metabolizması konaktan sağlanır. Cevabı üç bileşenle yaz. Kavram + gerekçe birlikte yazılmalı."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özetle ve soruyla bitir.",
+      "bullets": [
+        "Ribozom eksikliği protein sentezini engeller."
+      ],
+      "note": "Ortak özellikler · Virüs sınırı",
+      "narration": "Canlılık ortak özelliklerle tanımlanır; virüs bu çerçevede sınırda durur. Mini soru: Virüslerde protein sentezi neden olmaz? Cevap: ribozomları yoktur. Özetle ve soruyla bitir. Ribozom eksikliği protein sentezini engeller."
+    }
+  ]
+}

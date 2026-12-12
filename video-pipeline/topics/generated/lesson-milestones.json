@@ -1,0 +1,132 @@
+{
+  "id": "lesson-milestones",
+  "title": "Biyoloji Biliminin Dönüm Noktaları",
+  "grade": 9,
+  "unit": "Yaşam Bilimi",
+  "outcomes": [
+    "BIY.9.1.1"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Bir Merak Hikâyesi",
+      "subtitle": "Mikroskop olmadan hücre görülemezdi.",
+      "bullets": [
+        "Teknoloji gözlemi güçlendirir.",
+        "Yeni araç yeni bilim doğurur."
+      ],
+      "note": "Mikroskop · Hücre",
+      "narration": "İnsanlar binlerce yıl canlıları yalnızca çıplak gözle tanıdı; mercek icat edilince görünmez dünya bir anda açıldı. Mikroskop olmadan hücre görülemezdi. Teknoloji gözlemi güçlendirir."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Laboratuvar yöntemleri hayatın her yerinde.",
+      "bullets": [
+        "Tarihsel bulgular bugünün teknolojisidir."
+      ],
+      "note": "PCR · Mikroskop · DNA",
+      "narration": "Bugün hastanede alınan kan örneği, gıda ürününün tazeliği ve adli DNA testi aynı mikroskobik ve moleküler mirasa dayanır. Laboratuvar yöntemleri hayatın her yerinde. Tarihsel bulgular bugünün teknolojisidir."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Hücre teorisi üç ilkeden oluşur.",
+      "bullets": [
+        "Virchow üçüncü ilkeyi ekledi.",
+        "Teori kanıtla tamamlandı."
+      ],
+      "note": "Hücre · Temel birim · Bölünme",
+      "narration": "Hücre teorisinin üç ilkesi: tüm canlılar hücreden oluşur, hücre yaşamın temel birimidir ve yeni hücreler var olan hücrelerden bölünerek oluşur. Hücre teorisi üç ilkeden oluşur. Virchow üçüncü ilkeyi ekledi."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Zaman Çizelgesi",
+      "subtitle": "Dönüm noktaları birbirini besler.",
+      "bullets": [
+        "Bulgular birbirine bağlıdır.",
+        "Her dönem kendi sorusunu sordu."
+      ],
+      "note": "Hooke · Pasteur · Franklin",
+      "narration": "Akşemseddin’den Hooke, Leeuwenhoek, Pasteur, Franklin ve CRISPR’a uzanan çizgide her durak yeni bir soruyu yanıtladı. Dönüm noktaları birbirini besler. Bulgular birbirine bağlıdır."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Kavramları doğru kullan.",
+      "bullets": [
+        "Terimler tarihsel bağlamda anlam kazanır."
+      ],
+      "note": "Cella · Teori · Model",
+      "narration": "Cella, teori, deneysel kanıt ve modelleme bu ünitenin dört anahtarıdır. Kavramları doğru kullan. Terimler tarihsel bağlamda anlam kazanır."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Biyoloji tek başına ilerlemez.",
+      "bullets": [
+        "Mendel oranları matematikle okundu.",
+        "Mercek fiziği mikroskobu doğurdu."
+      ],
+      "note": "Optik · Olasılık · Kimya",
+      "narration": "Kimya merceklerin optiğini, fizik büyütmeyi, matematik ise kalıtım oranlarının analizini sağladı; biyoloji disiplinler arası ilerledi. Biyoloji tek başına ilerlemez. Mendel oranları matematikle okundu."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İlk gözlem eksikti ama yön verdi.",
+      "bullets": [
+        "Adlandırma ile gerçek içerik farklı olabilir."
+      ],
+      "note": "Hücre duvarı · Ölü doku",
+      "narration": "Hooke’un gördüğü şey canlı hücre değil, ölü mantar hücrelerinin duvar boşluklarıydı; “hücre” adı bu boşluklardan doğdu. İlk gözlem eksikti ama yön verdi. Adlandırma ile gerçek içerik farklı olabilir."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "İsim, yıl ve bulguyu birlikte kodla.",
+      "bullets": [
+        "Yıl sorusu gelirse kronoloji kur.",
+        "Bulgu ile ismi ayırmayı öğren."
+      ],
+      "note": "Hooke 1665 · Pasteur · Franklin",
+      "narration": "Tarih sorularında isim-yıl-bulgu üçlüsünü eşleştir: Hooke 1665 hücre, Pasteur sterilizasyon, Franklin X-ışını, CRISPR gen düzenleme. İsim, yıl ve bulguyu birlikte kodla. Yıl sorusu gelirse kronoloji kur."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Cevabı kavramla gerekçelendir.",
+      "bullets": [
+        "Kontrollü deney nedensellik kurar.",
+        "Cevap kavram adıyla yazılmalı."
+      ],
+      "note": "Sterilizasyon · Mikroorganizma · Kuğu boyun",
+      "narration": "“Pasteur’ün deneyinde kaynatılan et suyu neden bozulmadı?” Yanıt: kuğu boyun mikropları tuttu, hava geçti; mikroorganizma yoksa çürüme olmaz. Cevabı kavramla gerekçelendir. Kontrollü deney nedensellik kurar."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Bir cümlede öğrendiğini söyle.",
+      "bullets": [
+        "Hooke 1665’te mantar kesitini inceledi.",
+        "Hücre teorisi sonra tamamlandı."
+      ],
+      "note": "Hooke · Hücre teorisi",
+      "narration": "Bugün biyolojinin dönüm noktalarını ve isimlerin katkısını gördün. Kapanış sorusu: Hücre adını ilk kez kim kullandı? Cevap: Robert Hooke. Bir cümlede öğrendiğini söyle. Hooke 1665’te mantar kesitini inceledi."
+    }
+  ]
+}

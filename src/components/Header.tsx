@@ -1,0 +1,439 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Activity,
+  Atom,
+  BookOpen,
+  Box,
+  ChevronDown,
+  ChevronRight,
+  Compass,
+  Dna,
+  FlaskConical,
+  GitBranch,
+  Globe2,
+  HeartPulse,
+  Home,
+  Leaf,
+  Menu,
+  Microscope,
+  Moon,
+  Search,
+  Settings,
+  ShieldAlert,
+  Star,
+  Sun,
+  Users,
+  Wrench,
+  X,
+} from 'lucide-react';
+import { useBioverse } from '../context/BioverseContext';
+import { getLanguageMeta } from '../i18n/languages';
+import type { UIKey } from '../i18n/translations';
+import type { BiologySectionId } from '../types/bioverse';
+
+type NavLabel = { tr: string; en: string; fa?: string; ar?: string };
+
+interface NavItem {
+  id: BiologySectionId;
+  key?: UIKey;
+  label?: NavLabel;
+  icon: React.ReactNode;
+}
+
+interface NavGroup {
+  id: 'life' | 'molecular' | 'culture';
+  labelTr: string;
+  labelEn: string;
+  shortTr: string;
+  shortEn: string;
+  items: NavItem[];
+}
+
+const ICON = 'w-4 h-4';
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    id: 'life',
+    labelTr: 'Canlılar ve Yaşam',
+    labelEn: 'Life & Organisms',
+    shortTr: 'Canlılar',
+    shortEn: 'Life',
+    items: [
+      { id: 'organisms', key: 'nav.organisms', icon: <Microscope className={ICON} /> },
+      { id: 'viruses', key: 'nav.viruses', icon: <ShieldAlert className={ICON} /> },
+      { id: 'human-biology', key: 'nav.humanBiology', icon: <Activity className={ICON} /> },
+      { id: 'ecology', key: 'nav.ecology', icon: <Leaf className={ICON} /> },
+      { id: 'evolution', label: { tr: 'Evrim Merkezi', en: 'Evolution Center' }, icon: <GitBranch className={ICON} /> },
+    ],
+  },
+  {
+    id: 'molecular',
+    labelTr: 'Hücre ve Moleküler',
+    labelEn: 'Cell & Molecular',
+    shortTr: 'Hücre',
+    shortEn: 'Cell',
+    items: [
+      { id: 'cell-molecular', key: 'nav.cellMolecular', icon: <FlaskConical className={ICON} /> },
+      { id: 'biochemistry', key: 'nav.biochemistry', icon: <Atom className={ICON} /> },
+      { id: 'genetics', key: 'nav.genetics', icon: <Dna className={ICON} /> },
+    ],
+  },
+  {
+    id: 'culture',
+    labelTr: 'Keşif ve Kültür',
+    labelEn: 'Discovery & Culture',
+    shortTr: 'Keşif',
+    shortEn: 'Discover',
+    items: [
+      { id: 'scientists', label: { tr: 'Bilim İnsanları', en: 'Scientists' }, icon: <Users className={ICON} /> },
+      { id: 'everyday-biology', label: { tr: 'Günlük Biyoloji', en: 'Everyday Biology' }, icon: <HeartPulse className={ICON} /> },
+      { id: 'plant-care', label: { tr: 'Bitki Bakımı', en: 'Plant Care' }, icon: <Leaf className={ICON} /> },
+      { id: 'discover', key: 'nav.discover', icon: <Compass className={ICON} /> },
+      { id: 'tools', key: 'nav.tools', icon: <Wrench className={ICON} /> },
+    ],
+  },
+];
+
+const DIRECT_LINKS: Array<{ id: BiologySectionId; labelTr: string; labelEn: string; icon: React.ReactNode }> = [
+  { id: 'home', labelTr: 'Ana Sayfa', labelEn: 'Home', icon: <Home className={ICON} /> },
+  { id: 'grade9', labelTr: '9. Sınıf', labelEn: 'Grade 9', icon: <BookOpen className={ICON} /> },
+  { id: 'labs', labelTr: '3D Lab', labelEn: '3D Lab', icon: <Box className={ICON} /> },
+];
+
+const labelOf = (item: NavItem, t: (key: UIKey) => string, loc: (text: NavLabel) => string): string =>
+  item.key ? t(item.key) : loc(item.label ?? { tr: '', en: '' });
+
+export const Header: React.FC = () => {
+  const {
+    activeSection,
+    navigate,
+    theme,
+    toggleTheme,
+    lang,
+    setLanguageModalOpen,
+    t,
+    loc,
+    favorites,
+  } = useBioverse();
+
+  const [openDropdown, setOpenDropdown] = useState<NavGroup['id'] | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement | null>(null);
+  const langMeta = getLanguageMeta(lang);
+
+  // Close desktop dropdown on outside click or Escape
+  useEffect(() => {
+    if (!openDropdown) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenDropdown(null);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [openDropdown]);
+
+  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [mobileMenuOpen]);
+
+  const go = (id: BiologySectionId, itemId: string | null = null) => {
+    navigate(id, itemId);
+    setOpenDropdown(null);
+    setMobileMenuOpen(false);
+  };
+
+  const tabClass = (active: boolean) =>
+    `inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-colors ${
+      active
+        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
+    }`;
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-white/10 bg-[#f7f8fa]/95 dark:bg-[#0e1317]/95 bio-glass">
+        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center gap-2 lg:gap-3">
+          <button
+            type="button"
+            onClick={() => go('home')}
+            className="flex items-center gap-2 shrink-0"
+            aria-label="BIOVERSE"
+          >
+            <span className="w-8 h-8 rounded-lg bg-teal-700 dark:bg-teal-500 grid place-items-center text-white dark:text-slate-950">
+              <Dna className="w-4 h-4" />
+            </span>
+            <span className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-[15px]">
+              BIOVERSE
+            </span>
+          </button>
+
+          {/* Masaüstü ve Tablet Ana Gezinme (Açılır Dallar) */}
+          <nav ref={navRef} className="hidden md:flex items-center gap-1 mx-auto" aria-label="Ana gezinme">
+            <button
+              type="button"
+              onClick={() => go('home')}
+              className={tabClass(activeSection === 'home')}
+            >
+              {DIRECT_LINKS[0].icon}
+              <span>{loc({ tr: DIRECT_LINKS[0].labelTr, en: DIRECT_LINKS[0].labelEn })}</span>
+            </button>
+
+            {NAV_GROUPS.map((group) => {
+              const isOpen = openDropdown === group.id;
+              const containsActive = group.items.some((item) => item.id === activeSection);
+              return (
+                <div key={group.id} className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-haspopup="menu"
+                    onClick={() => setOpenDropdown((prev) => (prev === group.id ? null : group.id))}
+                    className={tabClass(isOpen || containsActive)}
+                  >
+                    <span className="hidden xl:inline">{loc({ tr: group.labelTr, en: group.labelEn })}</span>
+                    <span className="xl:hidden">{loc({ tr: group.shortTr, en: group.shortEn })}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {isOpen && (
+                    <div
+                      role="menu"
+                      className="absolute start-0 top-full mt-2 w-56 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151b21] shadow-lg p-1.5 z-50"
+                    >
+                      <div className="px-2.5 py-1.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                        {loc({ tr: group.labelTr, en: group.labelEn })}
+                      </div>
+                      {group.items.map((item) => {
+                        const isItemActive = activeSection === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            role="menuitem"
+                            onClick={() => go(item.id)}
+                            className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-start text-[13px] font-medium transition-colors ${
+                              isItemActive
+                                ? 'bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-white'
+                                : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5'
+                            }`}
+                          >
+                            <span className="shrink-0 text-slate-600 dark:text-slate-300">{item.icon}</span>
+                            <span className="truncate">{labelOf(item, t, loc)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => go('labs')}
+              className={tabClass(activeSection === 'labs')}
+            >
+              {DIRECT_LINKS[2].icon}
+              <span>{loc({ tr: DIRECT_LINKS[2].labelTr, en: DIRECT_LINKS[2].labelEn })}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => go('grade9')}
+              className={tabClass(activeSection === 'grade9')}
+            >
+              {DIRECT_LINKS[1].icon}
+              <span>{loc({ tr: DIRECT_LINKS[1].labelTr, en: DIRECT_LINKS[1].labelEn })}</span>
+            </button>
+          </nav>
+
+          {/* Sağ Araçlar */}
+          <div className="ms-auto md:ms-0 flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => go('search')}
+              aria-label={t('nav.search')}
+              className={`p-2 rounded-lg transition-colors ${
+                activeSection === 'search'
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5'
+              }`}
+            >
+              <Search className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setLanguageModalOpen(true)}
+              aria-label="Language"
+              className="inline-flex items-center gap-1 px-2 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors"
+            >
+              <Globe2 className="w-4 h-4" />
+              <span className="hidden sm:inline">{langMeta.code.toUpperCase()}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? t('common.lightTheme') : t('common.darkTheme')}
+              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => go('settings')}
+              aria-label={t('nav.settings')}
+              className={`hidden md:inline-flex p-2 rounded-lg transition-colors ${
+                activeSection === 'settings'
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5'
+              }`}
+            >
+              <Settings className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobil Alt Gezinme (Sadece telefonlar: < 768px) */}
+      <nav
+        aria-label="Mobil gezinme"
+        className="md:hidden fixed bottom-2.5 inset-x-2.5 z-40 rounded-xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#151b21]/95 bio-glass shadow-lg px-1.5 py-1 flex items-center justify-between"
+      >
+        {[
+          { id: 'home' as BiologySectionId, labelTr: 'Ana Sayfa', labelEn: 'Home', icon: <Home className="w-4 h-4" /> },
+          { id: 'grade9' as BiologySectionId, labelTr: '9. Sınıf', labelEn: 'Grade 9', icon: <BookOpen className="w-4 h-4" /> },
+          { id: 'labs' as BiologySectionId, labelTr: '3D Lab', labelEn: '3D Lab', icon: <Box className="w-4 h-4" /> },
+          { id: 'search' as BiologySectionId, labelTr: 'Ara', labelEn: 'Search', icon: <Search className="w-4 h-4" /> },
+        ].map((item) => {
+          const active = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => go(item.id)}
+              className={`flex-1 min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium transition-colors ${
+                active ? 'bg-teal-700/10 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300' : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              {item.icon}
+              <span>{loc({ tr: item.labelTr, en: item.labelEn })}</span>
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(true)}
+          aria-expanded={mobileMenuOpen}
+          className={`flex-1 min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium transition-colors ${
+            mobileMenuOpen ? 'bg-teal-700/10 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300' : 'text-slate-600 dark:text-slate-400'
+          }`}
+        >
+          <Menu className="w-4 h-4" />
+          <span>{loc({ tr: 'Konular', en: 'Topics' })}</span>
+        </button>
+      </nav>
+
+      {/* Mobil Konular Çekmecesi */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Konular menüsü">
+          <button
+            type="button"
+            aria-label="Menüyü kapat"
+            onClick={() => setMobileMenuOpen(false)}
+            className="absolute inset-0 bg-slate-950/50"
+          />
+          <div className="relative h-full overflow-y-auto bg-[#f7f8fa] dark:bg-[#0e1317] px-4 pt-4 pb-10">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="w-7 h-7 rounded-lg bg-teal-700 dark:bg-teal-500 grid place-items-center text-white dark:text-slate-950">
+                  <Dna className="w-4 h-4" />
+                </span>
+                <span className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                  {loc({ tr: 'Tüm Konular', en: 'All Topics' })}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200"
+              >
+                <X className="w-4 h-4" />
+                <span>{loc({ tr: 'Kapat', en: 'Close' })}</span>
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-5">
+              {NAV_GROUPS.map((group) => (
+                <div key={group.id}>
+                  <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+                    {loc({ tr: group.labelTr, en: group.labelEn })}
+                  </div>
+                  <div className="grid grid-cols-1 gap-1 bg-white dark:bg-[#151b21] rounded-xl border border-slate-200 dark:border-white/10 p-1.5">
+                    {group.items.map((item) => {
+                      const active = activeSection === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => go(item.id)}
+                          className={`w-full min-h-[44px] flex items-center justify-between rounded-lg px-3 py-2 text-start text-sm font-medium transition-colors ${
+                            active
+                              ? 'bg-teal-700/10 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300'
+                              : 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <span className="text-teal-700 dark:text-teal-400">{item.icon}</span>
+                            <span>{labelOf(item, t, loc)}</span>
+                          </span>
+                          <ChevronRight className="w-4 h-4 text-slate-400 rtl:rotate-180" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+
+              <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => go('settings')}
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-white/10 text-xs font-semibold text-slate-800 dark:text-slate-100"
+                >
+                  <Settings className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                  <span>{t('nav.settings')}</span>
+                </button>
+                <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                  <Star className="w-3.5 h-3.5" />
+                  {loc({ tr: 'Favoriler', en: 'Favorites' })}: {favorites.length}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};

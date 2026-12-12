@@ -1,0 +1,125 @@
+{
+  "id": "lesson-biodiversity",
+  "title": "Türkiye Biyoçeşitliliği ve Endemik Türler",
+  "grade": 9,
+  "unit": "Hücre ve Organizasyon",
+  "outcomes": [
+    "BIY.9.2.6"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Zengin Bir Coğrafya",
+      "subtitle": "Biyoçeşitlilik neden yüksek?",
+      "bullets": [
+        "Coğrafya çeşitliliği türlere yansır."
+      ],
+      "note": "Endemik · Flora bölgesi",
+      "narration": "Türkiye üç flora bölgesinin kesiştiği köprü konumundadır; endemik tür oranı yüksektir. Biyoçeşitlilik neden yüksek? Coğrafya çeşitliliği türlere yansır."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Tanıdık endemik örnekler.",
+      "bullets": [
+        "Endemik tür dar yayılışlıdır."
+      ],
+      "note": "Van kedisi · Kelaynak · Kazdağı göknarı",
+      "narration": "Van kedisi, Ankara çiğdemi, kelaynak ve Kazdağı göknarı aynı ülkede ama farklı habitatlarda yaşar; her biri yerel simgedir. Tanıdık endemik örnekler. Endemik tür dar yayılışlıdır."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Üç düzey.",
+      "bullets": [
+        "Tek düzey koruma yeterli değil."
+      ],
+      "note": "Tür çeşitliliği · Genetik · Ekosistem",
+      "narration": "Biyoçeşitlilik tür, genetik ve ekosistem düzeylerinde ölçülür; koruma için üç düzey birlikte düşünülür. Üç düzey. Tek düzey koruma yeterli değil."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Kesit görselini oku.",
+      "bullets": [
+        "Kesişim bölgeleri endemizmi artırır."
+      ],
+      "note": "Akdeniz · İran-Turan · Avrupa-Sibirya",
+      "narration": "Haritada Akdeniz, İran-Turan ve Avrupa-Sibirya bölgeleri farklı renklerde; endemik tür noktaları bu kesişimlerde yoğunlaşır. Kesit görselini oku. Kesişim bölgeleri endemizmi artırır."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Koruma kavramları.",
+      "bullets": [
+        "İki koruma türü tamamlayıcıdır."
+      ],
+      "note": "In-situ · Ex-situ · IUCN",
+      "narration": "In-situ doğal ortamda koruma, ex-situ dışarıda koruma (tohum bankası, hayvanat bahçesi), IUCN ise risk kategorileridir. Koruma kavramları. İki koruma türü tamamlayıcıdır."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Ekolojik ve ekonomik bağ.",
+      "bullets": [
+        "Kaybı doğrudan insan yaşamını etkiler."
+      ],
+      "note": "Tozlaşma · Karbon · Ekosistem hizmeti",
+      "narration": "Biyoçeşitlilik ekosistem hizmetleriyle (tozlaşma, su filtresi, karbon tutma) ve ekonomiyle bağlantılıdır. Ekolojik ve ekonomik bağ. Kaybı doğrudan insan yaşamını etkiler."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki karışıklığı düzelt.",
+      "bullets": [
+        "Kavram çiftlerini doğru eşleştir."
+      ],
+      "note": "Endemik · Ex-situ",
+      "narration": "“Endemik = her yerde yaşayan” sanmak yanlıştır; endemik dar yayılışlıdır. “Hayvanat bahçesi in-situ” de yanlıştır - ex-situ’dur. İki karışıklığı düzelt. Kavram çiftlerini doğru eşleştir."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "İki anahtar sıralama.",
+      "bullets": [
+        "Sıralamayı risk artışına göre ezberle."
+      ],
+      "note": "IUCN · In-situ/Ex-situ",
+      "narration": "IUCN sıralaması: LC → NT → VU → EN → CR → EW → EX. “Milli park” denince in-situ; “tohum bankası” denince ex-situ düşün. İki anahtar sıralama. Sıralamayı risk artışına göre ezberle."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "In-situ ve ex-situ’yu birleştir.",
+      "bullets": [
+        "Koruma stratejisi çok katmanlıdır."
+      ],
+      "note": "Ex-situ · Kritik popülasyon · Habitat",
+      "narration": "“Kelaynak için üreme merkezi neden kurulur?” Yanıt: yabani popülasyon kritikse ex-situ üretme, kurtarma ve yeniden salma için gerekir; uzun vadede habitat koruma şarttır. In-situ ve ex-situ’yu birleştir. Koruma stratejisi çok katmanlıdır."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özet ve mini soru.",
+      "bullets": [
+        "Koruma için yerel topluluklarla iş birliği de gerekir."
+      ],
+      "note": "Üç düzey · Endemizm · Ex-situ",
+      "narration": "Biyoçeşitlilik üç düzeyde korunur; Türkiye köprü konumuyla zengindir. Mini soru: Tohum bankası hangi koruma türüdür? Cevap: ex-situ. Özet ve mini soru. Koruma için yerel topluluklarla iş birliği de gerekir."
+    }
+  ]
+}

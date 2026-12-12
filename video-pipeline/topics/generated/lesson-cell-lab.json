@@ -1,0 +1,125 @@
+{
+  "id": "lesson-cell-lab",
+  "title": "Hücre İnceleme Laboratuvarı: Organel-Görev Haritası",
+  "grade": 9,
+  "unit": "Hücre ve Organizasyon",
+  "outcomes": [
+    "BIY.9.2.1"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Mikroskop Başında",
+      "subtitle": "Laboratuvar merakla başlar.",
+      "bullets": [
+        "Örnek seçimi gözlemi belirler."
+      ],
+      "note": "Soğan zarı · Yoğurt · Kan",
+      "narration": "Bir damla su, bir soğan zarı ve biraz yoğurt; üç farklı hücre planını aynı gün inceleyebiliriz. Laboratuvar merakla başlar. Örnek seçimi gözlemi belirler."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Mikroskopi günlük hayatta.",
+      "bullets": [
+        "Hücre şekli işlevi ele verir."
+      ],
+      "note": "Alyuvar · Bitki hücresi · Bakteri",
+      "narration": "Kan yaymasında alyuvar, soğan zarında bitki hücresi, yoğurtta bakteri görülür; hastanede bu ayırım tanıya yarar. Mikroskopi günlük hayatta. Hücre şekli işlevi ele verir."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Altı organel.",
+      "bullets": [
+        "Her organelin bir “işi” vardır."
+      ],
+      "note": "Çekirdek · Ribozom · Mitokondri",
+      "narration": "Organel-görev eşleştirmesi: çekirdek → DNA yönetimi, ribozom → protein, mitokondri → ATP, kloroplast → fotosentez, Golgi → paketleme, lizozom → sindirim. Altı organel. Her organelin bir “işi” vardır."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Etiketli model.",
+      "bullets": [
+        "Yapıyı isimlendir, işlevini söyle."
+      ],
+      "note": "Zar · ER · Golgi",
+      "narration": "Kesitli hücre modelinde zar, çekirdek, ER, Golgi ve mitokondri etiketlenir; her etiket işlevle birlikte okunur. Etiketli model. Yapıyı isimlendir, işlevini söyle."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Dört kavram.",
+      "bullets": [
+        "Duvar varlığı hücre tipini ayırır."
+      ],
+      "note": "Seçici geçirgenlik · Zarlı organel",
+      "narration": "Seçici geçirgenlik, zarlı organel, hücre duvarı ve sentrozom laboratuvarın anahtar kelimeleridir. Dört kavram. Duvar varlığı hücre tipini ayırır."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Hiyerarşiye bağla.",
+      "bullets": [
+        "Lizozom hastalıkları örnek verilebilir."
+      ],
+      "note": "Doku · Hastalık",
+      "narration": "Hücre organizasyonu doku-organ-sistem hiyerarşisine ve hastalık mekanizmalarına bağlanır; organel bozukluğu hastalık yapar. Hiyerarşiye bağla. Lizozom hastalıkları örnek verilebilir."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "Üç hata.",
+      "bullets": [
+        "Prokaryotta zarlı organel yok."
+      ],
+      "note": "Duvar ≠ zar · Sentrozom",
+      "narration": "Hücre duvarı ile hücre zarını karıştırmak; bitki hücresinde sentrozom beklemek; lizozomu prokaryotta aramak yaygın hatalardır. Üç hata. Prokaryotta zarlı organel yok."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Ortak-özgü ayrımı.",
+      "bullets": [
+        "Elemeyi tablo gibi yap."
+      ],
+      "note": "Ortak yapılar · Özgü yapılar",
+      "narration": "“Hangisi her ikisinde bulunur?” → ribozom, zar, DNA. “Hangisi organel değildir?” → çeper genelde organel sayılmaz, dikkat. Ortak-özgü ayrımı. Elemeyi tablo gibi yap."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Kanıttan işleve git.",
+      "bullets": [
+        "Yapı bolluğu işlevi açıklar."
+      ],
+      "note": "Salgı proteini · ER-Golgi",
+      "narration": "“Bol granüllü ER ve Golgi içeren hücre ne yapar?” Yanıt: protein salgılar (ör. pankreas hücresi); organel bolluğu işlevin kanıtıdır. Kanıttan işleve git. Yapı bolluğu işlevi açıklar."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özet ve mini soru.",
+      "bullets": [
+        "Gözlem + kavram = doğru tanı."
+      ],
+      "note": "Organel haritası · Hücre tipi",
+      "narration": "Mikroskopta hücreleri şekil ve organelleriyle ayırt ederiz. Mini soru: Bakteride hangi organel bulunmaz? Cevap: mitokondri gibi zarlı organeller. Özet ve mini soru. Gözlem + kavram = doğru tanı."
+    }
+  ]
+}

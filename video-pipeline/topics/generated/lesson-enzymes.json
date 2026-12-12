@@ -1,0 +1,125 @@
+{
+  "id": "lesson-enzymes",
+  "title": "Enzimlerin Yapısı ve Kinetiği",
+  "grade": 9,
+  "unit": "Yaşam Bilimi",
+  "outcomes": [
+    "BIY.9.1.8"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Hızlandıran Proteinler",
+      "subtitle": "Katalizör tanımı.",
+      "bullets": [
+        "Enzim kendini tüketmez."
+      ],
+      "note": "Katalizör · Aktivasyon enerjisi",
+      "narration": "Enzimler aktivasyon enerjisini düşüren biyolojik katalizörlerdir; tepkimeyi hızlandırır ama tükenmezler. Katalizör tanımı. Enzim kendini tüketmez."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Enzimler evde ve sanayide.",
+      "bullets": [
+        "Sıcaklık enzimi etkiler."
+      ],
+      "note": "Proteaz · Katalaz · Laktaz",
+      "narration": "Çamaşır deterjanındaki proteaz, yoğurttaki laktaz ve çiğ meyvenin kararması enzim işidir; sıcaklık ve pH etkinliği değiştirir. Enzimler evde ve sanayide. Sıcaklık enzimi etkiler."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Enzim çalışma modeli.",
+      "bullets": [
+        "Anahtar-kilit ve indüklenmiş uyum modelleri vardır."
+      ],
+      "note": "Aktif bölge · Substrat · Ürün",
+      "narration": "Enzim-substrat kompleksi aktif bölgede kurulur; düşük enerji eşiğiyle ürün oluşur, enzim serbest kalır. Enzim çalışma modeli. Anahtar-kilit ve indüklenmiş uyum modelleri vardır."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "İki grafiği oku.",
+      "bullets": [
+        "Tepe noktası optimum koşuldur."
+      ],
+      "note": "Optimum · Denatürasyon",
+      "narration": "Sıcaklık grafiği önce artar, optimumda tepe yapar, sonra denatürasyonla düşer; pH grafiği de çan eğrisidir. İki grafiği oku. Tepe noktası optimum koşuldur."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Beş kavram.",
+      "bullets": [
+        "Metal iyonları kofaktör olabilir."
+      ],
+      "note": "Özgüllük · Kofaktör",
+      "narration": "Aktivasyon enerjisi, aktif bölge, özgüllük, denatürasyon ve kofaktör bu ünitenin anahtarlarıdır. Beş kavram. Metal iyonları kofaktör olabilir."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Disiplinler arası.",
+      "bullets": [
+        "Genetik dizisi enzim yapısını belirler."
+      ],
+      "note": "Protein yapısı · Kinetik",
+      "narration": "Enzim hızı kimya (kinetik), fizik (sıcaklık), genetik (enzim protein dizisi) ile bağlantılıdır; protein sentezinde DNA rol alır. Disiplinler arası. Genetik dizisi enzim yapısını belirler."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki yanlış inanış.",
+      "bullets": [
+        "Optimumdan sonra etkinlik düşer."
+      ],
+      "note": "Katalizör · Denatürasyon",
+      "narration": "“Enzim tepkimeyi tüketir” yanlış; “yüksek sıcaklık her zaman hızlandırır” yanlış - optimumdan sonra denatürasyon hızı düşürür. İki yanlış inanış. Optimumdan sonra etkinlik düşer."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Grafiği yorumla.",
+      "bullets": [
+        "Enzim reaksiyonu hızlandırır, enerji vermez."
+      ],
+      "note": "Optimum · ATP harcanmaz",
+      "narration": "Grafik sorularında tepe noktası optimumu, düşüş denatürasyonu gösterir; “ATP harcanır mı?” sorusunun cevabı enzim katalizinde hayırdır. Grafiği yorumla. Enzim reaksiyonu hızlandırır, enerji vermez."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Yapı-işlev ilişkisi.",
+      "bullets": [
+        "Protein yapısı bozulunca işlev biter."
+      ],
+      "note": "Denatürasyon · Katalaz",
+      "narration": "“Kaynatılmış patates neden H₂O₂’yi parçalamaz?” Yanıt: katalaz denatüre olmuştur; aktif bölge bozulduğundan substrat bağlanamaz. Yapı-işlev ilişkisi. Protein yapısı bozulunca işlev biter."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özet ve mini soru.",
+      "bullets": [
+        "Optimum koşulda hız en yüksektir."
+      ],
+      "note": "Etkenler · Katalizör",
+      "narration": "Enzim hızını substrat, sıcaklık, pH, enzim miktarı ve yüzey alanı etkiler. Mini soru: Enzymin tepkime sonrası durumu? Cevap: değişmeden kalır. Özet ve mini soru. Optimum koşulda hız en yüksektir."
+    }
+  ]
+}

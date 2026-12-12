@@ -1,0 +1,125 @@
+{
+  "id": "lesson-carbs-lipids",
+  "title": "Karbonhidratlar ve Lipitler",
+  "grade": 9,
+  "unit": "Yaşam Bilimi",
+  "outcomes": [
+    "BIY.9.1.6"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Enerji ve Yapı",
+      "subtitle": "İki büyük organik grup.",
+      "bullets": [
+        "İkisi de C-H-O temellidir."
+      ],
+      "note": "Glikoz · Yağ asidi",
+      "narration": "Karbonhidratlar hızlı enerji ve yapı, lipitler ise yoğun depo ve zar maddesidir; ikisi karbon iskeletli organik moleküllerdir. İki büyük organik grup. İkisi de C-H-O temellidir."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Yiyeceklerdeki moleküller.",
+      "bullets": [
+        "Besin etiketi molekül türünü söyler."
+      ],
+      "note": "Nişasta · Sükroz · Fosfolipit",
+      "narration": "Ekmek nişasta, bal sükroz, zeytinyağı trigliserit, hücre zarı fosfolipittir; mutfak bir biyokimya laboratuvarı gibidir. Yiyeceklerdeki moleküller. Besin etiketi molekül türünü söyler."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Sakkarit hiyerarşisi.",
+      "bullets": [
+        "Birim sayısı arttıkça özellik değişir."
+      ],
+      "note": "Monosakkarit · Disakkarit · Polisakkarit",
+      "narration": "Monosakkarit tek şeker (glikoz), disakkarit iki şeker (sükroz), polisakkarit çok birimlidir (nişasta, glikojen, selüloz). Sakkarit hiyerarşisi. Birim sayısı arttıkça özellik değişir."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Bağ türlerini ayırt et.",
+      "bullets": [
+        "Su çıkışı kondensasyonu gösterir."
+      ],
+      "note": "Glikozidik bağ · Ester bağı",
+      "narration": "Glikozidik bağ, iki şekerin su kaybederek birleştiği bağdır; trigliseritte gliserol + 3 yağ asidi ester bağı kurar. Bağ türlerini ayırt et. Su çıkışı kondensasyonu gösterir."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Lipit kavramları.",
+      "bullets": [
+        "Çift bağ akışkanlığı artırır."
+      ],
+      "note": "Doymuş · Doymamış · Fosfolipit",
+      "narration": "Doymuş yağ asidi düz zincir, doymamış çift bağlı kıvrımlıdır; fosfolipit amfipatik olduğu için zar kurar. Lipit kavramları. Çift bağ akışkanlığı artırır."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Metabolizmaya köprü.",
+      "bullets": [
+        "Yağlar uzun vadeli depodur."
+      ],
+      "note": "Glikoliz · Zar · Hormon",
+      "narration": "Karbonhidratlar solunumla ATP’ye, lipitler zar ve hormon sentezine bağlanır; her ikisi de besin ağında yer alır. Metabolizmaya köprü. Yağlar uzun vadeli depodur."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki karışıklığı gider.",
+      "bullets": [
+        "Yapı türü işlevi belirler."
+      ],
+      "note": "Polisakkarit · Trigliserit",
+      "narration": "“Bütün karbonhidratlar tatlıdır” yanlış (nişasta); “bütün yağlar zar yapar” da yanlış (fosfolipit yapar, trigliserit depo). İki karışıklığı gider. Yapı türü işlevi belirler."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Ayıraç-renk eşleştir.",
+      "bullets": [
+        "Renk değişimi pozitif testtir."
+      ],
+      "note": "Benedict · İyot · Sudan III",
+      "narration": "Ayıraçlar: Benedict indirgen şeker, iyot nişasta, Sudan III lipit, Biüret protein. Tablo sorularında bu eşleştirme çıkar. Ayıraç-renk eşleştir. Renk değişimi pozitif testtir."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Kimyasal gerekçe yaz.",
+      "bullets": [
+        "Enerji yoğunluğu oksidasyonla ölçülür."
+      ],
+      "note": "İndirgenmiş karbon · ATP verimi",
+      "narration": "“Neden yağ 1 gramda karbonhidrattan fazla ATP verir?” Yanıt: yağ asidi daha indirgenmiş karbona sahiptir, oksidasyonda daha çok elektron/ATP üretir. Kimyasal gerekçe yaz. Enerji yoğunluğu oksidasyonla ölçülür."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özet ve mini soru.",
+      "bullets": [
+        "Selüloz yapısal, nişasta depodur."
+      ],
+      "note": "Selüloz · Glikojen",
+      "narration": "Karbonhidrat hızlı enerji/yapı, lipit depo/zar maddesidir. Mini soru: Bitki çeperindeki yapısal polisakkarit hangisidir? Cevap: selüloz. Özet ve mini soru. Selüloz yapısal, nişasta depodur."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "id": "hucre-zarindan-madde-gecisleri",
+  "title": "Hücre Zarından Madde Geçişleri",
+  "grade": 9,
+  "unit": "Hücrenin Yapısı ve İşlevleri",
+  "outcomes": ["BİY.9.2.2", "BİY.9.2.3"],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Hipertonik bir ortama konan bitki hücresinde turgor basıncı artar mı, azalır mı?",
+  "scenes": [
+    {
+      "id": "giris",
+      "kind": "intro",
+      "title": "Hücre Zarından Madde Geçişleri",
+      "subtitle": "9. Sınıf Biyoloji · Pasif ve aktif taşıma",
+      "bullets": [
+        "Zarın seçici geçirgen yapısı",
+        "Pasif taşıma: enerji harcanmaz",
+        "Aktif taşıma: A T P harcanır"
+      ],
+      "narration": "Merhaba! Bugün dokuzuncu sınıf biyolojide hücre zarından madde geçişlerini öğreneceğiz. Önce zarın yapısına bakacağız, ardından pasif ve aktif taşımayı karşılaştırıp bir örnek soru çözeceğiz."
+    },
+    {
+      "id": "zar-modeli",
+      "kind": "concept",
+      "title": "Hücre Zarı: Akıcı Mozaik Model",
+      "subtitle": "Seçici geçirgenliğin temeli",
+      "bullets": [
+        "Fosfolipit çift tabaka: suyu seven başlar dışa, suyu sevmeyen kuyruklar içe bakar.",
+        "Proteinler kanal veya taşıyıcı olarak madde geçişini sağlar.",
+        "Kolesterol zarların akışkanlığını dengeler.",
+        "Glikoprotein ve glikolipitler hücre tanınmasında görev alır."
+      ],
+      "diagram": "membrane",
+      "note": "Zar, her maddeyi geçirmez; bu yüzden seçici geçirgendir.",
+      "narration": "Hücre zarı akıcı mozaik modelle açıklanır. Fosfolipit çift tabaka temeli oluşturur; proteinler kanal veya taşıyıcı olarak çalışır. Kolesterol akışkanlığı dengeler, glikoproteinler ise hücre tanınmasında rol alır."
+    },
+    {
+      "id": "pasif-turleri",
+      "kind": "comparison",
+      "title": "Pasif Taşıma Türleri",
+      "subtitle": "A T P harcanmadan, çoktan aza doğru",
+      "table": {
+        "headers": ["Tür", "Mekanizma", "Örnek"],
+        "rows": [
+          ["Basit difüzyon", "Küçük ve apolar moleküller zarı doğrudan geçer", "Oksijenin alveolden kana geçmesi"],
+          ["Kolaylaştırılmış difüzyon", "Taşıyıcı veya kanal protein yardımıyla geçiş", "Glikozun bağırsaktan emilmesi"],
+          ["Ozmoz", "Suyun yarı geçirgen zardan geçişi", "Patatesin saf suda şişmesi"]
+        ]
+      },
+      "narration": "Pasif taşımanın üç biçimi vardır: basit difüzyon, kolaylaştırılmış difüzyon ve ozmoz. Üçünde de A T P harcanmaz ve maddeler çoktan aza doğru hareket eder. Ozmozda geçen madde özellikle sudur."
+    },
+    {
+      "id": "pasif-aktif-karsilastirma",
+      "kind": "comparison",
+      "title": "Pasif Taşıma ile Aktif Taşıma",
+      "subtitle": "Temel ayrım: enerji ve yön",
+      "table": {
+        "headers": ["Özellik", "Pasif taşıma", "Aktif taşıma"],
+        "rows": [
+          ["A T P kullanımı", "Harcanmaz", "Harcanır"],
+          ["Yön", "Çoktan aza (gradyanla)", "Azdan çoğa da olabilir (gradyan tersine)"],
+          ["Protein", "Kanal veya taşıyıcı olabilir", "Taşıyıcı protein zorunlu"],
+          ["Örnek", "Ozmoz, basit difüzyon", "Sodyum-potasyum pompası, fagositoz"]
+        ]
+      },
+      "note": "Endositoz ve ekzositoz da A T P harcar; vezikül hareketi enerji gerektirir.",
+      "narration": "Pasif ve aktif taşımanın temel ayrımı enerjidir. Pasif taşımada A T P harcanmaz ve madde gradyan yönünde hareket eder. Aktif taşımada A T P harcanır ve madde az yoğundan çok yoğuna taşınabilir. Endositoz ile ekzositoz da enerji bağımlıdır."
+    },
+    {
+      "id": "ozmoz",
+      "kind": "concept",
+      "title": "Ozmoz: Suyun Yönü",
+      "subtitle": "Hipotonik, izotonik ve hipertonik ortam",
+      "bullets": [
+        "Hipotonik ortam: su hücreye girer, bitki hücresi turgor kazanır.",
+        "İzotonik ortam: net su hareketi yoktur, hacim korunur.",
+        "Hipertonik ortam: su hücreden çıkar, bitki hücresi plazmoliz olur."
+      ],
+      "diagram": "osmosis",
+      "note": "Su her zaman çözünen derişiminin düşük olduğu tarafa gider.",
+      "narration": "Ozmoz, suyun yarı geçirgen zardan geçişidir. Hipotonik ortamda hücre su alır; izotonik ortamda net su hareketi yoktur; hipertonik ortamda ise hücre su kaybederek büzülür. Bu yüzden tuzlu suya konan bitki pörsür."
+    },
+    {
+      "id": "ornek-soru",
+      "kind": "example",
+      "title": "Örnek Soru: Patates Deneyi",
+      "question": "Üç patates dilimi, saf su, izotonik çözelti ve tuzlu suya konuyor. Yirmi dakika sonra dilimlerin kütleleri ölçülüyor. Hangi dilimde kütle artışı, hangisinde azalış beklenir? Gerekçelendiriniz.",
+      "answerSteps": [
+        "Saf su hipotoniktir: su patates hücrelerine girer, kütle artar.",
+        "İzotonik çözeltide net su akışı yoktur: kütle hemen hemen değişmez.",
+        "Tuzlu su hipertoniktir: su hücrelerden çıkar, plazmoliz olur ve kütle azalır.",
+        "Sonuç: kütle sıralaması saf su > izotonik > tuzlu su şeklindedir."
+      ],
+      "note": "Cevapta yalnızca sonucu değil, suyun hareket yönünü ve gerekçesini yazın.",
+      "narration": "Bir örnek çözelim. Üç patates dilimi saf suya, izotonik çözeltiye ve tuzlu suya konuyor. Saf su hipotonik olduğu için su hücreye girer ve kütle artar. İzotonik ortamda net akış yoktur, kütle değişmez. Tuzlu su hipertonik olduğundan su çıkar, kütle azalır. Cevabı yazarken yönü ve gerekçeyi birlikte belirtmek gerekir."
+    },
+    {
+      "id": "sinav-ipucu",
+      "kind": "concept",
+      "title": "Yazılı İçin İpuçları",
+      "bullets": [
+        "A T P inhibitörü verilen deneyde basit difüzyon devam eder; aktif taşıma durur.",
+        "Bitki hücresi için turgor ve plazmoliz, hayvan hücresi için hemoliz kavramlarını karıştırma.",
+        "Sodyum-potasyum pompası: üç sodyum dışarı, iki potasyum içeri taşınır.",
+        "Ozmozda geçen madde su; difüzyonda ise gaz veya çözünmüş moleküllerdir."
+      ],
+      "narration": "Yazılı için birkaç ipucu: enerji inhibitörü verilen deneyde basit difüzyon devam eder, aktif taşıma durur. Bitki hücresinde turgor ve plazmoliz, hayvan hücresinde hemoliz düşünülür. Sodyum-potasyum pompasında üç sodyum dışarı, iki potasyum içeri taşınır."
+    },
+    {
+      "id": "ozet",
+      "kind": "summary",
+      "title": "Özet",
+      "bullets": [
+        "Zar seçici geçirgendir: fosfolipit, protein, kolesterol ve glikokonjugatlar birlikte çalışır.",
+        "Pasif taşıma: enerji yok, gradyanla; basit difüzyon, kolaylaştırılmış difüzyon ve ozmoz.",
+        "Aktif taşıma: A T P var, gradyan tersine de çalışabilir; endositoz ve ekzositoz da aktif olaylardır."
+      ],
+      "note": "Kapanış sorusu: Hipertonik bir ortama konan bitki hücresinde turgor basıncı artar mı, azalır mı? Düşün, sonra cevapla.",
+      "narration": "Özetleyelim. Hücre zarı seçici geçirgendir. Pasif taşıma enerji harcamadan gerçekleşir: basit difüzyon, kolaylaştırılmış difüzyon ve ozmoz. Aktif taşıma ise A T P harcar, gradyan tersine de çalışabilir; endositoz ve ekzositoz da aktif olaylardır. Kapanış sorusu: Hipertonik ortamdaki bitki hücresinde turgor basıncı artar mı, azalır mı? Bir düşün, sonra cevapla."
+    }
+  ]
+}

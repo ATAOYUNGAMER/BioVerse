@@ -1,0 +1,1600 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {
+  Crosshair,
+  Eye,
+  EyeOff,
+  Layers,
+  Maximize2,
+  Minimize2,
+  RotateCcw,
+  Scissors,
+  Sparkles,
+  Tag,
+} from 'lucide-react';
+import {
+  CELL_ARCHITECTURES,
+  ORGANELLE_CATALOG,
+  type CellModelId,
+  type OrganelleLayerId,
+} from '../../data/flagshipLabsData';
+import { pickLocalized } from '../../i18n/translations';
+import { locText as L, useTranslationStoreSnapshot } from '../../i18n/translationStore';
+import { softenSceneMaterials } from '../../utils/threeRealism';
+
+interface Cell3DLabProps {
+  lang: string;
+  isDark: boolean;
+  initialCellId?: CellModelId;
+}
+
+interface ProjectedLabel {
+  id: string;
+  name: string;
+  hex: string;
+  x: number;
+  y: number;
+  visible: boolean;
+}
+
+export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellId = 'animal' }) => {
+  const translationSnap = useTranslationStoreSnapshot();
+  const mountRef = useRef<HTMLDivElement | null>(null);
+  const containerOuterRef = useRef<HTMLDivElement | null>(null);
+  const controlsRef = useRef<OrbitControls | null>(null);
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const requestRenderRef = useRef<(() => void) | null>(null);
+  const organelleGroupsRef = useRef<Map<string, THREE.Group>>(new Map());
+  const organelleCentersRef = useRef<Map<string, THREE.Vector3>>(new Map());
+  const baseOffsetsRef = useRef<Map<string, THREE.Vector3>>(new Map());
+
+  const [cellId, setCellId] = useState<CellModelId>(initialCellId);
+  const [selectedOrgId, setSelectedOrgId] = useState<string>('nucleus');
+  const [activeLayer, setActiveLayer] = useState<OrganelleLayerId>('all');
+  const [hiddenMap, setHiddenMap] = useState<Record<string, boolean>>({});
+  const [isolateSelected, setIsolateSelected] = useState(false);
+  const [exploded, setExploded] = useState(false);
+  const [cutawayPct, setCutawayPct] = useState(65);
+  const [showLabels, setShowLabels] = useState(true);
+  const [autoRotate, setAutoRotate] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [webglError, setWebglError] = useState(false);
+  const [projectedLabels, setProjectedLabels] = useState<ProjectedLabel[]>([]);
+
+  const activeCell = useMemo(
+    () => CELL_ARCHITECTURES.find((c) => c.id === cellId) ?? CELL_ARCHITECTURES[0],
+    [cellId],
+  );
+
+  const cellOrganelles = useMemo(
+    () => activeCell.organelleIds.map((id) => ORGANELLE_CATALOG[id]).filter(Boolean),
+    [activeCell],
+  );
+
+  const filteredOrganelles = useMemo(() => {
+    if (activeLayer === 'all') return cellOrganelles;
+    return cellOrganelles.filter((o) => o.layer === activeLayer);
+  }, [cellOrganelles, activeLayer]);
+
+  useEffect(() => {
+    if (!activeCell.organelleIds.includes(selectedOrgId)) {
+      const preferred = activeCell.hasNucleus ? 'nucleus' : activeCell.organelleIds[0];
+      setSelectedOrgId(preferred);
+    }
+    setHiddenMap({});
+    setIsolateSelected(false);
+  }, [activeCell, selectedOrgId]);
+
+  const activeOrganelle =
+    cellOrganelles.find((o) => o.id === selectedOrgId) ?? cellOrganelles[0];
+
+  const selectedRef = useRef(selectedOrgId);
+  selectedRef.current = selectedOrgId;
+  const hiddenRef = useRef(hiddenMap);
+  hiddenRef.current = hiddenMap;
+  const isolateRef = useRef(isolateSelected);
+  isolateRef.current = isolateSelected;
+  const layerRef = useRef(activeLayer);
+  layerRef.current = activeLayer;
+  const explodedRef = useRef(exploded);
+  explodedRef.current = exploded;
+  const showLabelsRef = useRef(showLabels);
+  showLabelsRef.current = showLabels;
+  const autoRotateRef = useRef(autoRotate);
+  autoRotateRef.current = autoRotate;
+
+  // Build Three.js Procedural Multi-Part Cell Scene whenever cellId, cutawayPct, or isDark changes
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch {
+      setWebglError(true);
+      return;
+    }
+
+    setWebglError(false);
+    const gl = renderer.getContext();
+    const rendererInfo = gl ? String(gl.getParameter(gl.RENDERER) || '') : '';
+    const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererInfo);
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearAlpha(0);
+    const width = container.clientWidth || 680;
+    const height = container.clientHeight || 440;
+    renderer.setSize(width, height);
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    // Şeffaf zemin: stüdyo aydınlatması CSS arka planıyla birleşir.
+    scene.background = null;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envTarget.texture;
+
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
+    camera.position.set(0.4, 3.8, cellId === 'neuron' || cellId === 'sperm' ? 8.2 : 6.6);
+    cameraRef.current = camera;
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(5, 8, 6);
+    keyLight.castShadow = false;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xbfe9ff, 1.0);
+    rimLight.position.set(-6, 3, -5);
+    scene.add(rimLight);
+
+    // Yumuşak dolgu ışığı: gölgede kalan organelleri okunur kılar.
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.55);
+    fillLight.position.set(-4, 1.5, 6);
+    scene.add(fillLight);
+
+    // Alttan yansıma: cam üzerinde duran model hissi.
+    const bounceLight = new THREE.PointLight(0xd8f3ef, 0.5, 30, 2);
+    bounceLight.position.set(0, -4, 2);
+    scene.add(bounceLight);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, isDark ? 0x16262b : 0xd7ddd9, 0.85));
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = !isSoftwareGl;
+    controls.dampingFactor = 0.08;
+    controls.autoRotate = !isSoftwareGl && autoRotateRef.current;
+    controls.autoRotateSpeed = 0.6;
+    controls.minDistance = 2.6;
+    controls.maxDistance = 15;
+    controlsRef.current = controls;
+
+    const geos: THREE.BufferGeometry[] = [];
+    const mats: THREE.Material[] = [];
+    const clickableMeshes: THREE.Object3D[] = [];
+    const groupsMap = new Map<string, THREE.Group>();
+    const centersMap = new Map<string, THREE.Vector3>();
+    const offsetsMap = new Map<string, THREE.Vector3>();
+    const seg = isSoftwareGl ? 18 : 30;
+    const cutAngle = Math.PI * (0.04 + (cutawayPct / 100) * 0.44);
+
+    const registerGeo = <T extends THREE.BufferGeometry>(g: T): T => {
+      geos.push(g);
+      return g;
+    };
+    const registerMat = <T extends THREE.Material>(m: T): T => {
+      mats.push(m);
+      return m;
+    };
+
+    const getGroup = (orgId: string, center: [number, number, number], explodeOffset: [number, number, number]) => {
+      let grp = groupsMap.get(orgId);
+      if (!grp) {
+        grp = new THREE.Group();
+        grp.userData = { orgId };
+        scene.add(grp);
+        groupsMap.set(orgId, grp);
+        centersMap.set(orgId, new THREE.Vector3(...center));
+        offsetsMap.set(orgId, new THREE.Vector3(...explodeOffset));
+      }
+      return grp;
+    };
+
+    const tagMesh = (mesh: THREE.Object3D, orgId: string) => {
+      mesh.userData = { orgId };
+      clickableMeshes.push(mesh);
+      return mesh;
+    };
+
+    // Helper: Composite Nucleus with double envelope cutaway, nuclear pores, chromatin coils, nucleolus
+    const addNucleus = (pos: [number, number, number], radius = 0.85, lobes = 1) => {
+      const grp = getGroup('nucleus', pos, [0, 0.9, 0]);
+      if (lobes > 1) {
+        const lobeMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x6366f1, roughness: 0.28, metalness: 0.1 }));
+        const bridgeGeo = registerGeo(new THREE.CylinderGeometry(0.11, 0.11, 0.7, 10));
+        [
+          [-0.45, 0.1, 0.1, 0.36],
+          [0.05, 0.32, -0.1, 0.34],
+          [0.48, 0.02, 0.18, 0.35],
+        ].forEach(([lx, ly, lz, lr]) => {
+          const lg = registerGeo(new THREE.SphereGeometry(lr, seg, seg));
+          const lm = tagMesh(new THREE.Mesh(lg, lobeMat), 'nucleus');
+          lm.position.set(pos[0] + lx, pos[1] + ly, pos[2] + lz);
+          grp.add(lm);
+        });
+        const br = tagMesh(new THREE.Mesh(bridgeGeo, lobeMat), 'nucleus');
+        br.position.set(pos[0], pos[1] + 0.15, pos[2]);
+        br.rotation.z = Math.PI / 2;
+        grp.add(br);
+        return;
+      }
+
+      const outerGeo = registerGeo(new THREE.SphereGeometry(radius, seg, seg, 0, Math.PI * 1.48, 0, Math.PI));
+      const outerMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: 0x4f46e5,
+          roughness: 0.32,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.84,
+        }),
+      );
+      const outerMesh = tagMesh(new THREE.Mesh(outerGeo, outerMat), 'nucleus');
+      outerMesh.position.set(...pos);
+      outerMesh.rotation.y = -0.35;
+      grp.add(outerMesh);
+
+      const innerGeo = registerGeo(new THREE.SphereGeometry(radius * 0.9, seg, seg, 0, Math.PI * 1.48, 0, Math.PI));
+      const innerMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0x818cf8, roughness: 0.45, side: THREE.DoubleSide }),
+      );
+      const innerMesh = tagMesh(new THREE.Mesh(innerGeo, innerMat), 'nucleus');
+      innerMesh.position.set(...pos);
+      innerMesh.rotation.y = -0.35;
+      grp.add(innerMesh);
+
+      // Nucleolus core
+      const nucleolusGeo = registerGeo(new THREE.SphereGeometry(radius * 0.36, seg, seg));
+      const nucleolusMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: 0xc084fc,
+          emissive: 0x4c1d95,
+          emissiveIntensity: 0.55,
+          roughness: 0.2,
+        }),
+      );
+      const nucleolus = tagMesh(new THREE.Mesh(nucleolusGeo, nucleolusMat), 'nucleus');
+      nucleolus.position.set(pos[0], pos[1], pos[2]);
+      grp.add(nucleolus);
+
+      // Chromatin fiber coils
+      const chromPts: THREE.Vector3[] = [];
+      for (let i = 0; i < 24; i++) {
+        const a = i * 0.55;
+        const r = radius * (0.46 + 0.18 * Math.sin(i * 1.3));
+        chromPts.push(
+          new THREE.Vector3(
+            pos[0] + Math.cos(a) * r,
+            pos[1] + Math.sin(i * 0.8) * radius * 0.38,
+            pos[2] + Math.sin(a) * r,
+          ),
+        );
+      }
+      const chromCurve = new THREE.CatmullRomCurve3(chromPts);
+      const chromGeo = registerGeo(new THREE.TubeGeometry(chromCurve, 44, 0.032, 6, false));
+      const chromMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.35 }));
+      grp.add(tagMesh(new THREE.Mesh(chromGeo, chromMat), 'nucleus'));
+
+      // Nuclear Pore Complexes (InstancedMesh)
+      const poreGeo = registerGeo(new THREE.TorusGeometry(0.055, 0.02, 6, 12));
+      const poreMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }));
+      const poreCount = 24;
+      const pores = new THREE.InstancedMesh(poreGeo, poreMat, poreCount);
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < poreCount; i++) {
+        const phi = ((i + 0.5) / poreCount) * Math.PI * 1.4;
+        const theta = 0.4 + ((i * 7) % 10) * 0.22;
+        const nx = Math.sin(theta) * Math.cos(phi);
+        const ny = Math.cos(theta);
+        const nz = Math.sin(theta) * Math.sin(phi);
+        dummy.position.set(pos[0] + nx * radius * 1.01, pos[1] + ny * radius * 1.01, pos[2] + nz * radius * 1.01);
+        dummy.lookAt(pos[0] + nx * 3, pos[1] + ny * 3, pos[2] + nz * 3);
+        dummy.updateMatrix();
+        pores.setMatrixAt(i, dummy.matrix);
+      }
+      pores.instanceMatrix.needsUpdate = true;
+      grp.add(tagMesh(pores, 'nucleus'));
+    };
+
+    // Helper: Composite Mitochondrion with outer cutaway capsule & folded cristae
+    const addMitochondria = (instances: Array<{ pos: [number, number, number]; rot: [number, number, number]; scale?: number }>) => {
+      const grp = getGroup('mitochondria', instances[0].pos, [0.95, 0.35, 0.45]);
+      const outerGeo = registerGeo(new THREE.CapsuleGeometry(0.24, 0.58, 8, 18));
+      const outerMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: 0xea580c,
+          roughness: 0.28,
+          transparent: true,
+          opacity: 0.72,
+        }),
+      );
+      const cristaePts = [
+        new THREE.Vector3(-0.34, 0, 0.04),
+        new THREE.Vector3(-0.22, 0.11, -0.05),
+        new THREE.Vector3(-0.1, -0.11, 0.06),
+        new THREE.Vector3(0.02, 0.11, -0.05),
+        new THREE.Vector3(0.14, -0.11, 0.05),
+        new THREE.Vector3(0.26, 0.09, -0.04),
+        new THREE.Vector3(0.35, 0, 0.02),
+      ];
+      const cristaeGeo = registerGeo(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cristaePts), 36, 0.055, 8, false),
+      );
+      const cristaeMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0xfdba74, emissive: 0x9a3412, emissiveIntensity: 0.35, roughness: 0.3 }),
+      );
+      instances.forEach((inst) => {
+        const unit = new THREE.Group();
+        unit.position.set(...inst.pos);
+        unit.rotation.set(...inst.rot);
+        if (inst.scale) unit.scale.setScalar(inst.scale);
+        const shell = tagMesh(new THREE.Mesh(outerGeo, outerMat), 'mitochondria');
+        shell.rotation.z = Math.PI / 2;
+        const inner = tagMesh(new THREE.Mesh(cristaeGeo, cristaeMat), 'mitochondria');
+        unit.add(shell, inner);
+        grp.add(unit);
+      });
+    };
+
+    // Helper: Rough ER stacked arcs + Smooth ER tubules + 80S Ribosomes
+    const addEndoplasmicReticulum = (center: [number, number, number], includeRibosomes: boolean) => {
+      const rerGrp = getGroup('rough-er', [center[0] + 0.9, center[1] - 0.15, center[2] + 0.3], [0.85, 0.2, 0.65]);
+      const rerMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35, side: THREE.DoubleSide }),
+      );
+      const riboCoords: THREE.Vector3[] = [];
+      for (let i = 0; i < 4; i++) {
+        const r = 1.04 + i * 0.19;
+        const arcGeo = registerGeo(new THREE.TorusGeometry(r, 0.065, 10, 28, Math.PI * 1.15));
+        const mesh = tagMesh(new THREE.Mesh(arcGeo, rerMat), 'rough-er');
+        mesh.position.set(center[0], center[1] - 0.14 + (i % 2) * 0.08, center[2]);
+        mesh.rotation.x = Math.PI / 2;
+        mesh.rotation.z = -0.35;
+        rerGrp.add(mesh);
+
+        for (let k = 0; k < 10; k++) {
+          const ang = -0.35 + (k / 9) * Math.PI * 1.15;
+          riboCoords.push(
+            new THREE.Vector3(
+              center[0] + Math.cos(ang) * (r + 0.065),
+              center[1] - 0.11 + (i % 2) * 0.08,
+              center[2] + Math.sin(ang) * (r + 0.065),
+            ),
+          );
+        }
+      }
+
+      if (includeRibosomes && riboCoords.length > 0) {
+        const rGrp = getGroup('ribosomes', [center[0] + 0.7, center[1] + 0.1, center[2] + 0.7], [0.4, 0.7, 0.4]);
+        const ribGeo = registerGeo(new THREE.SphereGeometry(0.036, 8, 8));
+        const ribMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.3 }));
+        // Add cytosolic polysomes too
+        for (let f = 0; f < 18; f++) {
+          const a = f * 0.85;
+          riboCoords.push(new THREE.Vector3(Math.cos(a) * 1.55, -0.35 + (f % 3) * 0.16, Math.sin(a) * 1.35));
+        }
+        const inst = new THREE.InstancedMesh(ribGeo, ribMat, riboCoords.length);
+        const dummy = new THREE.Object3D();
+        riboCoords.forEach((pt, idx) => {
+          dummy.position.copy(pt);
+          dummy.updateMatrix();
+          inst.setMatrixAt(idx, dummy.matrix);
+        });
+        inst.instanceMatrix.needsUpdate = true;
+        rGrp.add(tagMesh(inst, 'ribosomes'));
+      }
+
+      if (activeCell.organelleIds.includes('smooth-er')) {
+        const serGrp = getGroup('smooth-er', [-1.25, -0.15, -0.65], [-0.95, 0.25, -0.65]);
+        const serMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.28 }));
+        const tube1 = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.9, -0.25, -0.5),
+          new THREE.Vector3(-1.2, -0.05, -0.85),
+          new THREE.Vector3(-1.5, -0.3, -0.55),
+          new THREE.Vector3(-1.25, -0.45, -0.2),
+        ]);
+        const tube2 = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-1.05, -0.35, -0.9),
+          new THREE.Vector3(-1.45, -0.2, -0.95),
+          new THREE.Vector3(-1.55, -0.4, -0.4),
+        ]);
+        [tube1, tube2].forEach((curve) => {
+          const tg = registerGeo(new THREE.TubeGeometry(curve, 24, 0.055, 8, false));
+          serGrp.add(tagMesh(new THREE.Mesh(tg, serMat), 'smooth-er'));
+        });
+      }
+    };
+
+    // Helper: Curved Golgi cisternae stack + secretory vesicles
+    const addGolgi = (pos: [number, number, number]) => {
+      const grp = getGroup('golgi', pos, [-0.85, 0.35, 0.85]);
+      const gMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.28 }));
+      for (let i = 0; i < 5; i++) {
+        const arc = registerGeo(new THREE.TorusGeometry(0.45 + i * 0.08, 0.048, 8, 22, Math.PI * 0.72));
+        const m = tagMesh(new THREE.Mesh(arc, gMat), 'golgi');
+        m.position.set(pos[0], pos[1] + (i - 2) * 0.1, pos[2]);
+        m.rotation.x = Math.PI / 2;
+        m.rotation.z = 0.7;
+        grp.add(m);
+      }
+      const vesGeo = registerGeo(new THREE.SphereGeometry(0.065, 10, 10));
+      [
+        [0.42, 0.15, 0.2],
+        [-0.36, -0.08, 0.34],
+        [0.24, -0.18, -0.28],
+      ].forEach(([dx, dy, dz]) => {
+        const vm = tagMesh(new THREE.Mesh(vesGeo, gMat), 'golgi');
+        vm.position.set(pos[0] + dx, pos[1] + dy, pos[2] + dz);
+        grp.add(vm);
+      });
+    };
+
+    // Helper: Chloroplast composite with internal stacked grana
+    const addChloroplasts = (positions: Array<[number, number, number]>) => {
+      const grp = getGroup('chloroplast', positions[0], [0.9, 0.45, -0.8]);
+      const outerMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: 0x16a34a,
+          roughness: 0.28,
+          transparent: true,
+          opacity: 0.72,
+        }),
+      );
+      const granaMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.25 }));
+      const shellGeo = registerGeo(new THREE.SphereGeometry(0.42, seg, seg));
+      shellGeo.scale(1.38, 0.62, 0.92);
+      const discGeo = registerGeo(new THREE.CylinderGeometry(0.075, 0.075, 0.032, 12));
+
+      positions.forEach((p, idx) => {
+        const unit = new THREE.Group();
+        unit.position.set(...p);
+        unit.rotation.y = idx * 0.8;
+        unit.add(tagMesh(new THREE.Mesh(shellGeo, outerMat), 'chloroplast'));
+        // 3 internal grana stacks
+        [
+          [-0.2, 0],
+          [0.02, 0.08],
+          [0.22, -0.04],
+        ].forEach(([gx, gz]) => {
+          for (let d = -2; d <= 2; d++) {
+            const disc = tagMesh(new THREE.Mesh(discGeo, granaMat), 'chloroplast');
+            disc.position.set(gx, d * 0.038, gz);
+            unit.add(disc);
+          }
+        });
+        grp.add(unit);
+      });
+    };
+
+    // Helper: Centrosome (orthogonal 9-triplet centrioles + radiating microtubules)
+    const addCentrosome = (pos: [number, number, number]) => {
+      const grp = getGroup('centrosome', pos, [0.45, 0.95, -0.5]);
+      const cMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.3 }));
+      const cylGeo = registerGeo(new THREE.CylinderGeometry(0.09, 0.09, 0.3, 9, 1, true));
+      const c1 = tagMesh(new THREE.Mesh(cylGeo, cMat), 'centrosome');
+      c1.position.set(pos[0], pos[1], pos[2]);
+      const c2 = tagMesh(new THREE.Mesh(cylGeo, cMat), 'centrosome');
+      c2.position.set(pos[0] + 0.16, pos[1] - 0.06, pos[2] + 0.08);
+      c2.rotation.z = Math.PI / 2;
+      grp.add(c1, c2);
+
+      // Aster microtubule rays
+      const rayMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xfdba74, roughness: 0.4 }));
+      const rayGeo = registerGeo(new THREE.CylinderGeometry(0.012, 0.012, 0.85, 6));
+      for (let i = 0; i < 8; i++) {
+        const ray = tagMesh(new THREE.Mesh(rayGeo, rayMat), 'centrosome');
+        ray.position.set(pos[0], pos[1], pos[2]);
+        ray.rotation.set(i * 0.75, i * 0.55, i * 0.9);
+        grp.add(ray);
+      }
+    };
+
+    // Helper: Lysosomes & Peroxisomes
+    const addLysosomesAndPeroxisomes = () => {
+      if (activeCell.organelleIds.includes('lysosome')) {
+        const grp = getGroup('lysosome', [-1.4, -0.25, 0.15], [-0.9, 0.5, 0.1]);
+        const lyMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25 }));
+        const lyGeo = registerGeo(new THREE.SphereGeometry(0.18, 16, 16));
+        [
+          [-1.4, -0.25, 0.15],
+          [0.95, -0.45, -0.95],
+        ].forEach((p) => {
+          const m = tagMesh(new THREE.Mesh(lyGeo, lyMat), 'lysosome');
+          m.position.set(p[0], p[1], p[2]);
+          grp.add(m);
+        });
+      }
+      if (activeCell.organelleIds.includes('peroxisome')) {
+        const grp = getGroup('peroxisome', [1.45, -0.35, -0.45], [0.95, 0.5, -0.35]);
+        const pMat = registerMat(
+          new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.28, transparent: true, opacity: 0.78 }),
+        );
+        const coreMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xd1fae5, roughness: 0.2 }));
+        const pGeo = registerGeo(new THREE.SphereGeometry(0.16, 16, 16));
+        const coreGeo = registerGeo(new THREE.BoxGeometry(0.12, 0.12, 0.12));
+        const p1 = tagMesh(new THREE.Mesh(pGeo, pMat), 'peroxisome');
+        p1.position.set(1.45, -0.35, -0.45);
+        const c1 = tagMesh(new THREE.Mesh(coreGeo, coreMat), 'peroxisome');
+        c1.position.set(1.45, -0.35, -0.45);
+        grp.add(p1, c1);
+      }
+    };
+
+    // Build cell-specific architecture
+    if (cellId === 'bacteria' || cellId === 'archaea') {
+      const isArchaea = cellId === 'archaea';
+      // Prokaryotic rod/capsule cutaway shell (strictly NO nucleus!)
+      const wallId = isArchaea ? 'ether-membrane' : 'peptidoglycan-wall';
+      const wallColor = isArchaea ? 0xa855f7 : 0x14b8a6;
+
+      // Outer capsule (bacteria)
+      if (!isArchaea) {
+        const capGrp = getGroup('capsule', [0, -0.5, 0], [0, -0.75, 0]);
+        const capGeo = registerGeo(
+          new THREE.CapsuleGeometry(1.18, 2.5, 12, seg).rotateZ(Math.PI / 2),
+        );
+        const capMat = registerMat(
+          new THREE.MeshStandardMaterial({
+            color: 0x38bdf8,
+            transparent: true,
+            opacity: 0.22,
+            roughness: 0.5,
+            depthWrite: false,
+          }),
+        );
+        capGrp.add(tagMesh(new THREE.Mesh(capGeo, capMat), 'capsule'));
+      }
+
+      // Cell wall / archaeal ether S-layer cutaway trough
+      const wallGrp = getGroup(wallId, [0, -0.65, 0], [0, -0.55, 0]);
+      const wallHalfGeo = registerGeo(
+        new THREE.CylinderGeometry(1.06, 1.06, 2.6, seg, 1, false, Math.PI * 0.15, Math.PI * 1.7).rotateZ(Math.PI / 2),
+      );
+      const wallMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: wallColor,
+          roughness: 0.35,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: isArchaea ? 0.65 : 0.55,
+        }),
+      );
+      const wallCyl = tagMesh(new THREE.Mesh(wallHalfGeo, wallMat), wallId);
+      wallCyl.rotation.x = Math.PI * 0.52;
+      wallGrp.add(wallCyl);
+
+      // End caps
+      const endGeo = registerGeo(new THREE.SphereGeometry(1.06, seg, seg, 0, Math.PI * 2, cutAngle, Math.PI - cutAngle));
+      [-1.3, 1.3].forEach((ex) => {
+        const em = tagMesh(new THREE.Mesh(endGeo, wallMat), wallId);
+        em.position.set(ex, 0, 0);
+        wallGrp.add(em);
+      });
+
+      if (!isArchaea) {
+        const pmGrp = getGroup('plasma-membrane', [0, -0.35, 0.45], [0, -0.35, 0.3]);
+        const pmGeo = registerGeo(
+          new THREE.CylinderGeometry(0.95, 0.95, 2.4, seg, 1, true, Math.PI * 0.2, Math.PI * 1.6).rotateZ(Math.PI / 2),
+        );
+        const pmMat = registerMat(
+          new THREE.MeshStandardMaterial({ color: 0x0d9488, side: THREE.DoubleSide, transparent: true, opacity: 0.62 }),
+        );
+        const pm = tagMesh(new THREE.Mesh(pmGeo, pmMat), 'plasma-membrane');
+        pm.rotation.x = Math.PI * 0.52;
+        pmGrp.add(pm);
+      } else {
+        // Purple bacteriorhodopsin membrane patches on Archaea
+        const brGeo = registerGeo(new THREE.BoxGeometry(0.28, 0.08, 0.28));
+        const brMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xc026d3, emissive: 0x701a75, emissiveIntensity: 0.4 }));
+        [
+          [-0.7, -0.5, 0.72],
+          [0.5, -0.52, 0.74],
+          [0.0, -0.68, -0.65],
+        ].forEach((p) => {
+          const b = tagMesh(new THREE.Mesh(brGeo, brMat), wallId);
+          b.position.set(p[0], p[1], p[2]);
+          wallGrp.add(b);
+        });
+      }
+
+      // Supercoiled Nucleoid circular DNA (UNENCLOSED!)
+      const nucGrp = getGroup('nucleoid', [0, 0.05, 0], [0, 0.85, 0]);
+      const nucleoidGeo = registerGeo(new THREE.TorusKnotGeometry(0.45, 0.055, 84, 10, 3, 5));
+      nucleoidGeo.scale(1.55, 0.65, 0.85);
+      const nucleoidMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.25, roughness: 0.28 }),
+      );
+      nucGrp.add(tagMesh(new THREE.Mesh(nucleoidGeo, nucleoidMat), 'nucleoid'));
+
+      // Circular Plasmids
+      const plasGrp = getGroup('plasmids', [1.15, 0.05, 0.3], [0.75, 0.65, 0.35]);
+      const plasGeo = registerGeo(new THREE.TorusGeometry(0.16, 0.028, 10, 24));
+      const plasMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0x92400e, emissiveIntensity: 0.3 }));
+      [
+        [1.15, 0.05, 0.3],
+        [-1.05, -0.05, -0.28],
+      ].forEach((p, idx) => {
+        const pm = tagMesh(new THREE.Mesh(plasGeo, plasMat), 'plasmids');
+        pm.position.set(p[0], p[1], p[2]);
+        pm.rotation.set(0.6 + idx, 0.4, 0.2);
+        plasGrp.add(pm);
+      });
+
+      // 70S Ribosomes InstancedMesh
+      const ribGrp = getGroup('ribosomes', [-0.65, 0.0, 0.5], [0, 0.55, 0.5]);
+      const ribGeo = registerGeo(new THREE.SphereGeometry(0.042, 8, 8));
+      const ribMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.3 }));
+      const ribCount = 42;
+      const ribs = new THREE.InstancedMesh(ribGeo, ribMat, ribCount);
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < ribCount; i++) {
+        const x = ((i * 37) % 24) / 10 - 1.2;
+        const a = i * 1.7;
+        const r = 0.28 + (i % 4) * 0.14;
+        dummy.position.set(x, Math.sin(a) * r * 0.5 - 0.15, Math.cos(a) * r);
+        dummy.updateMatrix();
+        ribs.setMatrixAt(i, dummy.matrix);
+      }
+      ribs.instanceMatrix.needsUpdate = true;
+      ribGrp.add(tagMesh(ribs, 'ribosomes'));
+
+      // Rotary Flagellum / Archaellum + Pili
+      const flagGrp = getGroup('flagellum', [2.65, 0.05, 0], [0.95, 0.15, 0]);
+      const flagPts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 26; i++) {
+        const t = i / 26;
+        flagPts.push(new THREE.Vector3(2.28 + t * 2.1, Math.sin(t * Math.PI * 3.2) * 0.35, Math.cos(t * Math.PI * 3.2) * 0.28));
+      }
+      const flagGeo = registerGeo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(flagPts), 40, 0.045, 8, false));
+      const flagMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.25 }));
+      flagGrp.add(tagMesh(new THREE.Mesh(flagGeo, flagMat), 'flagellum'));
+
+      // Basal motor rings
+      const motorGeo = registerGeo(new THREE.CylinderGeometry(0.14, 0.14, 0.12, 16).rotateZ(Math.PI / 2));
+      const motor = tagMesh(new THREE.Mesh(motorGeo, flagMat), 'flagellum');
+      motor.position.set(2.26, 0, 0);
+      flagGrp.add(motor);
+
+      // Pili hairs
+      const piliGeo = registerGeo(new THREE.CylinderGeometry(0.014, 0.008, 0.42, 6));
+      for (let p = 0; p < 10; p++) {
+        const ang = (p / 10) * Math.PI * 2;
+        const pm = tagMesh(new THREE.Mesh(piliGeo, flagMat), 'flagellum');
+        pm.position.set(-1.1 + (p % 5) * 0.55, Math.sin(ang) * 1.12, Math.cos(ang) * 1.12);
+        pm.rotation.x = ang;
+        flagGrp.add(pm);
+      }
+    } else if (cellId === 'plant' || cellId === 'fungus' || cellId === 'algae') {
+      const isPlant = cellId === 'plant';
+      const isFungus = cellId === 'fungus';
+      const wallId = isFungus ? 'chitin-wall' : 'cellulose-wall';
+      const wallColor = isFungus ? 0xd97706 : 0x15803d;
+
+      // Rigid hexagonal/rounded prism cutaway wall
+      const wGrp = getGroup(wallId, [0, -0.75, 1.4], [0, -0.65, 0]);
+      const wallGeo = registerGeo(
+        new THREE.CylinderGeometry(2.55, 2.55, 1.35 * (1 - cutawayPct / 220), isPlant ? 6 : 24, 1, false),
+      );
+      const wallMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: wallColor,
+          roughness: 0.45,
+          transparent: true,
+          opacity: 0.42,
+          side: THREE.DoubleSide,
+        }),
+      );
+      const wallMesh = tagMesh(new THREE.Mesh(wallGeo, wallMat), wallId);
+      wallMesh.position.y = -0.35;
+      wGrp.add(wallMesh);
+
+      const pmGrp = getGroup('plasma-membrane', [0, -0.55, 1.2], [0, -0.4, 0]);
+      const pmGeo = registerGeo(
+        new THREE.CylinderGeometry(2.35, 2.35, 1.2 * (1 - cutawayPct / 220), isPlant ? 6 : 24, 1, false),
+      );
+      const pmMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: 0x0d9488,
+          roughness: 0.35,
+          transparent: true,
+          opacity: 0.35,
+          side: THREE.DoubleSide,
+        }),
+      );
+      const pmMesh = tagMesh(new THREE.Mesh(pmGeo, pmMat), 'plasma-membrane');
+      pmMesh.position.y = -0.32;
+      pmGrp.add(pmMesh);
+
+      // Large Central Vacuole
+      const vacGrp = getGroup('vacuole', [-0.65, 0.0, 0.1], [-0.55, 0.85, 0]);
+      const vacGeo = registerGeo(new THREE.SphereGeometry(isPlant ? 0.92 : 0.72, seg, seg));
+      vacGeo.scale(1.15, 0.75, 1.05);
+      const vacMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: 0x06b6d4,
+          roughness: 0.15,
+          transparent: true,
+          opacity: 0.56,
+        }),
+      );
+      const vac = tagMesh(new THREE.Mesh(vacGeo, vacMat), 'vacuole');
+      vac.position.set(-0.65, -0.05, 0.05);
+      vacGrp.add(vac);
+
+      // Nucleus displaced slightly laterally by vacuole
+      addNucleus([0.78, 0.18, -0.25], 0.68);
+      addEndoplasmicReticulum([0.78, 0.12, -0.25], activeCell.organelleIds.includes('ribosomes'));
+      addGolgi([0.2, -0.25, 1.25]);
+      addMitochondria([
+        { pos: [-1.45, -0.2, -0.9], rot: [0.3, 0.7, 0.4], scale: 0.85 },
+        { pos: [1.35, -0.3, 0.85], rot: [-0.2, -0.5, 0.8], scale: 0.82 },
+      ]);
+
+      if (activeCell.organelleIds.includes('chloroplast')) {
+        addChloroplasts([
+          [-1.3, -0.05, 1.05],
+          [1.45, 0.02, -1.0],
+          [0.05, -0.35, -1.45],
+        ]);
+      }
+      if (cellId === 'algae') {
+        // Twin Chlamydomonas flagella
+        const fGrp = getGroup('flagellum', [0, 0.65, 2.35], [0, 0.55, 0.8]);
+        const fMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.25 }));
+        [-1, 1].forEach((dir) => {
+          const pts = [
+            new THREE.Vector3(dir * 0.25, 0.2, 2.2),
+            new THREE.Vector3(dir * 0.85, 0.55, 2.9),
+            new THREE.Vector3(dir * 1.45, 0.35, 3.6),
+          ];
+          const fg = registerGeo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.045, 8, false));
+          fGrp.add(tagMesh(new THREE.Mesh(fg, fMat), 'flagellum'));
+        });
+      }
+      addLysosomesAndPeroxisomes();
+    } else if (cellId === 'neuron') {
+      // Polarized Soma + Dendrites + Myelinated Axon
+      const pmGrp = getGroup('plasma-membrane', [0, 0, 0], [0, -0.6, 0]);
+      const somaGeo = registerGeo(new THREE.SphereGeometry(1.5, seg, seg, 0, Math.PI * 2, cutAngle, Math.PI - cutAngle));
+      const somaMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45, side: THREE.DoubleSide }),
+      );
+      pmGrp.add(tagMesh(new THREE.Mesh(somaGeo, somaMat), 'plasma-membrane'));
+
+      // Branching Dendrites
+      [
+        [-1.3, 0.25, -0.4],
+        [-1.6, 0.6, 0.5],
+        [-1.1, -0.2, 1.1],
+        [-0.7, 0.75, -1.1],
+      ].forEach(([dx, dy, dz]) => {
+        const c = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(dx * 0.6, dy * 0.4, dz * 0.6),
+          new THREE.Vector3(dx * 1.25, dy * 0.9, dz * 1.25),
+          new THREE.Vector3(dx * 1.65, dy * 1.25, dz * 1.65),
+        ]);
+        const dg = registerGeo(new THREE.TubeGeometry(c, 16, 0.08, 8, false));
+        pmGrp.add(tagMesh(new THREE.Mesh(dg, somaMat), 'plasma-membrane'));
+      });
+
+      addNucleus([-0.15, 0.1, 0], 0.72);
+      addEndoplasmicReticulum([-0.15, 0.05, 0], true);
+      addGolgi([-0.55, -0.22, 0.82]);
+      addMitochondria([
+        { pos: [0.55, -0.3, -0.75], rot: [0.2, 0.5, 0.9], scale: 0.75 },
+        { pos: [-0.8, -0.35, -0.6], rot: [0.8, 0.2, 0.4], scale: 0.75 },
+      ]);
+
+      // Myelinated Axon + Nodes of Ranvier + Terminal Bouton
+      const axGrp = getGroup('myelin-axon', [2.8, 0, 0], [0.9, 0.2, 0]);
+      const axGeo = registerGeo(new THREE.CylinderGeometry(0.11, 0.11, 3.8, 12).rotateZ(Math.PI / 2));
+      const axMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }));
+      const axon = tagMesh(new THREE.Mesh(axGeo, axMat), 'myelin-axon');
+      axon.position.set(3.1, 0, 0);
+      axGrp.add(axon);
+
+      const myelinGeo = registerGeo(new THREE.CapsuleGeometry(0.24, 0.62, 6, 16).rotateZ(Math.PI / 2));
+      const myelinMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28 }));
+      [1.85, 2.95, 4.05].forEach((mx) => {
+        const mm = tagMesh(new THREE.Mesh(myelinGeo, myelinMat), 'myelin-axon');
+        mm.position.set(mx, 0, 0);
+        axGrp.add(mm);
+      });
+      const boutonGeo = registerGeo(new THREE.SphereGeometry(0.28, 16, 16));
+      const bouton = tagMesh(new THREE.Mesh(boutonGeo, axMat), 'myelin-axon');
+      bouton.position.set(5.05, 0, 0);
+      axGrp.add(bouton);
+    } else if (cellId === 'muscle') {
+      // Cylindrical elongated skeletal myofiber + Striated Myofibrils + peripheral nuclei
+      const pmGrp = getGroup('plasma-membrane', [0, -0.85, 0], [0, -0.65, 0]);
+      const sarcGeo = registerGeo(
+        new THREE.CylinderGeometry(1.45, 1.45, 3.6, seg, 1, false, Math.PI * 0.15, Math.PI * 1.7).rotateZ(Math.PI / 2),
+      );
+      const sarcMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.38, side: THREE.DoubleSide }),
+      );
+      const sarc = tagMesh(new THREE.Mesh(sarcGeo, sarcMat), 'plasma-membrane');
+      sarc.rotation.x = Math.PI * 0.5;
+      pmGrp.add(sarc);
+
+      const myofGrp = getGroup('myofibril', [0, 0.05, 0], [0, 0.75, 0]);
+      const rodMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.32 }));
+      const bandMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xfca5a5, roughness: 0.28 }));
+      const rodGeo = registerGeo(new THREE.CylinderGeometry(0.22, 0.22, 3.3, 14).rotateZ(Math.PI / 2));
+      const bandGeo = registerGeo(new THREE.CylinderGeometry(0.23, 0.23, 0.14, 14).rotateZ(Math.PI / 2));
+      [
+        [0, -0.1, 0.42],
+        [0, 0.35, -0.35],
+        [0, -0.38, -0.35],
+      ].forEach(([rx, ry, rz]) => {
+        const rod = tagMesh(new THREE.Mesh(rodGeo, rodMat), 'myofibril');
+        rod.position.set(rx, ry, rz);
+        myofGrp.add(rod);
+        for (let b = -1.2; b <= 1.25; b += 0.42) {
+          const band = tagMesh(new THREE.Mesh(bandGeo, bandMat), 'myofibril');
+          band.position.set(b, ry, rz);
+          myofGrp.add(band);
+        }
+      });
+
+      addNucleus([-1.1, 0.72, 0.65], 0.42);
+      addMitochondria([
+        { pos: [0.6, 0.65, 0.55], rot: [0, 0, 0], scale: 0.75 },
+        { pos: [-0.2, -0.55, 0.8], rot: [0.3, 0.2, 0], scale: 0.75 },
+      ]);
+      addGolgi([1.15, 0.4, -0.5]);
+      addEndoplasmicReticulum([0, 0.2, 0], true);
+    } else if (cellId === 'erythrocyte') {
+      // Biconcave disc (ANUCLEATE!) packed with Hemoglobin tetramers
+      const pmGrp = getGroup('plasma-membrane', [0, -0.35, 0], [0, -0.45, 0]);
+      const pts: THREE.Vector2[] = [];
+      for (let i = 0; i <= 20; i++) {
+        const r = (i / 20) * 2.25;
+        const norm = r / 2.25;
+        const h = 0.26 + 0.52 * Math.sin(norm * Math.PI);
+        pts.push(new THREE.Vector2(r, h));
+      }
+      for (let i = 20; i >= 0; i--) {
+        const r = (i / 20) * 2.25;
+        const norm = r / 2.25;
+        const h = -(0.26 + 0.52 * Math.sin(norm * Math.PI));
+        pts.push(new THREE.Vector2(r, h));
+      }
+      const rbcGeo = registerGeo(new THREE.LatheGeometry(pts, seg, 0, Math.PI * (2 - (cutawayPct / 100) * 0.75)));
+      const rbcMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: 0xdc2626,
+          roughness: 0.3,
+          transparent: true,
+          opacity: 0.66,
+          side: THREE.DoubleSide,
+        }),
+      );
+      pmGrp.add(tagMesh(new THREE.Mesh(rbcGeo, rbcMat), 'plasma-membrane'));
+
+      // Hemoglobin α2β2 complexes inside cutaway
+      const hbGrp = getGroup('hemoglobin', [0, 0.05, 0.3], [0, 0.65, 0]);
+      const hbGeo = registerGeo(new THREE.SphereGeometry(0.14, 12, 12));
+      const hbMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xb91c1c, emissive: 0x7f1d1d, emissiveIntensity: 0.35 }));
+      const hbCount = 34;
+      const hbInst = new THREE.InstancedMesh(hbGeo, hbMat, hbCount);
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < hbCount; i++) {
+        const ang = i * 0.92;
+        const rad = 0.35 + ((i * 5) % 14) * 0.11;
+        dummy.position.set(Math.cos(ang) * rad, ((i % 3) - 1) * 0.18, Math.sin(ang) * rad);
+        dummy.updateMatrix();
+        hbInst.setMatrixAt(i, dummy.matrix);
+      }
+      hbInst.instanceMatrix.needsUpdate = true;
+      hbGrp.add(tagMesh(hbInst, 'hemoglobin'));
+    } else if (cellId === 'sperm') {
+      // Acrosome + Haploid Head + Mitochondrial Midpiece Spiral + 9+2 Flagellum
+      const pmGrp = getGroup('plasma-membrane', [-1.4, 0, 0], [0, -0.5, 0]);
+      const headGeo = registerGeo(new THREE.SphereGeometry(0.95, seg, seg, 0, Math.PI * 1.65, 0, Math.PI));
+      headGeo.scale(1.35, 0.85, 0.85);
+      const headMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45, side: THREE.DoubleSide }),
+      );
+      const head = tagMesh(new THREE.Mesh(headGeo, headMat), 'plasma-membrane');
+      head.position.set(-1.5, 0, 0);
+      pmGrp.add(head);
+
+      // Acrosome cap (modified lysosome)
+      const acroGrp = getGroup('lysosome', [-2.45, 0.15, 0], [-0.9, 0.4, 0]);
+      const acroGeo = registerGeo(new THREE.SphereGeometry(0.55, 20, 20, 0, Math.PI * 2, 0, Math.PI * 0.55).rotateZ(Math.PI / 2));
+      const acroMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25 }));
+      const acro = tagMesh(new THREE.Mesh(acroGeo, acroMat), 'lysosome');
+      acro.position.set(-2.22, 0, 0);
+      acroGrp.add(acro);
+
+      addNucleus([-1.4, 0.0, 0], 0.58);
+      addCentrosome([-0.38, 0, 0]);
+
+      // Mitochondrial spiral midpiece
+      const mitoGrp = getGroup('mitochondria', [0.45, 0, 0], [0, 0.8, 0]);
+      const spiralPts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 32; i++) {
+        const t = i / 32;
+        spiralPts.push(new THREE.Vector3(-0.15 + t * 1.35, Math.sin(t * Math.PI * 7) * 0.24, Math.cos(t * Math.PI * 7) * 0.24));
+      }
+      const spGeo = registerGeo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiralPts), 48, 0.085, 8, false));
+      const spMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.25 }));
+      mitoGrp.add(tagMesh(new THREE.Mesh(spGeo, spMat), 'mitochondria'));
+
+      // 9+2 Flagellum tail
+      const flGrp = getGroup('flagellum', [2.55, 0, 0], [0.9, 0, 0]);
+      const tailPts: THREE.Vector3[] = [];
+      for (let i = 0; i <= 28; i++) {
+        const t = i / 28;
+        tailPts.push(new THREE.Vector3(1.15 + t * 2.8, Math.sin(t * Math.PI * 2.6) * 0.42, Math.cos(t * Math.PI * 2.6) * 0.25));
+      }
+      const tailGeo = registerGeo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tailPts), 40, 0.055, 8, false));
+      const tailMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x22d3ee, roughness: 0.25 }));
+      flGrp.add(tagMesh(new THREE.Mesh(tailGeo, tailMat), 'flagellum'));
+    } else if (cellId === 'epithelial') {
+      // Columnar absorptive epithelial cell + Apical Microvilli brush border
+      const pmGrp = getGroup('plasma-membrane', [0, -0.5, 0], [0, -0.6, 0]);
+      const colGeo = registerGeo(new THREE.BoxGeometry(2.3, 2.6, 2.0));
+      const colMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.34, side: THREE.DoubleSide }),
+      );
+      const col = tagMesh(new THREE.Mesh(colGeo, colMat), 'plasma-membrane');
+      col.position.y = -0.1;
+      pmGrp.add(col);
+
+      // Apical Microvilli InstancedMesh
+      const mvGrp = getGroup('microvilli', [0, 1.45, 0], [0, 0.95, 0]);
+      const mvGeo = registerGeo(new THREE.CapsuleGeometry(0.085, 0.45, 6, 10));
+      const mvMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.28 }));
+      const mvInst = new THREE.InstancedMesh(mvGeo, mvMat, 25);
+      const dummy = new THREE.Object3D();
+      let idx = 0;
+      for (let ix = -2; ix <= 2; ix++) {
+        for (let iz = -2; iz <= 2; iz++) {
+          dummy.position.set(ix * 0.42, 1.38, iz * 0.38);
+          dummy.updateMatrix();
+          mvInst.setMatrixAt(idx++, dummy.matrix);
+        }
+      }
+      mvInst.instanceMatrix.needsUpdate = true;
+      mvGrp.add(tagMesh(mvInst, 'microvilli'));
+
+      addNucleus([0, -0.7, 0], 0.62);
+      addEndoplasmicReticulum([0, -0.45, 0], false);
+      addGolgi([0, 0.45, 0.25]);
+      addMitochondria([
+        { pos: [-0.72, 0.25, -0.4], rot: [0.3, 0.5, 0.9], scale: 0.72 },
+        { pos: [0.72, 0.25, 0.4], rot: [0.2, -0.4, 0.9], scale: 0.72 },
+      ]);
+      addLysosomesAndPeroxisomes();
+    } else {
+      // ANIMAL CELL (default flagship), LEUKOCYTE (multi-lobed nucleus), or OVUM (large oocyte)
+      const scaleMul = cellId === 'ovum' ? 1.12 : 1.0;
+      const pmGrp = getGroup('plasma-membrane', [0, -1.35, 1.45], [0, -0.75, 0]);
+      const memGeo = registerGeo(
+        new THREE.SphereGeometry(2.45 * scaleMul, seg, seg, 0, Math.PI * 2, cutAngle, Math.PI - cutAngle),
+      );
+      const memMat = registerMat(
+        new THREE.MeshStandardMaterial({
+          color: cellId === 'ovum' ? 0xec4899 : 0x0d9488,
+          roughness: 0.38,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.44,
+        }),
+      );
+      const memMesh = tagMesh(new THREE.Mesh(memGeo, memMat), 'plasma-membrane');
+      pmGrp.add(memMesh);
+
+      // Phospholipid rim equator ring
+      const rimRadius = 2.45 * scaleMul * Math.sin(cutAngle);
+      const rimY = 2.45 * scaleMul * Math.cos(cutAngle);
+      if (rimRadius > 0.2) {
+        const rimGeo = registerGeo(new THREE.TorusGeometry(rimRadius, 0.05, 8, 48));
+        const rimMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x2dd4bf, roughness: 0.3 }));
+        const rim = tagMesh(new THREE.Mesh(rimGeo, rimMat), 'plasma-membrane');
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = rimY;
+        pmGrp.add(rim);
+      }
+
+      addNucleus([0, 0.12, 0], 0.84, cellId === 'leukocyte' ? 3 : 1);
+      addEndoplasmicReticulum([0, 0.04, 0], activeCell.organelleIds.includes('ribosomes'));
+      addGolgi([-1.05, -0.35, 1.0]);
+      addMitochondria([
+        { pos: [1.38, -0.25, 0.85], rot: [0.35, 0.6, 1.0] },
+        { pos: [-1.25, -0.45, -0.82], rot: [0.9, 0.25, -0.6] },
+        { pos: [0.35, -0.62, -1.35], rot: [0.2, 1.1, 0.3] },
+      ]);
+      if (activeCell.organelleIds.includes('centrosome')) {
+        addCentrosome([0.65, 0.65, -0.75]);
+      }
+      addLysosomesAndPeroxisomes();
+    }
+
+    organelleGroupsRef.current = groupsMap;
+    organelleCentersRef.current = centersMap;
+    baseOffsetsRef.current = offsetsMap;
+
+    const projectAllLabels = () => {
+      if (!showLabelsRef.current) {
+        setProjectedLabels([]);
+        return;
+      }
+      const w = container.clientWidth || 680;
+      const h = container.clientHeight || 440;
+      const list: ProjectedLabel[] = [];
+      organelleGroupsRef.current.forEach((grp, id) => {
+        if (!grp.visible) return;
+        const spec = ORGANELLE_CATALOG[id];
+        const base = organelleCentersRef.current.get(id);
+        if (!spec || !base) return;
+        const pos = base.clone().add(grp.position);
+        const v = pos.project(camera);
+        if (v.z > 1) return;
+        list.push({
+          id,
+          name: pickLocalized(spec.name, lang),
+          hex: spec.colorHex,
+          x: Math.max(70, Math.min(w - 70, ((v.x + 1) / 2) * w)),
+          y: Math.max(22, Math.min(h - 22, ((-v.y + 1) / 2) * h)),
+          visible: true,
+        });
+      });
+
+      // Gentle 2D collision repulsion so adjacent 3D organelle labels stay legible
+      for (let iter = 0; iter < 6; iter++) {
+        for (let i = 0; i < list.length; i++) {
+          for (let j = i + 1; j < list.length; j++) {
+            const a = list[i];
+            const b = list[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const minX = 132;
+            const minY = 30;
+            if (Math.abs(dx) < minX && Math.abs(dy) < minY) {
+              const pushY = (minY - Math.abs(dy)) * 0.55;
+              const dirY = dy === 0 ? (i % 2 === 0 ? -1 : 1) : Math.sign(dy);
+              a.y = Math.max(22, Math.min(h - 22, a.y - dirY * pushY));
+              b.y = Math.max(22, Math.min(h - 22, b.y + dirY * pushY));
+              if (Math.abs(dx) < 55) {
+                const dirX = dx === 0 ? (i % 2 === 0 ? -1 : 1) : Math.sign(dx);
+                a.x = Math.max(72, Math.min(w - 72, a.x - dirX * 14));
+                b.x = Math.max(72, Math.min(w - 72, b.x + dirX * 14));
+              }
+            }
+          }
+        }
+      }
+      setProjectedLabels(list);
+    };
+
+    const syncVisibilityAndHighlights = () => {
+      const sel = selectedRef.current;
+      const iso = isolateRef.current;
+      const hid = hiddenRef.current;
+      const lyr = layerRef.current;
+      const exp = explodedRef.current;
+
+      organelleGroupsRef.current.forEach((grp, id) => {
+        const spec = ORGANELLE_CATALOG[id];
+        const layerMatch = lyr === 'all' || spec?.layer === lyr;
+        const isVisible = !hid[id] && layerMatch && (!iso || id === sel);
+        grp.visible = isVisible;
+
+        const targetOffset = exp ? baseOffsetsRef.current.get(id) ?? new THREE.Vector3() : new THREE.Vector3();
+        grp.position.copy(targetOffset);
+
+        grp.traverse((obj) => {
+          const m = obj as THREE.Mesh;
+          if (m.material && 'emissive' in m.material) {
+            const std = m.material as THREE.MeshStandardMaterial;
+            if (id === sel) {
+              std.emissiveIntensity = 0.22;
+            }
+          }
+        });
+      });
+    };
+
+    let renderQueued = false;
+    const renderFrame = () => {
+      renderQueued = false;
+      syncVisibilityAndHighlights();
+      controls.update();
+      renderer.render(scene, camera);
+      projectAllLabels();
+    };
+
+    const requestRender = () => {
+      if (!renderQueued) {
+        renderQueued = true;
+        requestAnimationFrame(renderFrame);
+      }
+    };
+    requestRenderRef.current = requestRender;
+
+    // Microscopy-inspired muted material pass (keeps hues, removes toy-like saturation).
+    softenSceneMaterials(
+      scene,
+      isDark ? { saturationFactor: 0.45, maxLightness: 0.66 } : { saturationFactor: 0.72, maxLightness: 0.58 },
+    );
+
+    // Initial render
+    renderFrame();
+
+    const onControlChange = () => requestRender();
+    controls.addEventListener('change', onControlChange);
+
+    // Click picking via Raycaster
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downX = 0;
+    let downY = 0;
+    const onPointerDown = (e: PointerEvent) => {
+      downX = e.clientX;
+      downY = e.clientY;
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false).filter((h) => {
+        const orgId = h.object.userData?.orgId as string | undefined;
+        return orgId && organelleGroupsRef.current.get(orgId)?.visible;
+      });
+      if (hits.length > 0 && hits[0].object.userData?.orgId) {
+        setSelectedOrgId(hits[0].object.userData.orgId as string);
+      }
+    };
+    renderer.domElement.addEventListener('pointerdown', onPointerDown);
+    renderer.domElement.addEventListener('pointerup', onPointerUp);
+
+    // Optional auto-rotate loop ONLY when enabled AND not SwiftShader
+    let rafLoop = 0;
+    let alive = true;
+    const autoTick = () => {
+      if (!alive) return;
+      if (autoRotateRef.current && !isSoftwareGl) {
+        controls.autoRotate = true;
+        renderFrame();
+        rafLoop = requestAnimationFrame(autoTick);
+      } else {
+        controls.autoRotate = false;
+      }
+    };
+    if (autoRotateRef.current && !isSoftwareGl) {
+      rafLoop = requestAnimationFrame(autoTick);
+    }
+
+    const ro = new ResizeObserver(() => {
+      if (!container) return;
+      const w = container.clientWidth || 680;
+      const h = container.clientHeight || 440;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      requestRender();
+    });
+    ro.observe(container);
+
+    return () => {
+      alive = false;
+      cancelAnimationFrame(rafLoop);
+      ro.disconnect();
+      controls.removeEventListener('change', onControlChange);
+      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+      renderer.domElement.removeEventListener('pointerup', onPointerUp);
+      controls.dispose();
+      geos.forEach((g) => g.dispose());
+      mats.forEach((m) => m.dispose());
+      envTarget.dispose();
+      pmrem.dispose();
+      renderer.dispose();
+      requestRenderRef.current = null;
+    };
+  }, [cellId, cutawayPct, isDark, lang]);
+
+  // Trigger re-render when UI state or translation cache updates without rebuilding scene
+  useEffect(() => {
+    requestRenderRef.current?.();
+  }, [selectedOrgId, hiddenMap, isolateSelected, activeLayer, exploded, showLabels, translationSnap.version]);
+
+  const toggleHideOrganelle = (id: string) => {
+    setHiddenMap((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const resetCamera = () => {
+    if (cameraRef.current && controlsRef.current) {
+      controlsRef.current.target.set(0, 0, 0);
+      cameraRef.current.position.set(0.4, 3.8, cellId === 'neuron' || cellId === 'sperm' ? 8.2 : 6.6);
+      controlsRef.current.update();
+      requestRenderRef.current?.();
+    }
+  };
+
+  const coreCells = CELL_ARCHITECTURES.filter((c) => c.category === 'core');
+  const specializedCells = CELL_ARCHITECTURES.filter((c) => c.category === 'specialized');
+
+  const layerTabs: Array<{ id: OrganelleLayerId; label: string }> = [
+    { id: 'all', label: L(lang, 'Tüm Katmanlar', 'All Layers', 'همه لایه‌ها', 'جميع الطبقات') },
+    { id: 'membrane-wall', label: L(lang, 'Zar & Duvar', 'Membrane & Wall', 'غشا و دیواره', 'الغشاء والجدار') },
+    { id: 'genetic', label: L(lang, 'Genetik & Ribozom', 'Genetic & Ribosome', 'ژنتیک و ریبوزوم', 'الوراثة والريبوسوم') },
+    { id: 'bioenergetics', label: L(lang, 'Biyoenerjetik', 'Bioenergetics', 'زیست‌انرژتیک', 'الطاقة الحيوية') },
+    { id: 'endomembrane', label: L(lang, 'Endomembran', 'Endomembrane', 'درون‌غشایی', 'النظام الغشائي') },
+    { id: 'cytoskeleton', label: L(lang, 'İskelet & Hareket', 'Cytoskeleton & Motility', 'اسکلت و حرکت', 'الهيكل والحركة') },
+  ];
+
+  return (
+    <div
+      ref={containerOuterRef}
+      className={`${
+        isFullscreen
+          ? 'fixed inset-3 z-50 overflow-y-auto shadow-2xl'
+          : 'relative'
+      } rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm`}
+    >
+      {/* Top Header & Core 4 + Specialized Cell Selector */}
+      <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-semibold">
+              <span>{L(lang, '3D HÜCRE MİMARİSİ LABORATUVARI', '3D CELL ARCHITECTURE LABORATORY', 'آزمایشگاه سه‌بعدی ساختار سلول', 'مختبر بنية الخلية ثلاثي الأبعاد')}</span>
+              <span>·</span>
+              <span>{activeCell.domainLabel}</span>
+            </div>
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+              {pickLocalized(activeCell.title, lang)}
+              <span className="ms-2 text-xs font-mono font-normal text-slate-500">({activeCell.sizeRange})</span>
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 max-w-3xl">
+              {pickLocalized(activeCell.subtitle, lang)}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setExploded((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
+                exploded
+                  ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              {L(lang, 'Katmanları Ayır', 'Explode Layers', 'جداسازی لایه‌ها', 'تفكيك الطبقات')}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowLabels((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
+                showLabels
+                  ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
+              }`}
+            >
+              <Tag className="w-3.5 h-3.5" />
+              {L(lang, '3D Etiketler', '3D Labels', 'برچسب‌ها', 'التسميات')}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAutoRotate((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
+                autoRotate
+                  ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              {L(lang, 'Otomatik Dönüş', 'Orbit Spin', 'چرخش خودکار', 'دوران تلقائي')}
+            </button>
+
+            <button
+              type="button"
+              onClick={resetCamera}
+              aria-label="Reset camera"
+              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsFullscreen((f) => !f)}
+              aria-label="Toggle fullscreen"
+              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Core 4 Domains + Specialized Cell Types */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {coreCells.map((c) => {
+              const active = c.id === cellId;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setCellId(c.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                    active
+                      ? 'border-slate-900 dark:border-emerald-600 bg-slate-900 dark:bg-emerald-600 text-white shadow-xs'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-emerald-500/60'
+                  }`}
+                >
+                  {pickLocalized(c.title, lang)}
+                </button>
+              );
+            })}
+          </div>
+
+          <select
+            aria-label={L(lang, 'Özelleşmiş Hücre Türleri', 'Specialized Cell Types', 'سلول‌های تخصصی', 'خلايا متخصصة')}
+            value={specializedCells.some((c) => c.id === cellId) ? cellId : ''}
+            onChange={(e) => {
+              if (e.target.value) setCellId(e.target.value as CellModelId);
+            }}
+            className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200"
+          >
+            <option value="">
+              {L(lang, '+ Özelleşmiş Hücreler (Mantar, Nöron, Kas, Alyuvar...)', '+ Specialized Cells (Fungi, Neuron, Muscle, RBC...)', '+ سلول‌های تخصصی...', '+ خلايا متخصصة...')}
+            </option>
+            {specializedCells.map((c) => (
+              <option key={c.id} value={c.id}>
+                {pickLocalized(c.title, lang)} ({c.sizeRange})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Prokaryote Biological Fact Callout */}
+        {activeCell.isProkaryote && (
+          <div className="rounded-xl border border-amber-300/70 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 px-3.5 py-2 text-xs text-amber-950 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <strong>{L(lang, 'Prokaryot Kuralı:', 'Prokaryote Rule:', 'اصل پروکاریوت:', 'قاعدة بدائيات النوى:')}</strong>{' '}
+              {L(
+                lang,
+                'Zarlı çekirdek, mitokondri ve ER yoktur. Genetik materyal sitoplazmada nükleoit bölgesindedir.',
+                'Strictly NO membrane-bound nucleus, mitochondria, or ER. DNA resides in an unenclosed nucleoid.',
+                'بدون هسته غشادار، میتوکندری و شبکه آندوپلاسمی. DNA در ناحیه نوکلئوئید قرار دارد.',
+                'تخلو تماماً من النواة المحاطة بغشاء والميتوكوندريا؛ يقع DNA في منطقة النوكليويد.',
+              )}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Main Split Workspace: Left 3D Stage, Right 6-Field Inspector + Organelle Controls */}
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-e border-slate-200 dark:border-slate-800">
+          {/* Layer Tabs + Cutaway Control */}
+          <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1">
+              {layerTabs.map((lt) => (
+                <button
+                  key={lt.id}
+                  type="button"
+                  onClick={() => setActiveLayer(lt.id)}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-medium transition ${
+                    activeLayer === lt.id
+                      ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  {lt.label}
+                </button>
+              ))}
+            </div>
+
+            <label className="inline-flex items-center gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+              <Scissors className="w-3.5 h-3.5 text-emerald-600" />
+              <span>{L(lang, 'Kesit', 'Cutaway', 'برش', 'مقطع')} {cutawayPct}%</span>
+              <input
+                type="range"
+                min={10}
+                max={95}
+                value={cutawayPct}
+                onChange={(e) => setCutawayPct(Number(e.target.value))}
+                className="w-20 accent-emerald-600"
+              />
+            </label>
+          </div>
+
+          {/* WebGL Viewport + Non-Blocking 3D Label Overlay */}
+          <div className="relative bg-[radial-gradient(ellipse_at_50%_38%,#ffffff_0%,#eef2ef_55%,#e2e7e3_100%)] dark:bg-[radial-gradient(ellipse_at_50%_35%,#1c2b31_0%,#111b1f_55%,#0a1214_100%)]">
+            {webglError ? (
+              <div className="h-[430px] flex items-center justify-center p-6 text-sm text-slate-500">
+                {L(lang, '3D WebGL görünümü başlatılamadı; sağ panelden tüm organelleri inceleyebilirsiniz.', '3D WebGL unavailable; inspect all organelles from the panel.', 'نمایش سه‌بعدی در دسترس نیست.', 'تعذر تفعيل العرض ثلاثي الأبعاد.')}
+              </div>
+            ) : (
+              <>
+                <div
+                  ref={mountRef}
+                  className={`w-full ${isFullscreen ? 'h-[540px]' : 'h-[430px]'} cursor-grab active:cursor-grabbing`}
+                />
+                {showLabels && projectedLabels.length > 0 && (
+                  <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                    {projectedLabels.map((lbl) => {
+                      const isSel = lbl.id === selectedOrgId;
+                      return (
+                        <div
+                          key={lbl.id}
+                          style={{ left: `${lbl.x}px`, top: `${lbl.y}px` }}
+                          className={`-translate-x-1/2 -translate-y-1/2 absolute px-2 py-0.5 rounded-md text-[10px] font-semibold whitespace-nowrap border shadow-xs ${
+                            isSel
+                              ? 'bg-slate-900 text-white border-amber-400 scale-105 z-10'
+                              : isDark
+                                ? 'bg-slate-900/85 text-slate-200 border-slate-700'
+                                : 'bg-white/90 text-slate-800 border-slate-300'
+                          }`}
+                        >
+                          <span
+                            className="inline-block w-1.5 h-1.5 rounded-full me-1"
+                            style={{ backgroundColor: lbl.hex }}
+                          />
+                          {lbl.name.split('(')[0].split('+')[0].trim().slice(0, 26)}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Cell Key Highlights Footer */}
+          <div className="px-4 py-3 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-300">
+            {activeCell.keyHighlights.map((h, i) => (
+              <span key={i} className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                {pickLocalized(h, lang)}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Panel: Organelle List w/ Hide/Isolate + 6-Field Inspector */}
+        <div className="lg:col-span-5 p-4 sm:p-5 space-y-4 bg-white dark:bg-slate-950">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
+              {L(lang, 'Hücredeki Yapılar', 'Structures in Cell', 'ساختارهای سلول', 'التراكيب الخلوية')} ({filteredOrganelles.length})
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsolateSelected((v) => !v)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+                isolateSelected
+                  ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Crosshair className="w-3 h-3" />
+              {L(lang, 'Seçiliyi İzole Et', 'Isolate Selected', 'جداسازی انتخاب‌شده', 'عزل المحدد')}
+            </button>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {filteredOrganelles.map((org) => {
+              const active = org.id === activeOrganelle?.id;
+              const isHidden = Boolean(hiddenMap[org.id]);
+              return (
+                <div
+                  key={org.id}
+                  className={`inline-flex items-center rounded-lg border text-xs transition ${
+                    active
+                      ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold'
+                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900 text-slate-700 dark:text-slate-200'
+                  } ${isHidden ? 'opacity-45' : ''}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedOrgId(org.id)}
+                    className="px-2.5 py-1.5 inline-flex items-center gap-1.5"
+                  >
+                    <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: org.colorHex }} />
+                    <span>{pickLocalized(org.name, lang).split('(')[0].trim()}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleHideOrganelle(org.id)}
+                    aria-label={isHidden ? 'Show organelle' : 'Hide organelle'}
+                    className="pe-2 ps-1 py-1.5 text-slate-400 hover:text-slate-800 dark:hover:text-white"
+                  >
+                    {isHidden ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          {activeOrganelle && (
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 p-4 space-y-3">
+              <div className="border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: activeOrganelle.colorHex }} />
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    {pickLocalized(activeOrganelle.name, lang)}
+                  </h4>
+                </div>
+                <div className="text-xs font-mono italic text-slate-500 mt-0.5">{activeOrganelle.latinName}</div>
+              </div>
+
+              <div className="space-y-2.5 text-xs">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">
+                    {L(lang, 'Yapısal Özellikler', 'Structure', 'ساختار', 'البنية')}
+                  </div>
+                  <p className="text-slate-700 dark:text-slate-200 leading-relaxed mt-0.5">
+                    {pickLocalized(activeOrganelle.structure, lang)}
+                  </p>
+                </div>
+
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-sky-700 dark:text-sky-400 font-semibold">
+                    {L(lang, 'Biyolojik Görev', 'Primary Function', 'وظیفه زیستی', 'الوظيفة الحيوية')}
+                  </div>
+                  <p className="text-slate-700 dark:text-slate-200 leading-relaxed mt-0.5">
+                    {pickLocalized(activeOrganelle.function, lang)}
+                  </p>
+                </div>
+
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400 font-semibold">
+                    {L(lang, 'Bulunduğu Hücre Tipleri', 'Distribution Across Life', 'پراکندگی در سلول‌ها', 'الانتشار الخلوي')}
+                  </div>
+                  <p className="text-slate-700 dark:text-slate-200 leading-relaxed mt-0.5">
+                    {pickLocalized(activeOrganelle.presentIn, lang)}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                  <div className="rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5">
+                    <div className="font-mono text-[10px] uppercase text-slate-500">
+                      {L(lang, 'Mikroskopi & Boyut', 'Microscopy & Scale', 'میکروسکوپی', 'المجهرية والحجم')}
+                    </div>
+                    <p className="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">
+                      {pickLocalized(activeOrganelle.microscopy, lang)}
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5">
+                    <div className="font-mono text-[10px] uppercase text-slate-500">
+                      {L(lang, 'Diğer Organellerle İlişki', 'Organelle Interactions', 'تعامل با اندامک‌ها', 'التفاعل الخلوي')}
+                    </div>
+                    <p className="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">
+                      {pickLocalized(activeOrganelle.relationships, lang)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

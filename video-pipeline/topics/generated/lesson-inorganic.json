@@ -1,0 +1,125 @@
+{
+  "id": "lesson-inorganic",
+  "title": "İnorganik Bileşikler: Su, Mineraller ve pH",
+  "grade": 9,
+  "unit": "Yaşam Bilimi",
+  "outcomes": [
+    "BIY.9.1.5"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Susuz Yaşam Olmaz",
+      "subtitle": "Su yaşamın çözücüsü.",
+      "bullets": [
+        "Su olmadan metabolizma yürümez."
+      ],
+      "note": "H₂O · Polarite",
+      "narration": "Hücre kütlesinin büyük kısmı sudur; suyun benzersiz özellikleri yaşamın kimyasını mümkün kılar. Su yaşamın çözücüsü. Su olmadan metabolizma yürümez."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Fiziksel özellikler günlük hayatta görünür.",
+      "bullets": [
+        "Suyun özellikleri yaşamı korur."
+      ],
+      "note": "Öz ısı · Buz yoğunluğu",
+      "narration": "Yazın terleme serinletir, kışın su buzu yüzeyde tutar; bu iki gözlem suyun öz ısı ve yoğunluk özelliklerinden gelir. Fiziksel özellikler günlük hayatta görünür. Suyun özellikleri yaşamı korur."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Üç anahtar özellik.",
+      "bullets": [
+        "Hidrojen bağı tüm özelliklerin temelidir."
+      ],
+      "note": "Polarite · Öz ısı · Kohezyon",
+      "narration": "Su polar, yüksek öz ısılı ve kohezyon-adezyon kuvvetleri güçlü hidrojen bağlı bir çözücüdür. Üç anahtar özellik. Hidrojen bağı tüm özelliklerin temelidir."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Dipol yapıyı gör.",
+      "bullets": [
+        "104,5° bağ açısı polariteyi belirler."
+      ],
+      "note": "Dipol · Hidrojen bağı",
+      "narration": "H₂O dipolünde oksijen kısmi negatif, hidrojenler kısmi pozitiftir; komşu moleküllerle hidrojen bağı kurar. Dipol yapıyı gör. 104,5° bağ açısı polariteyi belirler."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Dört mineral örneği.",
+      "bullets": [
+        "Her mineral farklı hedefe bağlanır."
+      ],
+      "note": "Fe · Mg · I",
+      "narration": "Mineraller düzenleyici ve yapı maddesidir: Fe hemoglobin, Mg klorofil, I tiroksin, Ca kemik. Dört mineral örneği. Her mineral farklı hedefe bağlanır."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Su ve mineraller sistemlere bağlanır.",
+      "bullets": [
+        "pH ve ozmoz birlikte homeostazidir."
+      ],
+      "note": "Tampon · Osmoz · Ksilem",
+      "narration": "Asit-baz dengesi enzim pH’sıyla, su dengesi ise böbrek ve bitki ksilemiyle bağlantılıdır. Su ve mineraller sistemlere bağlanır. pH ve ozmoz birlikte homeostazidir."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki yanlış inanışı düzelt.",
+      "bullets": [
+        "Su kimyasal tepkimeye de katılır."
+      ],
+      "note": "Hidroliz · Buzun yüzmesi",
+      "narration": "“Su yalnızca çözücüdür” eksik; su tepkimeye girip hidroliz de yapar. Buzun batmasını beklemek de yanlıştır. İki yanlış inanışı düzelt. Su kimyasal tepkimeye de katılır."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Anahtar kelime-eşleştirme.",
+      "bullets": [
+        "Kavramı örnekle eşleştir."
+      ],
+      "note": "Öz ısı · Kohezyon · Çözücü",
+      "narration": "“Yüksek öz ısı” denince sıcaklık dengesi; “kohezyon” denince ksilemde taşınım; “evrensel çözücü” denince hidrofilik çözünme düşün. Anahtar kelime-eşleştirme. Kavramı örnekle eşleştir."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Gerekçeli yanıt yaz.",
+      "bullets": [
+        "Ozmotik basınç susuzluk yaratır."
+      ],
+      "note": "Hipertonik · Ozmoz",
+      "narration": "“Tuzlu su içen kişide neden susuzluk artar?” Yanıt: ortam hipertonik olur, hücrelerden su çıkar; beyin su ihtiyacı sinyali üretir. Gerekçeli yanıt yaz. Ozmotik basınç susuzluk yaratır."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özetle ve sor.",
+      "bullets": [
+        "Mg eksikliğinde kloroz görülür."
+      ],
+      "note": "Mg · Su özellikleri",
+      "narration": "Su polarite, yüksek öz ısı ve kohezyonla yaşamı taşır; mineraller enzim ve yapı işlevlerindedir. Mini soru: Klorofildeki merkez atom hangisidir? Cevap: Magnezyum. Özetle ve sor. Mg eksikliğinde kloroz görülür."
+    }
+  ]
+}

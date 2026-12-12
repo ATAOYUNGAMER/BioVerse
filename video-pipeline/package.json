@@ -1,0 +1,21 @@
+{
+  "name": "bioverse-video-pipeline",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Türkçe 9. sınıf biyoloji konu anlatım videoları üretim hattı (TTS → sahne → MP4).",
+  "scripts": {
+    "build": "node scripts/build-video.mjs",
+    "build:ornek": "node scripts/build-video.mjs --topic topics/hucre-zarindan-madde-gecisleri.json",
+    "check": "node scripts/check-deps.mjs",
+    "voices:discover": "node scripts/discover-elevenlabs-voices.mjs",
+    "audio:grade9": "node scripts/generate-grade9-audio.mjs",
+    "audio:grade9:force": "node scripts/generate-grade9-audio.mjs --force"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "msedge-tts": "^2.1.1",
+    "sharp": "^0.35.6"
+  }
+}

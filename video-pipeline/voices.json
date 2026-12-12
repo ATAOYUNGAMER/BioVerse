@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-12T00:00:00.000Z",
+  "modelId": "eleven_flash_v2_5",
+  "languageCode": "tr",
+  "selected": {
+    "erkek": {
+      "provider": "elevenlabs",
+      "id": "onwK4e9ZLuTAKqWW03F9",
+      "name": "Daniel - Steady Broadcaster",
+      "note": "Hesaptaki premade sesler içinde Türkçe doğrulanmış (tr) erkek ses."
+    },
+    "kadin": {
+      "provider": "elevenlabs",
+      "id": "Xb7hH8MSUJpSbSDYk0k2",
+      "name": "Alice - Clear, Engaging Educator",
+      "note": "Eğitici tonlu premade kadın ses; flash v2.5 + language_code=tr ile Türkçe üretir."
+    }
+  },
+  "edge": {
+    "erkek": {
+      "id": "tr-TR-AhmetNeural",
+      "name": "Ahmet (Microsoft Neural)"
+    },
+    "kadin": {
+      "id": "tr-TR-EmelNeural",
+      "name": "Emel (Microsoft Neural)"
+    }
+  }
+}

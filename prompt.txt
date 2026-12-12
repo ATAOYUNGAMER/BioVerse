@@ -1,0 +1,3 @@
+kardeşim şuanda site toplama pc gibi spagetti ve kodlarda büyük ihtimal toplama pc spagetti gibi.
+kodları clean code optimize olacak şekilde okunurluk olacak sekilde fixle. ondan sonra siteden ozellik silmeden site arayüzünü bozmadan tamamen kolaylaştırmaya çalış. çünkü
+çok ama çok karışık. bunları yaparken herhangibi bir hata yapma yaparsanda geriye dönüp bak ve düzelt.

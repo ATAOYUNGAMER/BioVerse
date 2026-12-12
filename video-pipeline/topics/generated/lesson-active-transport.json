@@ -1,0 +1,125 @@
+{
+  "id": "lesson-active-transport",
+  "title": "Aktif Taşıma, Endositoz ve Ekzositoz",
+  "grade": 9,
+  "unit": "Hücre ve Organizasyon",
+  "outcomes": [
+    "BIY.9.2.3"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Enerjiyle Açılan Kapı",
+      "subtitle": "Yön her zaman kendiliğinden değil.",
+      "bullets": [
+        "Enerji gerektiren taşıma aktif taşımadır."
+      ],
+      "note": "ATP · Gradyan",
+      "narration": "Bazı maddeler gradyanın tersine, yani az yoğundan çok yoğuna taşınır; bunun için ATP gerekir. Yön her zaman kendiliğinden değil. Enerji gerektiren taşıma aktif taşımadır."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "ATP’siz hücre iş yapamaz.",
+      "bullets": [
+        "Aktif taşıma homeostazın motorudur."
+      ],
+      "note": "Na⁺-K⁺ pompası · Geri emilim",
+      "narration": "Böbrek glikozu geri emerken Na⁺-K⁺ pompası ATP kullanır; sinir iletimi de bu pompa olmasa durur. ATP’siz hücre iş yapamaz. Aktif taşıma homeostazın motorudur."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Üç aktif yol.",
+      "bullets": [
+        "Veziküllü taşınma da enerji ister."
+      ],
+      "note": "Taşıyıcı · Endositoz · Ekzositoz",
+      "narration": "Aktif taşıma ATP + taşıyıcı protein gerektirir ve gradyan tersine çalışabilir; endositoz ve ekzositoz da ATP bağımlı zar olaylarıdır. Üç aktif yol. Veziküllü taşınma da enerji ister."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Pompa ve vezikül modeli.",
+      "bullets": [
+        "ATP proteinin konformasyonunu değiştirir."
+      ],
+      "note": "Fosforilasyon · Şekil değişimi",
+      "narration": "Pompa şeması: ATP hidrolizi protein şeklini değiştirir; 3 Na⁺ dışarı, 2 K⁺ içeri taşınır. Veziküller zar ile kaynaşır. Pompa ve vezikül modeli. ATP proteinin konformasyonunu değiştirir."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Beş kavram.",
+      "bullets": [
+        "İsimden yönü çıkar: endo = içeri."
+      ],
+      "note": "Fagositoz · Pinositoz · Ekzositoz",
+      "narration": "Aktif taşıma, fagositoz, pinositoz, reseptör aracılı endositoz ve ekzositoz kavramlarını örnekle eşleştir. Beş kavram. İsimden yönü çıkar: endo = içeri."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Enerjiden fizyolojiye köprü.",
+      "bullets": [
+        "ATP üretimi durursa aktif taşıma durur."
+      ],
+      "note": "Mitokondri · Kas · Böbrek",
+      "narration": "Aktif taşıma mitokondri ATP’sine bağlıdır; kas kasılması, sinir iletimi ve böbrek işleviyle iç içedir. Enerjiden fizyolojiye köprü. ATP üretimi durursa aktif taşıma durur."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki hata.",
+      "bullets": [
+        "Küçük iyonlar da aktif taşınır."
+      ],
+      "note": "İyon pompaları · ATP",
+      "narration": "“Aktif taşıma yalnızca büyük moleküller içindir” yanlıştır; iyonlar da pompalarla taşınır. “Endositoz enerji gerektirmez” de yanlıştır. İki hata. Küçük iyonlar da aktif taşınır."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Deney yorumu anahtarı.",
+      "bullets": [
+        "Enerji bağımlılığı ayırt edicidir."
+      ],
+      "note": "ATP inhibitörü · Pasif devam",
+      "narration": "ATP inhibitörü deneyinde: basit difüzyon devam eder, aktif taşıma/endositoz/ekzositoz durur. Bu tek cümle çoğu soruyu çözer. Deney yorumu anahtarı. Enerji bağımlılığı ayırt edicidir."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Mekanizmayı sayılarla açıkla.",
+      "bullets": [
+        "Sayı farkı potansiyel yaratır."
+      ],
+      "note": "Elektrokimyasal gradyan · 3:2 dengesi",
+      "narration": "“Na⁺-K⁺ pompası neden zar potansiyeline katkı sağlar?” Yanıt: 3 pozitif iyon dışarı, 2 içeri taşındığından dış taraf pozitiflenir; bu elektrokimyasal gradyan sinir iletiminin temelidir. Mekanizmayı sayılarla açıkla. Sayı farkı potansiyel yaratır."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özet ve mini soru.",
+      "bullets": [
+        "Pasif taşıma ATP’siz sürer."
+      ],
+      "note": "Aktif taşıma · Vezikül",
+      "narration": "Aktif taşıma ATP ile gradyan tersine; endositoz içe, ekzositoz dışa. Mini soru: ATP kesilirse hangi olay durur? Cevap: aktif taşıma ve veziküllü taşıma. Özet ve mini soru. Pasif taşıma ATP’siz sürer."
+    }
+  ]
+}

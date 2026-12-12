@@ -1,0 +1,125 @@
+{
+  "id": "lesson-three-domains",
+  "title": "Üç Üst Âlem: Bacteria, Archaea, Eukarya",
+  "grade": 9,
+  "unit": "Hücre ve Organizasyon",
+  "outcomes": [
+    "BIY.9.2.5"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Üç Büyük Dal",
+      "subtitle": "Hücre planına göre üç dal.",
+      "bullets": [
+        "Domain en geniş kapsamdır."
+      ],
+      "note": "Bacteria · Archaea · Eukarya",
+      "narration": "Canlıların en üst sınıflandırması üç üst âlemdir: Bacteria, Archaea ve Eukarya. Hücre planına göre üç dal. Domain en geniş kapsamdır."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Mikroplar her yerde farklı gruplarda.",
+      "bullets": [
+        "Görünen mikroskobik dünya tek grup değildir."
+      ],
+      "note": "Yoğurt · Tuz gölü · Mantar",
+      "narration": "Yoğurt ve turşudaki bakteriler Bacteria; tuz gölü ve kaplıcalardaki mikroorganizmalar Archaea; mantar, bitki ve insanlar Eukarya’dır. Mikroplar her yerde farklı gruplarda. Görünen mikroskobik dünya tek grup değildir."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Üç hücre planı.",
+      "bullets": [
+        "Üçü de ribozom taşır."
+      ],
+      "note": "Peptidoglikan · Eter lipit · Çekirdek",
+      "narration": "Bacteria: peptidoglikan duvar, ester lipit. Archaea: peptidoglikansız S-tabaka, eter lipit. Eukarya: çekirdek ve zarlı organeller. Üç hücre planı. Üçü de ribozom taşır."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Tabloyu oku.",
+      "bullets": [
+        "Prokaryot iki âlemde ortak plana sahiptir."
+      ],
+      "note": "70S/80S · Ester/Eter",
+      "narration": "Karşılaştırma tablosunda çekirdek, zarlı organel, peptidoglikan ve lipit bağı satırları üç âlem için doldurulur. Tabloyu oku. Prokaryot iki âlemde ortak plana sahiptir."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Beş kavram.",
+      "bullets": [
+        "Moleküler imza görünmez farkı ölçer."
+      ],
+      "note": "Ekstremofil · rRNA",
+      "narration": "Peptidoglikan, eter bağlı lipit, rRNA imzası, ekstremofil ve ökaryotik organel anahtarlardır. Beş kavram. Moleküler imza görünmez farkı ölçer."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Evrim bağlantısı.",
+      "bullets": [
+        "Hücre görünüşü akrabalığı yanıltabilir."
+      ],
+      "note": "Ortak ata · rRNA",
+      "narration": "Archaea genetik olarak ökaryotlara daha yakın olabilir; bu da evrim ağacının dallanmasını anlamayı sağlar. Evrim bağlantısı. Hücre görünüşü akrabalığı yanıltabilir."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki yanlış.",
+      "bullets": [
+        "Hücre planı ile taksonomi aynı değildir."
+      ],
+      "note": "Prokaryot ≠ sadece bakteri · Virüs üst âlemi",
+      "narration": "“Bütün prokaryotlar bakteridir” yanlıştır; Archaea da prokaryottur. “Virüsler bir üst âleme aittir” de yanlıştır. İki yanlış. Hücre planı ile taksonomi aynı değildir."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Eşleştirme ezberi.",
+      "bullets": [
+        "Rakam-âlem eşleştirmesi çok sorulur."
+      ],
+      "note": "Üçlü eşleştirme · Ribozom",
+      "narration": "Üç eşleştirmeyi ezberle: peptidoglikan → Bacteria; eter lipit → Archaea; zarlı organel → Eukarya. 70S prokaryot, 80S ökaryot sitoplazması. Eşleştirme ezberi. Rakam-âlem eşleştirmesi çok sorulur."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Kanıtları birleştir.",
+      "bullets": [
+        "Tek kanıt değil, kanıt kümesi değerlendirilir."
+      ],
+      "note": "Eter lipit · Ekstremofil",
+      "narration": "“Eter bağlı lipit ve histon benzeri protein taşıyan, ekstrem sıcaklıkta yaşayan hücre hangi âlem?” Yanıt: Archaea - lipit yapısı ve ekstremofil uyumu birlikte işaret eder. Kanıtları birleştir. Tek kanıt değil, kanıt kümesi değerlendirilir."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özet ve mini soru.",
+      "bullets": [
+        "Virüsler bu şemanın dışındadır."
+      ],
+      "note": "Üç âlem · Moleküler imza",
+      "narration": "Üç üst âlem hücre planı ve moleküler özelliklerle ayrılır. Mini soru: Peptidoglikan hangi âleme özgüdür? Cevap: Bacteria. Özet ve mini soru. Virüsler bu şemanın dışındadır."
+    }
+  ]
+}

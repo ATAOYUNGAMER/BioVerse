@@ -1,0 +1,6 @@
+{
+  "name": "BIOVERSE — Kapsamlı Biyoloji Platformu",
+  "description": "Biyosferin tüm sırlarını keşfedebileceğiniz; canlılar taksonomisi, insan anatomisi simülasyonları, viroloji, 3D biyokimya ve adaptif quiz sistemine sahip dijital biyoloji ansiklopedisi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

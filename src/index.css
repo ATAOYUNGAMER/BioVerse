@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   BIOVERSE — Sade ve Gerçekçi Eğitim Arayüzü
+   Okunaklı tipografi, doğal kenarlıklar ve dikkat dağıtmayan
+   yüzeylerle 9. sınıf öğrencileri için net bir çalışma alanı.
+   ============================================================ */
+
+@theme {
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-bio-aqua: #0f766e;
+  --color-bio-cyan: #0369a1;
+  --color-bio-violet: #6d28d9;
+  --color-bio-lime: #4d7c0f;
+  --color-bio-rose: #be123c;
+  --color-bio-ink: #111827;
+  --color-bio-deep: #111827;
+  --color-bio-shell: #161d24;
+}
+
+@layer base {
+  :root {
+    --bio-accent: #0f766e;
+    --bio-accent-soft: rgba(15, 118, 110, 0.08);
+    --bio-surface: #ffffff;
+    --bio-surface-strong: #ffffff;
+    --bio-surface-muted: #f3f5f7;
+    --bio-page: #f7f8fa;
+    --bio-line: #e2e8f0;
+    --bio-line-strong: #cbd5e1;
+    --bio-ink: #111827;
+    --bio-ink-soft: #4b5563;
+    --bio-glow: rgba(15, 23, 42, 0.08);
+    color-scheme: light;
+  }
+
+  html.dark {
+    --bio-accent: #2dd4bf;
+    --bio-accent-soft: rgba(45, 212, 191, 0.1);
+    --bio-surface: #151b21;
+    --bio-surface-strong: #192028;
+    --bio-surface-muted: #11161b;
+    --bio-page: #0e1317;
+    --bio-line: rgba(255, 255, 255, 0.09);
+    --bio-line-strong: rgba(255, 255, 255, 0.16);
+    --bio-ink: #f1f5f9;
+    --bio-ink-soft: #94a3b8;
+    --bio-glow: rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+
+    --color-slate-950: #080f11;
+    --color-slate-900: #0e1719;
+    --color-slate-800: #182427;
+    --color-slate-700: #243335;
+    --color-slate-600: #3c4c4f;
+    --color-slate-500: #6a7c7e;
+    --color-slate-400: #94a6a8;
+    --color-slate-300: #c3d0d1;
+    --color-slate-200: #dce5e5;
+    --color-slate-100: #eef3f3;
+    --color-slate-50: #f6f9f9;
+
+    --color-emerald-300: #7ff0e1;
+    --color-emerald-400: #48e0ca;
+    --color-emerald-500: #22c7b1;
+    --color-emerald-600: #12a893;
+    --color-emerald-700: #0d8578;
+    --color-emerald-800: #0c6b61;
+    --color-emerald-900: #0b544d;
+    --color-emerald-950: #073631;
+
+    --color-sky-300: #a5daff;
+    --color-sky-400: #6cc6ff;
+    --color-sky-500: #38aef0;
+    --color-sky-600: #1f92d4;
+    --color-sky-700: #1974aa;
+
+    --color-violet-300: #cbbcff;
+    --color-violet-400: #b7a3ff;
+    --color-violet-500: #a186f6;
+    --color-violet-600: #8767e8;
+    --color-violet-700: #6d51c4;
+
+    --color-amber-300: #ffd98a;
+    --color-amber-400: #f6c25a;
+    --color-amber-500: #e2a232;
+    --color-amber-600: #c4831c;
+
+    --color-rose-300: #ffb0bf;
+    --color-rose-400: #ff8ba0;
+    --color-rose-500: #ef6a82;
+    --color-rose-600: #d24f68;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    font-size: 16px;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.text-scale-lg { font-size: 17.5px; }
+  html.text-scale-xl { font-size: 19px; }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .font-mono, code, kbd {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    color: var(--bio-ink);
+    background-color: var(--bio-page);
+    overflow-x: clip;
+  }
+}
+
+html.dark body {
+  background-color: var(--bio-page);
+}
+
+::selection { background: rgba(15, 118, 110, 0.22); }
+
+/* ---------- Yüzeyler ---------- */
+.bio-glass {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.bio-panel {
+  background: var(--bio-surface);
+  border: 1px solid var(--bio-line);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.bio-panel-strong {
+  background: var(--bio-surface-strong);
+  border: 1px solid var(--bio-line);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.bio-hairline { border: 1px solid var(--bio-line); }
+
+.bio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--bio-line);
+  background: var(--bio-surface-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bio-accent);
+}
+
+.bio-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bio-ink-soft);
+}
+
+.bio-glow {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.bio-lift {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.bio-lift:hover {
+  transform: translateY(-1px);
+  border-color: var(--bio-line-strong);
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.1);
+}
+
+/* ---------- Arka plan katmanları (kaldırıldı: sade düz zemin) ---------- */
+.bio-aurora { display: none; }
+
+.bio-grid-overlay, .bio-noise { display: none; }
+
+/* ---------- Hareket ---------- */
+@keyframes bio-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.bio-page { animation: bio-page-in 0.32s ease both; }
+
+@keyframes bio-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.bio-rise { animation: bio-rise 0.4s ease both; }
+
+.bio-particle,
+.bio-drift,
+.bio-orbit,
+.bio-pulse-ring { animation: none; }
+
+.bio-shimmer-text { color: var(--bio-accent); }
+
+/* ---------- Erişilebilirlik ---------- */
+html.high-contrast body { filter: contrast(1.06); }
+
+html.enhanced-focus *:focus-visible {
+  outline: 2px solid var(--bio-accent) !important;
+  outline-offset: 2px !important;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Kaydırma çubuğu ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.32);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(15, 118, 110, 0.55); background-clip: content-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Video zaman çizelgesi ---------- */
+.bio-video-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0f766e, #14b8a6) no-repeat, rgba(148, 163, 184, 0.32);
+  background-size: var(--bio-range-fill, 0%) 100%, 100% 100%;
+  outline: none;
+  cursor: pointer;
+}
+
+.bio-video-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #0f766e;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+}
+
+.bio-video-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #0f766e;
+}
+
+.bio-video-range:disabled { cursor: not-allowed; opacity: 0.45; }

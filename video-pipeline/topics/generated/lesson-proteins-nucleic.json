@@ -1,0 +1,125 @@
+{
+  "id": "lesson-proteins-nucleic",
+  "title": "Proteinler, Nükleik Asitler, Vitaminler ve ATP",
+  "grade": 9,
+  "unit": "Yaşam Bilimi",
+  "outcomes": [
+    "BIY.9.1.7"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Bilginin Molekülü",
+      "subtitle": "Bilgi → protein → iş.",
+      "bullets": [
+        "Merkezi dogma: DNA → RNA → protein."
+      ],
+      "note": "DNA · RNA · ATP",
+      "narration": "Proteinler işi yapar, nükleik asitler bilgiyi taşır; ATP ise iş için enerji sağlar. Bu üçlü hücrenin bilgi-enerji-uygulama üçgenidir. Bilgi → protein → iş. Merkezi dogma: DNA → RNA → protein."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Beslenmede moleküller.",
+      "bullets": [
+        "Eksiklik hastalık yapar."
+      ],
+      "note": "Protein · Vitamin · ATP",
+      "narration": "Yumurta beyazı protein, portakal C vitamini, haplar B vitamini ve enerji içeceği ATP öncüllerini içerir; beslenme bu moleküllerle bağlantılıdır. Beslenmede moleküller. Eksiklik hastalık yapar."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Üç molekül grubu.",
+      "bullets": [
+        "Polimer, monomer dizisinden kurulur."
+      ],
+      "note": "Peptit bağı · Nükleotit · Fosfat",
+      "narration": "Amino asitler peptit bağıyla polipeptit oluşturur; DNA nükleotit polimeri, RNA tek iplikli ara moleküldür; ATP enerji taşır. Üç molekül grubu. Polimer, monomer dizisinden kurulur."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Nükleotid yapısını gör.",
+      "bullets": [
+        "DNA’da deoksiriboz, RNA’da riboz vardır."
+      ],
+      "note": "Şeker · Baz · Fosfat",
+      "narration": "Bir nükleotid şeker + azotlu baz + fosfattır; DNA çift sarmal, RNA tek zincirdir. Nükleotid yapısını gör. DNA’da deoksiriboz, RNA’da riboz vardır."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Vitamin çözünürlüğü.",
+      "bullets": [
+        "Fazla yağda vitamin toksik olabilir."
+      ],
+      "note": "Yağda çözünen · Suda çözünen",
+      "narration": "Yağda çözünen A, D, E, K depolanır; suda çözünen C ve B grubu atılır. Koenzim olarak çoğu vitamin enzimle çalışır. Vitamin çözünürlüğü. Fazla yağda vitamin toksik olabilir."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Üç molekül birbirine bağlı.",
+      "bullets": [
+        "ATP olmadan sentez olmaz."
+      ],
+      "note": "Kalıtım · Koenzim · Metabolizma",
+      "narration": "Nükleik asitler kalıtım ve protein sentezini, ATP metabolizmayı, vitaminler ise koenzim olarak enzimleri bağlar. Üç molekül birbirine bağlı. ATP olmadan sentez olmaz."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "Şeker ve baz farkını hatırla.",
+      "bullets": [
+        "Tek harf baz farkı büyük sonuç doğurur."
+      ],
+      "note": "Timin · Urasil · Riboz",
+      "narration": "DNA ve RNA’yı karıştırmak: DNA timin ve deoksiriboz, RNA urasil ve riboz taşır; virüslerde ikisi birden bulunmaz. Şeker ve baz farkını hatırla. Tek harf baz farkı büyük sonuç doğurur."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Üç anahtar eşleştirme.",
+      "bullets": [
+        "Kısa anahtar kelimeleri kodla."
+      ],
+      "note": "Urasil · Fosfat · ADEK",
+      "narration": "“Yalnızca RNA’da bulunur” sorusunda urasil; “yüksek enerjili bağ” sorusunda ATP fosfat bağı; “yağda çözünen vitamin” sorusunda A/D/E/K düşün. Üç anahtar eşleştirme. Kısa anahtar kelimeleri kodla."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Vitamin-enzim bağını kur.",
+      "bullets": [
+        "Vitamin eksikliği enzim işlevini bozar."
+      ],
+      "note": "Koenzim · Kolajen · Skorbüt",
+      "narration": "“C vitamini eksikliğinde yaralar neden geç iyileşir?” Yanıt: C vitamini kolajen hidroksilasyonunda kofaktördür; kolajen olmadan doku onarımı yavaşlar. Vitamin-enzim bağını kur. Vitamin eksikliği enzim işlevini bozar."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özet ve mini soru.",
+      "bullets": [
+        "Amino asit zinciri protein katlanmasını başlatır."
+      ],
+      "note": "Peptit bağı · Koenzim",
+      "narration": "Protein yapı, nükleik asit bilgi, ATP enerji taşır; vitaminler kofaktördür. Mini soru: Peptit bağı hangi moleküller arasındadır? Cevap: amino asitler. Özet ve mini soru. Amino asit zinciri protein katlanmasını başlatır."
+    }
+  ]
+}

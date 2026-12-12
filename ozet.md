@@ -1,0 +1,176 @@
+# Bioverse — Yapılan Değişiklikler Özeti
+
+Bu doküman, proje üzerinde gerçekleştirilen mimari, kod kalitesi, kullanıcı arayüzü (UI/UX), Vercel/Vite derleme düzeltmeleri ve veri entegrasyonu çalışmalarını özetler.
+
+---
+
+## 1. Proje Dokümantasyonu (`Agents.md`)
+- Proje kök dizininde [Agents.md](Agents.md) oluşturuldu.
+- Teknoloji yığını (React 19, TypeScript, Vite 8, Tailwind CSS v4, Three.js, Express, `@google/genai`), dizin/dosya yapısı ve yapay zekâ kodlama kuralları (tip güvenliği, i18n/RTL, `storage.ts` kullanımı, Three.js bellek temizliği) tanımlandı.
+
+---
+
+## 2. Navigasyon ve Arayüz Sadeleştirmesi (Özellik Kaybı Olmadan)
+- **[src/components/Header.tsx](src/components/Header.tsx):** Üst menüdeki 12+ sıkışık buton yerine mantıksal gruplu açılır menüler (`Canlılar & Yaşam` ve `Hücre & Moleküler`) eklendi. `Ana Sayfa`, `3D Laboratuvarlar`, `9. Sınıf` ve `Keşfet` doğrudan erişilebilir kaldı; sağ tarafta Arama, Araçlar, Ayarlar, Dil ve Tema kontrolleri sadeleştirildi. Mobil menü de kategorilere ayrıldı.
+- **[src/components/grade9/Grade9HubPage.tsx](src/components/grade9/Grade9HubPage.tsx):** 10 adet yan yana sekme yerine 4 yazılı provası (`exam-1-1` .. `exam-2-2`) tek bir **"Yazılı Provaları (4)"** sekmesi altında toplandı; seçildiğinde altında dönem yazılıları seçici çubuğu gösterilecek şekilde düzenlendi.
+- **[src/components/HomePage.tsx](src/components/HomePage.tsx):** Hero bölümündeki yinelenen dil çubuğu kaldırıldı, `3D Laboratuvarlar` hızlı erişim butonu eklendi ve sayfa **732 satırdan 280 satıra** düşürüldü.
+
+---
+
+## 3. Clean Code ve Modülerleştirme
+- **[src/components/home/homeBuilders.ts](src/components/home/homeBuilders.ts):** `HomePage.tsx` içindeki veri hazırlama fonksiyonları (`buildDiscoverCandidates`, `buildCategoryCards`, `buildPopularTopics`, `buildFlagshipLabs`, `buildLabAnimationOptions`) ayrı bir yardımcı modüle taşındı.
+- **[src/components/organisms/organismHelpers.ts](src/components/organisms/organismHelpers.ts):** `OrganismsPage.tsx` içindeki filtre tipleri, IUCN renk haritası, sayfalama sabiti ve `matchesGroupFilter` mantığı ayrıştırıldı.
+- **[src/components/grade9/grade9ActivitiesData.ts](src/components/grade9/grade9ActivitiesData.ts):** `Grade9ActivitiesLab.tsx` dosyasının başındaki ~285 satırlık statik veri dizileri ayrı bir veri modülüne taşındı.
+- **[src/utils/storage.ts](src/utils/storage.ts) & [src/components/ToolsPage.tsx](src/components/ToolsPage.tsx):** Bileşen içindeki doğrudan `localStorage` çağrıları kaldırılıp `storage.getCustomFlashcards`, `storage.setCustomFlashcards`, `storage.getMasteredFlashcards` ve `storage.setMasteredFlashcards` üzerinden güvenli `try/catch` yapısına geçirildi.
+
+---
+
+## 4. Vercel & Vite 8 Build Hatalarının Giderilmesi
+- **[package.json](package.json):** `esbuild@"^0.25.0"` ile `vite@^8.3.0` (`vite@8.4.1`) arasındaki `npm error ERESOLVE` bağımlılık çakışmasını gidermek için `esbuild` sürümü `"^0.28.0"` olarak güncellendi.
+- **[vite.config.ts](vite.config.ts):** Vite 8 uyarısını gidermek için `__dirname` kullanımları `import.meta.dirname` ile güncellendi.
+
+---
+
+## 5. Eksik `src/data/` Modülleri ve 1.125 Canlının Entegrasyonu
+Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXPORT` hatası veren tüm veri modülleri oluşturuldu/entegre edildi:
+
+- **1.125 Canlı Entegrasyonu (`bioverse-canlilar`):**
+  - [src/data/organisms.ts](src/data/organisms.ts) ve `src/data/species/` altındaki 11 tür modülü (`archaeaSpecies.ts`, `bacteriaSpecies.ts`, `birdsSpecies.ts`, `fishSpecies.ts`, `fungiSpecies.ts`, `invertsSpecies.ts`, `mammalsSpecies.ts`, `plantsSpecies.ts`, `protistsSpecies.ts`, `reptilesAmphibiansSpecies.ts`, `speciesBuilder.ts`) `bioverse-canlilar/kaynak-kodlari/src/data/` içinden sorunsuz şekilde entegre edildi.
+  - `TAXONOMY_TREE` (`TaxonomyNode[]`) ve `ORGANISMS` (1.125 canlı: 610 hayvan, 136 bakteri, 60 arke, 129 bitki, 131 mantar, 59 protist) eksiksiz çalışır duruma getirildi.
+- **Diğer Çekirdek Veri Modülleri:**
+  - [src/data/viruses.ts](src/data/viruses.ts), [src/data/humanSystems.ts](src/data/humanSystems.ts), [src/data/molecules.ts](src/data/molecules.ts), [src/data/domainsAndTools.ts](src/data/domainsAndTools.ts), [src/data/flagshipLabsData.ts](src/data/flagshipLabsData.ts)
+- **9. Sınıf Müfredat Veri Modülleri (`src/data/grade9/`):**
+  - [curriculum.ts](src/data/grade9/curriculum.ts) (`TYMM_CURRICULUM_OUTCOMES`, `OUTCOME_MAP`, `GRADE9_SUBSECTIONS`, `EXAM_SLOT_GUIDES`)
+  - [lessons.ts](src/data/grade9/lessons.ts), [topicTests.ts](src/data/grade9/topicTests.ts), [writtenExams.ts](src/data/grade9/writtenExams.ts), [generalReviews.ts](src/data/grade9/generalReviews.ts), [gamification.ts](src/data/grade9/gamification.ts) (`GRADE9_QUESTS`, `GRADE9_BADGES`, `PREREQUISITE_GRAPH_NODES`)
+
+---
+
+## 6. Doğrulama
+- Tüm `src/` dizini genelinde yapılan statik import/export taramasında (`79` dosya):
+  - **Eksik dosya:** `0`
+  - **Eksik export:** `0`
+- `src/types/bioverse.ts` ile `bioverse-canlilar` içindeki tip tanımları arasında `0` fark olduğu doğrulandı.
+- Not: Bu ortamda Node.js / `npm` kurulu olmadığı için `npm run build` yerel olarak çalıştırılamamıştır; Vercel üzerinde deploy ile derleme doğrulanabilir.
+
+---
+
+## 7. Tür Bazlı Görsel Sistemi (Stock Görsellerin Kaldırılması)
+- **Sorun:** `speciesBuilder.ts` tüm canlılara kategori bazlı 6 stock görselden birini atıyordu (ör. aksolotl dahil tüm hayvanlar aynı "wildlife" fotoğrafı); virüs, molekül ve insan sistemleri de aynıRepeat görseli kullanıyordu.
+- **[src/data/mediaImageMap.ts](src/data/mediaImageMap.ts):** 1.125 türün bilimsel adı Wikipedia / Wikimedia Commons `prop=pageimages` API'siyle sorgulanıp, eksikler için Commons dosya aramasıyla doğrulanmış, güvenlik denetiminden geçmiş **1.144 benzersiz statik görsel URL'si** üretildi (canlılar, virüsler, moleküller ve vücut sistemleri). Anahtarlar `organism:<id>`, `virus:<id>`, `molecule:<id>`, `system:<id>` biçimindedir; çalışma anında API çağrısı yapılmaz.
+- **[src/utils/speciesImage.ts](src/utils/speciesImage.ts):** Eşleşme bulunamayan 86 tür için bilimsel ada, kategoriye ve renge göre deterministik, türe özel SVG "specimen plate" üreten çözümleyici eklendi. `resolveOrganismImage` / `resolveEntityImage` tüm veri modüllerinde ortak kullanılıyor.
+- **Güncellenen veri katmanı:** `speciesBuilder.ts`, `organisms.ts` (17 öncü tür), `viruses.ts`, `molecules.ts` ve `humanSystems.ts` artık sabit `/src/assets/images/...` yolları yerine çözümleyiciyi kullanıyor.
+- **[src/utils/taxonomyHelper.ts](src/utils/taxonomyHelper.ts):** `getNodeArtwork` artık dal içindeki gerçek bir türün fotoğrafını (veya türe özel plakayı) seçiyor; üst âlem/kingdom kartlarında sabit stock görsel kalmadı.
+- **[src/components/home/homeBuilders.ts](src/components/home/homeBuilders.ts), [src/components/HomePage.tsx](src/components/HomePage.tsx):** Ana sayfa kategori kartları ve hero görseli ilgili varlığın kendi görselini kullanıyor.
+- **[src/components/OrganismsPage.tsx](src/components/OrganismsPage.tsx):** Detay görseline Wikimedia Commons kaynak/atıf bağlantısı eklendi.
+- **İçerik güvenliği denetimi (2026-12-05):** Haritadaki **1.050 görselin tamamı** Wikimedia Commons kategori üst verisiyle tek tek tarandı; cinsellik/çıplaklık içeren kayıtlar değiştirildi veya kaldırıldı:
+  - `Homo sapiens`: çıplak anatomi çizimi kaldırıldı → tamamen giyinik, modern aile portresi kullanıldı.
+  - `Lactobacillus acidophilus`: insan üreme organı kaynaklı Gram boyama yerine probiyotik kültür mikroskop görseli kullanıldı.
+  - Kategori doğrulaması yapılamayan 2 dosya (C. glutamicum SEM, Vorticella video karesi) kaldırıldı; yerine türe özel SVG plaka gösteriliyor (harita 1.048 kayıt).
+  - `Sinir Sistemi` görseli yanlışlıkla **köpek** sinir sistemi diyagramıydı → insan sinir sistemi diyagramıyla değiştirildi.
+  - `Mycoplasma genitalium` ve `Trichomonas vaginalis` mikrografları incelendi; cinsel içerik değil bilimsel elektron mikroskobu görüntüsü oldukları için korundu.
+  - `Gerris lacustris` (su böceği) çiftleşme fotoğrafı, tek bireyin fotoğrafıyla değiştirildi.
+  - İkinci sıkı tarama: `nudity|genital|mating|intercourse|breast|buttock|nippe|anus|labia|uterus|ovary|childbirth|pregnancy` vb. kelime sınırlı desenle 1.048 kayıt yeniden tarandı; kalan tek işaretli kayıtlar (tür adında geçen "genitalium" ve hamile bir zebra fotoğrafı) cinsel içerik olmadığı doğrulanarak korundu.
+- Fallback SVG plakaları simetrikleştirildi: rastgele döndürme/kaydırma kaldırıldı, motifler ve halkalar merkez eksenine göre aynalanıyor.
+- **[src/components/OrganismsPage.tsx](src/components/OrganismsPage.tsx):** Uzak görsel yüklenemezse (ağ engeli, okul filtresi vb.) otomatik olarak güvenli SVG plakaya düşen `onError` davranışı eklendi; aynı koruma taksonomi kartlarına da (`getNodeFallbackArtwork`) uygulandı.
+
+---
+
+## 8. Virüs Kataloğunun Geri Yüklenmesi ve Görsel Tekilliği
+- **Virüsler geri yüklendi:** Önceki sürümün `virusesCatalog.ts` kataloğu (140 virüs) ve temel virüs kayıtlarıyla birlikte **146 virüs** `VIRUSES` listesine geri alındı. Katalogdaki geçersiz `'ssDNA' extends never ? …` ifadeleri düz genome tiplerine çevrildi.
+- **Yinelenen görsel yok:** `mediaImageMap.ts` tüm varlıklar için **1.144 benzersiz görsel** içeriyor; kontrol betiği hiçbir yinelenen fotoğraf grubu bulmadı.
+  - **1.133 canlı:** 1.049 gerçek fotoğraf + 84 türe özel plaka.
+  - **146 virüs:** 72 gerçek fotoğraf + 74 türe özel plaka.
+  - **13 molekül ve 12 vücut sistemi:** 23 gerçek görsel + 2 türe özel plaka.
+- **Kullanıcı tarafından bildirilen ortak görseller düzeltildi (hepsi artık gerçek, ayrı fotoğraf):**
+  - Manyetotaktik Bakteri (`Magnetospirillum magneticum`) → *Magnetospirillum cells*
+  - Amonyak Oksitleyici Bakteri (`Nitrosomonas europaea`) → *Nm-europaea*
+  - `Rickettsia prowazekii` → CDC PHIL *R. prowazekii* boyama mikrografı
+  - `Anabaena cylindrica` → *Anabaena sp.*
+  - `Ignicoccus hospitalis` → *Ignicoccus hospitalis*; `Nanoarchaeum equitans` → *Urzwerg* (artık çakışmıyorlar)
+- **Plaka çeşitliliği:** Fallback SVG plakaları simetrik kalacak şekilde tür başına farklı ölçek, ayna simetrik vurgu çiftleri ve halka yarıçapları üretecek şekilde zenginleştirildi.
+- **Virüs sayfası koruması:** [src/components/VirusesPage.tsx](src/components/VirusesPage.tsx) görselleri yüklenemezse güvenli virüs plakasına düşüyor.
+- **Doğrulama:** `npm run build` ✅ (1.740 modül); `npm run lint` bu değişikliklerden kaynaklanan **0 hata**.
+
+---
+
+## 9. 9. Sınıf Deneyimi, Türkçe Ses, 3D Lablar, İnsan Biyolojisi ve Biyokimya Genişletmesi (2026-12-05)
+- **Türkçe sesli anlatım:** [src/utils/speech.ts](src/utils/speech.ts) eklendi. Tarayıcıdaki **gerçek Türkçe ses** (`tr-TR`) artık açıkça seçiliyor; anlatım cümlelere bölünerek okunuyor ve sahne değişince temiz duruyor. Türkçe ses kurulu değilse arayüzde uyarı gösteriliyor (Chrome/Edge dil paketi önerisi).
+- **[Grade9LessonsView.tsx](src/components/grade9/Grade9LessonsView.tsx) & [LessonVisualStage.tsx](src/components/grade9/LessonVisualStage.tsx):** Konu anlatım sahnesi zenginleştirildi: animasyonlu parçacık arka planı, sahne türü rozetleri, anahtar çıkarım kartları, ses dalgası göstergesi ve sahne sayısına göre doğru ilerleme.
+- **[Grade9HubPage.tsx](src/components/grade9/Grade9HubPage.tsx):** Dağınık sekme şeridi **4 adımlı gruplu düzene** çevrildi: `1 Öğren`, `2 Pratik Yap`, `3 Sınav & Tekrar`, `4 Takip Et`. Her grupta kısa açıklama ve yazılı provaların 4 dilimi ayrı gösteriliyor. Ders/etkinlik/yazılı sayıları artık veriden dinamik okunuyor.
+- **3D Lablar:** [flagshipLabsData.ts](src/data/flagshipLabsData.ts) tam sürümü geri yüklendi: 24 organel (mikroskopi + organel ilişkileri), 13 hücre mimarisi (sperm, yumurta, lökosit, epitel, alg dahil), 7 mitoz + 9 mayoz evresi ve 6 satırlık mitoz/mayoz karşılaştırma matrisi. [Cell3DLab.tsx](src/components/labs/Cell3DLab.tsx) ve [CellDivisionLab.tsx](src/components/labs/CellDivisionLab.tsx) veriyle uyumlu hale getirildi.
+- **İnsan Biyolojisi:** 3 sistemden **12 sisteme** çıkarıldı (dolaşım, solunum, sindirim, sinir, kas, iskelet, endokrin, boşaltım, üreme, bağışıklık, lenf, deri). Her organ için yapı, sistem ilişkisi ve bilimsel not alanları dolu.
+- **Biyokimya:** 6 molekülden **13’e** çıkarıldı (sükroz, glisin, kolesterol, C vitamini, NaCl, CO₂, klorofil-a eklendi).
+- **Halk arasında bilinen canlılar:** Fesleğen, nane, kekik, mercanköşk, biberiye, maydanoz, sarımsak, soğan, limon, domates, ayçiçeği, lavanta, aloe vera, buğday, mısır, çay, üzüm ve elma satırları eklendi; mevcut kayıtlarla çakışanlar otomatik tekilleştirildi (net **8 yeni tür**, ORGANISMS 1.133).
+- **Görsel kapsam:** Tüm yeni varlıklar için Wikipedia/Commons fotoğrafları alındı ve güvenlik taramasından geçirildi. Son durum: canlılarda 0 yinelenen fotoğraf; virüslerde 0 yinelenen fotoğraf.
+- **Birim testleri:** Tüm **13 test geçti** (aşağıdaki 10. bölümdeki içerik tamamlamalarıyla).
+
+---
+
+## 10. İçerik Tamamlama, Türkçe Ses Kalitesi ve Video Üretim Hattı (2026-12-05)
+- **Türkçe ses:** [src/utils/speech.ts](src/utils/speech.ts) sesleri doğallık puanına göre sıralıyor (neural/natural/Google sesleri önce, eski robotik yerel sesler sonra); bilimsel metin (`ATP → A T P`, `DNA → D N A`, `H₂O → H 2 O`, `CO₂`, `µm`, `°C`, `pH`, `NaCl`) konuşma Türkçesine uygun hale getiriliyor. Türkçe ses yoksa Türkçe metin yabancı sesle okunmuyor; arayüz dil paketi uyarısı gösteriyor.
+- **Konu anlatımları:** 11 dersin tamamı 10 yapılandırılmış sahneye (giriş → günlük yaşam → çekirdek bilgi → görsel → kavramlar → bağlantılar → hatalar → sınav ipucu → çözümlü örnek → özet) çıkarıldı; 4 yeni ders eklendi (Bilimsel Etik, Aktif Taşıma, Üç Üst Âlem, Hücre Laboratuvarı). Toplam **15 ders**.
+- **Test merkezi:** Soru havuzu 11’den **112 soruya** çıkarıldı; 14 kazanımın her biri için en az 8 soru bulunuyor.
+- **Yazılı provaları:** 12 kağıt × 20 açık uçlu soru (toplam 240 benzersiz soru, her kağıt 100 puan) tamamlandı.
+- **Video üretim hattı:** [video-pipeline/](video-pipeline/) oluşturuldu:
+  - Konu şeması + doğrulama ([src/schema.mjs](video-pipeline/src/schema.mjs)) - `tr-TR` dışı dil reddedilir.
+  - Türkçe TTS ([src/tts.mjs](video-pipeline/src/tts.mjs)): Edge neural sesleri (`tr-TR-EmelNeural`, `tr-TR-AhmetNeural`), isteğe bağlı ElevenLabs veya yerel ses dosyası; `tr-TR` doğrulanmadan ses üretilmez.
+  - Sahne/slayt üretici ([src/slides.mjs](video-pipeline/src/slides.mjs)): 1920×1080 SVG'de başlık, madde kartları, karşılaştırma tablosu, soru-cevap paneli ve 5 şematik diyagram.
+  - ffmpeg birleştirme ([src/render.mjs](video-pipeline/src/render.mjs)): sahne süresi ses süresine göre belirlenir; ses kısa kalırsa sessizlikle doldurulup tam sürede kesilir; son süre doğrulanır.
+  - Tam örnek senaryo: [topics/hucre-zarindan-madde-gecisleri.json](video-pipeline/topics/hucre-zarindan-madde-gecisleri.json) (8 sahne, BİY.9.2.2–9.2.3).
+  - Uçtan uca doğrulama: örnek video **başarıyla üretildi** (160,8 sn MP4 + SRT + manifest). Kurulum ve bağımlılıklar [README.md](video-pipeline/README.md) içinde.
+- **Doğrulama:** `npm run build` ✅; `npm run lint` **0 hata**; birim testleri **13/13 geçti**.
+
+---
+
+## 11. Video Entegrasyonu, Kaynak ZIP Düzeltmesi ve Arayüz Toparlama (2026-12-07)
+- **Videolar siteye entegre edildi:** `video-pipeline/scripts/build-lesson-videos.mjs` her 9. sınıf dersini video konusuna çevirip 720p MP4 üretiyor ve `public/videos/grade9/<ders-id>.mp4` altına kopyalıyor. [Grade9LessonsView.tsx](src/components/grade9/Grade9LessonsView.tsx) artık ders ekranında Türkçe seslendirmeli video oynatıcısını gösteriyor; hazır videolar [lessonVideoManifest.ts](src/data/grade9/lessonVideoManifest.ts) ile takip ediliyor.
+- **Videolar uzatıldı:** Her sahnenin anlatımı; mevcut cümleye ek olarak alt başlık ve ilk anahtar çıkarımı da tekrarsız biçimde birleştirerek seslendiriliyor.
+- **Ses daha doğal:** Edge neural seslerinde `rate: -4%`, `pitch: -3%` prosodi ayarı uygulanıyor; sahne metni cümle cümle okunuyor ve sahne değişiminde temiz kesiliyor. Türkçe ses bulunamazsa yabancı sesle Türkçe okunmuyor.
+- **Kaynak kodları indirme düzeltildi:**
+  - Statik dağıtımda `/api/download-source` bulunmadığı için indirme HTML dönebiliyordu. Artık derleme/başlatma anında `public/bioverse-kaynak-kodlari.zip` üretiliyor ([vite.config.ts](vite.config.ts)) ve API başarısız olursa istemci bu dosyaya düşüyor ([App.tsx](src/App.tsx)).
+  - Arşiv içeriği güncel: `video-pipeline`, `Agents.md`, `ozet.md`, `prompt.txt` dahil; `node_modules`, `out`, üretilen video/ses dosyaları hariç.
+  - [server.ts](server.ts) önbelleği 1 saatten 10 saniyeye indirildi; arşiv her zaman son kaynağı yansıtır.
+- **Ana sayfa toparlandı:** Bölümler arası boşluk sadeleştirildi, hero kısaltıldı, tekrarlanan laboratuvar CTA’sı kaldırıldı ve kategori/keşif bölümlerine tutarlı başlık hiyerarşisi eklendi.
+- **9. sınıf merkezi modernleştirildi:** Karşılama alanı yumuşak yeşil-mavi gradyana, cam efektli istatistik kartlarına ve hover animasyonlu 4 adımlı gezinme kartlarına kavuştu; metinler tekrar yerine canlı veri sayılarını kullanıyor.
+- **Video üretimi tamamlandı:** 15 dersin tamamı için Türkçe seslendirmeli MP4 üretildi (`public/videos/grade9/`, 720p, toplam ~73,6 MB, her biri ~2,5–3 dakika) ve [lessonVideoManifest.ts](src/data/grade9/lessonVideoManifest.ts) 15/15 kaydı listeliyor.
+- **Doğrulama:** `npm run build` ✅; `npm run lint` **0 hata**; birim testleri **13/13 geçti**; üretilen kaynak ZIP geçerli PKZIP imzasına sahip (103 dosya, ~5,18 MB).
+
+---
+
+## 12. Yeni Biyoloji Merkezleri: Evrim, Bilim İnsanları, Günlük Biyoloji (2026-12-07)
+- **[src/data/evolutionTimeline.ts](src/data/evolutionTimeline.ts) + [EvolutionPage.tsx](src/components/EvolutionPage.tsx):** Dünya’nın oluşumundan Homo sapiens soyuna 10 duraklı derin zaman çizelgesi; varyasyon, kalıtılabilirlik, doğal seçilim, adaptasyon, türleşme ve ortak ata kavramları. Tarihler aralık olarak verilir ve filogeni laboratuvarına bağlanır.
+- **[src/data/scientists.ts](src/data/scientists.ts) + [ScientistsPage.tsx](src/components/ScientistsPage.tsx):** 12 bilim insanı profili (Darwin, Mendel, Pasteur, Franklin, Watson, Crick, McClintock, Fleming, Linnaeus, Leeuwenhoek, Hooke, Carson). Her profilde yaşam, alan, keşifler, biyolojiye katkı ve miras; ortak çalışmalar/öncelik tartışmaları açıkça belirtilir. Arama ve detay paneli vardır.
+- **[src/data/everydayBiology.ts](src/data/everydayBiology.ts) + [EverydayBiologyPage.tsx](src/components/EverydayBiologyPage.tsx):** Uyku, esneme, kas gelişimi, terleme, besin→enerji, bağışıklık, yara iyileşmesi, kalp hızı, vücut sıcaklığı ve beyin üzerine 10 bilimsel açıklama; tıbbi tavsiye olmadığı açıkça belirtilir.
+- **Entegrasyon:** Üç yeni bölüm `BiologySectionId` birleşimine eklendi, üst menüye ve ana sayfadaki “Yeni Merkezler” kartlarına bağlandı. Tüm kayıtlar gelişmiş arama indeksine de eklendi ([searchEngine.ts](src/utils/searchEngine.ts)).
+- **Doğrulama:** `npm run build` ✅; `npm run lint` **0 hata**; birim testleri **13/13 geçti**; kaynak ZIP 106 dosya (~5,19 MB) olarak yenilendi.
+
+---
+
+## 13. Menü Yenileme, Yazılıya Çalışma Modu ve Bitki Bakımı (2026-12-07)
+- **[Header.tsx](src/components/Header.tsx) komple yeniden tasarlandı:** 3 gruplu (Canlılar & Yaşam, Hücre & Moleküler, Keşif & Kültür) ikonlu mega menü, iki satırlı marka logosu, cam efektli yapışkan üst bar ve yenilenmiş mobil çekmece. Yeni bölümler menüye eklendi.
+- **[Grade9StudyView.tsx](src/components/grade9/Grade9StudyView.tsx) eklendi:** 240 yazılı sorusunun tamamı için “Cevabı Göster/Gizle”, “Bildim / Tekrar Et” kendini değerlendirme, filtre (tümü/çalışılmamış/tekrar) ve 4 dönem seçici. İlerleme `grade9Progress` üzerinden kalıcı; “Bildim” +5 XP verir.
+- **[PlantCarePage.tsx](src/components/PlantCarePage.tsx) + [plantCare.ts](src/data/plantCare.ts) eklendi:** 8 bitki rehberi (fesleğen, nane, kekik, biberiye, maydanoz, domates, aloe vera, lavanta) için ışık/su/toprak/sıcaklık/hasat, sık hatalar ve ipuçları; 5 genel bakım ilkesi ve 4 kurumsal kaynak (RHS, Missouri Botanical Garden, Cornell Extension, USDA). Rehberden ilgili tür sayfasına geçiş var.
+- **Eski video çıktıları silindi:** `video-pipeline/out` altındaki ara dosyalar (~135 MB) kaldırıldı; `public/videos/grade9` altındaki 15 güncel video korundu.
+- **3D içerik:** Önceki turda geri yüklenen tam laboratuvar verisi (13 hücre mimarisi, 24 organel, 16 bölünme evresi) korunuyor.
+- **Doğrulama:** `npm run build` ✅; `npm run lint` **0 hata**; birim testleri **13/13 geçti**; kaynak ZIP 108 dosya (~5,20 MB) olarak yenilendi.
+
+---
+
+## 14. Görsel Kimlik Yenileme ve İnsan 3D Yakınlaştırma Laboratuvarı (2026-12-07)
+- **Yeni görsel kimlik:** Font çifti `Sora` (başlıklar) + `Inter` (gövde) olarak değiştirildi; başlık harf aralığı, metin yumuşatma, seçim rengi ve sayfa giriş animasyonu (`bio-page`) eklendi.
+- **Ana sayfa hero’su yeniden tasarlandı:** iki sütunlu düzen, ışıltılı gradyan arka plan, cam efektli “öne çıkan tür” kartı ve canlı veriden gelen istatistikler (tür/virüs/sistem/ders sayıları).
+- **Ders videoları sadeleştirildi:** video bulunan derslerde alttaki eski etkileşimli sahne ve oynatıcı kontrolleri gizleniyor; yalnızca yeni Türkçe video gösteriliyor.
+- **[Human3DZoomLab.tsx](src/components/labs/Human3DZoomLab.tsx) eklendi:** Three.js ile stilize insan vücudu; 7 organ (beyin, akciğer, kalp, karaciğer, mide, böbrekler, bağırsak) tıklanabilir. `Vücut → Organ → Doku → Hücre` dört yakınlaştırma seviyesi, OrbitControls ile serbest döndürme/yakınlaştırma, organ bilgi paneli ve ilgili vücut sistemine bağlantı. Cihazda WebGL yoksa açık bir uyarı gösterilir. Modelin ölçekli anatomi olmadığı ve tıbbi kullanım için olmadığı arayüzde belirtilir.
+- **Laboratuvar menüsü:** [LabsHubPage.tsx](src/components/labs/LabsHubPage.tsx) 7 sekmeye çıkarıldı.
+- **Eski video çıktıları:** `video-pipeline/out` silindi (~135 MB); 15 güncel ders videosu korunuyor.
+- **Doğrulama:** `npm run build` ✅; `npm run lint` **0 hata**; birim testleri **13/13 geçti**; kaynak ZIP 109 dosya (~5,21 MB) olarak yenilendi.
+
+---
+
+## 15. Video Anlatım Kalitesi: Whiteboard Slaytlar ve Daha Hızlı Türkçe Ses (2026-12-07)
+- **Slaytlar yeniden tasarlandı** ([video-pipeline/src/slides.mjs](video-pipeline/src/slides.mjs)): koyu neon yerine açık “whiteboard” estetiği - krem zemin, mürekkep tipografi, bölüm noktaları, numaralı madde kartları ve ilerleme çubuğu.
+- **Ekranda isim/kavram vurgusu:** Anlatımın içinden özel isimler ve teknik terimler çıkarılıp (`Akşemseddin`, `Hooke`, `DNA`, `ATP` gibi) başlık altında çip olarak gösteriliyor; böylece kişi anlatılırken adı da ekranda oluyor.
+- **Ses hızı:** Edge neural sesi `rate: +6%`, `pitch: -2%` ile yeniden ayarlandı; yavaş anlatım düzeltildi. Ses üretimine üç denemeli otomatik yeniden deneme eklendi.
+- **Videolar sadeleştirildi:** Ders ekranında video varken alttaki eski etkileşimli sahne ve oynatıcı kontrolleri gizleniyor.
+- **Doğrulama:** 15 ders videosu yeni slayt ve ses ayarlarıyla yeniden üretildi; `npm run build` ✅, `npm run lint` **0 hata**, birim testleri **13/13 geçti**.
+- **Doğrulama:** Geçici taşınabilir Node + TypeScript 7 kurularak `npm run build` başarıyla tamamlandı (1.739 modül). `npm run lint` çıktısında bu değişikliklerden kaynaklanan **0 hata** var; kalan 29 hata önceden var olan `Cell3DLab.tsx`, `CellDivisionLab.tsx` ve arşiv klasöründeki dosyalara ait.

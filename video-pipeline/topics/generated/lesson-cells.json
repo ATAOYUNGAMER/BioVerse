@@ -1,0 +1,125 @@
+{
+  "id": "lesson-cells",
+  "title": "Prokaryot ve Ökaryot Hücreler",
+  "grade": 9,
+  "unit": "Hücre ve Organizasyon",
+  "outcomes": [
+    "BIY.9.2.1"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Yaşamın Odası",
+      "subtitle": "Hücre temel birim.",
+      "bullets": [
+        "Çekirdek zarı temel ayrım noktasıdır."
+      ],
+      "note": "Prokaryot · Ökaryot",
+      "narration": "Hücre, zarıyla çevrili, organellerle iş bölen yaşam birimidir; prokaryot ve ökaryot iki temel plandır. Hücre temel birim. Çekirdek zarı temel ayrım noktasıdır."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Üç günlük örnek.",
+      "bullets": [
+        "Her hücre tipinin şekli işlevine uyar."
+      ],
+      "note": "Bakteri · Soğan zarı · Alyuvar",
+      "narration": "Yoğurt bakterisi prokaryot, soğan zarı ökaryot bitki hücresi, kan alyuvarı ökaryot hayvan hücresidir; mikroskopla ayırt edilir. Üç günlük örnek. Her hücre tipinin şekli işlevine uyar."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "İki hücre planı.",
+      "bullets": [
+        "Bakterilerde zarlı organel yoktur."
+      ],
+      "note": "Çekirdek · Nükleoid · Organel",
+      "narration": "Ökaryot hücrede çekirdek, mitokondri, ER, Golgi ve lizozom gibi zarlı organeller vardır; prokaryotta nükleoid ve ribozom bulunur. İki hücre planı. Bakterilerde zarlı organel yoktur."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Organelleri eşleştir.",
+      "bullets": [
+        "Yapı işlevi belirler."
+      ],
+      "note": "Zar · Mitokondri · Kloroplast",
+      "narration": "Hücre zarı fosfolipit çift tabakadır; çekirdek porlu çift zarla DNA taşır; mitokondri kristalı iç zar ATP üretir; kloroplast tilakoitte fotosentez yapar. Organelleri eşleştir. Yapı işlevi belirler."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Organel kavramları.",
+      "bullets": [
+        "Duvar kimyası hücre tipini ele verir."
+      ],
+      "note": "Selüloz · Kitin · Sentrozom",
+      "narration": "Seçici geçirgenlik, hücre duvarı (bitkide selüloz, mantarda kitin), sentrozom ve lizozom temel kavramlardır. Organel kavramları. Duvar kimyası hücre tipini ele verir."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Hücreden organizmaya.",
+      "bullets": [
+        "Hücre hastalığı organı etkiler."
+      ],
+      "note": "Doku · Organ · Sistem",
+      "narration": "Hücre biyolojisi doku-organizma-organ-sistem hiyerarşisine ve tıbba (kanser, organel hastalıkları) bağlanır. Hücreden organizmaya. Hücre hastalığı organı etkiler."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "Hücre tipi karışıklıkları.",
+      "bullets": [
+        "Prokaryotta zarlı organel yoktur."
+      ],
+      "note": "Sentrozom · Lizozom · Mitokondri",
+      "narration": "Bitki hücresinde sentrozom sanmak, lizozomu yalnız bitkide sanmak veya mitokondriyi prokaryotta beklemek yaygın hatalardır. Hücre tipi karışıklıkları. Prokaryotta zarlı organel yoktur."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Ortak ve özgü yapıları ayır.",
+      "bullets": [
+        "Tablo mantığıyla eleme yap."
+      ],
+      "note": "Ribozom · Kloroplast",
+      "narration": "“Hangisi her ikisinde bulunur?” → ribozom, zar, DNA. “Hangisi yalnız bitkide?” → kloroplast, büyük koful, selüloz çeper. Ortak ve özgü yapıları ayır. Tablo mantığıyla eleme yap."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Organel bolluğundan işlev çıkar.",
+      "bullets": [
+        "Yapı-işlev uyumu en güçlü çıkarımdır."
+      ],
+      "note": "Salgı proteini · ER-Golgi",
+      "narration": "“Bir hücrede çok sayıda granüllü ER ve Golgi varsa işlevi ne olabilir?” Yanıt: protein salgılayan hücre (pankreas, plazma hücresi) olabilir; yapı bolluğu işleve işaret eder. Organel bolluğundan işlev çıkar. Yapı-işlev uyumu en güçlü çıkarımdır."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özetle ve sor.",
+      "bullets": [
+        "Prokaryotun sadeliği hızlı üremeyi sağlar."
+      ],
+      "note": "Zar · Organel · Prokaryot",
+      "narration": "Hücre zarı, organeller ve çekirdek birlikte çalışır. Mini soru: Bakteride hangi zarlı organel yoktur? Cevap: mitokondri (ve tüm zarlı organeller). Özetle ve sor. Prokaryotun sadeliği hızlı üremeyi sağlar."
+    }
+  ]
+}

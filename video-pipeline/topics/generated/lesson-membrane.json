@@ -1,0 +1,125 @@
+{
+  "id": "lesson-membrane",
+  "title": "Hücre Zarı ve Madde Taşınımı",
+  "grade": 9,
+  "unit": "Hücre ve Organizasyon",
+  "outcomes": [
+    "BIY.9.2.2"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Kapıdaki Seçici",
+      "subtitle": "Zar sınır değil, denetleyicidir.",
+      "bullets": [
+        "Her madde geçemez."
+      ],
+      "note": "Seçici geçirgenlik · Homeostazi",
+      "narration": "Hücre zarı neyin girip çıkacağını seçer; bu seçicilik homeostazinin temelidir. Zar sınır değil, denetleyicidir. Her madde geçemez."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Ozmoz mutfakta ve böbrekte.",
+      "bullets": [
+        "Su, çözünen derişimi düşük tarafa gider."
+      ],
+      "note": "Ozmoz · Tuz · Böbrek",
+      "narration": "Salatalık tuzda büzülür, saf suda şişer; böbrek idrarı yoğunlaştırır - hepsi ozmozun günlük yansımasıdır. Ozmoz mutfakta ve böbrekte. Su, çözünen derişimi düşük tarafa gider."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "İki taşıma ailesi.",
+      "bullets": [
+        "ATP kullanımı temel ayrımdır."
+      ],
+      "note": "Difüzyon · Ozmoz · Aktif",
+      "narration": "Pasif taşıma ATP harcamaz: basit difüzyon, kolaylaştırılmış difüzyon ve ozmoz. Aktif taşıma ATP harcar ve gradyan tersine çalışabilir. İki taşıma ailesi. ATP kullanımı temel ayrımdır."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Akıcı mozaik model.",
+      "bullets": [
+        "Mozaik yapı dinamiktir."
+      ],
+      "note": "Fosfolipit · Kolesterol · Protein",
+      "narration": "Fosfolipit çift tabakada başlar suya dönük, kuyruklar içe bakar; proteinler kanal veya taşıyıcı olur, kolesterol akışkanlığı dengeler. Akıcı mozaik model. Mozaik yapı dinamiktir."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Üç ortam terimi.",
+      "bullets": [
+        "Hipertonikte su çıkar, hücre büzülür."
+      ],
+      "note": "İzotonik · Hipotonik · Hipertonik",
+      "narration": "İzotonik (eşit), hipotonik (az çözünen), hipertonik (çok çözünen) terimleri hücre hacmini belirler. Üç ortam terimi. Hipertonikte su çıkar, hücre büzülür."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Sistemlere köprü.",
+      "bullets": [
+        "Ozmoz böbrek filtrasyonunun temelidir."
+      ],
+      "note": "Böbrek · Sinir · Turgor",
+      "narration": "Zar taşınması böbrek, sindirim, sinir iletimi ve bitki su dengesiyle bağlantılıdır. Sistemlere köprü. Ozmoz böbrek filtrasyonunun temelidir."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki yaygın yanlış.",
+      "bullets": [
+        "Ozmoz yalnızca su içindir."
+      ],
+      "note": "Su geçer · Hacim değişir",
+      "narration": "“Ozmoz çözünen maddenin geçişidir” yanlış -su geçer; “hücre her ortamda aynı kalır” yanlış -ortam derişimi hacmi değiştirir. İki yaygın yanlış. Ozmoz yalnızca su içindir."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Ortam-yön eşleştirmesi.",
+      "bullets": [
+        "Hücre tipi ile ortamı birlikte düşün."
+      ],
+      "note": "Turgor · Plazmoliz · ATP",
+      "narration": "Hipotonik bitki hücresi turgor kazanır; hipertonik hayvan hücresi büzülür; aktif taşıma sorusunda ATP ve “azdan çoğa” ifadesini ara. Ortam-yön eşleştirmesi. Hücre tipi ile ortamı birlikte düşün."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Günlük örneği kavramla bağla.",
+      "bullets": [
+        "Çözünen derişimi su dengesini belirler."
+      ],
+      "note": "Hipertonik · Ozmotik susuzluk",
+      "narration": "“Tuzlu su içen biri neden susar?” Yanıt: kan hipertonik olur, hücreler su kaybeder; beyin susuzluk sinyali üretir. Günlük örneği kavramla bağla. Çözünen derişimi su dengesini belirler."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özet ve mini soru.",
+      "bullets": [
+        "Gradyan yönü taşıma türünü ele verir."
+      ],
+      "note": "Pasif · Aktif · Ozmoz",
+      "narration": "Zar seçici geçirgendir; pasif Geçiş gradyanla, aktif Geçiş ATP’yle olur. Mini soru: Ozmozda hangi madde geçer? Cevap: su. Özet ve mini soru. Gradyan yönü taşıma türünü ele verir."
+    }
+  ]
+}

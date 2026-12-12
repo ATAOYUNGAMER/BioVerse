@@ -1,0 +1,125 @@
+{
+  "id": "lesson-taxonomy",
+  "title": "Sınıflandırma ve Üç Üst Âlem",
+  "grade": 9,
+  "unit": "Hücre ve Organizasyon",
+  "outcomes": [
+    "BIY.9.2.4"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Milyonlarca İsim",
+      "subtitle": "Düzen ihtiyacı.",
+      "bullets": [
+        "İsim karışıklığını önler."
+      ],
+      "note": "Taksonomi",
+      "narration": "Milyonlarca canlıyı tek bir düzenle adlandırmak için sınıflandırma gerekir; ortak özellik grupları oluşturur. Düzen ihtiyacı. İsim karışıklığını önler."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Günlük gruplama vs bilimsel",
+      "bullets": [
+        "Bilimsel sistem ortak atayı izler."
+      ],
+      "note": "Gruplama · Akrabalık",
+      "narration": "Market rafları da sınıflandırmadır: meyve, sebze, süt ürünleri ayrıdır; biyolojik sınıflandırma ise evrimsel akrabalığa dayanır. Günlük gruplama vs bilimsel Bilimsel sistem ortak atayı izler."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "İkili ad ve hiyerarşi.",
+      "bullets": [
+        "Cins adı akrabalığı gösterir."
+      ],
+      "note": "İkili ad · Basamak",
+      "narration": "Linnaeus ikili adlandırması: cins adı büyük + tür adı küçük, italik. Basamaklar: tür, cins, familya, takım, sınıf, şube, âlem, üst âlem. İkili ad ve hiyerarşi. Cins adı akrabalığı gösterir."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Hiyerarşi piramidi.",
+      "bullets": [
+        "Yukarı çıkınca kapsam genişler."
+      ],
+      "note": "Kapsam · Ortak özellik",
+      "narration": "Üst âlemden türe inildikçe canlı sayısı azalır, ortak özellik artar; ağaç dalı gibi düğümler ortak atayı temsil eder. Hiyerarşi piramidi. Yukarı çıkınca kapsam genişler."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Dört kavram.",
+      "bullets": [
+        "Sınıflandırmada homolog esas alınır."
+      ],
+      "note": "Homolog · Analog · Tür",
+      "narration": "Homolog organ (ortak köken), analog organ (ortak işlev), tür (verimli döl), filogeni (evrimsel ağaç) temel kavramlardır. Dört kavram. Sınıflandırmada homolog esas alınır."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Genetik ve korumaya bağlanır.",
+      "bullets": [
+        "Moleküler veri akrabalığı doğrular."
+      ],
+      "note": "DNA · Filogeni · Koruma",
+      "narration": "Moleküler DNA dizileri filogenetik ağacı netleştirir; koruma biyolojisi tür sınırlarını kullanır. Genetik ve korumaya bağlanır. Moleküler veri akrabalığı doğrular."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki hatayı düzelt.",
+      "bullets": [
+        "Analog benzerlik yanıltır."
+      ],
+      "note": "Analog · Yazım",
+      "narration": "Görünüşe bakıp akrabalık kurmak (yarasa-kanarya kanadı) veya cins adını küçük harfle yazmak yaygın hatadır. İki hatayı düzelt. Analog benzerlik yanıltır."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Sınavda ilişki derecesi sorulur.",
+      "bullets": [
+        "Basamak yakınlığı akrabalık derecesidir."
+      ],
+      "note": "Cins · Familya",
+      "narration": "“Aynı cins” → yakın akraba; “aynı familya farklı cins” → daha uzak. Bilimsel ad sorusunda büyük harf-italik kuralını kontrol et. Sınavda ilişki derecesi sorulur. Basamak yakınlığı akrabalık derecesidir."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Basamaklarla akrabalık yorumla.",
+      "bullets": [
+        "Familya ortaklığı akrabalık kanıtıdır."
+      ],
+      "note": "Familya ortak · Cins farklı",
+      "narration": "“Canis lupus ve Vulpes vulpes akraba mı?” Yanıt: ikisi de Canidae familyasındadır ama farklı cinslerdadır; ortak atadan daha uzak akrabadırlar. Basamaklarla akrabalık yorumla. Familya ortaklığı akrabalık kanıtıdır."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özet ve mini soru.",
+      "bullets": [
+        "Cins adı büyük harfle başlar."
+      ],
+      "note": "İkili ad · Ortak ata",
+      "narration": "Sınıflandırma ortak ataya dayanır; ikili ad evrenseldir. Mini soru: Canis lupus’ta cins adı hangisidir? Cevap: Canis. Özet ve mini soru. Cins adı büyük harfle başlar."
+    }
+  ]
+}

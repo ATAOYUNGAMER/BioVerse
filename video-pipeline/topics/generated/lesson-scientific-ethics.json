@@ -1,0 +1,125 @@
+{
+  "id": "lesson-scientific-ethics",
+  "title": "Bilimsel Etik, Veri Güvenilirliği ve Biyoetik",
+  "grade": 9,
+  "unit": "Yaşam Bilimi",
+  "outcomes": [
+    "BIY.9.1.3"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Bilim Neden Etiğe Muhtaç?",
+      "subtitle": "Güven bilimin yapıştırıcısıdır.",
+      "bullets": [
+        "Hatalı veri tüm zinciri bozar."
+      ],
+      "note": "Dürüstlük · Güven",
+      "narration": "Bir sonuç doğru olsa bile sahtecilikle üretilmişse bilimsel bilgi olmaz; güven, kanıt kadar temeldir. Güven bilimin yapıştırıcısıdır. Hatalı veri tüm zinciri bozar."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Etik, laboratuvardan sofraya uzanır.",
+      "bullets": [
+        "Şeffaflık hasta güvenliğidir."
+      ],
+      "note": "Onam · Yan etki",
+      "narration": "Bir ilaç denemesi katılımcıların onamıyla yapılır; yan etkiler saklanırsa toplum zarar görür. Etik, laboratuvardan sofraya uzanır. Şeffaflık hasta güvenliğidir."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Altı ilke.",
+      "bullets": [
+        "Her ilke bir denetime karşılık gelir."
+      ],
+      "note": "Atıf · Veri bütünlüğü · Onam",
+      "narration": "Temel etik ilkeler: dürüstlük, kaynak gösterme, veri bütünlüğü, katılımcı onamı, hayvan refahı ve çıkar çatışması beyanı. Altı ilke. Her ilke bir denetime karşılık gelir."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "İhlalleri yerinde gör.",
+      "bullets": [
+        "Her ihlalin bir mağduru vardır."
+      ],
+      "note": "İntihal · Manipülasyon · Çıkar",
+      "narration": "İhlal haritası: intihal (yayın), veri manipülasyonu (grafik), onam ihlali (insan), kötü bakım (hayvan), gizli çıkar (firma). İhlalleri yerinde gör. Her ihlalin bir mağduru vardır."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Terimleri kullan.",
+      "bullets": [
+        "Etik dili doğru kullanmak gerekir."
+      ],
+      "note": "İntihal · Onam · Hakem",
+      "narration": "İntihal, bilgilendirilmiş onam, çıkar çatışması, hakem değerlendirmesi ve açık veri temel terimlerdir. Terimleri kullan. Etik dili doğru kullanmak gerekir."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Etik disiplinler arasıdır.",
+      "bullets": [
+        "Yasal ve etik sorumluluk birlikte yürür."
+      ],
+      "note": "Telif · Klinik · Katılımcı",
+      "narration": "Etik; hukuk (telif), tıp (klinik araştırma) ve sosyal bilimler (insan katılımcı) ile kesişir. Etik disiplinler arasıdır. Yasal ve etik sorumluluk birlikte yürür."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "İki ağır hata.",
+      "bullets": [
+        "Küçük görünen değişiklik bilimi bozar."
+      ],
+      "note": "Atıfsız alıntı · Grafik manipülasyonu",
+      "narration": "Kaynağı dipnotta vermeden metni değiştirmek hâlâ intihaldir; veriyi “kenara çekip” grafiği güzelleştirmek manipülasyondur. İki ağır hata. Küçük görünen değişiklik bilimi bozar."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Anahtar kelimeleri tara.",
+      "bullets": [
+        "Kasıt varsa ihlal, hata varsa düzeltme."
+      ],
+      "note": "3R · Onam · Atıf",
+      "narration": "Etik sorularda “şeffaflık, gönüllülük, atıf, hayvan refahı” kelimelerini ara; etik ihlal ile bilimsel hata farkını sorarlar. Anahtar kelimeleri tara. Kasıt varsa ihlal, hata varsa düzeltme."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Kararı gerekçelendir.",
+      "bullets": [
+        "Doğru veri + yanlış sunum = etik ihlal."
+      ],
+      "note": "Eksen kesintisi · Yanıltıcı sunum",
+      "narration": "“Araştırmacı iki grafik eksenini değiştirip farkı abarttı.” Değerlendirme: veri aynı ama sunum yanıltıcıdır; eksen kesintisi açıkça belirtilmeli veya sıfırdan başlamalıdır. Kararı gerekçelendir. Doğru veri + yanlış sunum = etik ihlal."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Özetle ve sor.",
+      "bullets": [
+        "Etik, bilimin kendi kendini denetlemesidir."
+      ],
+      "note": "3R · Dürüstlük",
+      "narration": "Etik, bilimin güvenilirliğini korur. Mini soru: Hayvan deneylerinde 3R neyi ifade eder? Cevap: Replace, Reduce, Refine. Özetle ve sor. Etik, bilimin kendi kendini denetlemesidir."
+    }
+  ]
+}

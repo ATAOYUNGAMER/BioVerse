@@ -1,0 +1,389 @@
+import React, { useMemo, useState } from 'react';
+import {
+  Activity,
+  ArrowRight,
+  Atom,
+  BookOpen,
+  Box,
+  Compass,
+  Dna,
+  FlaskConical,
+  GitBranch,
+  HeartPulse,
+  Leaf,
+  Microscope,
+  RefreshCw,
+  Search,
+  ShieldAlert,
+  Sparkles,
+  Star,
+} from 'lucide-react';
+import { useBioverse } from '../context/BioverseContext';
+import { BIOLOGY_FACTS_OF_DAY } from '../data/domainsAndTools';
+import { GRADE9_LESSONS } from '../data/grade9/lessons';
+import { ORGANISMS } from '../data/organisms';
+import type { AnimationType, BiologySectionId } from '../types/bioverse';
+import { computeLevelFromXp } from '../utils/grade9Engine';
+import { BiologicalAnimationStage } from './BiologicalAnimationStage';
+import {
+  buildCategoryCards,
+  buildFlagshipLabs,
+  buildLabAnimationOptions,
+} from './home/homeBuilders';
+
+const CATEGORY_ICONS: Record<BiologySectionId, React.ReactNode> = {
+  home: <Sparkles className="w-4 h-4" />,
+  organisms: <Microscope className="w-4 h-4" />,
+  'human-biology': <Activity className="w-4 h-4" />,
+  viruses: <ShieldAlert className="w-4 h-4" />,
+  biochemistry: <Atom className="w-4 h-4" />,
+  'cell-molecular': <FlaskConical className="w-4 h-4" />,
+  genetics: <Dna className="w-4 h-4" />,
+  ecology: <Leaf className="w-4 h-4" />,
+  grade9: <BookOpen className="w-4 h-4" />,
+  scientists: <Star className="w-4 h-4" />,
+  'everyday-biology': <HeartPulse className="w-4 h-4" />,
+  evolution: <GitBranch className="w-4 h-4" />,
+  'plant-care': <Leaf className="w-4 h-4" />,
+  discover: <Compass className="w-4 h-4" />,
+  search: <Search className="w-4 h-4" />,
+  tools: <Box className="w-4 h-4" />,
+  settings: <Box className="w-4 h-4" />,
+  labs: <Box className="w-4 h-4" />,
+};
+
+export const HomePage: React.FC = () => {
+  const {
+    lang,
+    theme,
+    settings,
+    navigate,
+    setSearchQuery,
+    recordSearch,
+    grade9Progress,
+    t,
+    loc,
+  } = useBioverse();
+
+  const [heroSearch, setHeroSearch] = useState('');
+  const [factOffset, setFactOffset] = useState(0);
+  const [labPreset, setLabPreset] = useState<AnimationType>('circulation');
+
+  const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+  const activeFact = BIOLOGY_FACTS_OF_DAY[(dayIndex + factOffset) % BIOLOGY_FACTS_OF_DAY.length];
+
+  const categoryCards = useMemo(() => buildCategoryCards(loc, t), [loc, t]);
+  const flagshipLabs = useMemo(() => buildFlagshipLabs(loc), [loc]);
+  const labOptions = useMemo(() => buildLabAnimationOptions(loc), [loc]);
+  const levelInfo = useMemo(() => computeLevelFromXp(grade9Progress.xp), [grade9Progress.xp]);
+  const heroOrganism = ORGANISMS.find((o) => o.id === 'ambystoma-mexicanum') ?? ORGANISMS[0];
+
+  const handleHeroSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSearchQuery(heroSearch);
+    recordSearch(heroSearch);
+    navigate('search');
+  };
+
+  return (
+    <div className="space-y-8 sm:space-y-10 pb-12">
+      {/* ============ 1. GİRİŞ ============ */}
+      <section className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center pt-1">
+        <div className="lg:col-span-7">
+          <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.12] text-slate-900 dark:text-white">
+            {t('hero.title')}
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+            {t('hero.subtitle')}
+          </p>
+
+          <form onSubmit={handleHeroSearch} className="mt-5 flex flex-col sm:flex-row gap-2 max-w-xl">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={heroSearch}
+                onChange={(e) => setHeroSearch(e.target.value)}
+                placeholder={t('hero.searchPlaceholder')}
+                className="w-full ps-10 pe-3 py-2.5 sm:py-3 rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-500/15"
+              />
+            </div>
+            <button
+              type="submit"
+              className="px-5 py-2.5 sm:py-3 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-semibold text-sm hover:opacity-90 transition shrink-0"
+            >
+              {t('hero.searchButton')}
+            </button>
+          </form>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => navigate('grade9')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-700 dark:bg-blue-600 text-white text-sm font-semibold hover:opacity-90 transition"
+            >
+              <BookOpen className="w-4 h-4" />
+              {t('hero.grade9Cta')}
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('labs', 'cell-3d')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:border-slate-400 transition"
+            >
+              <Box className="w-4 h-4" />
+              {loc({ tr: '3D Laboratuvar', en: '3D Laboratory' })}
+            </button>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5">
+          <button
+            type="button"
+            onClick={() => navigate('organisms', heroOrganism?.id)}
+            className="group w-full text-start bio-panel overflow-hidden"
+          >
+            <div className="relative">
+              <img
+                src={heroOrganism?.image}
+                alt={heroOrganism?.scientificName}
+                className="w-full aspect-[16/10] max-h-[240px] object-cover group-hover:scale-[1.02] transition duration-500"
+              />
+              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-md bg-slate-950/75 text-xs font-medium text-white">
+                {heroOrganism?.scientificName}
+              </span>
+            </div>
+            <div className="px-4 py-3 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  {loc({ tr: 'Örnek Canlı', en: 'Featured Species' })}
+                </div>
+                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                  {loc(heroOrganism?.commonName)}
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition rtl:rotate-180 shrink-0" />
+            </div>
+          </button>
+        </div>
+      </section>
+
+      {/* ============ 2. 9. SINIF & 3D LABORATUVAR ============ */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="lg:col-span-7 bio-panel p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  {loc({ tr: '9. Sınıf Biyoloji', en: 'Grade 9 Biology' })}
+                </span>
+                <h2 className="mt-1 text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                  {loc({ tr: 'Dersler, testler ve yazılılar', en: 'Lessons, tests and exams' })}
+                </h2>
+              </div>
+              <span className="shrink-0 rounded-md bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
+                {grade9Progress.xp} XP
+              </span>
+            </div>
+
+            <div className="mt-4">
+              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
+                <span>
+                  {loc({ tr: `Seviye ${levelInfo.level}`, en: `Level ${levelInfo.level}` })} · {levelInfo.title}
+                </span>
+                <span className="tabular-nums font-medium">%{levelInfo.progressPct}</span>
+              </div>
+              <div className="h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-blue-600 dark:bg-blue-400 transition-all"
+                  style={{ width: `${Math.max(3, Math.min(100, levelInfo.progressPct))}%` }}
+                />
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              {[
+                {
+                  value: `${grade9Progress.watchedLessonIds.length}/${GRADE9_LESSONS.length}`,
+                  label: loc({ tr: 'Ders', en: 'Lessons' }),
+                },
+                {
+                  value: grade9Progress.completedActivityIds.length,
+                  label: loc({ tr: 'Etkinlik', en: 'Activities' }),
+                },
+                {
+                  value: grade9Progress.testHistory.length,
+                  label: loc({ tr: 'Test', en: 'Tests' }),
+                },
+              ].map((s) => (
+                <div key={s.label} className="rounded-lg border border-slate-200 dark:border-white/10 px-3 py-2">
+                  <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tabular-nums leading-none">
+                    {s.value}
+                  </div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/10">
+            <button
+              type="button"
+              onClick={() => navigate('grade9')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline"
+            >
+              {loc({ tr: '9. Sınıf Merkezini Aç', en: 'Open Grade 9 Hub' })}
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 bio-panel p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              {loc({ tr: '3D Laboratuvarlar', en: '3D Laboratories' })}
+            </span>
+            <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+              {loc({ tr: 'Etkileşimli modeller', en: 'Interactive models' })}
+            </h2>
+            <div className="mt-3 divide-y divide-slate-200 dark:divide-white/10">
+              {flagshipLabs.slice(0, 3).map((lab) => (
+                <button
+                  key={lab.tabId}
+                  type="button"
+                  onClick={() => navigate('labs', lab.tabId)}
+                  className="w-full flex items-center gap-3 py-2.5 text-start group"
+                >
+                  <span className="w-8 h-8 shrink-0 rounded-lg bg-slate-100 dark:bg-white/10 grid place-items-center text-slate-700 dark:text-slate-200">
+                    <Box className="w-4 h-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-slate-900 dark:text-white truncate">
+                      {lab.title}
+                    </span>
+                    <span className="block text-xs text-slate-500 dark:text-slate-400 truncate">{lab.badge}</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition rtl:rotate-180" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-3 pt-3 border-t border-slate-200 dark:border-white/10">
+            <button
+              type="button"
+              onClick={() => navigate('labs')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline"
+            >
+              {loc({ tr: 'Tüm Laboratuvarlar', en: 'All Laboratories' })}
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 3. GÖRSEL BİYOLOJİ ALANLARI ============ */}
+      <section>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {t('home.categoriesTitle')}
+          </h2>
+          <button
+            type="button"
+            onClick={() => navigate('discover')}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+          >
+            {loc({ tr: 'Tümü', en: 'See all' })}
+            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          {categoryCards.map((card) => (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => navigate(card.id)}
+              className="group bio-panel bio-lift overflow-hidden text-start flex flex-col"
+            >
+              {card.image ? (
+                <div className="relative h-24 sm:h-28 w-full overflow-hidden bg-slate-100 dark:bg-white/5">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div className="h-24 sm:h-28 w-full bg-slate-100 dark:bg-white/5 grid place-items-center text-slate-500 dark:text-slate-400">
+                  {CATEGORY_ICONS[card.id]}
+                </div>
+              )}
+              <div className="p-3 sm:p-3.5 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white truncate">{card.title}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{card.metric}</p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white shrink-0 rtl:rotate-180" />
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ 4. CANLI SAHNE ============ */}
+      <section className="bio-panel p-4 sm:p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+            {t('home.interactiveLab')}
+          </h2>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {labOptions.map((opt) => (
+              <button
+                key={opt.type}
+                type="button"
+                onClick={() => setLabPreset(opt.type)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+                  labPreset === opt.type
+                    ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900'
+                    : 'border-slate-300 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-slate-400'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <BiologicalAnimationStage
+          animationType={labPreset}
+          title={labOptions.find((o) => o.type === labPreset)?.label ?? labPreset}
+          lang={lang}
+          autoPlay={settings.autoPlayAnimations}
+          isDark={theme === 'dark'}
+        />
+      </section>
+
+      {/* ============ 5. GÜNÜN KISA BİLGİSİ ============ */}
+      <section className="bio-panel px-4 py-3.5 flex items-center justify-between gap-3">
+        <div className="min-w-0 flex items-start sm:items-center gap-3">
+          <span className="shrink-0 inline-flex w-8 h-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200">
+            <Sparkles className="w-4 h-4" />
+          </span>
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            <span className="font-semibold text-slate-900 dark:text-white me-1.5">{t('home.factOfDay')}:</span>
+            {loc(activeFact)}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setFactOffset((n) => n + 1)}
+          aria-label={t('home.newRandom')}
+          className="shrink-0 p-2 rounded-lg border border-slate-300 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:border-slate-400 transition"
+        >
+          <RefreshCw className="w-4 h-4" />
+        </button>
+      </section>
+    </div>
+  );
+};

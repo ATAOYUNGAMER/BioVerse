@@ -1,0 +1,1176 @@
+{
+  "generatedAt": "2026-12-12T16:07:40.549Z",
+  "provider": "elevenlabs",
+  "lessons": {
+    "lesson-milestones": {
+      "erkek": {
+        "src": "/audio/lesson-milestones-erkek.mp3",
+        "duration": 77.592,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-milestones-s1",
+            "start": 0,
+            "duration": 12.957
+          },
+          {
+            "id": "lesson-milestones-s2",
+            "start": 13.237,
+            "duration": 14.341
+          },
+          {
+            "id": "lesson-milestones-s3",
+            "start": 27.858,
+            "duration": 13.192
+          },
+          {
+            "id": "lesson-milestones-s4",
+            "start": 41.33,
+            "duration": 13.793
+          },
+          {
+            "id": "lesson-milestones-s5",
+            "start": 55.402,
+            "duration": 11.938
+          },
+          {
+            "id": "lesson-milestones-s6",
+            "start": 67.62,
+            "duration": 9.691
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-milestones-kadin.mp3",
+        "duration": 70.382,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-milestones-s1",
+            "start": 0,
+            "duration": 11.52
+          },
+          {
+            "id": "lesson-milestones-s2",
+            "start": 11.8,
+            "duration": 15.047
+          },
+          {
+            "id": "lesson-milestones-s3",
+            "start": 27.127,
+            "duration": 10.449
+          },
+          {
+            "id": "lesson-milestones-s4",
+            "start": 37.856,
+            "duration": 12.069
+          },
+          {
+            "id": "lesson-milestones-s5",
+            "start": 50.204,
+            "duration": 11.18
+          },
+          {
+            "id": "lesson-milestones-s6",
+            "start": 61.664,
+            "duration": 8.438
+          }
+        ]
+      }
+    },
+    "lesson-scientific-method": {
+      "erkek": {
+        "src": "/audio/lesson-scientific-method-erkek.mp3",
+        "duration": 69.703,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-scientific-method-s1",
+            "start": 0,
+            "duration": 10.632
+          },
+          {
+            "id": "lesson-scientific-method-s2",
+            "start": 10.912,
+            "duration": 7.967
+          },
+          {
+            "id": "lesson-scientific-method-s3",
+            "start": 19.159,
+            "duration": 13.61
+          },
+          {
+            "id": "lesson-scientific-method-s4",
+            "start": 33.049,
+            "duration": 11.546
+          },
+          {
+            "id": "lesson-scientific-method-s5",
+            "start": 44.875,
+            "duration": 11.729
+          },
+          {
+            "id": "lesson-scientific-method-s6",
+            "start": 56.884,
+            "duration": 12.539
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-scientific-method-kadin.mp3",
+        "duration": 63.616,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-scientific-method-s1",
+            "start": 0,
+            "duration": 9.43
+          },
+          {
+            "id": "lesson-scientific-method-s2",
+            "start": 9.71,
+            "duration": 7.523
+          },
+          {
+            "id": "lesson-scientific-method-s3",
+            "start": 17.513,
+            "duration": 11.833
+          },
+          {
+            "id": "lesson-scientific-method-s4",
+            "start": 29.627,
+            "duration": 10.762
+          },
+          {
+            "id": "lesson-scientific-method-s5",
+            "start": 40.669,
+            "duration": 10.031
+          },
+          {
+            "id": "lesson-scientific-method-s6",
+            "start": 50.98,
+            "duration": 12.356
+          }
+        ]
+      }
+    },
+    "lesson-living-traits": {
+      "erkek": {
+        "src": "/audio/lesson-living-traits-erkek.mp3",
+        "duration": 76.704,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-living-traits-s1",
+            "start": 0,
+            "duration": 9.639
+          },
+          {
+            "id": "lesson-living-traits-s2",
+            "start": 9.919,
+            "duration": 12.382
+          },
+          {
+            "id": "lesson-living-traits-s3",
+            "start": 22.581,
+            "duration": 14.393
+          },
+          {
+            "id": "lesson-living-traits-s4",
+            "start": 37.255,
+            "duration": 13.453
+          },
+          {
+            "id": "lesson-living-traits-s5",
+            "start": 50.988,
+            "duration": 12.016
+          },
+          {
+            "id": "lesson-living-traits-s6",
+            "start": 63.284,
+            "duration": 13.14
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-living-traits-kadin.mp3",
+        "duration": 67.639,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-living-traits-s1",
+            "start": 0,
+            "duration": 10.109
+          },
+          {
+            "id": "lesson-living-traits-s2",
+            "start": 10.389,
+            "duration": 10.057
+          },
+          {
+            "id": "lesson-living-traits-s3",
+            "start": 20.727,
+            "duration": 13.322
+          },
+          {
+            "id": "lesson-living-traits-s4",
+            "start": 34.329,
+            "duration": 11.546
+          },
+          {
+            "id": "lesson-living-traits-s5",
+            "start": 46.155,
+            "duration": 10.214
+          },
+          {
+            "id": "lesson-living-traits-s6",
+            "start": 56.649,
+            "duration": 10.71
+          }
+        ]
+      }
+    },
+    "lesson-inorganic": {
+      "erkek": {
+        "src": "/audio/lesson-inorganic-erkek.mp3",
+        "duration": 71.662,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-inorganic-s1",
+            "start": 0,
+            "duration": 9.326
+          },
+          {
+            "id": "lesson-inorganic-s2",
+            "start": 9.606,
+            "duration": 10.057
+          },
+          {
+            "id": "lesson-inorganic-s3",
+            "start": 19.943,
+            "duration": 12.304
+          },
+          {
+            "id": "lesson-inorganic-s4",
+            "start": 32.527,
+            "duration": 13.976
+          },
+          {
+            "id": "lesson-inorganic-s5",
+            "start": 46.782,
+            "duration": 11.05
+          },
+          {
+            "id": "lesson-inorganic-s6",
+            "start": 58.112,
+            "duration": 13.27
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-inorganic-kadin.mp3",
+        "duration": 61.448,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-inorganic-s1",
+            "start": 0,
+            "duration": 8.803
+          },
+          {
+            "id": "lesson-inorganic-s2",
+            "start": 9.083,
+            "duration": 9.038
+          },
+          {
+            "id": "lesson-inorganic-s3",
+            "start": 18.402,
+            "duration": 9.927
+          },
+          {
+            "id": "lesson-inorganic-s4",
+            "start": 28.608,
+            "duration": 12.016
+          },
+          {
+            "id": "lesson-inorganic-s5",
+            "start": 40.904,
+            "duration": 9.038
+          },
+          {
+            "id": "lesson-inorganic-s6",
+            "start": 50.223,
+            "duration": 10.945
+          }
+        ]
+      }
+    },
+    "lesson-carbs-lipids": {
+      "erkek": {
+        "src": "/audio/lesson-carbs-lipids-erkek.mp3",
+        "duration": 72.811,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-carbs-lipids-s1",
+            "start": 0,
+            "duration": 10.58
+          },
+          {
+            "id": "lesson-carbs-lipids-s2",
+            "start": 10.86,
+            "duration": 10.527
+          },
+          {
+            "id": "lesson-carbs-lipids-s3",
+            "start": 21.667,
+            "duration": 12.983
+          },
+          {
+            "id": "lesson-carbs-lipids-s4",
+            "start": 34.93,
+            "duration": 12.983
+          },
+          {
+            "id": "lesson-carbs-lipids-s5",
+            "start": 48.193,
+            "duration": 10.684
+          },
+          {
+            "id": "lesson-carbs-lipids-s6",
+            "start": 59.157,
+            "duration": 13.375
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-carbs-lipids-kadin.mp3",
+        "duration": 63.433,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-carbs-lipids-s1",
+            "start": 0,
+            "duration": 8.856
+          },
+          {
+            "id": "lesson-carbs-lipids-s2",
+            "start": 9.136,
+            "duration": 9.509
+          },
+          {
+            "id": "lesson-carbs-lipids-s3",
+            "start": 18.924,
+            "duration": 11.128
+          },
+          {
+            "id": "lesson-carbs-lipids-s4",
+            "start": 30.332,
+            "duration": 11.833
+          },
+          {
+            "id": "lesson-carbs-lipids-s5",
+            "start": 42.446,
+            "duration": 9.979
+          },
+          {
+            "id": "lesson-carbs-lipids-s6",
+            "start": 52.704,
+            "duration": 10.449
+          }
+        ]
+      }
+    },
+    "lesson-proteins-nucleic": {
+      "erkek": {
+        "src": "/audio/lesson-proteins-nucleic-erkek.mp3",
+        "duration": 78.663,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-proteins-nucleic-s1",
+            "start": 0,
+            "duration": 10.945
+          },
+          {
+            "id": "lesson-proteins-nucleic-s2",
+            "start": 11.225,
+            "duration": 10.945
+          },
+          {
+            "id": "lesson-proteins-nucleic-s3",
+            "start": 22.451,
+            "duration": 15.229
+          },
+          {
+            "id": "lesson-proteins-nucleic-s4",
+            "start": 37.96,
+            "duration": 15.543
+          },
+          {
+            "id": "lesson-proteins-nucleic-s5",
+            "start": 53.783,
+            "duration": 10.292
+          },
+          {
+            "id": "lesson-proteins-nucleic-s6",
+            "start": 64.355,
+            "duration": 14.028
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-proteins-nucleic-kadin.mp3",
+        "duration": 68.371,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-proteins-nucleic-s1",
+            "start": 0,
+            "duration": 9.43
+          },
+          {
+            "id": "lesson-proteins-nucleic-s2",
+            "start": 9.71,
+            "duration": 10.162
+          },
+          {
+            "id": "lesson-proteins-nucleic-s3",
+            "start": 20.152,
+            "duration": 11.468
+          },
+          {
+            "id": "lesson-proteins-nucleic-s4",
+            "start": 31.9,
+            "duration": 14.472
+          },
+          {
+            "id": "lesson-proteins-nucleic-s5",
+            "start": 46.651,
+            "duration": 9.927
+          },
+          {
+            "id": "lesson-proteins-nucleic-s6",
+            "start": 56.858,
+            "duration": 11.233
+          }
+        ]
+      }
+    },
+    "lesson-enzymes": {
+      "erkek": {
+        "src": "/audio/lesson-enzymes-erkek.mp3",
+        "duration": 68.58,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-enzymes-s1",
+            "start": 0,
+            "duration": 9.195
+          },
+          {
+            "id": "lesson-enzymes-s2",
+            "start": 9.475,
+            "duration": 11.598
+          },
+          {
+            "id": "lesson-enzymes-s3",
+            "start": 21.353,
+            "duration": 11.468
+          },
+          {
+            "id": "lesson-enzymes-s4",
+            "start": 33.101,
+            "duration": 12.304
+          },
+          {
+            "id": "lesson-enzymes-s5",
+            "start": 45.685,
+            "duration": 11.886
+          },
+          {
+            "id": "lesson-enzymes-s6",
+            "start": 57.851,
+            "duration": 10.449
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-enzymes-kadin.mp3",
+        "duration": 63.068,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-enzymes-s1",
+            "start": 0,
+            "duration": 8.02
+          },
+          {
+            "id": "lesson-enzymes-s2",
+            "start": 8.3,
+            "duration": 9.796
+          },
+          {
+            "id": "lesson-enzymes-s3",
+            "start": 18.376,
+            "duration": 11.05
+          },
+          {
+            "id": "lesson-enzymes-s4",
+            "start": 29.705,
+            "duration": 11.598
+          },
+          {
+            "id": "lesson-enzymes-s5",
+            "start": 41.584,
+            "duration": 11.964
+          },
+          {
+            "id": "lesson-enzymes-s6",
+            "start": 53.828,
+            "duration": 8.96
+          }
+        ]
+      }
+    },
+    "lesson-cells": {
+      "erkek": {
+        "src": "/audio/lesson-cells-erkek.mp3",
+        "duration": 78.611,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-cells-s1",
+            "start": 0,
+            "duration": 9.744
+          },
+          {
+            "id": "lesson-cells-s2",
+            "start": 10.024,
+            "duration": 11.18
+          },
+          {
+            "id": "lesson-cells-s3",
+            "start": 21.484,
+            "duration": 14.524
+          },
+          {
+            "id": "lesson-cells-s4",
+            "start": 36.288,
+            "duration": 15.647
+          },
+          {
+            "id": "lesson-cells-s5",
+            "start": 52.216,
+            "duration": 13.819
+          },
+          {
+            "id": "lesson-cells-s6",
+            "start": 66.314,
+            "duration": 12.016
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-cells-kadin.mp3",
+        "duration": 64.896,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-cells-s1",
+            "start": 0,
+            "duration": 8.072
+          },
+          {
+            "id": "lesson-cells-s2",
+            "start": 8.352,
+            "duration": 10.344
+          },
+          {
+            "id": "lesson-cells-s3",
+            "start": 18.976,
+            "duration": 12.016
+          },
+          {
+            "id": "lesson-cells-s4",
+            "start": 31.273,
+            "duration": 12.852
+          },
+          {
+            "id": "lesson-cells-s5",
+            "start": 44.405,
+            "duration": 10.475
+          },
+          {
+            "id": "lesson-cells-s6",
+            "start": 55.16,
+            "duration": 9.456
+          }
+        ]
+      }
+    },
+    "lesson-membrane": {
+      "erkek": {
+        "src": "/audio/lesson-membrane-erkek.mp3",
+        "duration": 66.62,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-membrane-s1",
+            "start": 0,
+            "duration": 8.777
+          },
+          {
+            "id": "lesson-membrane-s2",
+            "start": 9.057,
+            "duration": 7.523
+          },
+          {
+            "id": "lesson-membrane-s3",
+            "start": 16.86,
+            "duration": 13.192
+          },
+          {
+            "id": "lesson-membrane-s4",
+            "start": 30.332,
+            "duration": 11.468
+          },
+          {
+            "id": "lesson-membrane-s5",
+            "start": 42.08,
+            "duration": 12.434
+          },
+          {
+            "id": "lesson-membrane-s6",
+            "start": 54.794,
+            "duration": 11.546
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-membrane-kadin.mp3",
+        "duration": 60.9,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-membrane-s1",
+            "start": 0,
+            "duration": 8.725
+          },
+          {
+            "id": "lesson-membrane-s2",
+            "start": 9.005,
+            "duration": 7.967
+          },
+          {
+            "id": "lesson-membrane-s3",
+            "start": 17.252,
+            "duration": 12.304
+          },
+          {
+            "id": "lesson-membrane-s4",
+            "start": 29.836,
+            "duration": 9.43
+          },
+          {
+            "id": "lesson-membrane-s5",
+            "start": 39.546,
+            "duration": 10.527
+          },
+          {
+            "id": "lesson-membrane-s6",
+            "start": 50.353,
+            "duration": 10.266
+          }
+        ]
+      }
+    },
+    "lesson-taxonomy": {
+      "erkek": {
+        "src": "/audio/lesson-taxonomy-erkek.mp3",
+        "duration": 66.542,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-taxonomy-s1",
+            "start": 0,
+            "duration": 8.124
+          },
+          {
+            "id": "lesson-taxonomy-s2",
+            "start": 8.404,
+            "duration": 10.162
+          },
+          {
+            "id": "lesson-taxonomy-s3",
+            "start": 18.846,
+            "duration": 8.255
+          },
+          {
+            "id": "lesson-taxonomy-s4",
+            "start": 27.38,
+            "duration": 14.655
+          },
+          {
+            "id": "lesson-taxonomy-s5",
+            "start": 42.315,
+            "duration": 9.744
+          },
+          {
+            "id": "lesson-taxonomy-s6",
+            "start": 52.339,
+            "duration": 13.923
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-taxonomy-kadin.mp3",
+        "duration": 60.429,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-taxonomy-s1",
+            "start": 0,
+            "duration": 7.837
+          },
+          {
+            "id": "lesson-taxonomy-s2",
+            "start": 8.117,
+            "duration": 9.012
+          },
+          {
+            "id": "lesson-taxonomy-s3",
+            "start": 17.409,
+            "duration": 8.072
+          },
+          {
+            "id": "lesson-taxonomy-s4",
+            "start": 25.761,
+            "duration": 13.322
+          },
+          {
+            "id": "lesson-taxonomy-s5",
+            "start": 39.363,
+            "duration": 8.673
+          },
+          {
+            "id": "lesson-taxonomy-s6",
+            "start": 48.316,
+            "duration": 11.833
+          }
+        ]
+      }
+    },
+    "lesson-biodiversity": {
+      "erkek": {
+        "src": "/audio/lesson-biodiversity-erkek.mp3",
+        "duration": 67.326,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-biodiversity-s1",
+            "start": 0,
+            "duration": 9.796
+          },
+          {
+            "id": "lesson-biodiversity-s2",
+            "start": 10.076,
+            "duration": 11.285
+          },
+          {
+            "id": "lesson-biodiversity-s3",
+            "start": 21.641,
+            "duration": 10.214
+          },
+          {
+            "id": "lesson-biodiversity-s4",
+            "start": 32.135,
+            "duration": 9.378
+          },
+          {
+            "id": "lesson-biodiversity-s5",
+            "start": 41.793,
+            "duration": 12.539
+          },
+          {
+            "id": "lesson-biodiversity-s6",
+            "start": 54.611,
+            "duration": 12.434
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-biodiversity-kadin.mp3",
+        "duration": 57.687,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-biodiversity-s1",
+            "start": 0,
+            "duration": 8.725
+          },
+          {
+            "id": "lesson-biodiversity-s2",
+            "start": 9.005,
+            "duration": 8.96
+          },
+          {
+            "id": "lesson-biodiversity-s3",
+            "start": 18.245,
+            "duration": 9.378
+          },
+          {
+            "id": "lesson-biodiversity-s4",
+            "start": 27.903,
+            "duration": 8.673
+          },
+          {
+            "id": "lesson-biodiversity-s5",
+            "start": 36.856,
+            "duration": 9.691
+          },
+          {
+            "id": "lesson-biodiversity-s6",
+            "start": 46.827,
+            "duration": 10.58
+          }
+        ]
+      }
+    },
+    "lesson-scientific-ethics": {
+      "erkek": {
+        "src": "/audio/lesson-scientific-ethics-erkek.mp3",
+        "duration": 69.076,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-scientific-ethics-s1",
+            "start": 0,
+            "duration": 8.438
+          },
+          {
+            "id": "lesson-scientific-ethics-s2",
+            "start": 8.718,
+            "duration": 9.273
+          },
+          {
+            "id": "lesson-scientific-ethics-s3",
+            "start": 18.271,
+            "duration": 10.292
+          },
+          {
+            "id": "lesson-scientific-ethics-s4",
+            "start": 28.843,
+            "duration": 10.527
+          },
+          {
+            "id": "lesson-scientific-ethics-s5",
+            "start": 39.651,
+            "duration": 12.669
+          },
+          {
+            "id": "lesson-scientific-ethics-s6",
+            "start": 52.6,
+            "duration": 16.196
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-scientific-ethics-kadin.mp3",
+        "duration": 60.534,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-scientific-ethics-s1",
+            "start": 0,
+            "duration": 7.758
+          },
+          {
+            "id": "lesson-scientific-ethics-s2",
+            "start": 8.038,
+            "duration": 8.62
+          },
+          {
+            "id": "lesson-scientific-ethics-s3",
+            "start": 16.939,
+            "duration": 10.292
+          },
+          {
+            "id": "lesson-scientific-ethics-s4",
+            "start": 27.511,
+            "duration": 9.221
+          },
+          {
+            "id": "lesson-scientific-ethics-s5",
+            "start": 37.012,
+            "duration": 11.18
+          },
+          {
+            "id": "lesson-scientific-ethics-s6",
+            "start": 48.473,
+            "duration": 11.781
+          }
+        ]
+      }
+    },
+    "lesson-active-transport": {
+      "erkek": {
+        "src": "/audio/lesson-active-transport-erkek.mp3",
+        "duration": 69.651,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-active-transport-s1",
+            "start": 0,
+            "duration": 10.162
+          },
+          {
+            "id": "lesson-active-transport-s2",
+            "start": 10.442,
+            "duration": 9.195
+          },
+          {
+            "id": "lesson-active-transport-s3",
+            "start": 19.917,
+            "duration": 11.311
+          },
+          {
+            "id": "lesson-active-transport-s4",
+            "start": 31.508,
+            "duration": 11.128
+          },
+          {
+            "id": "lesson-active-transport-s5",
+            "start": 42.916,
+            "duration": 12.904
+          },
+          {
+            "id": "lesson-active-transport-s6",
+            "start": 56.1,
+            "duration": 13.27
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-active-transport-kadin.mp3",
+        "duration": 59.907,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-active-transport-s1",
+            "start": 0,
+            "duration": 8.62
+          },
+          {
+            "id": "lesson-active-transport-s2",
+            "start": 8.9,
+            "duration": 8.176
+          },
+          {
+            "id": "lesson-active-transport-s3",
+            "start": 17.357,
+            "duration": 11.311
+          },
+          {
+            "id": "lesson-active-transport-s4",
+            "start": 28.948,
+            "duration": 10.057
+          },
+          {
+            "id": "lesson-active-transport-s5",
+            "start": 39.285,
+            "duration": 10.031
+          },
+          {
+            "id": "lesson-active-transport-s6",
+            "start": 49.596,
+            "duration": 10.031
+          }
+        ]
+      }
+    },
+    "lesson-three-domains": {
+      "erkek": {
+        "src": "/audio/lesson-three-domains-erkek.mp3",
+        "duration": 71.427,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-three-domains-s1",
+            "start": 0,
+            "duration": 12.382
+          },
+          {
+            "id": "lesson-three-domains-s2",
+            "start": 12.662,
+            "duration": 10.998
+          },
+          {
+            "id": "lesson-three-domains-s3",
+            "start": 23.94,
+            "duration": 13.976
+          },
+          {
+            "id": "lesson-three-domains-s4",
+            "start": 38.195,
+            "duration": 10.632
+          },
+          {
+            "id": "lesson-three-domains-s5",
+            "start": 49.107,
+            "duration": 11.285
+          },
+          {
+            "id": "lesson-three-domains-s6",
+            "start": 60.672,
+            "duration": 10.475
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-three-domains-kadin.mp3",
+        "duration": 64.191,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-three-domains-s1",
+            "start": 0,
+            "duration": 10.632
+          },
+          {
+            "id": "lesson-three-domains-s2",
+            "start": 10.912,
+            "duration": 9.927
+          },
+          {
+            "id": "lesson-three-domains-s3",
+            "start": 21.118,
+            "duration": 12.304
+          },
+          {
+            "id": "lesson-three-domains-s4",
+            "start": 33.702,
+            "duration": 10.162
+          },
+          {
+            "id": "lesson-three-domains-s5",
+            "start": 44.144,
+            "duration": 10.214
+          },
+          {
+            "id": "lesson-three-domains-s6",
+            "start": 54.638,
+            "duration": 9.273
+          }
+        ]
+      }
+    },
+    "lesson-cell-lab": {
+      "erkek": {
+        "src": "/audio/lesson-cell-lab-erkek.mp3",
+        "duration": 68.031,
+        "provider": "elevenlabs",
+        "voiceName": "Daniel - Steady Broadcaster (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-cell-lab-s1",
+            "start": 0,
+            "duration": 9.744
+          },
+          {
+            "id": "lesson-cell-lab-s2",
+            "start": 10.024,
+            "duration": 8.908
+          },
+          {
+            "id": "lesson-cell-lab-s3",
+            "start": 19.211,
+            "duration": 12.722
+          },
+          {
+            "id": "lesson-cell-lab-s4",
+            "start": 32.213,
+            "duration": 10.632
+          },
+          {
+            "id": "lesson-cell-lab-s5",
+            "start": 43.125,
+            "duration": 13.636
+          },
+          {
+            "id": "lesson-cell-lab-s6",
+            "start": 57.041,
+            "duration": 10.71
+          }
+        ]
+      },
+      "kadin": {
+        "src": "/audio/lesson-cell-lab-kadin.mp3",
+        "duration": 58.862,
+        "provider": "elevenlabs",
+        "voiceName": "Alice - Clear, Engaging Educator (ElevenLabs)",
+        "scenes": [
+          {
+            "id": "lesson-cell-lab-s1",
+            "start": 0,
+            "duration": 8.359
+          },
+          {
+            "id": "lesson-cell-lab-s2",
+            "start": 8.639,
+            "duration": 7.784
+          },
+          {
+            "id": "lesson-cell-lab-s3",
+            "start": 16.704,
+            "duration": 11.938
+          },
+          {
+            "id": "lesson-cell-lab-s4",
+            "start": 28.922,
+            "duration": 9.639
+          },
+          {
+            "id": "lesson-cell-lab-s5",
+            "start": 38.841,
+            "duration": 10.684
+          },
+          {
+            "id": "lesson-cell-lab-s6",
+            "start": 49.805,
+            "duration": 8.777
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "lesson-scientific-method",
+  "title": "Bilimsel Araştırma Süreci ve Etik",
+  "grade": 9,
+  "unit": "Yaşam Bilimi",
+  "outcomes": [
+    "BIY.9.1.2"
+  ],
+  "language": "tr-TR",
+  "ttsProvider": "edge",
+  "ttsVoice": "tr-TR-EmelNeural",
+  "closingQuestion": "Bu konuda en çok hangi kavramı karıştırdın? Geri dön ve tekrar et.",
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "title": "Sorularla Başlamak",
+      "subtitle": "Gözlem soruya dönüşür.",
+      "bullets": [
+        "İyi soru ölçülebilir olmalı."
+      ],
+      "note": "Gözlem · Problem",
+      "narration": "Bilim gözlemle başlar: “Bu bitki neden diğerinden yavaş büyüyor?” sorusu bir araştırmanın kapısını açar. Gözlem soruya dönüşür. İyi soru ölçülebilir olmalı."
+    },
+    {
+      "id": "s2",
+      "kind": "concept",
+      "title": "Günlük Hayattan",
+      "subtitle": "Merak her yerde başlar.",
+      "bullets": [
+        "Doğru soru deneyi yönlendirir."
+      ],
+      "note": "Değişken · Ölçüm",
+      "narration": "Şarj kablosunun neden ısındığını merak etmek de bir problemdir; değişkenleri ayırıp deney kurunca cevap aranabilir. Merak her yerde başlar. Doğru soru deneyi yönlendirir."
+    },
+    {
+      "id": "s3",
+      "kind": "concept",
+      "title": "Çekirdek Bilgi",
+      "subtitle": "Basamaklar döngüseldir.",
+      "bullets": [
+        "Hipotez çürütülünce revize edilir.",
+        "Sonuç paylaşılınca bilim olur."
+      ],
+      "note": "Hipotez · Deney · Analiz",
+      "narration": "Bilimsel süreç: gözlem → problem → hipotez → tahmin → kontrollü deney → veri → analiz → sonuç → paylaşım. Basamaklar döngüseldir. Hipotez çürütülünce revize edilir."
+    },
+    {
+      "id": "s4",
+      "kind": "concept",
+      "title": "Görsel Model",
+      "subtitle": "Değişken ayrımı tabloda netleşir.",
+      "bullets": [
+        "Gübre miktarı bağımsız, boy bağımlı."
+      ],
+      "note": "Bağımsız · Bağımlı · Kontrol",
+      "narration": "Bağımsız değişkeni araştırmacı değiştirir, bağımlı değişken ölçülür; kontrol değişkenleri sabit tutulur. Değişken ayrımı tabloda netleşir. Gübre miktarı bağımsız, boy bağımlı."
+    },
+    {
+      "id": "s5",
+      "kind": "concept",
+      "title": "Anahtar Kavramlar",
+      "subtitle": "Dört kavramı karıştırma.",
+      "bullets": [
+        "Hipotez genel, tahmin özel."
+      ],
+      "note": "Hipotez · Tahmin · Veri",
+      "narration": "Hipotez test edilebilir öneri, tahmin ölçülebilir beklenti, veri gözlem kaydı, kontrol grubu karşılaştırma zeminidir. Dört kavramı karıştırma. Hipotez genel, tahmin özel."
+    },
+    {
+      "id": "s6",
+      "kind": "concept",
+      "title": "Bağlantılar",
+      "subtitle": "Bilim ortak araçlarla ilerler.",
+      "bullets": [
+        "Grafik matematiksel dildir."
+      ],
+      "note": "İstatistik · Ölçüm · Kimya",
+      "narration": "Matematik istatistik verir, fizik ölçüm aletlerini, kimya analiz yöntemlerini sağlar; biyoloji bu araçlarla canlıyı inceler. Bilim ortak araçlarla ilerler. Grafik matematiksel dildir."
+    },
+    {
+      "id": "s7",
+      "kind": "concept",
+      "title": "Sık Yapılan Hata",
+      "subtitle": "Tekrar ve kontrol şart.",
+      "bullets": [
+        "Rastlantı ile nedensellik karışabilir."
+      ],
+      "note": "Tekrar · Kontrol grubu",
+      "narration": "Yalnızca bir kez denemek veya kontrol grubunu atlamak sonucu güvensiz kılar; örneklem küçükse rastlantı gerçek etki sanılır. Tekrar ve kontrol şart. Rastlantı ile nedensellik karışabilir."
+    },
+    {
+      "id": "s8",
+      "kind": "concept",
+      "title": "Sınav İpucu",
+      "subtitle": "Fiil-nesne ayrımı yap.",
+      "bullets": [
+        "Bağımsız değişkeni bul: müdahale edilen."
+      ],
+      "note": "Değiştirilen · Ölçülen",
+      "narration": "“Bu deneyde bağımsız değişken nedir?” tipi sorularda araştırmacının değiştirdiği şeyi ara; ölçülen sonuç bağımlıdır. Fiil-nesne ayrımı yap. Bağımsız değişkeni bul: müdahale edilen."
+    },
+    {
+      "id": "s9",
+      "kind": "example",
+      "title": "Çözümlü Örnek",
+      "subtitle": "Değişkenleri tabloya yaz.",
+      "bullets": [
+        "Kontrol değişkenleri eşit tutulmalı."
+      ],
+      "note": "Bağımsız: ışık · Bağımlı: boy",
+      "narration": "İki saksıdan biri güneşte diğeri karanlıkta tutuluyor. Bağımlı değişken bitki boyudur; ışık bağımsızdır; su-toprak sabittir. Değişkenleri tabloya yaz. Kontrol değişkenleri eşit tutulmalı."
+    },
+    {
+      "id": "s10",
+      "kind": "summary",
+      "title": "Özet ve Mini Soru",
+      "subtitle": "Sürecin özü: kanıtla test etmek.",
+      "bullets": [
+        "Kontrol grubu nedenselliği netleştirir."
+      ],
+      "note": "Kontrollü deney · Kanıt",
+      "narration": "Süreci bir cümlede söyle: gözle sor, hipotez kur, kontrolü dene, analiz et, paylaş. Mini soru: Kontrol grubunun amacı nedir? Cevap: işlem dışı etkileri elemek. Sürecin özü: kanıtla test etmek. Kontrol grubu nedenselliği netleştirir."
+    }
+  ]
+}

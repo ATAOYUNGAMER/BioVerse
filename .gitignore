@@ -1,0 +1,9 @@
+node_modules/
+build/
+dist/
+coverage/
+video-pipeline/out/
+.DS_Store
+*.log
+.env*
+!.env.example
