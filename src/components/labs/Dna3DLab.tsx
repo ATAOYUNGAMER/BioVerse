@@ -140,7 +140,9 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
     scene.add(rim2);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmrem.fromScene(roomEnv, 0.04);
+    roomEnv.dispose();
     scene.environment = envTarget.texture;
 
     const makeHelix = (opacity: number, offsetX: number): THREE.Group => {
@@ -265,10 +267,11 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
     const discGeo = track(new THREE.CircleGeometry(3.4, 64));
     const discMat = track(
       new THREE.MeshBasicMaterial({
-        color: 0x2de2c5,
+        color: isDark ? 0x64748b : 0x475569,
         transparent: true,
-        opacity: isDark ? 0.06 : 0.08,
+        opacity: isDark ? 0.14 : 0.12,
         side: THREE.DoubleSide,
+        depthWrite: false,
       }),
     );
     const disc = new THREE.Mesh(discGeo, discMat);

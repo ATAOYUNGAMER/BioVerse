@@ -1122,148 +1122,13 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       setProjectedLabels(list);
     };
 
-    // Small, crisp 3D selection target (white core dot + amber micro-ring) computed from real Box3 bounds
-    const markerGroup = new THREE.Group();
-    markerGroup.visible = false;
-    markerGroup.renderOrder = 99;
-    const markerRingGeo = registerGeo(new THREE.TorusGeometry(0.115, 0.014, 8, 28));
-    const markerDotGeo = registerGeo(new THREE.SphereGeometry(0.052, 16, 16));
-    const markerCoreGeo = registerGeo(new THREE.SphereGeometry(0.028, 12, 12));
-    const markerMat = registerMat(
-      new THREE.MeshBasicMaterial({
-        color: 0xf59e0b,
-        depthTest: false,
-        transparent: true,
-        opacity: 0.95,
-      }),
-    );
-    const markerCoreMat = registerMat(
-      new THREE.MeshBasicMaterial({
-        color: 0xffffff,
-        depthTest: false,
-        transparent: true,
-        opacity: 0.98,
-      }),
-    );
-    const markerRing = new THREE.Mesh(markerRingGeo, markerMat);
-    markerRing.renderOrder = 99;
-    const markerDot = new THREE.Mesh(markerDotGeo, markerMat);
-    markerDot.renderOrder = 99;
-    const markerCore = new THREE.Mesh(markerCoreGeo, markerCoreMat);
-    markerCore.renderOrder = 100;
-    markerGroup.add(markerRing, markerDot, markerCore);
-    scene.add(markerGroup);
-    const markerBox = new THREE.Box3();
-    const markerCenter = new THREE.Vector3();
-    const markerTmpMat = new THREE.Matrix4();
-    const markerTmpVec = new THREE.Vector3();
-
-    const HOLLOW_SHELL_IDS = new Set([
-      'plasma-membrane',
-      'cell-wall',
-      'cell-wall-peptidoglycan',
-      'cell-wall-chitin',
-      's-layer',
-      'capsule',
-    ]);
-
-    /**
-     * Computes a physically accurate 3D anchor point that ALWAYS lies directly
-     * on/inside a real visible mesh of the selected organelle:
-     * - InstancedMesh (e.g. ribosomes): exact world position of instance 0
-     * - Hollow outer shells (membrane/wall): front-lower rim vertex on the mesh itself
-     * - Multi-copy / compound organelles (mitochondria, chloroplast, lysosome, ER):
-     *   center of the first individual unit (`grp.children[0]`), NOT the empty midpoint
-     *   between copies at opposite corners of the cell.
-     */
-    const resolveOrganelleMarkerPoint = (grp: THREE.Group, id: string, out: THREE.Vector3): boolean => {
-      grp.updateMatrixWorld(true);
-
-      // 1. Hollow cutaway outer shells: snap to a real vertex on the front-lower surface
-      if (HOLLOW_SHELL_IDS.has(id)) {
-        let bestMesh: THREE.Mesh | null = null;
-        grp.traverse((obj) => {
-          if (!bestMesh && (obj as THREE.Mesh).isMesh && !(obj as THREE.InstancedMesh).isInstancedMesh) {
-            bestMesh = obj as THREE.Mesh;
-          }
-        });
-        if (bestMesh) {
-          const mesh = bestMesh as THREE.Mesh;
-          const posAttr = mesh.geometry?.getAttribute('position');
-          if (posAttr && posAttr.count > 0) {
-            let bestScore = -Infinity;
-            const bestLocal = new THREE.Vector3();
-            const step = Math.max(1, Math.floor(posAttr.count / 120));
-            for (let i = 0; i < posAttr.count; i += step) {
-              markerTmpVec.fromBufferAttribute(posAttr, i).applyMatrix4(mesh.matrixWorld);
-              // Prefer a visible front (+Z), slightly lower (-Y) outer wall spot
-              const score = markerTmpVec.z * 1.4 - markerTmpVec.y * 0.4;
-              if (score > bestScore) {
-                bestScore = score;
-                bestLocal.copy(markerTmpVec);
-              }
-            }
-            out.copy(bestLocal);
-            return true;
-          }
-        }
-      }
-
-      // 2. Look at the first child unit so multi-copy groups never average to empty space
-      const target: THREE.Object3D = grp.children.length > 0 ? grp.children[0] : grp;
-
-      // 3. InstancedMesh (ribosomes, etc.): extract exact world position of instance 0
-      if ((target as THREE.InstancedMesh).isInstancedMesh) {
-        const inst = target as THREE.InstancedMesh;
-        if (inst.count > 0) {
-          inst.getMatrixAt(0, markerTmpMat);
-          out.setFromMatrixPosition(markerTmpMat).applyMatrix4(inst.matrixWorld);
-          return true;
-        }
-      }
-
-      // 4. Nested InstancedMesh fallback
-      let foundInst: THREE.InstancedMesh | null = null;
-      if (id === 'ribosomes') {
-        grp.traverse((obj) => {
-          if (!foundInst && (obj as THREE.InstancedMesh).isInstancedMesh) {
-            foundInst = obj as THREE.InstancedMesh;
-          }
-        });
-        if (foundInst) {
-          const inst = foundInst as THREE.InstancedMesh;
-          if (inst.count > 0) {
-            inst.getMatrixAt(0, markerTmpMat);
-            out.setFromMatrixPosition(markerTmpMat).applyMatrix4(inst.matrixWorld);
-            return true;
-          }
-        }
-      }
-
-      // 5. Standard mesh/group: Box3 center of the single target unit
-      markerBox.setFromObject(target);
-      if (!markerBox.isEmpty()) {
-        markerBox.getCenter(out);
-        return true;
-      }
-
-      // 6. Final fallback: whole group Box3
-      markerBox.setFromObject(grp);
-      if (!markerBox.isEmpty()) {
-        markerBox.getCenter(out);
-        return true;
-      }
-      return false;
-    };
-
+    // Sync visibility and crisp structure-preserving selection highlight (no floating marker pin).
     const syncVisibilityAndHighlights = () => {
       const sel = selectedRef.current;
       const iso = isolateRef.current;
       const hid = hiddenRef.current;
       const lyr = layerRef.current;
       const exp = explodedRef.current;
-
-      let markerPlaced = false;
 
       organelleGroupsRef.current.forEach((grp, id) => {
         const spec = ORGANELLE_CATALOG[id];
@@ -1275,39 +1140,41 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         grp.position.copy(targetOffset);
 
         const isSelected = id === sel;
+        const hasDimmedSiblings = !iso && sel !== 'plasma-membrane' && sel !== 'cell-wall' && sel !== 'cell-wall-peptidoglycan' && sel !== 'cell-wall-chitin' && sel !== 's-layer' && sel !== 'capsule';
 
         grp.traverse((obj) => {
           const m = obj as THREE.Mesh;
-          if (m.material && 'emissive' in m.material) {
-            const std = m.material as THREE.MeshStandardMaterial;
+          if (!m.material) return;
+          const mats = Array.isArray(m.material) ? m.material : [m.material];
+          for (const rawMat of mats) {
+            if (!('emissive' in rawMat)) continue;
+            const std = rawMat as THREE.MeshStandardMaterial;
             if (!std.userData.__origSaved) {
               std.userData.__origSaved = true;
               std.userData.__origEmissive = std.emissive.getHex();
               std.userData.__origEmissiveIntensity = std.emissiveIntensity;
+              std.userData.__origOpacity = std.opacity;
+              std.userData.__origColor = std.color.getHex();
             }
             if (isSelected) {
-              std.emissive.setHex(0xfbbf24);
-              std.emissiveIntensity = Math.max(0.32, Number(std.userData.__origEmissiveIntensity) || 0);
+              // Highlight using the organelle's own color brightened subtly so its natural look stays intact
+              std.emissive.setHex(std.userData.__origColor as number);
+              std.emissiveIntensity = 0.42;
+              if (std.transparent) {
+                std.opacity = Math.min(0.95, Number(std.userData.__origOpacity) + 0.16);
+              }
             } else {
               std.emissive.setHex(std.userData.__origEmissive as number);
-              std.emissiveIntensity = std.userData.__origEmissiveIntensity as number;
+              std.emissiveIntensity = hasDimmedSiblings
+                ? Number(std.userData.__origEmissiveIntensity) * 0.65
+                : Number(std.userData.__origEmissiveIntensity);
+              if (std.transparent) {
+                std.opacity = Number(std.userData.__origOpacity);
+              }
             }
           }
         });
-
-        if (isSelected && isVisible) {
-          if (resolveOrganelleMarkerPoint(grp, id, markerCenter)) {
-            markerGroup.position.copy(markerCenter);
-            markerGroup.quaternion.copy(camera.quaternion);
-            markerGroup.visible = true;
-            markerPlaced = true;
-          }
-        }
       });
-
-      if (!markerPlaced) {
-        markerGroup.visible = false;
-      }
     };
 
     let renderQueued = false;

@@ -228,7 +228,9 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
     scene.add(under);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmrem.fromScene(roomEnv, 0.04);
+    roomEnv.dispose();
     scene.environment = envTarget.texture;
 
     const disposables: Array<{ dispose: () => void }> = [];
@@ -248,6 +250,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
         roughness: 0.45,
         metalness: 0.04,
         side: THREE.DoubleSide,
+        depthWrite: false,
       }),
     );
     const organMatCache = new Map<number, THREE.MeshStandardMaterial>();
@@ -362,7 +365,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
     human.add(tissue);
     const cellGeo = track(new THREE.SphereGeometry(0.16, 20, 20));
     const cellMat = track(
-      new THREE.MeshStandardMaterial({ color: 0xa9b4a1, roughness: 0.45, transparent: true, opacity: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: 0xa9b4a1, roughness: 0.45, transparent: true, opacity: 0.5, depthWrite: false }),
     );
     const nucleusGeo = track(new THREE.SphereGeometry(0.06, 16, 16));
     const nucleusMat = track(new THREE.MeshStandardMaterial({ color: 0x8c82a4, roughness: 0.4 }));
@@ -389,6 +392,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
         opacity: 0.2,
         side: THREE.DoubleSide,
         roughness: 0.25,
+        depthWrite: false,
       }),
     );
     const membrane = new THREE.Mesh(track(new THREE.SphereGeometry(0.55, 40, 40)), membraneMat);
@@ -468,10 +472,12 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
       controls.update();
       renderer.render(scene, camera);
     };
-    // Microscopy-inspired muted material pass for a less toy-like body.
-    softenSceneMaterials(
+    // Realistic vibrant BioDigital material pass with organic bump variation.
+    const disposeMaterialPass = softenSceneMaterials(
       scene,
-      isDark ? { saturationFactor: 0.7, maxLightness: 0.66 } : { saturationFactor: 0.92, maxLightness: 0.62 },
+      isDark
+        ? { saturationFactor: 0.92, maxLightness: 0.66, addOrganicBump: true, minRoughness: 0.3 }
+        : { saturationFactor: 0.96, maxLightness: 0.62, addOrganicBump: true, minRoughness: 0.3 },
     );
     animate();
 
@@ -494,6 +500,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
       renderer.domElement.removeEventListener('pointerdown', handlePointerDown);
       controls.dispose();
       for (const item of disposables) item.dispose();
+      disposeMaterialPass();
       envTarget.dispose();
       pmrem.dispose();
       renderer.dispose();

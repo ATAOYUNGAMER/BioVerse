@@ -142,7 +142,9 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(isDark ? 0x07120e : 0xf0fdf4);
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmrem.fromScene(roomEnv, 0.04);
+    roomEnv.dispose();
     scene.environment = envTarget.texture;
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
@@ -219,9 +221,12 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           side: THREE.DoubleSide,
           transparent: true,
           opacity: 0.54,
+          depthWrite: false,
         }),
       );
-      g.add(new THREE.Mesh(geo, mat));
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.renderOrder = 1;
+      g.add(mesh);
     });
 
     // 2. Inner Membrane & Intermembrane space
@@ -235,9 +240,12 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           side: THREE.DoubleSide,
           transparent: true,
           opacity: 0.42,
+          depthWrite: false,
         }),
       );
-      g.add(new THREE.Mesh(geo, mat));
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.renderOrder = 2;
+      g.add(mesh);
     });
 
     // 3. Stroma translucent matrix floor
@@ -250,10 +258,12 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           roughness: 0.55,
           transparent: true,
           opacity: 0.26,
+          depthWrite: false,
         }),
       );
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.y = -0.35;
+      mesh.renderOrder = 3;
       g.add(mesh);
     });
 
@@ -366,10 +376,12 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
     partCentersRef.current = centers;
     baseOffsetsRef.current = offsets;
 
-    // Microscopy-inspired muted material pass for a less toy-like chloroplast.
-    softenSceneMaterials(
+    // Vibrant, realistic chloroplast material pass with organic bump variation.
+    const disposeMaterialPass = softenSceneMaterials(
       scene,
-      isDark ? { saturationFactor: 0.5, maxLightness: 0.66 } : { saturationFactor: 0.78, maxLightness: 0.6 },
+      isDark
+        ? { saturationFactor: 0.92, maxLightness: 0.66, addOrganicBump: true, minRoughness: 0.28 }
+        : { saturationFactor: 0.96, maxLightness: 0.62, addOrganicBump: true, minRoughness: 0.28 },
     );
 
     const raycaster = new THREE.Raycaster();
@@ -494,6 +506,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       controls.dispose();
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());
+      disposeMaterialPass();
       envTarget.dispose();
       pmrem.dispose();
       renderer.dispose();

@@ -129,7 +129,9 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
     scene.add(warm);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    const roomEnv = new RoomEnvironment();
+    const envTarget = pmrem.fromScene(roomEnv, 0.04);
+    roomEnv.dispose();
     scene.environment = envTarget.texture;
 
     // Enzyme body with an organic, protein-like surface and a visible active-site cleft.
@@ -212,10 +214,11 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       track(new THREE.CircleGeometry(3.1, 64)),
       track(
         new THREE.MeshBasicMaterial({
-          color: 0x2de2c5,
+          color: isDark ? 0x64748b : 0x475569,
           transparent: true,
-          opacity: isDark ? 0.07 : 0.09,
+          opacity: isDark ? 0.14 : 0.12,
           side: THREE.DoubleSide,
+          depthWrite: false,
         }),
       ),
     );
