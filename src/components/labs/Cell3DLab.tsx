@@ -232,28 +232,32 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       }
 
       const outerGeo = registerGeo(new THREE.SphereGeometry(radius, seg, seg, 0, Math.PI * 1.48, 0, Math.PI));
+      // Group the cutaway envelope and its pores together so rotation & clipping always match
+      const envelopeGroup = new THREE.Group();
+      envelopeGroup.position.set(...pos);
+      envelopeGroup.rotation.y = -0.35;
+
       const outerMat = registerMat(
         new THREE.MeshStandardMaterial({
           color: 0x4f46e5,
           roughness: 0.32,
-          side: THREE.DoubleSide,
+          side: THREE.FrontSide,
           transparent: true,
-          opacity: 0.84,
+          opacity: 0.82,
+          depthWrite: false,
         }),
       );
       const outerMesh = tagMesh(new THREE.Mesh(outerGeo, outerMat), 'nucleus');
-      outerMesh.position.set(...pos);
-      outerMesh.rotation.y = -0.35;
-      grp.add(outerMesh);
+      outerMesh.renderOrder = 4;
+      envelopeGroup.add(outerMesh);
 
       const innerGeo = registerGeo(new THREE.SphereGeometry(radius * 0.9, seg, seg, 0, Math.PI * 1.48, 0, Math.PI));
       const innerMat = registerMat(
         new THREE.MeshStandardMaterial({ color: 0x818cf8, roughness: 0.45, side: THREE.DoubleSide }),
       );
       const innerMesh = tagMesh(new THREE.Mesh(innerGeo, innerMat), 'nucleus');
-      innerMesh.position.set(...pos);
-      innerMesh.rotation.y = -0.35;
-      grp.add(innerMesh);
+      innerMesh.renderOrder = 2;
+      envelopeGroup.add(innerMesh);
 
       // Nucleolus core
       const nucleolusGeo = registerGeo(new THREE.SphereGeometry(radius * 0.36, seg, seg));
@@ -287,25 +291,34 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       const chromMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.35 }));
       grp.add(tagMesh(new THREE.Mesh(chromGeo, chromMat), 'nucleus'));
 
-      // Nuclear Pore Complexes (InstancedMesh)
-      const poreGeo = registerGeo(new THREE.TorusGeometry(0.055, 0.02, 6, 12));
+      // Nuclear Pore Complexes (InstancedMesh) placed strictly on the solid envelope arc
+      // using Three.js SphereGeometry coordinates: x = -r*cos(phi)*sin(theta), y = r*cos(theta), z = r*sin(phi)*sin(theta)
+      const poreGeo = registerGeo(new THREE.TorusGeometry(0.052, 0.018, 6, 12));
       const poreMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }));
-      const poreCount = 24;
+      const poreCount = 22;
       const pores = new THREE.InstancedMesh(poreGeo, poreMat, poreCount);
       const dummy = new THREE.Object3D();
+      const phiMin = 0.2;
+      const phiMax = Math.PI * 1.48 - 0.2;
+      const thetaMin = 0.44;
+      const thetaMax = Math.PI - 0.44;
       for (let i = 0; i < poreCount; i++) {
-        const phi = ((i + 0.5) / poreCount) * Math.PI * 1.4;
-        const theta = 0.4 + ((i * 7) % 10) * 0.22;
-        const nx = Math.sin(theta) * Math.cos(phi);
+        const u = (i + 0.5) / poreCount;
+        const phi = phiMin + u * (phiMax - phiMin);
+        const v = ((i * 5) % 9) / 8;
+        const theta = thetaMin + v * (thetaMax - thetaMin);
+        const nx = -Math.sin(theta) * Math.cos(phi);
         const ny = Math.cos(theta);
         const nz = Math.sin(theta) * Math.sin(phi);
-        dummy.position.set(pos[0] + nx * radius * 1.01, pos[1] + ny * radius * 1.01, pos[2] + nz * radius * 1.01);
-        dummy.lookAt(pos[0] + nx * 3, pos[1] + ny * 3, pos[2] + nz * 3);
+        dummy.position.set(nx * radius * 1.008, ny * radius * 1.008, nz * radius * 1.008);
+        dummy.lookAt(nx * 3, ny * 3, nz * 3);
         dummy.updateMatrix();
         pores.setMatrixAt(i, dummy.matrix);
       }
       pores.instanceMatrix.needsUpdate = true;
-      grp.add(tagMesh(pores, 'nucleus'));
+      pores.renderOrder = 5;
+      envelopeGroup.add(tagMesh(pores, 'nucleus'));
+      grp.add(envelopeGroup);
     };
 
     // Helper: Composite Mitochondrion with outer cutaway capsule & folded cristae
@@ -316,8 +329,10 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         new THREE.MeshStandardMaterial({
           color: 0xea580c,
           roughness: 0.28,
+          side: THREE.FrontSide,
           transparent: true,
-          opacity: 0.72,
+          opacity: 0.68,
+          depthWrite: false,
         }),
       );
       const cristaePts = [
@@ -342,7 +357,9 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         if (inst.scale) unit.scale.setScalar(inst.scale);
         const shell = tagMesh(new THREE.Mesh(outerGeo, outerMat), 'mitochondria');
         shell.rotation.z = Math.PI / 2;
+        shell.renderOrder = 5;
         const inner = tagMesh(new THREE.Mesh(cristaeGeo, cristaeMat), 'mitochondria');
+        inner.renderOrder = 3;
         unit.add(shell, inner);
         grp.add(unit);
       });
@@ -448,8 +465,10 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         new THREE.MeshStandardMaterial({
           color: 0x16a34a,
           roughness: 0.28,
+          side: THREE.FrontSide,
           transparent: true,
           opacity: 0.72,
+          depthWrite: false,
         }),
       );
       const granaMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.25 }));
@@ -461,7 +480,9 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         const unit = new THREE.Group();
         unit.position.set(...p);
         unit.rotation.y = idx * 0.8;
-        unit.add(tagMesh(new THREE.Mesh(shellGeo, outerMat), 'chloroplast'));
+        const shellMesh = tagMesh(new THREE.Mesh(shellGeo, outerMat), 'chloroplast');
+        shellMesh.renderOrder = 5;
+        unit.add(shellMesh);
         // 3 internal grana stacks
         [
           [-0.2, 0],
@@ -519,7 +540,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       if (activeCell.organelleIds.includes('peroxisome')) {
         const grp = getGroup('peroxisome', [1.45, -0.35, -0.45], [0.95, 0.5, -0.35]);
         const pMat = registerMat(
-          new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.28, transparent: true, opacity: 0.78 }),
+          new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.28, transparent: true, opacity: 0.78, depthWrite: false }),
         );
         const coreMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xd1fae5, roughness: 0.2 }));
         const pGeo = registerGeo(new THREE.SphereGeometry(0.16, 16, 16));
@@ -569,10 +590,12 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           side: THREE.DoubleSide,
           transparent: true,
           opacity: isArchaea ? 0.65 : 0.55,
+          depthWrite: false,
         }),
       );
       const wallCyl = tagMesh(new THREE.Mesh(wallHalfGeo, wallMat), wallId);
       wallCyl.rotation.x = Math.PI * 0.52;
+      wallCyl.renderOrder = 1;
       wallGrp.add(wallCyl);
 
       // End caps
@@ -580,6 +603,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       [-1.3, 1.3].forEach((ex) => {
         const em = tagMesh(new THREE.Mesh(endGeo, wallMat), wallId);
         em.position.set(ex, 0, 0);
+        em.renderOrder = 1;
         wallGrp.add(em);
       });
 
@@ -589,10 +613,17 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           new THREE.CylinderGeometry(0.95, 0.95, 2.4, seg, 1, true, Math.PI * 0.2, Math.PI * 1.6).rotateZ(Math.PI / 2),
         );
         const pmMat = registerMat(
-          new THREE.MeshStandardMaterial({ color: 0x0d9488, side: THREE.DoubleSide, transparent: true, opacity: 0.62 }),
+          new THREE.MeshStandardMaterial({
+            color: 0x0d9488,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.62,
+            depthWrite: false,
+          }),
         );
         const pm = tagMesh(new THREE.Mesh(pmGeo, pmMat), 'plasma-membrane');
         pm.rotation.x = Math.PI * 0.52;
+        pm.renderOrder = 2;
         pmGrp.add(pm);
       } else {
         // Purple bacteriorhodopsin membrane patches on Archaea
@@ -694,10 +725,12 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           transparent: true,
           opacity: 0.42,
           side: THREE.DoubleSide,
+          depthWrite: false,
         }),
       );
       const wallMesh = tagMesh(new THREE.Mesh(wallGeo, wallMat), wallId);
       wallMesh.position.y = -0.35;
+      wallMesh.renderOrder = 1;
       wGrp.add(wallMesh);
 
       const pmGrp = getGroup('plasma-membrane', [0, -0.55, 1.2], [0, -0.4, 0]);
@@ -711,10 +744,12 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           transparent: true,
           opacity: 0.35,
           side: THREE.DoubleSide,
+          depthWrite: false,
         }),
       );
       const pmMesh = tagMesh(new THREE.Mesh(pmGeo, pmMat), 'plasma-membrane');
       pmMesh.position.y = -0.32;
+      pmMesh.renderOrder = 2;
       pmGrp.add(pmMesh);
 
       // Large Central Vacuole
@@ -727,10 +762,12 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           roughness: 0.15,
           transparent: true,
           opacity: 0.56,
+          depthWrite: false,
         }),
       );
       const vac = tagMesh(new THREE.Mesh(vacGeo, vacMat), 'vacuole');
       vac.position.set(-0.65, -0.05, 0.05);
+      vac.renderOrder = 3;
       vacGrp.add(vac);
 
       // Nucleus displaced slightly laterally by vacuole
@@ -769,7 +806,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       const pmGrp = getGroup('plasma-membrane', [0, 0, 0], [0, -0.6, 0]);
       const somaGeo = registerGeo(new THREE.SphereGeometry(1.5, seg, seg, 0, Math.PI * 2, cutAngle, Math.PI - cutAngle));
       const somaMat = registerMat(
-        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45, side: THREE.DoubleSide }),
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false }),
       );
       pmGrp.add(tagMesh(new THREE.Mesh(somaGeo, somaMat), 'plasma-membrane'));
 
@@ -823,7 +860,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         new THREE.CylinderGeometry(1.45, 1.45, 3.6, seg, 1, false, Math.PI * 0.15, Math.PI * 1.7).rotateZ(Math.PI / 2),
       );
       const sarcMat = registerMat(
-        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.38, side: THREE.DoubleSide }),
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false }),
       );
       const sarc = tagMesh(new THREE.Mesh(sarcGeo, sarcMat), 'plasma-membrane');
       sarc.rotation.x = Math.PI * 0.5;
@@ -880,6 +917,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           transparent: true,
           opacity: 0.66,
           side: THREE.DoubleSide,
+          depthWrite: false,
         }),
       );
       pmGrp.add(tagMesh(new THREE.Mesh(rbcGeo, rbcMat), 'plasma-membrane'));
@@ -906,7 +944,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       const headGeo = registerGeo(new THREE.SphereGeometry(0.95, seg, seg, 0, Math.PI * 1.65, 0, Math.PI));
       headGeo.scale(1.35, 0.85, 0.85);
       const headMat = registerMat(
-        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45, side: THREE.DoubleSide }),
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false }),
       );
       const head = tagMesh(new THREE.Mesh(headGeo, headMat), 'plasma-membrane');
       head.position.set(-1.5, 0, 0);
@@ -949,7 +987,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       const pmGrp = getGroup('plasma-membrane', [0, -0.5, 0], [0, -0.6, 0]);
       const colGeo = registerGeo(new THREE.BoxGeometry(2.3, 2.6, 2.0));
       const colMat = registerMat(
-        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.34, side: THREE.DoubleSide }),
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false }),
       );
       const col = tagMesh(new THREE.Mesh(colGeo, colMat), 'plasma-membrane');
       col.position.y = -0.1;
@@ -994,9 +1032,11 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           side: THREE.DoubleSide,
           transparent: true,
           opacity: 0.44,
+          depthWrite: false,
         }),
       );
       const memMesh = tagMesh(new THREE.Mesh(memGeo, memMat), 'plasma-membrane');
+      memMesh.renderOrder = 2;
       pmGrp.add(memMesh);
 
       // Phospholipid rim equator ring
@@ -1435,7 +1475,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
             </label>
           </div>
 
-          {/* WebGL Viewport + Clean Label Overlay (Default: selected organelle only) */}
+          {/* WebGL Viewport + Fixed Non-Drifting Selected Organelle Badge */}
           <div className="p-2.5 bg-slate-50/40 dark:bg-[#0e1317]/40">
             <LabViewportFrame
               isDark={isDark}
@@ -1445,38 +1485,49 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                 setRetryKey((k) => k + 1);
               }}
               className={isFullscreen ? 'h-[540px]' : 'h-[430px]'}
+              topLeft={
+                labelMode === 'selected' && activeOrganelle ? (
+                  <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm backdrop-blur-sm">
+                    <span
+                      className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: activeOrganelle.colorHex }}
+                    />
+                    <span className="truncate max-w-[200px] sm:max-w-[280px]">
+                      {pickLocalized(activeOrganelle.name, lang).split('(')[0].trim()}
+                    </span>
+                  </div>
+                ) : undefined
+              }
               hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom', 'بکشید: چرخش', 'اسحب: تدوير')}
             >
               <div
                 ref={mountRef}
                 className="w-full h-full cursor-grab active:cursor-grabbing"
               />
-              {labelMode !== 'off' && projectedLabels.length > 0 && (
+              {labelMode === 'all' && projectedLabels.length > 0 && (
                 <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                  {projectedLabels
-                    .filter((lbl) => (labelMode === 'all' ? true : lbl.id === selectedOrgId))
-                    .map((lbl) => {
-                      const isSel = lbl.id === selectedOrgId;
-                      return (
-                        <div
-                          key={lbl.id}
-                          style={{ left: `${lbl.x}px`, top: `${lbl.y}px` }}
-                          className={`-translate-x-1/2 -translate-y-1/2 absolute px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap border shadow-sm backdrop-blur-sm ${
-                            isSel
-                              ? 'bg-slate-900/90 text-white border-white/25 z-10'
-                              : isDark
-                                ? 'bg-slate-900/80 text-slate-200 border-slate-700'
-                                : 'bg-white/90 text-slate-800 border-slate-300'
-                          }`}
-                        >
-                          <span
-                            className="inline-block w-2 h-2 rounded-full me-1.5"
-                            style={{ backgroundColor: lbl.hex }}
-                          />
-                          {lbl.name.split('(')[0].split('+')[0].trim().slice(0, 26)}
-                        </div>
-                      );
-                    })}
+                  {projectedLabels.map((lbl) => {
+                    const isSel = lbl.id === selectedOrgId;
+                    return (
+                      <div
+                        key={lbl.id}
+                        style={{ left: `${lbl.x}px`, top: `${lbl.y}px` }}
+                        className={`-translate-x-1/2 -translate-y-1/2 absolute px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap border shadow-sm backdrop-blur-sm ${
+                          isSel
+                            ? 'bg-slate-900/90 text-white border-white/25 z-10'
+                            : isDark
+                              ? 'bg-slate-900/80 text-slate-200 border-slate-700'
+                              : 'bg-white/90 text-slate-800 border-slate-300'
+                        }`}
+                      >
+                        <span
+                          className="inline-block w-2 h-2 rounded-full me-1.5"
+                          style={{ backgroundColor: lbl.hex }}
+                        />
+                        {lbl.name.split('(')[0].split('+')[0].trim().slice(0, 26)}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </LabViewportFrame>
