@@ -1122,12 +1122,44 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       setProjectedLabels(list);
     };
 
+    // 3D selection beacon (ring + vertical pin + tip dot) rendered on top so the selected organelle is always obvious
+    const markerGroup = new THREE.Group();
+    markerGroup.visible = false;
+    markerGroup.renderOrder = 99;
+    const markerRingGeo = registerGeo(new THREE.TorusGeometry(0.32, 0.022, 10, 32));
+    const markerDotGeo = registerGeo(new THREE.SphereGeometry(0.075, 16, 16));
+    const markerStemGeo = registerGeo(new THREE.CylinderGeometry(0.014, 0.014, 0.65, 8));
+    const markerMat = registerMat(
+      new THREE.MeshBasicMaterial({
+        color: 0xf59e0b,
+        depthTest: false,
+        transparent: true,
+        opacity: 0.95,
+      }),
+    );
+    const markerRing = new THREE.Mesh(markerRingGeo, markerMat);
+    markerRing.rotation.x = Math.PI / 2;
+    markerRing.renderOrder = 99;
+    const markerDot = new THREE.Mesh(markerDotGeo, markerMat);
+    markerDot.renderOrder = 99;
+    const markerStem = new THREE.Mesh(markerStemGeo, markerMat);
+    markerStem.position.y = 0.325;
+    markerStem.renderOrder = 99;
+    const markerTopDot = new THREE.Mesh(markerDotGeo, markerMat);
+    markerTopDot.position.y = 0.65;
+    markerTopDot.scale.setScalar(1.2);
+    markerTopDot.renderOrder = 99;
+    markerGroup.add(markerRing, markerDot, markerStem, markerTopDot);
+    scene.add(markerGroup);
+
     const syncVisibilityAndHighlights = () => {
       const sel = selectedRef.current;
       const iso = isolateRef.current;
       const hid = hiddenRef.current;
       const lyr = layerRef.current;
       const exp = explodedRef.current;
+
+      let markerPlaced = false;
 
       organelleGroupsRef.current.forEach((grp, id) => {
         const spec = ORGANELLE_CATALOG[id];
@@ -1138,16 +1170,40 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         const targetOffset = exp ? baseOffsetsRef.current.get(id) ?? new THREE.Vector3() : new THREE.Vector3();
         grp.position.copy(targetOffset);
 
+        const isSelected = id === sel;
+
         grp.traverse((obj) => {
           const m = obj as THREE.Mesh;
           if (m.material && 'emissive' in m.material) {
             const std = m.material as THREE.MeshStandardMaterial;
-            if (id === sel) {
-              std.emissiveIntensity = 0.22;
+            if (!std.userData.__origSaved) {
+              std.userData.__origSaved = true;
+              std.userData.__origEmissive = std.emissive.getHex();
+              std.userData.__origEmissiveIntensity = std.emissiveIntensity;
+            }
+            if (isSelected) {
+              std.emissive.setHex(0xfbbf24);
+              std.emissiveIntensity = Math.max(0.32, Number(std.userData.__origEmissiveIntensity) || 0);
+            } else {
+              std.emissive.setHex(std.userData.__origEmissive as number);
+              std.emissiveIntensity = std.userData.__origEmissiveIntensity as number;
             }
           }
         });
+
+        if (isSelected && isVisible) {
+          const base = organelleCentersRef.current.get(id);
+          if (base) {
+            markerGroup.position.copy(base).add(grp.position);
+            markerGroup.visible = true;
+            markerPlaced = true;
+          }
+        }
       });
+
+      if (!markerPlaced) {
+        markerGroup.visible = false;
+      }
     };
 
     let renderQueued = false;
