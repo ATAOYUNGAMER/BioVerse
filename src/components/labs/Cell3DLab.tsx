@@ -1155,6 +1155,106 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     scene.add(markerGroup);
     const markerBox = new THREE.Box3();
     const markerCenter = new THREE.Vector3();
+    const markerTmpMat = new THREE.Matrix4();
+    const markerTmpVec = new THREE.Vector3();
+
+    const HOLLOW_SHELL_IDS = new Set([
+      'plasma-membrane',
+      'cell-wall',
+      'cell-wall-peptidoglycan',
+      'cell-wall-chitin',
+      's-layer',
+      'capsule',
+    ]);
+
+    /**
+     * Computes a physically accurate 3D anchor point that ALWAYS lies directly
+     * on/inside a real visible mesh of the selected organelle:
+     * - InstancedMesh (e.g. ribosomes): exact world position of instance 0
+     * - Hollow outer shells (membrane/wall): front-lower rim vertex on the mesh itself
+     * - Multi-copy / compound organelles (mitochondria, chloroplast, lysosome, ER):
+     *   center of the first individual unit (`grp.children[0]`), NOT the empty midpoint
+     *   between copies at opposite corners of the cell.
+     */
+    const resolveOrganelleMarkerPoint = (grp: THREE.Group, id: string, out: THREE.Vector3): boolean => {
+      grp.updateMatrixWorld(true);
+
+      // 1. Hollow cutaway outer shells: snap to a real vertex on the front-lower surface
+      if (HOLLOW_SHELL_IDS.has(id)) {
+        let bestMesh: THREE.Mesh | null = null;
+        grp.traverse((obj) => {
+          if (!bestMesh && (obj as THREE.Mesh).isMesh && !(obj as THREE.InstancedMesh).isInstancedMesh) {
+            bestMesh = obj as THREE.Mesh;
+          }
+        });
+        if (bestMesh) {
+          const mesh = bestMesh as THREE.Mesh;
+          const posAttr = mesh.geometry?.getAttribute('position');
+          if (posAttr && posAttr.count > 0) {
+            let bestScore = -Infinity;
+            const bestLocal = new THREE.Vector3();
+            const step = Math.max(1, Math.floor(posAttr.count / 120));
+            for (let i = 0; i < posAttr.count; i += step) {
+              markerTmpVec.fromBufferAttribute(posAttr, i).applyMatrix4(mesh.matrixWorld);
+              // Prefer a visible front (+Z), slightly lower (-Y) outer wall spot
+              const score = markerTmpVec.z * 1.4 - markerTmpVec.y * 0.4;
+              if (score > bestScore) {
+                bestScore = score;
+                bestLocal.copy(markerTmpVec);
+              }
+            }
+            out.copy(bestLocal);
+            return true;
+          }
+        }
+      }
+
+      // 2. Look at the first child unit so multi-copy groups never average to empty space
+      const target: THREE.Object3D = grp.children.length > 0 ? grp.children[0] : grp;
+
+      // 3. InstancedMesh (ribosomes, etc.): extract exact world position of instance 0
+      if ((target as THREE.InstancedMesh).isInstancedMesh) {
+        const inst = target as THREE.InstancedMesh;
+        if (inst.count > 0) {
+          inst.getMatrixAt(0, markerTmpMat);
+          out.setFromMatrixPosition(markerTmpMat).applyMatrix4(inst.matrixWorld);
+          return true;
+        }
+      }
+
+      // 4. Nested InstancedMesh fallback
+      let foundInst: THREE.InstancedMesh | null = null;
+      if (id === 'ribosomes') {
+        grp.traverse((obj) => {
+          if (!foundInst && (obj as THREE.InstancedMesh).isInstancedMesh) {
+            foundInst = obj as THREE.InstancedMesh;
+          }
+        });
+        if (foundInst) {
+          const inst = foundInst as THREE.InstancedMesh;
+          if (inst.count > 0) {
+            inst.getMatrixAt(0, markerTmpMat);
+            out.setFromMatrixPosition(markerTmpMat).applyMatrix4(inst.matrixWorld);
+            return true;
+          }
+        }
+      }
+
+      // 5. Standard mesh/group: Box3 center of the single target unit
+      markerBox.setFromObject(target);
+      if (!markerBox.isEmpty()) {
+        markerBox.getCenter(out);
+        return true;
+      }
+
+      // 6. Final fallback: whole group Box3
+      markerBox.setFromObject(grp);
+      if (!markerBox.isEmpty()) {
+        markerBox.getCenter(out);
+        return true;
+      }
+      return false;
+    };
 
     const syncVisibilityAndHighlights = () => {
       const sel = selectedRef.current;
@@ -1196,22 +1296,11 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         });
 
         if (isSelected && isVisible) {
-          grp.updateMatrixWorld(true);
-          markerBox.setFromObject(grp);
-          if (!markerBox.isEmpty()) {
-            markerBox.getCenter(markerCenter);
+          if (resolveOrganelleMarkerPoint(grp, id, markerCenter)) {
             markerGroup.position.copy(markerCenter);
             markerGroup.quaternion.copy(camera.quaternion);
             markerGroup.visible = true;
             markerPlaced = true;
-          } else {
-            const base = organelleCentersRef.current.get(id);
-            if (base) {
-              markerGroup.position.copy(base).add(grp.position);
-              markerGroup.quaternion.copy(camera.quaternion);
-              markerGroup.visible = true;
-              markerPlaced = true;
-            }
           }
         }
       });
