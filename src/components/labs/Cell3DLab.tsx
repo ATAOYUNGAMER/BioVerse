@@ -1122,13 +1122,131 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       setProjectedLabels(list);
     };
 
-    // Sync visibility and crisp structure-preserving selection highlight (no floating marker pin).
+    // Sleek, crisp target ring (amber halo + white center dot) on the exact organelle unit
+    const markerGroup = new THREE.Group();
+    markerGroup.visible = false;
+    markerGroup.renderOrder = 99;
+    const markerRingGeo = registerGeo(new THREE.TorusGeometry(0.15, 0.018, 10, 32));
+    const markerDotGeo = registerGeo(new THREE.SphereGeometry(0.042, 16, 16));
+    const markerRingMat = registerMat(
+      new THREE.MeshBasicMaterial({
+        color: 0xfacc15,
+        depthTest: false,
+        transparent: true,
+        opacity: 0.96,
+      }),
+    );
+    const markerDotMat = registerMat(
+      new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        depthTest: false,
+        transparent: true,
+        opacity: 0.98,
+      }),
+    );
+    const markerRing = new THREE.Mesh(markerRingGeo, markerRingMat);
+    markerRing.renderOrder = 99;
+    const markerDot = new THREE.Mesh(markerDotGeo, markerDotMat);
+    markerDot.renderOrder = 100;
+    markerGroup.add(markerRing, markerDot);
+    scene.add(markerGroup);
+
+    const markerBox = new THREE.Box3();
+    const markerCenter = new THREE.Vector3();
+    const markerTmpMat = new THREE.Matrix4();
+    const markerTmpVec = new THREE.Vector3();
+
+    const HOLLOW_SHELL_IDS = new Set([
+      'plasma-membrane',
+      'cell-wall',
+      'cell-wall-peptidoglycan',
+      'cell-wall-chitin',
+      's-layer',
+      'capsule',
+    ]);
+
+    const resolveOrganelleMarkerPoint = (grp: THREE.Group, id: string, out: THREE.Vector3): boolean => {
+      grp.updateMatrixWorld(true);
+
+      if (HOLLOW_SHELL_IDS.has(id)) {
+        let bestMesh: THREE.Mesh | null = null;
+        grp.traverse((obj) => {
+          if (!bestMesh && (obj as THREE.Mesh).isMesh && !(obj as THREE.InstancedMesh).isInstancedMesh) {
+            bestMesh = obj as THREE.Mesh;
+          }
+        });
+        if (bestMesh) {
+          const mesh = bestMesh as THREE.Mesh;
+          const posAttr = mesh.geometry?.getAttribute('position');
+          if (posAttr && posAttr.count > 0) {
+            let bestScore = -Infinity;
+            const bestLocal = new THREE.Vector3();
+            const step = Math.max(1, Math.floor(posAttr.count / 120));
+            for (let i = 0; i < posAttr.count; i += step) {
+              markerTmpVec.fromBufferAttribute(posAttr, i).applyMatrix4(mesh.matrixWorld);
+              const score = markerTmpVec.z * 1.4 - markerTmpVec.y * 0.4;
+              if (score > bestScore) {
+                bestScore = score;
+                bestLocal.copy(markerTmpVec);
+              }
+            }
+            out.copy(bestLocal);
+            return true;
+          }
+        }
+      }
+
+      const target: THREE.Object3D = grp.children.length > 0 ? grp.children[0] : grp;
+
+      if ((target as THREE.InstancedMesh).isInstancedMesh) {
+        const inst = target as THREE.InstancedMesh;
+        if (inst.count > 0) {
+          inst.getMatrixAt(0, markerTmpMat);
+          out.setFromMatrixPosition(markerTmpMat).applyMatrix4(inst.matrixWorld);
+          return true;
+        }
+      }
+
+      if (id === 'ribosomes') {
+        let foundInst: THREE.InstancedMesh | null = null;
+        grp.traverse((obj) => {
+          if (!foundInst && (obj as THREE.InstancedMesh).isInstancedMesh) {
+            foundInst = obj as THREE.InstancedMesh;
+          }
+        });
+        if (foundInst) {
+          const inst = foundInst as THREE.InstancedMesh;
+          if (inst.count > 0) {
+            inst.getMatrixAt(0, markerTmpMat);
+            out.setFromMatrixPosition(markerTmpMat).applyMatrix4(inst.matrixWorld);
+            return true;
+          }
+        }
+      }
+
+      markerBox.setFromObject(target);
+      if (!markerBox.isEmpty()) {
+        markerBox.getCenter(out);
+        return true;
+      }
+
+      markerBox.setFromObject(grp);
+      if (!markerBox.isEmpty()) {
+        markerBox.getCenter(out);
+        return true;
+      }
+      return false;
+    };
+
+    // Sync visibility, high-contrast selection highlight, and exact target ring.
     const syncVisibilityAndHighlights = () => {
       const sel = selectedRef.current;
       const iso = isolateRef.current;
       const hid = hiddenRef.current;
       const lyr = layerRef.current;
       const exp = explodedRef.current;
+
+      let markerPlaced = false;
 
       organelleGroupsRef.current.forEach((grp, id) => {
         const spec = ORGANELLE_CATALOG[id];
@@ -1140,7 +1258,9 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         grp.position.copy(targetOffset);
 
         const isSelected = id === sel;
-        const hasDimmedSiblings = !iso && sel !== 'plasma-membrane' && sel !== 'cell-wall' && sel !== 'cell-wall-peptidoglycan' && sel !== 'cell-wall-chitin' && sel !== 's-layer' && sel !== 'capsule';
+        const hasDimmedSiblings =
+          !iso &&
+          !HOLLOW_SHELL_IDS.has(sel);
 
         grp.traverse((obj) => {
           const m = obj as THREE.Mesh;
@@ -1157,16 +1277,16 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
               std.userData.__origColor = std.color.getHex();
             }
             if (isSelected) {
-              // Highlight using the organelle's own color brightened subtly so its natural look stays intact
-              std.emissive.setHex(std.userData.__origColor as number);
-              std.emissiveIntensity = 0.42;
+              // Bright, unmistakable gold-amber highlight that preserves texture & structure
+              std.emissive.setHex(0xfacc15);
+              std.emissiveIntensity = 0.72;
               if (std.transparent) {
-                std.opacity = Math.min(0.95, Number(std.userData.__origOpacity) + 0.16);
+                std.opacity = Math.min(0.92, Number(std.userData.__origOpacity) + 0.22);
               }
             } else {
               std.emissive.setHex(std.userData.__origEmissive as number);
               std.emissiveIntensity = hasDimmedSiblings
-                ? Number(std.userData.__origEmissiveIntensity) * 0.65
+                ? Number(std.userData.__origEmissiveIntensity) * 0.5
                 : Number(std.userData.__origEmissiveIntensity);
               if (std.transparent) {
                 std.opacity = Number(std.userData.__origOpacity);
@@ -1174,7 +1294,20 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
             }
           }
         });
+
+        if (isSelected && isVisible) {
+          if (resolveOrganelleMarkerPoint(grp, id, markerCenter)) {
+            markerGroup.position.copy(markerCenter);
+            markerGroup.quaternion.copy(camera.quaternion);
+            markerGroup.visible = true;
+            markerPlaced = true;
+          }
+        }
       });
+
+      if (!markerPlaced) {
+        markerGroup.visible = false;
+      }
     };
 
     let renderQueued = false;

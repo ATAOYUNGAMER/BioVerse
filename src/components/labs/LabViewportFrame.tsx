@@ -2,7 +2,7 @@ import React from 'react';
 import { AlertCircle, RotateCcw } from 'lucide-react';
 
 interface LabViewportFrameProps {
-  isDark: boolean;
+  isDark?: boolean;
   /** Error state when WebGL fails or context is lost. */
   error?: boolean;
   errorTitle?: string;
@@ -23,12 +23,10 @@ interface LabViewportFrameProps {
 }
 
 /**
- * Shared BioDigital / Mol* inspired 3D laboratory viewport shell.
- * Provides a calm radial studio gradient backdrop, clean floating HUD slots,
- * and graceful WebGL error/context-loss recovery.
+ * Shared BioDigital / Mol* inspired 3D laboratory viewport shell built with
+ * pure Tailwind CSS v4 utilities.
  */
 export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
-  isDark,
   error = false,
   errorTitle = '3D görünüm yüklenemedi',
   errorDescription = 'Tarayıcı grafik belleği sıfırlandı veya WebGL desteklenmiyor.',
@@ -41,32 +39,10 @@ export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
   className = 'h-[420px] sm:h-[520px]',
   children,
 }) => {
-  const backdropStyle: React.CSSProperties = isDark
-    ? {
-        background:
-          'radial-gradient(ellipse at 50% 42%, #1d2733 0%, #121922 58%, #0c1117 100%)',
-      }
-    : {
-        background:
-          'radial-gradient(ellipse at 50% 42%, #ffffff 0%, #eef2f6 58%, #dde4ec 100%)',
-      };
-
   return (
     <div
-      style={backdropStyle}
-      className={`relative w-full overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 select-none ${className}`}
+      className={`relative w-full overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 bg-radial from-white via-slate-100 to-slate-200/90 dark:from-[#1d2733] dark:via-[#121922] dark:to-[#0c1117] shadow-inner select-none ${className}`}
     >
-      {/* Subtle studio vignette */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          boxShadow: isDark
-            ? 'inset 0 0 60px rgba(0,0,0,0.45)'
-            : 'inset 0 0 50px rgba(15,23,42,0.06)',
-        }}
-      />
-
       {/* 3D Canvas slot */}
       <div className="relative h-full w-full">{children}</div>
 
@@ -89,7 +65,7 @@ export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
         <div className="pointer-events-none absolute bottom-3 inset-x-3 z-20 flex flex-wrap items-end justify-between gap-2">
           <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">{bottomBar}</div>
           {hint && (
-            <span className="hidden sm:inline-block rounded-md bg-slate-900/55 dark:bg-black/45 px-2 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm">
+            <span className="hidden sm:inline-block rounded-md bg-slate-900/60 dark:bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm">
               {hint}
             </span>
           )}
