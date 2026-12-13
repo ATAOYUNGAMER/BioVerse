@@ -1122,13 +1122,13 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       setProjectedLabels(list);
     };
 
-    // 3D selection beacon (ring + vertical pin + tip dot) rendered on top so the selected organelle is always obvious
+    // Small, crisp 3D selection target (white core dot + amber micro-ring) computed from real Box3 bounds
     const markerGroup = new THREE.Group();
     markerGroup.visible = false;
     markerGroup.renderOrder = 99;
-    const markerRingGeo = registerGeo(new THREE.TorusGeometry(0.32, 0.022, 10, 32));
-    const markerDotGeo = registerGeo(new THREE.SphereGeometry(0.075, 16, 16));
-    const markerStemGeo = registerGeo(new THREE.CylinderGeometry(0.014, 0.014, 0.65, 8));
+    const markerRingGeo = registerGeo(new THREE.TorusGeometry(0.115, 0.014, 8, 28));
+    const markerDotGeo = registerGeo(new THREE.SphereGeometry(0.052, 16, 16));
+    const markerCoreGeo = registerGeo(new THREE.SphereGeometry(0.028, 12, 12));
     const markerMat = registerMat(
       new THREE.MeshBasicMaterial({
         color: 0xf59e0b,
@@ -1137,20 +1137,24 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         opacity: 0.95,
       }),
     );
+    const markerCoreMat = registerMat(
+      new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        depthTest: false,
+        transparent: true,
+        opacity: 0.98,
+      }),
+    );
     const markerRing = new THREE.Mesh(markerRingGeo, markerMat);
-    markerRing.rotation.x = Math.PI / 2;
     markerRing.renderOrder = 99;
     const markerDot = new THREE.Mesh(markerDotGeo, markerMat);
     markerDot.renderOrder = 99;
-    const markerStem = new THREE.Mesh(markerStemGeo, markerMat);
-    markerStem.position.y = 0.325;
-    markerStem.renderOrder = 99;
-    const markerTopDot = new THREE.Mesh(markerDotGeo, markerMat);
-    markerTopDot.position.y = 0.65;
-    markerTopDot.scale.setScalar(1.2);
-    markerTopDot.renderOrder = 99;
-    markerGroup.add(markerRing, markerDot, markerStem, markerTopDot);
+    const markerCore = new THREE.Mesh(markerCoreGeo, markerCoreMat);
+    markerCore.renderOrder = 100;
+    markerGroup.add(markerRing, markerDot, markerCore);
     scene.add(markerGroup);
+    const markerBox = new THREE.Box3();
+    const markerCenter = new THREE.Vector3();
 
     const syncVisibilityAndHighlights = () => {
       const sel = selectedRef.current;
@@ -1192,11 +1196,22 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         });
 
         if (isSelected && isVisible) {
-          const base = organelleCentersRef.current.get(id);
-          if (base) {
-            markerGroup.position.copy(base).add(grp.position);
+          grp.updateMatrixWorld(true);
+          markerBox.setFromObject(grp);
+          if (!markerBox.isEmpty()) {
+            markerBox.getCenter(markerCenter);
+            markerGroup.position.copy(markerCenter);
+            markerGroup.quaternion.copy(camera.quaternion);
             markerGroup.visible = true;
             markerPlaced = true;
+          } else {
+            const base = organelleCentersRef.current.get(id);
+            if (base) {
+              markerGroup.position.copy(base).add(grp.position);
+              markerGroup.quaternion.copy(camera.quaternion);
+              markerGroup.visible = true;
+              markerPlaced = true;
+            }
           }
         }
       });
