@@ -3,24 +3,18 @@ import { BookCheck, ExternalLink } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
 import type { ScientificSource } from '../types/bioverse';
 
-const RELIABILITY_LABEL: Record<ScientificSource['reliability'], { tr: string; en: string; fa: string; ar: string }> = {
+const RELIABILITY_LABEL: Record<ScientificSource['reliability'], { tr: string; en: string }> = {
   'peer-reviewed': {
     tr: 'Hakemli Bilimsel Yayın',
     en: 'Peer-Reviewed',
-    fa: 'مقاله داوری‌شده علمی',
-    ar: 'محكّم علمياً',
   },
   'taxonomic-authority': {
     tr: 'Resmî Taksonomik Otorite',
     en: 'Taxonomic Authority',
-    fa: 'مرجع رسمی رده‌بندی',
-    ar: 'مرجع تصنيفي رسمي',
   },
   debated: {
     tr: 'Aktif Bilimsel Tartışma',
     en: 'Active Scientific Debate',
-    fa: 'بحث علمی فعال',
-    ar: 'نقاش علمي نشط',
   },
 };
 

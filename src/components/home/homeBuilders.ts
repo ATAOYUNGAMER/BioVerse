@@ -93,14 +93,10 @@ export function buildCategoryCards(loc: LocFn, t: TranslateFn): CategoryCardConf
       metric: loc({
         tr: `${ORGANISMS.length} Tür · 3 Üst Âlem`,
         en: `${ORGANISMS.length} Species · 3 Domains`,
-        fa: `${ORGANISMS.length} گونه · ۳ حوزه`,
-        ar: `${ORGANISMS.length} نوعاً · ٣ نطاقات`,
       }),
       desc: loc({
         tr: 'Üç üst âlem ve görsel taksonomi keşfi',
         en: 'Three domains and visual taxonomy explorer',
-        fa: 'سه حوزه زیستی و کاوش رده‌بندی تصویری',
-        ar: 'النطاقات الثلاثة ومستكشف التصنيف المرئي',
       }),
       image: ORGANISMS.find((o) => o.id === 'pan-troglodytes')?.image ?? ORGANISMS[0]?.image,
       accent: 'from-emerald-600/90 to-teal-700/90',
@@ -112,8 +108,6 @@ export function buildCategoryCards(loc: LocFn, t: TranslateFn): CategoryCardConf
       desc: loc({
         tr: 'Anatomi laboratuvarı, dolaşım yolları ve organ inceleme',
         en: 'Interactive human anatomy lab and organ physiology',
-        fa: 'آزمایشگاه آناتومی انسان و فیزیولوژی اندام‌ها',
-        ar: 'مختبر تشريح الإنسان وفسيولوجيا الأعضاء',
       }),
       image: HUMAN_BODY_SYSTEMS[0]?.image,
       accent: 'from-rose-600/90 to-red-700/90',
@@ -125,8 +119,6 @@ export function buildCategoryCards(loc: LocFn, t: TranslateFn): CategoryCardConf
       desc: loc({
         tr: 'Bakteriyofaj enjeksiyonu ve zarflı viral döngüler',
         en: 'Bacteriophage injection and enveloped replication cycles',
-        fa: 'تزریق باکتریوفاژ و چرخه ویروس‌های پوشش‌دار',
-        ar: 'حقن العاثيات ودورات تضاعف الفيروسات المغلفة',
       }),
       image: VIRUSES[0]?.image,
       accent: 'from-purple-600/90 to-indigo-700/90',
@@ -137,14 +129,10 @@ export function buildCategoryCards(loc: LocFn, t: TranslateFn): CategoryCardConf
       metric: loc({
         tr: `${MOLECULES.length} Molekül · 3D`,
         en: `${MOLECULES.length} Molecules · 3D`,
-        fa: `${MOLECULES.length} مولکول · سه‌بعدی`,
-        ar: `${MOLECULES.length} جزيئاً · ثلاثي الأبعاد`,
       }),
       desc: loc({
         tr: 'İnteraktif WebGL atom ve DNA çift sarmal modelleri',
         en: 'Interactive WebGL atomic and DNA double-helix models',
-        fa: 'مدل‌های سه‌بعدی تعاملی اتمی و مارپیچ دوگانه DNA',
-        ar: 'نماذج ثلاثية الأبعاد تفاعلية للذرات واللولب المزدوج لـ DNA',
       }),
       image: MOLECULES.find((m) => m.id === 'dna')?.image ?? MOLECULES[0]?.image,
       accent: 'from-sky-600/90 to-blue-700/90',
@@ -155,14 +143,10 @@ export function buildCategoryCards(loc: LocFn, t: TranslateFn): CategoryCardConf
       metric: loc({
         tr: '3D Ökaryot Hücre',
         en: '3D Eukaryotic Cell',
-        fa: 'سلول یوکاریوتی سه‌بعدی',
-        ar: 'خلية حقيقية النوى ثلاثية الأبعاد',
       }),
       desc: loc({
         tr: 'Organeller, mitoz, mayoz ve hücresel solunum',
         en: 'Organelles, mitosis, meiosis, and cellular respiration',
-        fa: 'اندامک‌ها، میتوز، میوز و تنفس سلولی',
-        ar: 'العضيات والانقسام المتساوي والمنصف والتنفس الخلوي',
       }),
       accent: 'from-teal-600 to-emerald-700',
     },
@@ -173,8 +157,6 @@ export function buildCategoryCards(loc: LocFn, t: TranslateFn): CategoryCardConf
       desc: loc({
         tr: 'Replikasyon, transkripsiyon ve evrimsel genetik',
         en: 'Replication, transcription, and evolutionary genetics',
-        fa: 'همانندسازی، رونویسی و ژنتیک تکاملی',
-        ar: 'التضاعف والنسخ والوراثة التطورية',
       }),
       accent: 'from-indigo-600 to-violet-700',
     },
@@ -184,14 +166,10 @@ export function buildCategoryCards(loc: LocFn, t: TranslateFn): CategoryCardConf
       metric: loc({
         tr: 'Biyomlar & Döngüler',
         en: 'Biomes & Cycles',
-        fa: 'زیست‌بوم‌ها و چرخه‌ها',
-        ar: 'المناطق الحيوية والدورات',
       }),
       desc: loc({
         tr: 'Karbon/azot döngüleri, besin ağları ve ekoloji',
         en: 'Carbon/nitrogen cycles, food webs, and ecosystems',
-        fa: 'چرخه‌های کربن و نیتروژن، شبکه‌های غذایی و بوم‌شناسی',
-        ar: 'دورات الكربون والنيتروجين والشبكات الغذائية والبيئة',
       }),
       accent: 'from-green-600 to-emerald-700',
     },
@@ -201,14 +179,10 @@ export function buildCategoryCards(loc: LocFn, t: TranslateFn): CategoryCardConf
       metric: loc({
         tr: '14 Kazanım · 4 Yazılı · 3D Lab',
         en: '14 Outcomes · 4 Exams · 3D Lab',
-        fa: '۱۴ سرفصل · ۴ آزمون · آزمایشگاه سه‌بعدی',
-        ar: '١٤ هدفاً · ٤ اختبارات · مختبر ثلاثي الأبعاد',
       }),
       desc: loc({
         tr: 'Türkiye Yüzyılı Maarif Modeli ders anlatımları, 12 açık uçlu yazılı, test ve 3D deneyler',
         en: 'TYMM 9th-grade interactive lessons, written exams, topic tests & 3D labs',
-        fa: 'درس‌های تعاملی، آزمون‌های تشریحی، تست‌های موضوعی و آزمایشگاه‌های سه‌بعدی پایه نهم',
-        ar: 'دروس تفاعلية، اختبارات مقالية، اختبارات موضوعية ومختبرات ثلاثية الأبعاد للصف التاسع',
       }),
       accent: 'from-amber-600 to-orange-700',
     },
@@ -225,16 +199,12 @@ export function buildPopularTopics(loc: LocFn): PopularTopicConfig[] {
       tag: loc({
         tr: 'Arke · Ekstremofil',
         en: 'Archaea · Extremophile',
-        fa: 'آرکئا · افراطی‌دوست',
-        ar: 'عتيقة · محبة للظروف القاسية',
       }),
     },
     {
       title: loc({
         tr: 'Bakteriyofaj T4',
         en: 'Bacteriophage T4',
-        fa: 'باکتریوفاژ T4',
-        ar: 'عاثية البكتيريا T4',
       }),
       subtitle: loc(VIRUSES.find((v) => v.id === 'bacteriophage-t4')?.summary),
       section: 'viruses',
@@ -249,16 +219,12 @@ export function buildPopularTopics(loc: LocFn): PopularTopicConfig[] {
       tag: loc({
         tr: '120/80 mmHg · 5 L/dk',
         en: '120/80 mmHg · 5 L/min',
-        fa: '۱۲۰/۸۰ mmHg · ۵ لیتر/دقیقه',
-        ar: '١٢٠/٨٠ mmHg · ٥ لتر/دقيقة',
       }),
     },
     {
       title: loc({
         tr: 'ATP ve DNA Çift Sarmalı',
         en: 'ATP & DNA Double Helix',
-        fa: 'ATP و مارپیچ دوگانه DNA',
-        ar: 'ATP واللولب المزدوج لـ DNA',
       }),
       subtitle: loc(MOLECULES.find((m) => m.id === 'atp')?.summary),
       section: 'biochemistry',
@@ -305,9 +271,9 @@ export function buildFlagshipLabs(loc: LocFn): FlagshipLabConfig[] {
 
 export function buildLabAnimationOptions(loc: LocFn): Array<{ type: AnimationType; label: string }> {
   return [
-    { type: 'circulation', label: loc({ tr: 'Dolaşım', en: 'Circulation', fa: 'گردش خون', ar: 'الدوران' }) },
-    { type: 'bacteriophage-cycle', label: loc({ tr: 'Bakteriyofaj T4', en: 'Phage T4', fa: 'باکتریوفاژ T4', ar: 'العاثية T4' }) },
-    { type: 'photosynthesis', label: loc({ tr: 'Fotosentez', en: 'Photosynthesis', fa: 'فتوسنتز', ar: 'البناء الضوئي' }) },
-    { type: 'fish-gills', label: loc({ tr: 'Balık Solungacı', en: 'Fish Gills', fa: 'آبشش ماهی', ar: 'خياشيم السمك' }) },
+    { type: 'circulation', label: loc({ tr: 'Dolaşım', en: 'Circulation'}) },
+    { type: 'bacteriophage-cycle', label: loc({ tr: 'Bakteriyofaj T4', en: 'Phage T4'}) },
+    { type: 'photosynthesis', label: loc({ tr: 'Fotosentez', en: 'Photosynthesis'}) },
+    { type: 'fish-gills', label: loc({ tr: 'Balık Solungacı', en: 'Fish Gills'}) },
   ];
 }

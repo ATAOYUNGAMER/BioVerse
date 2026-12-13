@@ -9,7 +9,6 @@ import {
   Moon,
   Palette,
   RotateCcw,
-  Search,
   SlidersHorizontal,
   Sun,
   Trash2,
@@ -38,7 +37,6 @@ export const SettingsPage: React.FC = () => {
     loc,
   } = useBioverse();
 
-  const [langQuery, setLangQuery] = useState('');
   const [serverStats, setServerStats] = useState<Record<string, number>>({});
   const currentLangMeta = getLanguageMeta(lang);
 
@@ -56,18 +54,6 @@ export const SettingsPage: React.FC = () => {
   }, [lang]);
 
   const auditReport = useMemo(() => auditTranslationCoverage(serverStats), [serverStats]);
-
-  const filteredLanguages = useMemo(() => {
-    const q = langQuery.trim().toLowerCase();
-    if (!q) return WORLD_LANGUAGES;
-    return WORLD_LANGUAGES.filter(
-      (l) =>
-        l.nativeName.toLowerCase().includes(q) ||
-        l.englishName.toLowerCase().includes(q) ||
-        l.turkishName.toLowerCase().includes(q) ||
-        l.code.toLowerCase().includes(q),
-    );
-  }, [langQuery]);
 
   const themeOptions: Array<{ id: ThemeMode; label: string; icon: React.ReactNode }> = [
     { id: 'light', label: t('settings.themeLight'), icon: <Sun className="w-4 h-4" /> },
@@ -91,7 +77,7 @@ export const SettingsPage: React.FC = () => {
       <div className="relative overflow-hidden rounded-[2rem] bio-panel-strong px-5 sm:px-6 py-5">
         <div className="absolute -top-24 -end-16 w-64 h-64 rounded-full bg-emerald-400/12 blur-[80px]" aria-hidden="true" />
         <span className="bio-chip">
-          {loc({ tr: 'Sistem ve kullanıcı tercihleri', en: 'System & preferences', fa: 'تنظیمات و ترجیحات کاربر', ar: 'إعدادات النظام والمستخدم' })}
+          {loc({ tr: 'Sistem ve kullanıcı tercihleri', en: 'System & preferences'})}
         </span>
         <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mt-2.5">
           {t('settings.title')}
@@ -110,7 +96,7 @@ export const SettingsPage: React.FC = () => {
           {/* Theme Mode */}
           <div className="space-y-2.5">
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
-              {loc({ tr: 'Tema Modu', en: 'Theme Mode', fa: 'حالت نمایش', ar: 'وضع السمة' })}
+              {loc({ tr: 'Tema Modu', en: 'Theme Mode'})}
             </label>
             <div className="grid grid-cols-3 gap-2">
               {themeOptions.map((opt) => {
@@ -171,8 +157,6 @@ export const SettingsPage: React.FC = () => {
               {loc({
                 tr: 'Anatomi ve biyoloji laboratuvarındaki simülasyonların açılışta otomatik başlatılmasını belirler.',
                 en: 'Controls whether biological and anatomy simulations start playing automatically.',
-                fa: 'پخش خودکار شبیه‌سازی‌های آزمایشگاه آناتومی و زیست‌شناسی را کنترل می‌کند.',
-                ar: 'يتحكم في التشغيل التلقائي لمحاكاة المختبر البيولوجي والتشريحي.',
               })}
             </div>
           </div>
@@ -208,19 +192,8 @@ export const SettingsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="search"
-            value={langQuery}
-            onChange={(e) => setLangQuery(e.target.value)}
-            placeholder={t('lang.searchPlaceholder')}
-            className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/40"
-          />
-        </div>
-
-        <div className="max-h-60 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pe-1">
-          {filteredLanguages.map((item) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {WORLD_LANGUAGES.map((item) => {
             const active = item.code === lang;
             return (
               <button
@@ -255,16 +228,14 @@ export const SettingsPage: React.FC = () => {
                 {loc({
                   tr: 'Çeviri Kapsama ve Doğrulama Raporu',
                   en: 'Translation Coverage & Audit Report',
-                  fa: 'گزارش پوشش و اعتبارسنجی ترجمه',
-                  ar: 'تقرير تغطية الترجمة والتدقيق',
                 })}
               </span>
             </div>
             <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">
               {formatLocaleNumber(auditReport.totalLanguages, lang)}{' '}
-              {loc({ tr: 'Dil', en: 'Languages', fa: 'زبان', ar: 'لغات' })} ·{' '}
+              {loc({ tr: 'Dil', en: 'Languages'})} ·{' '}
               {formatLocaleNumber(auditReport.totalUiKeys, lang)}{' '}
-              {loc({ tr: 'Arayüz Anahtarı', en: 'UI Keys', fa: 'کلید رابط کاربری', ar: 'مفتاح واجهة' })} · 100%
+              {loc({ tr: 'Arayüz Anahtarı', en: 'UI Keys'})} · 100%
             </span>
           </div>
 
@@ -339,8 +310,6 @@ export const SettingsPage: React.FC = () => {
               desc: loc({
                 tr: 'Sayfa geçişlerini ve arayüz animasyonlarını sadeleştirir.',
                 en: 'Minimizes UI transitions and motion effects.',
-                fa: 'جلوه‌های حرکتی رابط کاربری را کاهش می‌دهد.',
-                ar: 'يقلل الحركات والانتقالات في الواجهة.',
               }),
             },
             {
@@ -349,8 +318,6 @@ export const SettingsPage: React.FC = () => {
               desc: loc({
                 tr: 'Metin ve kart kenarlıklarında kontrastı güçlendirir.',
                 en: 'Increases contrast across text and panel borders.',
-                fa: 'کنتراست متن‌ها و کادرها را افزایش می‌دهد.',
-                ar: 'يزيد التباين في النصوص وحدود البطاقات.',
               }),
             },
             {
@@ -359,8 +326,6 @@ export const SettingsPage: React.FC = () => {
               desc: loc({
                 tr: 'Tab ve klavye gezinmesinde belirgin odak halkası gösterir.',
                 en: 'Highlights keyboard focus outlines clearly.',
-                fa: 'نشانگر تمرکز صفحه‌کلید را واضح‌تر نمایش می‌دهد.',
-                ar: 'يبرز حدود التركيز عند التنقل بلوحة المفاتيح.',
               }),
             },
           ].map((item) => {

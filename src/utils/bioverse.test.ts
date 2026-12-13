@@ -376,24 +376,19 @@ test('Grade 9 practice test engine enforces unseen-first selection, weak-outcome
   assert.equal(badges.find((b) => b.id === 'badge-enzyme-master')?.earned, true);
 });
 
-test('Multi-language i18n audit verifies 100% UI key coverage, zero half-translated languages, RTL flags, and localized taxonomy labels', () => {
-  const report = auditTranslationCoverage({ de: 120, fr: 95 });
+test('Bilingual i18n audit verifies 100% UI key coverage for Turkish and English and localized taxonomy labels', () => {
+  const report = auditTranslationCoverage({});
   assert.equal(report.totalLanguages, WORLD_LANGUAGES.length);
-  assert.ok(report.totalLanguages >= 14, `Expected >= 14 supported languages, got ${report.totalLanguages}`);
+  assert.equal(report.totalLanguages, 2, `Expected 2 supported languages (tr, en), got ${report.totalLanguages}`);
   assert.equal(report.allLanguagesComplete, true, 'Every listed language must have 100% UI key coverage');
 
   for (const lang of WORLD_LANGUAGES) {
     assert.equal(lang.coverage, 'full', `Half-translated language must not be exposed: ${lang.code}`);
     assert.equal(isSupportedLanguage(lang.code), true);
+    assert.equal(Boolean(lang.rtl), false);
   }
   assert.equal(isSupportedLanguage('xx'), false);
-
-  const ar = WORLD_LANGUAGES.find((l) => l.code === 'ar');
-  const fa = WORLD_LANGUAGES.find((l) => l.code === 'fa');
-  const de = WORLD_LANGUAGES.find((l) => l.code === 'de');
-  assert.equal(ar?.rtl, true);
-  assert.equal(fa?.rtl, true);
-  assert.equal(Boolean(de?.rtl), false);
+  assert.equal(isSupportedLanguage('de'), false);
 
   // Check zero missing UI keys and verify core non-international UI keys are genuinely translated (not English copies)
   const mustBeTranslatedKeys = ['nav.home', 'nav.organisms', 'nav.humanBiology', 'settings.title', 'nav.grade9', 'search.title'] as const;

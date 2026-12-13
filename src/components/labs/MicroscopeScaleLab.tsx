@@ -139,7 +139,7 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
         <div>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-teal-600 dark:text-teal-400">
             <Microscope className="w-3.5 h-3.5" />
-            {L(lang, 'Logaritmik Mikroskop & Ölçek Laboratuvarı', 'Logarithmic Biological Scale & Microscopy Lab', 'مقیاس میکروسکوپی زیست‌شناسی', 'مختبر المقياس المجهري البيولوجي')}
+            {L(lang, 'Logaritmik Mikroskop & Ölçek Laboratuvarı', 'Logarithmic Biological Scale & Microscopy Lab')}
           </span>
           <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-0.5">
             0.2 nm (Molekül) ↔ 30 m (Mavi Balina)

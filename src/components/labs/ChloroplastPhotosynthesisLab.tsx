@@ -543,10 +543,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
             {L(
               lang,
               '3D Kloroplast & Fotosentez Laboratuvarı',
-              '3D Chloroplast & Photosynthesis Laboratory',
-              'آزمایشگاه سه‌بعدی کلروپلاست و فتوسنتز',
-              'مختبر البلاستيدة الخضراء والبناء الضوئي ثلاثي الأبعاد',
-            )}
+              '3D Chloroplast & Photosynthesis Laboratory')}
           </span>
           <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
             6 CO₂ + 6 H₂O + hν → C₆H₁₂O₆ + 6 O₂
@@ -557,7 +554,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs">
             <Scissors className="w-3.5 h-3.5 text-emerald-600" />
             <span className="text-slate-600 dark:text-slate-300">
-              {L(lang, 'Kesit', 'Cutaway', 'برش', 'مقطع')}
+              {L(lang, 'Kesit', 'Cutaway')}
             </span>
             <input
               type="range"
@@ -581,7 +578,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            {L(lang, 'Katmanları Ayır', 'Explode', 'تفکیک لایه‌ها', 'تفكيك الطبقات')}
+            {L(lang, 'Katmanları Ayır', 'Explode')}
           </button>
 
           <button
@@ -594,7 +591,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
             }`}
           >
             <Tag className="w-3.5 h-3.5" />
-            {L(lang, 'Etiketler', 'Labels', 'برچسب‌ها', 'التسميات')}
+            {L(lang, 'Etiketler', 'Labels')}
           </button>
 
           <button
@@ -607,7 +604,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            {L(lang, 'Döndür', 'Spin', 'چرخش', 'تدوير')}
+            {L(lang, 'Döndür', 'Spin')}
           </button>
 
           <button
@@ -644,7 +641,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           <div className="relative h-[360px] sm:h-[400px] bg-emerald-50/40 dark:bg-slate-900 overflow-hidden">
             {webglError ? (
               <div className="h-full flex items-center justify-center p-6 text-sm text-slate-500">
-                {L(lang, '3D Kloroplast Kesiti', '3D Chloroplast Cutaway', 'برش سه‌بعدی کلروپلاست', 'مقطع البلاستيدة الخضراء')}
+                {L(lang, '3D Kloroplast Kesiti', '3D Chloroplast Cutaway')}
               </div>
             ) : (
               <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
@@ -706,21 +703,21 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
                 </h4>
                 <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
                   {activePart.stageLink === 'light'
-                    ? L(lang, 'Işığa Bağımlı Evre', 'Light Stage', 'مرحله نوری', 'المرحلة الضوئية')
+                    ? L(lang, 'Işığa Bağımlı Evre', 'Light Stage')
                     : activePart.stageLink === 'calvin'
-                      ? L(lang, 'Calvin Döngüsü', 'Calvin Cycle', 'چرخه کالوین', 'حلقة كالفن')
-                      : L(lang, 'Kılıf / Yapı', 'Envelope', 'پوشش', 'الغلاف')}
+                      ? L(lang, 'Calvin Döngüsü', 'Calvin Cycle')
+                      : L(lang, 'Kılıf / Yapı', 'Envelope')}
                 </span>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 <strong className="text-slate-800 dark:text-slate-100">
-                  {L(lang, 'Yapı: ', 'Structure: ', 'ساختار: ', 'البنية: ')}
+                  {L(lang, 'Yapı: ', 'Structure: ')}
                 </strong>
                 {pickLocalized(activePart.structure, lang)}
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 <strong className="text-slate-800 dark:text-slate-100">
-                  {L(lang, 'Görev: ', 'Role: ', 'نقش: ', 'الوظيفة: ')}
+                  {L(lang, 'Görev: ', 'Role: ')}
                 </strong>
                 {pickLocalized(activePart.role, lang)}
               </p>
@@ -735,9 +732,9 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
-                  ['overview', L(lang, 'Genel Akış (1–8)', 'Overview (1–8)', 'نمای کلی', 'نظرة شاملة')],
-                  ['light', L(lang, '1. Işığa Bağımlı (Tilakoit)', '1. Light Reactions', '۱. واکنش‌های نوری', '1. التفاعلات الضوئية')],
-                  ['calvin', L(lang, '2. Calvin Döngüsü (Stroma)', '2. Calvin Cycle', '۲. چرخه کالوین', '2. حلقة كالفن')],
+                  ['overview', L(lang, 'Genel Akış (1–8)', 'Overview (1–8)')],
+                  ['light', L(lang, '1. Işığa Bağımlı (Tilakoit)', '1. Light Reactions')],
+                  ['calvin', L(lang, '2. Calvin Döngüsü (Stroma)', '2. Calvin Cycle')],
                 ] as const
               ).map(([tabId, label]) => (
                 <button
@@ -770,7 +767,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
                 className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1"
               >
                 {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                {playing ? L(lang, 'Durdur', 'Pause', 'توقف', 'إيقاف') : L(lang, 'Oynat', 'Play', 'پخش', 'تشغيل')}
+                {playing ? L(lang, 'Durdur', 'Pause') : L(lang, 'Oynat', 'Play')}
               </button>
               <button
                 type="button"

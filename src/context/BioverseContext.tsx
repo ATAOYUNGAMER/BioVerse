@@ -175,8 +175,9 @@ export const BioverseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   const setLang = useCallback((code: string) => {
-    setLangState(code);
-    storage.setLanguage(code);
+    const next = isSupportedLanguage(code) ? code : 'tr';
+    setLangState(next);
+    storage.setLanguage(next);
   }, []);
 
   const updateSettings = useCallback((patch: Partial<UserSettings>) => {

@@ -113,8 +113,14 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
   showLabelsRef.current = labelMode !== 'off';
   const autoRotateRef = useRef(autoRotate);
   autoRotateRef.current = autoRotate;
+  const cutawayPctRef = useRef(cutawayPct);
+  cutawayPctRef.current = cutawayPct;
+  const cutawayUpdaterRef = useRef<((pct: number) => void) | null>(null);
+  const autoRotateStarterRef = useRef<(() => void) | null>(null);
+  const langRef = useRef(lang);
+  langRef.current = lang;
 
-  // Build Three.js Procedural Multi-Part Cell Scene whenever cellId, cutawayPct, or isDark changes
+  // Build Three.js Procedural Multi-Part Cell Scene whenever cellId, isDark, or retryKey changes
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
@@ -178,11 +184,21 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     const centersMap = new Map<string, THREE.Vector3>();
     const offsetsMap = new Map<string, THREE.Vector3>();
     const seg = isSoftwareGl ? 18 : 30;
-    const cutAngle = Math.PI * (0.04 + (cutawayPct / 100) * 0.44);
+    const calcCutAngle = (pct: number) => Math.PI * (0.04 + (pct / 100) * 0.44);
+    const cutAngle = calcCutAngle(cutawayPctRef.current);
+    const cutawayUpdaters: Array<(pct: number) => void> = [];
 
     const registerGeo = <T extends THREE.BufferGeometry>(g: T): T => {
       geos.push(g);
       return g;
+    };
+    const replaceGeo = (mesh: THREE.Mesh, nextGeo: THREE.BufferGeometry) => {
+      const prev = mesh.geometry;
+      const idx = geos.indexOf(prev);
+      if (idx !== -1) geos.splice(idx, 1);
+      prev.dispose();
+      geos.push(nextGeo);
+      mesh.geometry = nextGeo;
     };
     const registerMat = <T extends THREE.Material>(m: T): T => {
       mats.push(m);
@@ -202,7 +218,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       return grp;
     };
 
-    const tagMesh = (mesh: THREE.Object3D, orgId: string) => {
+    const tagMesh = <T extends THREE.Object3D>(mesh: T, orgId: string): T => {
       mesh.userData = { orgId };
       clickableMeshes.push(mesh);
       return mesh;
@@ -373,12 +389,12 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       );
       const riboCoords: THREE.Vector3[] = [];
       for (let i = 0; i < 4; i++) {
-        const r = 1.04 + i * 0.19;
+        const r = 1.08 + i * 0.19;
         const arcGeo = registerGeo(new THREE.TorusGeometry(r, 0.065, 10, 28, Math.PI * 1.15));
+        arcGeo.rotateX(Math.PI / 2);
         const mesh = tagMesh(new THREE.Mesh(arcGeo, rerMat), 'rough-er');
         mesh.position.set(center[0], center[1] - 0.14 + (i % 2) * 0.08, center[2]);
-        mesh.rotation.x = Math.PI / 2;
-        mesh.rotation.z = -0.35;
+        mesh.rotation.y = 0.35;
         rerGrp.add(mesh);
 
         for (let k = 0; k < 10; k++) {
@@ -599,12 +615,25 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       wallGrp.add(wallCyl);
 
       // End caps
-      const endGeo = registerGeo(new THREE.SphereGeometry(1.06, seg, seg, 0, Math.PI * 2, cutAngle, Math.PI - cutAngle));
+      let currentEndGeo = registerGeo(new THREE.SphereGeometry(1.06, seg, seg, 0, Math.PI * 2, cutAngle, Math.PI - cutAngle));
+      const endMeshes: THREE.Mesh[] = [];
       [-1.3, 1.3].forEach((ex) => {
-        const em = tagMesh(new THREE.Mesh(endGeo, wallMat), wallId);
+        const em = tagMesh(new THREE.Mesh(currentEndGeo, wallMat), wallId);
         em.position.set(ex, 0, 0);
         em.renderOrder = 1;
         wallGrp.add(em);
+        endMeshes.push(em);
+      });
+      cutawayUpdaters.push((pct) => {
+        const ang = calcCutAngle(pct);
+        const nextGeo = registerGeo(new THREE.SphereGeometry(1.06, seg, seg, 0, Math.PI * 2, ang, Math.PI - ang));
+        endMeshes.forEach((em) => {
+          em.geometry = nextGeo;
+        });
+        const idx = geos.indexOf(currentEndGeo);
+        if (idx !== -1) geos.splice(idx, 1);
+        currentEndGeo.dispose();
+        currentEndGeo = nextGeo;
       });
 
       if (!isArchaea) {
@@ -716,7 +745,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       // Rigid hexagonal/rounded prism cutaway wall
       const wGrp = getGroup(wallId, [0, -0.75, 1.4], [0, -0.65, 0]);
       const wallGeo = registerGeo(
-        new THREE.CylinderGeometry(2.55, 2.55, 1.35 * (1 - cutawayPct / 220), isPlant ? 6 : 24, 1, false),
+        new THREE.CylinderGeometry(2.55, 2.55, 1.35 * (1 - cutawayPctRef.current / 220), isPlant ? 6 : 24, 1, false),
       );
       const wallMat = registerMat(
         new THREE.MeshStandardMaterial({
@@ -735,7 +764,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
 
       const pmGrp = getGroup('plasma-membrane', [0, -0.55, 1.2], [0, -0.4, 0]);
       const pmGeo = registerGeo(
-        new THREE.CylinderGeometry(2.35, 2.35, 1.2 * (1 - cutawayPct / 220), isPlant ? 6 : 24, 1, false),
+        new THREE.CylinderGeometry(2.35, 2.35, 1.2 * (1 - cutawayPctRef.current / 220), isPlant ? 6 : 24, 1, false),
       );
       const pmMat = registerMat(
         new THREE.MeshStandardMaterial({
@@ -751,6 +780,17 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       pmMesh.position.y = -0.32;
       pmMesh.renderOrder = 2;
       pmGrp.add(pmMesh);
+
+      cutawayUpdaters.push((pct) => {
+        replaceGeo(
+          wallMesh,
+          new THREE.CylinderGeometry(2.55, 2.55, 1.35 * (1 - pct / 220), isPlant ? 6 : 24, 1, false),
+        );
+        replaceGeo(
+          pmMesh,
+          new THREE.CylinderGeometry(2.35, 2.35, 1.2 * (1 - pct / 220), isPlant ? 6 : 24, 1, false),
+        );
+      });
 
       // Large Central Vacuole
       const vacGrp = getGroup('vacuole', [-0.65, 0.0, 0.1], [-0.55, 0.85, 0]);
@@ -808,7 +848,12 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       const somaMat = registerMat(
         new THREE.MeshStandardMaterial({ color: 0x0d9488, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false }),
       );
-      pmGrp.add(tagMesh(new THREE.Mesh(somaGeo, somaMat), 'plasma-membrane'));
+      const somaMesh = tagMesh(new THREE.Mesh(somaGeo, somaMat), 'plasma-membrane');
+      pmGrp.add(somaMesh);
+      cutawayUpdaters.push((pct) => {
+        const ang = calcCutAngle(pct);
+        replaceGeo(somaMesh, new THREE.SphereGeometry(1.5, seg, seg, 0, Math.PI * 2, ang, Math.PI - ang));
+      });
 
       // Branching Dendrites
       [
@@ -909,7 +954,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         const h = -(0.26 + 0.52 * Math.sin(norm * Math.PI));
         pts.push(new THREE.Vector2(r, h));
       }
-      const rbcGeo = registerGeo(new THREE.LatheGeometry(pts, seg, 0, Math.PI * (2 - (cutawayPct / 100) * 0.75)));
+      const rbcGeo = registerGeo(new THREE.LatheGeometry(pts, seg, 0, Math.PI * (2 - (cutawayPctRef.current / 100) * 0.75)));
       const rbcMat = registerMat(
         new THREE.MeshStandardMaterial({
           color: 0xdc2626,
@@ -920,7 +965,11 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           depthWrite: false,
         }),
       );
-      pmGrp.add(tagMesh(new THREE.Mesh(rbcGeo, rbcMat), 'plasma-membrane'));
+      const rbcMesh = tagMesh(new THREE.Mesh(rbcGeo, rbcMat), 'plasma-membrane');
+      pmGrp.add(rbcMesh);
+      cutawayUpdaters.push((pct) => {
+        replaceGeo(rbcMesh, new THREE.LatheGeometry(pts, seg, 0, Math.PI * (2 - (pct / 100) * 0.75)));
+      });
 
       // Hemoglobin α2β2 complexes inside cutaway
       const hbGrp = getGroup('hemoglobin', [0, 0.05, 0.3], [0, 0.65, 0]);
@@ -1042,14 +1091,25 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       // Phospholipid rim equator ring
       const rimRadius = 2.45 * scaleMul * Math.sin(cutAngle);
       const rimY = 2.45 * scaleMul * Math.cos(cutAngle);
-      if (rimRadius > 0.2) {
-        const rimGeo = registerGeo(new THREE.TorusGeometry(rimRadius, 0.05, 8, 48));
-        const rimMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x2dd4bf, roughness: 0.3 }));
-        const rim = tagMesh(new THREE.Mesh(rimGeo, rimMat), 'plasma-membrane');
-        rim.rotation.x = Math.PI / 2;
-        rim.position.y = rimY;
-        pmGrp.add(rim);
-      }
+      const rimGeo = registerGeo(new THREE.TorusGeometry(Math.max(0.2, rimRadius), 0.05, 8, 48));
+      const rimMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x2dd4bf, roughness: 0.3 }));
+      const rim = tagMesh(new THREE.Mesh(rimGeo, rimMat), 'plasma-membrane');
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = rimY;
+      rim.visible = rimRadius > 0.2;
+      pmGrp.add(rim);
+
+      cutawayUpdaters.push((pct) => {
+        const ang = calcCutAngle(pct);
+        replaceGeo(memMesh, new THREE.SphereGeometry(2.45 * scaleMul, seg, seg, 0, Math.PI * 2, ang, Math.PI - ang));
+        const nextRimRadius = 2.45 * scaleMul * Math.sin(ang);
+        const nextRimY = 2.45 * scaleMul * Math.cos(ang);
+        rim.visible = nextRimRadius > 0.2;
+        if (nextRimRadius > 0.2) {
+          replaceGeo(rim, new THREE.TorusGeometry(nextRimRadius, 0.05, 8, 48));
+          rim.position.y = nextRimY;
+        }
+      });
 
       addNucleus([0, 0.12, 0], 0.84, cellId === 'leukocyte' ? 3 : 1);
       addEndoplasmicReticulum([0, 0.04, 0], activeCell.organelleIds.includes('ribosomes'));
@@ -1087,7 +1147,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         if (v.z > 1) return;
         list.push({
           id,
-          name: pickLocalized(spec.name, lang),
+          name: pickLocalized(spec.name, langRef.current),
           hex: spec.colorHex,
           x: Math.max(70, Math.min(w - 70, ((v.x + 1) / 2) * w)),
           y: Math.max(22, Math.min(h - 22, ((-v.y + 1) / 2) * h)),
@@ -1159,16 +1219,27 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     const HOLLOW_SHELL_IDS = new Set([
       'plasma-membrane',
       'cell-wall',
+      'cellulose-wall',
+      'chitin-wall',
       'cell-wall-peptidoglycan',
       'cell-wall-chitin',
       's-layer',
       'capsule',
     ]);
 
+    const CURVED_SURFACE_IDS = new Set([
+      'rough-er',
+      'smooth-er',
+      'golgi',
+      'flagellum',
+      'myelin-axon',
+      'microvilli',
+    ]);
+
     const resolveOrganelleMarkerPoint = (grp: THREE.Group, id: string, out: THREE.Vector3): boolean => {
       grp.updateMatrixWorld(true);
 
-      if (HOLLOW_SHELL_IDS.has(id)) {
+      if (HOLLOW_SHELL_IDS.has(id) || CURVED_SURFACE_IDS.has(id)) {
         let bestMesh: THREE.Mesh | null = null;
         grp.traverse((obj) => {
           if (!bestMesh && (obj as THREE.Mesh).isMesh && !(obj as THREE.InstancedMesh).isInstancedMesh) {
@@ -1179,6 +1250,11 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           const mesh = bestMesh as THREE.Mesh;
           const posAttr = mesh.geometry?.getAttribute('position');
           if (posAttr && posAttr.count > 0) {
+            if (CURVED_SURFACE_IDS.has(id)) {
+              const midIdx = Math.floor(posAttr.count / 2);
+              out.fromBufferAttribute(posAttr, midIdx).applyMatrix4(mesh.matrixWorld);
+              return true;
+            }
             let bestScore = -Infinity;
             const bestLocal = new THREE.Vector3();
             const step = Math.max(1, Math.floor(posAttr.count / 120));
@@ -1333,9 +1409,13 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     const disposeMaterialPass = softenSceneMaterials(
       scene,
       isDark
-        ? { saturationFactor: 0.9, maxLightness: 0.65, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28 }
-        : { saturationFactor: 0.95, maxLightness: 0.62, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28 },
+        ? { saturationFactor: 0.9, maxLightness: 0.65, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28, clearcoat: 0.14 }
+        : { saturationFactor: 0.95, maxLightness: 0.62, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28, clearcoat: 0.14 },
     );
+
+    cutawayUpdaterRef.current = (pct: number) => {
+      cutawayUpdaters.forEach((fn) => fn(pct));
+    };
 
     // Initial render
     renderFrame();
@@ -1380,8 +1460,22 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         rafLoop = requestAnimationFrame(autoTick);
       } else {
         controls.autoRotate = false;
+        rafLoop = 0;
       }
     };
+    const startAutoRotate = () => {
+      if (!alive || isSoftwareGl) return;
+      if (autoRotateRef.current && !rafLoop) {
+        rafLoop = requestAnimationFrame(autoTick);
+      } else if (!autoRotateRef.current) {
+        controls.autoRotate = false;
+        if (rafLoop) {
+          cancelAnimationFrame(rafLoop);
+          rafLoop = 0;
+        }
+      }
+    };
+    autoRotateStarterRef.current = startAutoRotate;
     if (autoRotateRef.current && !isSoftwareGl) {
       rafLoop = requestAnimationFrame(autoTick);
     }
@@ -1415,13 +1509,26 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       mats.forEach((m) => m.dispose());
       renderer.dispose();
       requestRenderRef.current = null;
+      cutawayUpdaterRef.current = null;
+      autoRotateStarterRef.current = null;
     };
-  }, [cellId, cutawayPct, isDark, lang, retryKey]);
+  }, [cellId, isDark, retryKey]);
 
-  // Trigger re-render when UI state or translation cache updates without rebuilding scene
+  // Update cutaway geometry in-place without destroying WebGLRenderer or camera
+  useEffect(() => {
+    cutawayUpdaterRef.current?.(cutawayPct);
+    requestRenderRef.current?.();
+  }, [cutawayPct]);
+
+  // Start/stop auto-rotate loop cleanly when toggled
+  useEffect(() => {
+    autoRotateStarterRef.current?.();
+  }, [autoRotate]);
+
+  // Trigger re-render when UI state, language, or translation cache updates without rebuilding scene
   useEffect(() => {
     requestRenderRef.current?.();
-  }, [selectedOrgId, hiddenMap, isolateSelected, activeLayer, exploded, labelMode, translationSnap.version]);
+  }, [selectedOrgId, hiddenMap, isolateSelected, activeLayer, exploded, labelMode, lang, translationSnap.version]);
 
   const toggleHideOrganelle = (id: string) => {
     setHiddenMap((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -1440,12 +1547,12 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
   const specializedCells = CELL_ARCHITECTURES.filter((c) => c.category === 'specialized');
 
   const layerTabs: Array<{ id: OrganelleLayerId; label: string }> = [
-    { id: 'all', label: L(lang, 'Tüm Katmanlar', 'All Layers', 'همه لایه‌ها', 'جميع الطبقات') },
-    { id: 'membrane-wall', label: L(lang, 'Zar & Duvar', 'Membrane & Wall', 'غشا و دیواره', 'الغشاء والجدار') },
-    { id: 'genetic', label: L(lang, 'Genetik & Ribozom', 'Genetic & Ribosome', 'ژنتیک و ریبوزوم', 'الوراثة والريبوسوم') },
-    { id: 'bioenergetics', label: L(lang, 'Biyoenerjetik', 'Bioenergetics', 'زیست‌انرژتیک', 'الطاقة الحيوية') },
-    { id: 'endomembrane', label: L(lang, 'Endomembran', 'Endomembrane', 'درون‌غشایی', 'النظام الغشائي') },
-    { id: 'cytoskeleton', label: L(lang, 'İskelet & Hareket', 'Cytoskeleton & Motility', 'اسکلت و حرکت', 'الهيكل والحركة') },
+    { id: 'all', label: L(lang, 'Tüm Katmanlar', 'All Layers') },
+    { id: 'membrane-wall', label: L(lang, 'Zar & Duvar', 'Membrane & Wall') },
+    { id: 'genetic', label: L(lang, 'Genetik & Ribozom', 'Genetic & Ribosome') },
+    { id: 'bioenergetics', label: L(lang, 'Biyoenerjetik', 'Bioenergetics') },
+    { id: 'endomembrane', label: L(lang, 'Endomembran', 'Endomembrane') },
+    { id: 'cytoskeleton', label: L(lang, 'İskelet & Hareket', 'Cytoskeleton & Motility') },
   ];
 
   return (
@@ -1462,7 +1569,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-semibold">
-              <span>{L(lang, '3D HÜCRE MİMARİSİ LABORATUVARI', '3D CELL ARCHITECTURE LABORATORY', 'آزمایشگاه سه‌بعدی ساختار سلول', 'مختبر بنية الخلية ثلاثي الأبعاد')}</span>
+              <span>{L(lang, '3D HÜCRE MİMARİSİ LABORATUVARI', '3D CELL ARCHITECTURE LABORATORY')}</span>
               <span>·</span>
               <span>{activeCell.domainLabel}</span>
             </div>
@@ -1486,7 +1593,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
-              {L(lang, 'Katmanları Ayır', 'Explode Layers', 'جداسازی لایه‌ها', 'تفكيك الطبقات')}
+              {L(lang, 'Katmanları Ayır', 'Explode Layers')}
             </button>
 
             <button
@@ -1502,10 +1609,10 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
             >
               <Tag className="w-3.5 h-3.5" />
               {labelMode === 'selected'
-                ? L(lang, 'Etiket: Seçili', 'Label: Selected', 'برچسب: انتخابی', 'التسمية: المحدد')
+                ? L(lang, 'Etiket: Seçili', 'Label: Selected')
                 : labelMode === 'all'
-                  ? L(lang, 'Etiket: Tümü', 'Label: All', 'برچسب: همه', 'التسمية: الكل')
-                  : L(lang, 'Etiket: Kapalı', 'Label: Off', 'برچسب: خاموش', 'التسمية: إيقاف')}
+                  ? L(lang, 'Etiket: Tümü', 'Label: All')
+                  : L(lang, 'Etiket: Kapalı', 'Label: Off')}
             </button>
 
             <button
@@ -1518,7 +1625,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
-              {L(lang, 'Otomatik Dönüş', 'Orbit Spin', 'چرخش خودکار', 'دوران تلقائي')}
+              {L(lang, 'Otomatik Dönüş', 'Orbit Spin')}
             </button>
 
             <button
@@ -1564,15 +1671,15 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           </div>
 
           <select
-            aria-label={L(lang, 'Özelleşmiş Hücre Türleri', 'Specialized Cell Types', 'سلول‌های تخصصی', 'خلايا متخصصة')}
+            aria-label={L(lang, 'Özelleşmiş Hücre Türleri', 'Specialized Cell Types')}
             value={specializedCells.some((c) => c.id === cellId) ? cellId : ''}
             onChange={(e) => {
               if (e.target.value) setCellId(e.target.value as CellModelId);
             }}
-            className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200"
+            className="w-full sm:w-auto max-w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200"
           >
             <option value="">
-              {L(lang, '+ Özelleşmiş Hücreler (Mantar, Nöron, Kas, Alyuvar...)', '+ Specialized Cells (Fungi, Neuron, Muscle, RBC...)', '+ سلول‌های تخصصی...', '+ خلايا متخصصة...')}
+              {L(lang, '+ Özelleşmiş Hücreler (Mantar, Nöron, Kas, Alyuvar...)', '+ Specialized Cells (Fungi, Neuron, Muscle, RBC...)')}
             </option>
             {specializedCells.map((c) => (
               <option key={c.id} value={c.id}>
@@ -1586,14 +1693,11 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         {activeCell.isProkaryote && (
           <div className="rounded-xl border border-amber-300/70 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/30 px-3.5 py-2 text-xs text-amber-950 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
             <span>
-              <strong>{L(lang, 'Prokaryot Kuralı:', 'Prokaryote Rule:', 'اصل پروکاریوت:', 'قاعدة بدائيات النوى:')}</strong>{' '}
+              <strong>{L(lang, 'Prokaryot Kuralı:', 'Prokaryote Rule:')}</strong>{' '}
               {L(
                 lang,
                 'Zarlı çekirdek, mitokondri ve ER yoktur. Genetik materyal sitoplazmada nükleoit bölgesindedir.',
-                'Strictly NO membrane-bound nucleus, mitochondria, or ER. DNA resides in an unenclosed nucleoid.',
-                'بدون هسته غشادار، میتوکندری و شبکه آندوپلاسمی. DNA در ناحیه نوکلئوئید قرار دارد.',
-                'تخلو تماماً من النواة المحاطة بغشاء والميتوكوندريا؛ يقع DNA في منطقة النوكليويد.',
-              )}
+                'Strictly NO membrane-bound nucleus, mitochondria, or ER. DNA resides in an unenclosed nucleoid.')}
             </span>
           </div>
         )}
@@ -1623,7 +1727,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
 
             <label className="inline-flex items-center gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-300">
               <Scissors className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{L(lang, 'Kesit', 'Cutaway', 'برش', 'مقطع')} {cutawayPct}%</span>
+              <span>{L(lang, 'Kesit', 'Cutaway')} {cutawayPct}%</span>
               <input
                 type="range"
                 min={10}
@@ -1658,7 +1762,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                   </div>
                 ) : undefined
               }
-              hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom', 'بکشید: چرخش', 'اسحب: تدوير')}
+              hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom')}
             >
               <div
                 ref={mountRef}
@@ -1708,7 +1812,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         <div className="lg:col-span-5 p-4 sm:p-5 space-y-4 bg-white dark:bg-slate-950">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
-              {L(lang, 'Hücredeki Yapılar', 'Structures in Cell', 'ساختارهای سلول', 'التراكيب الخلوية')} ({filteredOrganelles.length})
+              {L(lang, 'Hücredeki Yapılar', 'Structures in Cell')} ({filteredOrganelles.length})
             </span>
             <button
               type="button"
@@ -1720,7 +1824,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
               }`}
             >
               <Crosshair className="w-3 h-3" />
-              {L(lang, 'Seçiliyi İzole Et', 'Isolate Selected', 'جداسازی انتخاب‌شده', 'عزل المحدد')}
+              {L(lang, 'Seçiliyi İzole Et', 'Isolate Selected')}
             </button>
           </div>
 
@@ -1773,7 +1877,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
               <div className="space-y-2.5 text-xs">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">
-                    {L(lang, 'Yapısal Özellikler', 'Structure', 'ساختار', 'البنية')}
+                    {L(lang, 'Yapısal Özellikler', 'Structure')}
                   </div>
                   <p className="text-slate-700 dark:text-slate-200 leading-relaxed mt-0.5">
                     {pickLocalized(activeOrganelle.structure, lang)}
@@ -1782,7 +1886,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
 
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-wider text-sky-700 dark:text-sky-400 font-semibold">
-                    {L(lang, 'Biyolojik Görev', 'Primary Function', 'وظیفه زیستی', 'الوظيفة الحيوية')}
+                    {L(lang, 'Biyolojik Görev', 'Primary Function')}
                   </div>
                   <p className="text-slate-700 dark:text-slate-200 leading-relaxed mt-0.5">
                     {pickLocalized(activeOrganelle.function, lang)}
@@ -1791,7 +1895,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
 
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400 font-semibold">
-                    {L(lang, 'Bulunduğu Hücre Tipleri', 'Distribution Across Life', 'پراکندگی در سلول‌ها', 'الانتشار الخلوي')}
+                    {L(lang, 'Bulunduğu Hücre Tipleri', 'Distribution Across Life')}
                   </div>
                   <p className="text-slate-700 dark:text-slate-200 leading-relaxed mt-0.5">
                     {pickLocalized(activeOrganelle.presentIn, lang)}
@@ -1801,7 +1905,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                   <div className="rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5">
                     <div className="font-mono text-[10px] uppercase text-slate-500">
-                      {L(lang, 'Mikroskopi & Boyut', 'Microscopy & Scale', 'میکروسکوپی', 'المجهرية والحجم')}
+                      {L(lang, 'Mikroskopi & Boyut', 'Microscopy & Scale')}
                     </div>
                     <p className="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">
                       {pickLocalized(activeOrganelle.microscopy, lang)}
@@ -1809,7 +1913,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                   </div>
                   <div className="rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5">
                     <div className="font-mono text-[10px] uppercase text-slate-500">
-                      {L(lang, 'Diğer Organellerle İlişki', 'Organelle Interactions', 'تعامل با اندامک‌ها', 'التفاعل الخلوي')}
+                      {L(lang, 'Diğer Organellerle İlişki', 'Organelle Interactions')}
                     </div>
                     <p className="text-slate-700 dark:text-slate-300 mt-0.5 leading-snug">
                       {pickLocalized(activeOrganelle.relationships, lang)}

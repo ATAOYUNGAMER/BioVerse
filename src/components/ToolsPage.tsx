@@ -207,19 +207,19 @@ export const ToolsPage: React.FC = () => {
 
   const getLearningLevelLabel = (level: string): string => {
     if (level === 'beginner') {
-      return loc({ tr: '1 · Başlangıç', en: '1 · Beginner', fa: 'مقدماتی', ar: 'مبتدئ' });
+      return loc({ tr: '1 · Başlangıç', en: '1 · Beginner'});
     }
     if (level === 'intermediate') {
-      return loc({ tr: '2 · Orta Düzey', en: '2 · Intermediate', fa: 'متوسط', ar: 'متوسط' });
+      return loc({ tr: '2 · Orta Düzey', en: '2 · Intermediate'});
     }
     if (level === 'advanced') {
-      return loc({ tr: '3 · İleri Düzey', en: '3 · Advanced', fa: 'پیشرفته', ar: 'متقدم' });
+      return loc({ tr: '3 · İleri Düzey', en: '3 · Advanced'});
     }
     if (level === 'university') {
-      return loc({ tr: '4 · Üniversite', en: '4 · University', fa: 'دانشگاهی', ar: 'جامعي' });
+      return loc({ tr: '4 · Üniversite', en: '4 · University'});
     }
     if (level === 'academic') {
-      return loc({ tr: '5 · Akademik', en: '5 · Academic', fa: 'پژوهشی', ar: 'أكاديمي' });
+      return loc({ tr: '5 · Akademik', en: '5 · Academic'});
     }
     return level;
   };
@@ -242,7 +242,7 @@ export const ToolsPage: React.FC = () => {
       <div className="relative overflow-hidden rounded-[2rem] bio-panel-strong px-5 sm:px-6 py-5">
         <div className="absolute -top-24 -end-16 w-64 h-64 rounded-full bg-emerald-400/15 blur-[80px]" aria-hidden="true" />
         <span className="bio-chip">
-          {loc({ tr: 'Çalışma, karşılaştırma ve simülasyon merkezi', en: 'Study, comparison & simulation workbench', fa: 'ابزارهای مطالعه و پژوهش', ar: 'أدوات الدراسة والبحث' })}
+          {loc({ tr: 'Çalışma, karşılaştırma ve simülasyon merkezi', en: 'Study, comparison & simulation workbench'})}
         </span>
         <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mt-2.5">
           {t('nav.tools')}

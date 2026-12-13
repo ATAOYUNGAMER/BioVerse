@@ -69,28 +69,22 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
             {L(
               lang,
               'Mitoz & Mayoz Hücre Bölünmesi Laboratuvarı',
-              'Mitosis & Meiosis Cell Division Laboratory',
-              'آزمایشگاه تقسیم سلولی میتوز و میوز',
-              'مختبر الانقسام الخلوي المتساوي والمنصف',
-            )}
+              'Mitosis & Meiosis Cell Division Laboratory')}
           </span>
           <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
             {L(
               lang,
               'Kromozom Dinamiği, İğ İplikleri, Tetrat & Krossing-Over Simülasyonu',
-              'Chromosome Condensation, Spindle Mechanics, Synapsis & Crossing-Over',
-              'دینامیک کروموزوم‌ها، دوک تقسیم، سیناپس و کراسینگ‌اور',
-              'حركية الكروموسومات، خيوط المغزل، التشابك والعبور الوراثي',
-            )}
+              'Chromosome Condensation, Spindle Mechanics, Synapsis & Crossing-Over')}
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
-              ['mitosis', L(lang, 'Mitoz (7 Evre)', 'Mitosis (7 Phases)', 'میتوز (۷ مرحله)', 'المتساوي (7 أطوار)')],
-              ['meiosis', L(lang, 'Mayoz I & II (9 Evre)', 'Meiosis I & II (9 Phases)', 'میوز I و II (۹ مرحله)', 'المنصف I و II (9 أطوار)')],
-              ['compare', L(lang, 'Mitoz vs Mayoz Karşılaştırma', 'Mitosis vs Meiosis Matrix', 'مقایسه میتوز و میوز', 'مقارنة المتساوي والمنصف')],
+              ['mitosis', L(lang, 'Mitoz (7 Evre)', 'Mitosis (7 Phases)')],
+              ['meiosis', L(lang, 'Mayoz I & II (9 Evre)', 'Meiosis I & II (9 Phases)')],
+              ['compare', L(lang, 'Mitoz vs Mayoz Karşılaştırma', 'Mitosis vs Meiosis Matrix')],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -116,12 +110,12 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
             <table className="w-full text-start text-xs sm:text-sm">
               <thead className="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200">
                 <tr>
-                  <th className="p-3 font-bold">{L(lang, 'Ölçüt', 'Criterion', 'معیار', 'المعيار')}</th>
+                  <th className="p-3 font-bold">{L(lang, 'Ölçüt', 'Criterion')}</th>
                   <th className="p-3 font-bold text-emerald-700 dark:text-emerald-400">
-                    {L(lang, 'Mitoz Bölünme (2n → 2 × 2n)', 'Mitosis (2n → 2 × 2n)', 'میتوز', 'الانقسام المتساوي')}
+                    {L(lang, 'Mitoz Bölünme (2n → 2 × 2n)', 'Mitosis (2n → 2 × 2n)')}
                   </th>
                   <th className="p-3 font-bold text-indigo-700 dark:text-indigo-400">
-                    {L(lang, 'Mayoz Bölünme (2n → 4 × n)', 'Meiosis I & II (2n → 4 × n)', 'میوز', 'الانقسام المنصف')}
+                    {L(lang, 'Mayoz Bölünme (2n → 4 × n)', 'Meiosis I & II (2n → 4 × n)')}
                   </th>
                 </tr>
               </thead>
@@ -147,30 +141,24 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-xl p-4 border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/20">
               <h4 className="font-bold text-sm text-emerald-800 dark:text-emerald-300 mb-2">
-                {L(lang, 'Mitoz: Eşitlikçi (Klon) Bölünme', 'Mitosis: Equational Clonal Division', 'میتوز: تقسیم برابر', 'المتساوي: انقسام متماثل')}
+                {L(lang, 'Mitoz: Eşitlikçi (Klon) Bölünme', 'Mitosis: Equational Clonal Division')}
               </h4>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                 {L(
                   lang,
                   'Kardeş kromatitler ayrılır; somatik dokuların büyümesi, onarımı ve eşeysiz üremede kalıtsal bilgi birebir korunur.',
-                  'Sister chromatids separate to yield 2 genetically identical 2n cells for somatic growth and repair.',
-                  'کروماتیدهای خواهری جدا می‌شوند و دو سلول دیپلوئید همسان تولید می‌گردد.',
-                  'تنفصل الكروماتيدات الشقيقة لإنتاج خليتين ثنائيتي الصيغة متطابقتين.',
-                )}
+                  'Sister chromatids separate to yield 2 genetically identical 2n cells for somatic growth and repair.')}
               </p>
             </div>
             <div className="rounded-xl p-4 border border-indigo-200 dark:border-indigo-900 bg-indigo-50/40 dark:bg-indigo-950/20">
               <h4 className="font-bold text-sm text-indigo-800 dark:text-indigo-300 mb-2">
-                {L(lang, 'Mayoz: Çeşitlilik Sağlayan İndirgenme', 'Meiosis: Reductional Diversification', 'میوز: کاهشی و تنوع‌ساز', 'المنصف: انقسام اختزالي منوّع')}
+                {L(lang, 'Mayoz: Çeşitlilik Sağlayan İndirgenme', 'Meiosis: Reductional Diversification')}
               </h4>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                 {L(
                   lang,
                   'Profaz I’de sinapsis ve krossing-over, Metafaz I’de homolog çiftlerin bağımsız dağılımı ile genetik olarak benzersiz 4 haploit gamet üretilir.',
-                  'Prophase I crossing-over and Metaphase I independent assortment generate 4 genetically distinct haploid gametes.',
-                  'کراسینگ‌اور در پروفاز I و آرایش تصادفی در متافاز I چهار گامت هاپلوئید متمایز می‌سازد.',
-                  'ينتج العبور الوراثي والتوزيع المستقل 4 أمشاج أحادية متباينة وراثياً.',
-                )}
+                  'Prophase I crossing-over and Metaphase I independent assortment generate 4 genetically distinct haploid gametes.')}
               </p>
             </div>
           </div>
@@ -206,7 +194,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                 className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1"
               >
                 {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                {playing ? L(lang, 'Durdur', 'Pause', 'توقف', 'إيقاف') : L(lang, 'Oynat', 'Play', 'پخش', 'تشغيل')}
+                {playing ? L(lang, 'Durdur', 'Pause') : L(lang, 'Oynat', 'Play')}
               </button>
               <button
                 type="button"
@@ -267,15 +255,15 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
               <div className="flex flex-wrap items-center justify-center gap-4 pt-2 border-t border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-3 h-1.5 rounded-full bg-rose-500" />
-                  {L(lang, 'Anne Homoloğu (Maternal)', 'Maternal Homolog', 'همولوگ مادری', 'الكروموسوم الأمومي')}
+                  {L(lang, 'Anne Homoloğu (Maternal)', 'Maternal Homolog')}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-3 h-1.5 rounded-full bg-sky-500" />
-                  {L(lang, 'Baba Homoloğu (Paternal)', 'Paternal Homolog', 'همولوگ پدری', 'الكروموسوم الأبوي')}
+                  {L(lang, 'Baba Homoloğu (Paternal)', 'Paternal Homolog')}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                  {L(lang, 'Sentrozom / Kinetokor / Kiyazma', 'Centrosome / Chiasma', 'سانتروزوم / کیاسما', 'الجسيم المركزي / التصالب')}
+                  {L(lang, 'Sentrozom / Kinetokor / Kiyazma', 'Centrosome / Chiasma')}
                 </span>
               </div>
             </div>
@@ -297,7 +285,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
 
               <div className="rounded-xl p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                 <div className="text-[11px] font-semibold uppercase text-slate-500">
-                  {L(lang, 'Kromozom Davranışı', 'Chromosome Behavior', 'رفتار کروموزوم‌ها', 'سلوك الكروموسومات')}
+                  {L(lang, 'Kromozom Davranışı', 'Chromosome Behavior')}
                 </div>
                 <p className="text-xs text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
                   {pickLocalized(activePhase.chromosomeBehavior, lang)}
@@ -307,7 +295,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-xl p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                   <div className="text-[11px] font-semibold uppercase text-slate-500">
-                    {L(lang, 'Çekirdek Zarı', 'Nuclear Envelope', 'پوشش هسته', 'الغلاف النووي')}
+                    {L(lang, 'Çekirdek Zarı', 'Nuclear Envelope')}
                   </div>
                   <p className="text-xs text-slate-700 dark:text-slate-200 mt-1">
                     {pickLocalized(activePhase.nuclearEnvelope, lang)}
@@ -315,7 +303,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                 </div>
                 <div className="rounded-xl p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                   <div className="text-[11px] font-semibold uppercase text-slate-500">
-                    {L(lang, 'İğ İplikleri / Sitokinez', 'Spindle / Cytokinesis', 'دوک تقسیم', 'المغزل والسيتوبلازم')}
+                    {L(lang, 'İğ İplikleri / Sitokinez', 'Spindle / Cytokinesis')}
                   </div>
                   <p className="text-xs text-slate-700 dark:text-slate-200 mt-1">
                     {pickLocalized(activePhase.spindleState, lang)}
@@ -325,7 +313,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
 
               <div className="rounded-xl p-3 bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900">
                 <div className="text-[11px] font-semibold uppercase text-amber-800 dark:text-amber-300">
-                  {L(lang, 'Kontrol Noktası & Moleküler Not', 'Checkpoint & Molecular Note', 'نکته مولکولی و وارسی', 'ملاحظة جزيئية')}
+                  {L(lang, 'Kontrol Noktası & Moleküler Not', 'Checkpoint & Molecular Note')}
                 </div>
                 <p className="text-xs text-slate-700 dark:text-slate-200 mt-1 leading-relaxed">
                   {pickLocalized(activePhase.scientificNote, lang)}
@@ -583,7 +571,7 @@ const DivisionStageSvg: React.FC<{ phaseId: string; isDark: boolean; lang: strin
           {/* Zoom Callout Box for Chiasma Crossing-Over */}
           <rect x="478" y="42" width="148" height="226" rx="12" fill={isDark ? '#1e293b' : '#ffffff'} stroke="#f59e0b" strokeWidth="2" />
           <text x="552" y="64" textAnchor="middle" fontSize="11" fontWeight="800" fill="#d97706">
-            {L(lang, 'Krossing-Over Detayı', 'Crossing-Over Zoom', 'بزرگ‌نمایی کراسینگ‌اور', 'تفصيل العبور الوراثي')}
+            {L(lang, 'Krossing-Over Detayı', 'Crossing-Over Zoom')}
           </text>
           <XChromosome cx={530} cy={145} scale={1.8} leftColor={MAT} rightColor={MAT} rightTipSwapColor={PAT} angleDeg={9} />
           <XChromosome cx={574} cy={145} scale={1.8} leftColor={PAT} leftTipSwapColor={MAT} rightColor={PAT} angleDeg={-9} />

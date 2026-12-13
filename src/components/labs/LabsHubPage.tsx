@@ -60,65 +60,65 @@ export const LabsHubPage: React.FC = () => {
     {
       id: 'cell-3d',
       icon: <Box className="w-4 h-4" />,
-      label: L(lang, '3D Hücre', '3D Cell', 'خلية', 'خلية'),
+      label: L(lang, '3D Hücre', '3D Cell'),
       badge: '13',
-      blurb: L(lang, 'Hücre mimarisi ve organeller', 'Cell architecture and organelles', 'بنية الخلية', 'بنية الخلية'),
+      blurb: L(lang, 'Hücre mimarisi ve organeller', 'Cell architecture and organelles'),
     },
     {
       id: 'human-3d',
       icon: <UserRound className="w-4 h-4" />,
-      label: L(lang, 'İnsan Anatomisi', 'Human Anatomy', 'تشريح', 'تشريح'),
+      label: L(lang, 'İnsan Anatomisi', 'Human Anatomy'),
       badge: '3D',
-      blurb: L(lang, 'Vücut, organ, doku, hücre', 'Body, organ, tissue, cell', 'الجسم والعضو', 'الجسم والعضو'),
+      blurb: L(lang, 'Vücut, organ, doku, hücre', 'Body, organ, tissue, cell'),
     },
     {
       id: 'dna-3d',
       icon: <Dna className="w-4 h-4" />,
-      label: L(lang, 'DNA Sarmalı', 'DNA Helix', 'اللولب', 'اللولب'),
+      label: L(lang, 'DNA Sarmalı', 'DNA Helix'),
       badge: '24 bp',
-      blurb: L(lang, 'Baz çiftleri ve replikasyon', 'Base pairs and replication', 'أزواج القواعد', 'أزواج القواعد'),
+      blurb: L(lang, 'Baz çiftleri ve replikasyon', 'Base pairs and replication'),
     },
     {
       id: 'enzyme-3d',
       icon: <FlaskConical className="w-4 h-4" />,
-      label: L(lang, 'Enzim Kinetiği', 'Enzyme Kinetics', 'حركية', 'حركية'),
+      label: L(lang, 'Enzim Kinetiği', 'Enzyme Kinetics'),
       badge: 'pH',
-      blurb: L(lang, 'Sıcaklık, pH, denatürasyon', 'Temperature, pH, denaturation', 'الحرارة وpH', 'الحرارة وpH'),
+      blurb: L(lang, 'Sıcaklık, pH, denatürasyon', 'Temperature, pH, denaturation'),
     },
     {
       id: 'chloroplast',
       icon: <Sun className="w-4 h-4" />,
-      label: L(lang, 'Kloroplast', 'Chloroplast', 'البلاستيدة', 'البلاستيدة'),
+      label: L(lang, 'Kloroplast', 'Chloroplast'),
       badge: '2',
-      blurb: L(lang, 'Işık tepkimesi ve Calvin döngüsü', 'Light reaction and Calvin cycle', 'الضوء وكالفن', 'الضوء وكالفن'),
+      blurb: L(lang, 'Işık tepkimesi ve Calvin döngüsü', 'Light reaction and Calvin cycle'),
     },
     {
       id: 'division',
       icon: <Dna className="w-4 h-4" />,
-      label: L(lang, 'Mitoz ve Mayoz', 'Mitosis & Meiosis', 'الانقسام', 'الانقسام'),
+      label: L(lang, 'Mitoz ve Mayoz', 'Mitosis & Meiosis'),
       badge: '16',
-      blurb: L(lang, 'Bölünme evreleri', 'Division stages', '16 مرحلة', '16 مرحلة'),
+      blurb: L(lang, 'Bölünme evreleri', 'Division stages'),
     },
     {
       id: 'simulator',
       icon: <Activity className="w-4 h-4" />,
-      label: L(lang, 'Süreç Simülatörü', 'Process Simulator', 'المحاكي', 'المحاكي'),
+      label: L(lang, 'Süreç Simülatörü', 'Process Simulator'),
       badge: '7',
-      blurb: L(lang, 'Enzim, fotosentez, nüfus', 'Enzyme, photosynthesis, population', '7 منحنيات', '7 منحنيات'),
+      blurb: L(lang, 'Enzim, fotosentez, nüfus', 'Enzyme, photosynthesis, population'),
     },
     {
       id: 'microscope',
       icon: <Microscope className="w-4 h-4" />,
-      label: L(lang, 'Mikroskop Ölçeği', 'Microscope Scale', 'المجهر', 'المجهر'),
+      label: L(lang, 'Mikroskop Ölçeği', 'Microscope Scale'),
       badge: 'nm–m',
-      blurb: L(lang, '0,1 nm – 30 m ölçek yolculuğu', 'A 0.1 nm – 30 m scale journey', 'رحلة القياس', 'رحلة القياس'),
+      blurb: L(lang, '0,1 nm – 30 m ölçek yolculuğu', 'A 0.1 nm – 30 m scale journey'),
     },
     {
       id: 'phylogeny',
       icon: <GitBranch className="w-4 h-4" />,
-      label: L(lang, 'Filogeni', 'Phylogeny', 'التطور', 'التطور'),
+      label: L(lang, 'Filogeni', 'Phylogeny'),
       badge: 'Atlas',
-      blurb: L(lang, 'Zaman, biyom ve soyağacı', 'Time, biomes and the tree of life', 'شجرة الحياة', 'شجرة الحياة'),
+      blurb: L(lang, 'Zaman, biyom ve soyağacı', 'Time, biomes and the tree of life'),
     },
   ];
 
@@ -128,10 +128,10 @@ export const LabsHubPage: React.FC = () => {
     <div className="space-y-5 pb-16">
       <section className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-          {L(lang, '3D Laboratuvarlar', '3D Laboratories', 'مختبرات ثلاثية الأبعاد', 'مختبرات ثلاثية الأبعاد')}
+          {L(lang, '3D Laboratuvarlar', '3D Laboratories')}
         </h1>
         <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-          9 {L(lang, 'etkileşimli laboratuvar', 'interactive labs', 'مختبر', 'مختبر')}
+          9 {L(lang, 'etkileşimli laboratuvar', 'interactive labs')}
         </span>
       </section>
 

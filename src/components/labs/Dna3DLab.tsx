@@ -366,10 +366,10 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
   };
 
   const legend: Array<{ base: Base; label: string }> = [
-    { base: 'A', label: L(lang, 'Adenin', 'Adenine', 'أدينين', 'أدينين') },
-    { base: 'T', label: L(lang, 'Timin', 'Thymine', 'ثايمين', 'ثايمين') },
-    { base: 'G', label: L(lang, 'Guanin', 'Guanine', 'غوانين', 'غوانين') },
-    { base: 'C', label: L(lang, 'Sitozin', 'Cytosine', 'سيتوزين', 'سيتوزين') },
+    { base: 'A', label: L(lang, 'Adenin', 'Adenine') },
+    { base: 'T', label: L(lang, 'Timin', 'Thymine') },
+    { base: 'G', label: L(lang, 'Guanin', 'Guanine') },
+    { base: 'C', label: L(lang, 'Sitozin', 'Cytosine') },
   ];
 
   const selectedBondCount = selected ? BONDS_OF[selected.left] : 0;
@@ -380,10 +380,10 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Dna className="w-4 h-4 text-emerald-500" />
-            {L(lang, 'DNA Çift Sarmalı 3D Laboratuvarı', 'DNA Double Helix 3D Lab', 'مختبر اللولب المزدوج ثلاثي الأبعاد', 'مختبر اللولب المزدوج ثلاثي الأبعاد')}
+            {L(lang, 'DNA Çift Sarmalı 3D Laboratuvarı', 'DNA Double Helix 3D Lab')}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            {L(lang, 'Sarmalı döndür, baz çiftine tıkla, replikasyonu adım adım izle.', 'Spin the helix, click a base pair, watch replication step by step.', 'بچرخان اللولب وانقر زوجاً قاعدياً وتابع التضاعف.', 'بچرخان اللولب وانقر زوجاً قاعدياً وتابع التضاعف.')}
+            {L(lang, 'Sarmalı döndür, baz çiftine tıkla, replikasyonu adım adım izle.', 'Spin the helix, click a base pair, watch replication step by step.')}
           </p>
         </div>
         <div className="flex items-center gap-1.5">
@@ -397,7 +397,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
             }`}
           >
             {autoRotate ? <Square className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-            {L(lang, 'Döndür', 'Spin', 'تدوير', 'تدوير')}
+            {L(lang, 'Döndür', 'Spin')}
           </button>
           <button
             type="button"
@@ -409,12 +409,12 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
             }`}
           >
             <Sparkles className="w-3 h-3" />
-            {L(lang, 'Replikasyon', 'Replicate', 'التضاعف', 'التضاعف')}
+            {L(lang, 'Replikasyon', 'Replicate')}
           </button>
           <button
             type="button"
             onClick={resetCamera}
-            aria-label={L(lang, 'Kamerayı sıfırla', 'Reset camera', 'إعادة الضبط', 'إعادة الضبط')}
+            aria-label={L(lang, 'Kamerayı sıfırla', 'Reset camera')}
             className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -422,7 +422,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
           <button
             type="button"
             onClick={() => setIsFullscreen((v) => !v)}
-            aria-label={L(lang, 'Tam ekran', 'Fullscreen', 'ملء الشاشة', 'ملء الشاشة')}
+            aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
             className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -439,27 +439,27 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
             <div ref={mountRef} className="absolute inset-0" />
             {webglError ? (
               <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-slate-500">
-                {L(lang, 'Bu cihazda WebGL başlatılamadı.', 'WebGL could not start on this device.', 'تعذر تشغيل WebGL.', 'تعذّر تشغيل WebGL.')}
+                {L(lang, 'Bu cihazda WebGL başlatılamadı.', 'WebGL could not start on this device.')}
               </div>
             ) : (
               <>
                 <div className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-slate-950/70 bio-glass text-[10px] font-mono text-emerald-300 border border-white/10">
-                  {L(lang, 'Baz çiftine tıkla', 'Click a base pair', 'انقر زوجاً قاعدياً', 'انقر زوجاً قاعدياً')}
+                  {L(lang, 'Baz çiftine tıkla', 'Click a base pair')}
                 </div>
                 <div className="absolute bottom-3 start-3 end-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-300">
                   <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10 inline-flex items-center gap-1">
                     <ZoomIn className="w-3 h-3" />
-                    {L(lang, 'Sürükle: döndür · Tekerlek: yakınlaştır', 'Drag: rotate · Wheel: zoom', 'اسحب للتدوير · عجلة للتكبير', 'اسحب للتدوير · عجلة للتكبير')}
+                    {L(lang, 'Sürükle: döndür · Tekerlek: yakınlaştır', 'Drag: rotate · Wheel: zoom')}
                   </span>
                   <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10">
-                    {sequence.length} {L(lang, 'baz çifti', 'base pairs', 'زوج قاعدي', 'زوج قاعدي')}
+                    {sequence.length} {L(lang, 'baz çifti', 'base pairs')}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelected({ index: 0, left: 'A', right: 'T' })}
                   className="absolute top-3 end-3 p-2 rounded-lg bg-slate-950/70 bio-glass border border-white/10 text-emerald-300 hover:text-white"
-                  aria-label={L(lang, 'Baz çifti seç', 'Pick a base pair', 'اختر زوجاً', 'اختر زوجاً')}
+                  aria-label={L(lang, 'Baz çifti seç', 'Pick a base pair')}
                 >
                   <MousePointerClick className="w-4 h-4" />
                 </button>
@@ -471,7 +471,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
         <aside className="xl:col-span-4 space-y-3">
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {L(lang, 'Baz eşleşme kuralı', 'Base-pairing rule', 'قاعدة الازدواج', 'قاعدة الازدواج')}
+              {L(lang, 'Baz eşleşme kuralı', 'Base-pairing rule')}
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {[
@@ -481,7 +481,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
                 <div key={rule.pair} className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3 py-2">
                   <div className="text-sm font-mono font-bold" style={{ color: rule.color }}>{rule.pair}</div>
                   <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                    {rule.bonds} {L(lang, 'hidrojen bağı', 'hydrogen bonds', 'روابط هيدروجينية', 'روابط هيدروجينية')}
+                    {rule.bonds} {L(lang, 'hidrojen bağı', 'hydrogen bonds')}
                   </div>
                 </div>
               ))}
@@ -499,7 +499,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
 
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {L(lang, 'Seçili baz çifti', 'Selected base pair', 'الزوج المحدد', 'الزوج المحدد')}
+              {L(lang, 'Seçili baz çifti', 'Selected base pair')}
             </div>
             {selected ? (
               <div className="mt-2">
@@ -519,22 +519,19 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
                   </span>
                   <div className="ms-1 text-xs text-slate-600 dark:text-slate-300">
                     <div className="font-bold">#{selected.index + 1}</div>
-                    <div>{selectedBondCount} {L(lang, 'hidrojen bağı', 'H-bonds', 'روابط', 'روابط')}</div>
+                    <div>{selectedBondCount} {L(lang, 'hidrojen bağı', 'H-bonds')}</div>
                   </div>
                 </div>
                 <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                   {L(
                     lang,
                     'Pürin (A/G) her zaman pirimidin (T/C) ile eşleşir. A-T arasında 2, G-C arasında 3 hidrojen bağı kurulur; bu yüzden G-C bakımından zengin bölgeler daha kararlıdır.',
-                    'A purine (A/G) always pairs with a pyrimidine (T/C). A–T forms 2 hydrogen bonds, G–C forms 3, so GC-rich regions are more stable.',
-                    'البيورين يرتبط دائماً بالبيريميدين؛ A–T رابطان وG–C ثلاثة روابط هيدروجينية.',
-                    'البيورين يرتبط دائماً بالبيريميدين؛ A–T رابطان وG–C ثلاثة روابط هيدروجينية.',
-                  )}
+                    'A purine (A/G) always pairs with a pyrimidine (T/C). A–T forms 2 hydrogen bonds, G–C forms 3, so GC-rich regions are more stable.')}
                 </p>
               </div>
             ) : (
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                {L(lang, 'Modelde bir baz çiftine tıkla; hangi bazların eşleştiğini ve bağ sayısını gör.', 'Click a base pair in the model to see which bases pair and how many bonds they form.', 'انقر زوجاً في النموذج لرؤية القواعد وعدد الروابط.', 'انقر زوجاً في النموذج لرؤية القواعد وعدد الروابط.')}
+                {L(lang, 'Modelde bir baz çiftine tıkla; hangi bazların eşleştiğini ve bağ sayısını gör.', 'Click a base pair in the model to see which bases pair and how many bonds they form.')}
               </p>
             )}
           </div>
@@ -542,16 +539,13 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
           <div className={`rounded-2xl border p-4 transition ${replicating ? 'border-violet-400/50 bg-violet-500/10' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'}`}>
             <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-violet-600 dark:text-violet-300">
               <Sparkles className="w-3 h-3" />
-              {L(lang, 'Yarı korunumlu replikasyon', 'Semiconservative replication', 'التضاعف نصف المحافظ', 'التضاعف نصف المحافظ')}
+              {L(lang, 'Yarı korunumlu replikasyon', 'Semiconservative replication')}
             </div>
             <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {L(
                 lang,
                 'Her yeni DNA molekülü bir eski (kalıp) ve bir yeni zincir taşır. “Replikasyon” düğmesine basınca ikinci sarmalın kalıp zincirin yanına nasıl eklendiğini izle.',
-                'Each new DNA molecule keeps one old (template) strand and one new strand. Press “Replicate” to watch a second helix assemble alongside the template.',
-                'يحتفظ كل جزيء DNA جديد بخيط قديم وخيط جديد. اضغط «التضاعف» لمشاهدة ذلك.',
-                'يحتفظ كل جزيء DNA جديد بخيط قديم وخيط جديد. اضغط «التضاعف» لمشاهدة ذلك.',
-              )}
+                'Each new DNA molecule keeps one old (template) strand and one new strand. Press “Replicate” to watch a second helix assemble alongside the template.')}
             </p>
           </div>
         </aside>

@@ -147,36 +147,28 @@ export function getNodeFallbackArtwork(node: TaxonomyNode): string {
 
 const RANK_LABELS: Record<TaxonomyNode['rank'], Record<string, string>> = {
   domain: {
-    tr: 'Üst Âlem', en: 'Domain', de: 'Domäne', fr: 'Domaine', es: 'Dominio', it: 'Dominio', pt: 'Domínio',
-    ru: 'Домен', ar: 'النطاق', fa: 'حوزه', zh: '域', ja: 'ドメイン', ko: '영역', hi: 'डोमेन',
+    tr: 'Üst Âlem', en: 'Domain',     
   },
   kingdom: {
-    tr: 'Âlem', en: 'Kingdom', de: 'Reich', fr: 'Règne', es: 'Reino', it: 'Regno', pt: 'Reino',
-    ru: 'Царство', ar: 'المملكة', fa: 'فرمانرو', zh: '界', ja: '界', ko: '계', hi: 'जगत',
+    tr: 'Âlem', en: 'Kingdom',     
   },
   phylum: {
-    tr: 'Şube', en: 'Phylum', de: 'Stamm', fr: 'Embranchement', es: 'Filo', it: 'Phylum', pt: 'Filo',
-    ru: 'Тип', ar: 'الشعبة', fa: 'شاخه', zh: '门', ja: '門', ko: '문', hi: 'संघ',
+    tr: 'Şube', en: 'Phylum',     
   },
   class: {
-    tr: 'Sınıf', en: 'Class', de: 'Klasse', fr: 'Classe', es: 'Clase', it: 'Classe', pt: 'Classe',
-    ru: 'Класс', ar: 'الطائفة', fa: 'رده', zh: '纲', ja: '綱', ko: '강', hi: 'वर्ग',
+    tr: 'Sınıf', en: 'Class',     
   },
   order: {
-    tr: 'Takım', en: 'Order', de: 'Ordnung', fr: 'Ordre', es: 'Orden', it: 'Ordine', pt: 'Ordem',
-    ru: 'Отряд', ar: 'الرتبة', fa: 'راسته', zh: '目', ja: '目', ko: '목', hi: 'गण',
+    tr: 'Takım', en: 'Order',     
   },
   family: {
-    tr: 'Familya', en: 'Family', de: 'Familie', fr: 'Famille', es: 'Familia', it: 'Famiglia', pt: 'Família',
-    ru: 'Семейство', ar: 'الفصيلة', fa: 'تیره', zh: '科', ja: '科', ko: '과', hi: 'कुल',
+    tr: 'Familya', en: 'Family',     
   },
   genus: {
-    tr: 'Cins', en: 'Genus', de: 'Gattung', fr: 'Genre', es: 'Género', it: 'Genere', pt: 'Gênero',
-    ru: 'Род', ar: 'الجنس', fa: 'سرده', zh: '属', ja: '属', ko: '속', hi: 'वंश',
+    tr: 'Cins', en: 'Genus',     
   },
   species: {
-    tr: 'Tür', en: 'Species', de: 'Art', fr: 'Espèce', es: 'Especie', it: 'Specie', pt: 'Espécie',
-    ru: 'Вид', ar: 'النوع', fa: 'گونه', zh: '种', ja: '種', ko: '종', hi: 'प्रजाति',
+    tr: 'Tür', en: 'Species',     
   },
 };
 
@@ -187,24 +179,19 @@ export function getLocalizedRankLabel(rank: TaxonomyNode['rank'], lang: string):
 
 const HABITAT_LABELS: Record<OrganismEntry['habitat'], Record<string, string>> = {
   terrestrial: {
-    tr: 'Karasal', en: 'Terrestrial', de: 'Terrestrisch', fr: 'Terrestre', es: 'Terrestre', it: 'Terrestre', pt: 'Terrestre',
-    ru: 'Наземный', ar: 'بري', fa: 'خشکی‌زی', zh: '陆生', ja: '陸生', ko: '육상', hi: 'स्थलीय',
+    tr: 'Karasal', en: 'Terrestrial',     
   },
   aquatic: {
-    tr: 'Sucul', en: 'Aquatic', de: 'Aquatisch', fr: 'Aquatique', es: 'Acuático', it: 'Acquatico', pt: 'Aquático',
-    ru: 'Водный', ar: 'مائي', fa: 'آبزی', zh: '水生', ja: '水生', ko: '수생', hi: 'जलीय',
+    tr: 'Sucul', en: 'Aquatic',     
   },
   extreme: {
-    tr: 'Ekstrem Ortam', en: 'Extreme', de: 'Extremstandort', fr: 'Milieu extrême', es: 'Ambiente extremo', it: 'Ambiente estremo', pt: 'Ambiente extremo',
-    ru: 'Экстремальная среда', ar: 'بيئة قاسية', fa: 'محیط افراطی', zh: '极端环境', ja: '極限環境', ko: '극한 환경', hi: 'चरम वातावरण',
+    tr: 'Ekstrem Ortam', en: 'Extreme',     
   },
   'host-associated': {
-    tr: 'Konakçıya Bağlı', en: 'Host-Associated', de: 'Wirtsgebunden', fr: 'Lié à un hôte', es: 'Asociado a huésped', it: 'Associato a ospite', pt: 'Associado a hospedeiro',
-    ru: 'Связанный с хозяином', ar: 'مرتبط بمضيف', fa: 'وابسته به میزبان', zh: '宿主相关', ja: '宿主依存', ko: '숙주 의존', hi: 'मेज़बान-संबद्ध',
+    tr: 'Konakçıya Bağlı', en: 'Host-Associated',     
   },
   cosmopolitan: {
-    tr: 'Kozmopolit', en: 'Cosmopolitan', de: 'Kosmopolitisch', fr: 'Cosmopolite', es: 'Cosmopolita', it: 'Cosmopolita', pt: 'Cosmopolita',
-    ru: 'Космополит', ar: 'عالمي الانتشار', fa: 'جهان‌وطن', zh: '广布型', ja: '汎存種', ko: '전 세계 분포', hi: 'सर्वव्यापी',
+    tr: 'Kozmopolit', en: 'Cosmopolitan',     
   },
 };
 
@@ -215,24 +202,19 @@ export function getLocalizedHabitatLabel(habitat: OrganismEntry['habitat'], lang
 
 const NUTRITION_LABELS: Record<OrganismEntry['nutrition'], Record<string, string>> = {
   heterotroph: {
-    tr: 'Heterotrof', en: 'Heterotroph', de: 'Heterotroph', fr: 'Hétérotrophe', es: 'Heterótrofo', it: 'Eterotrofo', pt: 'Heterótrofo',
-    ru: 'Гетеротроф', ar: 'غيري التغذية', fa: 'دگرپرورد', zh: '异养', ja: '従属栄養', ko: '종속영양', hi: 'परपोषी',
+    tr: 'Heterotrof', en: 'Heterotroph',     
   },
   autotroph: {
-    tr: 'Ototrof', en: 'Autotroph', de: 'Autotroph', fr: 'Autotrophe', es: 'Autótrofo', it: 'Autotrofo', pt: 'Autótrofo',
-    ru: 'Автотроф', ar: 'ذاتي التغذية', fa: 'خودپرورد', zh: '自养', ja: '独立栄養', ko: '독립영양', hi: 'स्वपोषी',
+    tr: 'Ototrof', en: 'Autotroph',     
   },
   phototroph: {
-    tr: 'Fototrof', en: 'Phototroph', de: 'Phototroph', fr: 'Phototrophe', es: 'Fotótrofo', it: 'Fototrofo', pt: 'Fotótrofo',
-    ru: 'Фототроф', ar: 'ضوئي التغذية', fa: 'نورپرورد', zh: '光能营养', ja: '光栄養', ko: '광영양', hi: 'प्रकाशपोषी',
+    tr: 'Fototrof', en: 'Phototroph',     
   },
   chemotroph: {
-    tr: 'Kemotrof', en: 'Chemotroph', de: 'Chemotroph', fr: 'Chimiotrophe', es: 'Quimiótrofo', it: 'Chemiotrofo', pt: 'Quimiotrófo',
-    ru: 'Хемотроф', ar: 'كيميائي التغذية', fa: 'شیمیوپرورد', zh: '化能营养', ja: '化学栄養', ko: '화학영양', hi: 'रसायनपोषी',
+    tr: 'Kemotrof', en: 'Chemotroph',     
   },
   saprotroph: {
-    tr: 'Saprofit', en: 'Saprotroph', de: 'Saprotroph', fr: 'Saprotrophe', es: 'Saprótrofo', it: 'Saprotrofo', pt: 'Saprótrofo',
-    ru: 'Сапротроф', ar: 'رمي التغذية', fa: 'گندروی', zh: '腐生', ja: '腐生栄養', ko: '부생영양', hi: 'मृतजीवी',
+    tr: 'Saprofit', en: 'Saprotroph',     
   },
 };
 

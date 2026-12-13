@@ -546,10 +546,10 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
   };
 
   const LEVEL_LABEL: Record<ZoomLevel, string> = {
-    body: L(lang, 'Vücut', 'Body', 'بدن', 'الجسم'),
-    organ: L(lang, 'Organ', 'Organ', 'اندام', 'عضو'),
-    tissue: L(lang, 'Doku', 'Tissue', 'بافت', 'نسيج'),
-    cell: L(lang, 'Hücre', 'Cell', 'سلول', 'خلية'),
+    body: L(lang, 'Vücut', 'Body'),
+    organ: L(lang, 'Organ', 'Organ'),
+    tissue: L(lang, 'Doku', 'Tissue'),
+    cell: L(lang, 'Hücre', 'Cell'),
   };
 
   return (
@@ -558,10 +558,10 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <UserRound className="w-4 h-4 text-emerald-600" />
-            {L(lang, 'İnsan 3D Yakınlaştırma Laboratuvarı', 'Human 3D Zoom Laboratory', 'آزمایشگاه بزرگ‌نمایی سه‌بعدی انسان', 'مختبر التكبير ثلاثي الأبعاد للإنسان')}
+            {L(lang, 'İnsan 3D Yakınlaştırma Laboratuvarı', 'Human 3D Zoom Laboratory')}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            {L(lang, 'Vücuttan organa, dokudan hücreye - döndür, yakınlaştır, organ seç.', 'From body to organ to tissue to cell - rotate, zoom, pick an organ.', 'از بدن تا اندام، بافت و سلول - بچرخان و بزرگ‌نما.', 'من الجسم إلى العضو فالنسيج فالخلية - دوّر وكبّر واختر عضواً.')}
+            {L(lang, 'Vücuttan organa, dokudan hücreye - döndür, yakınlaştır, organ seç.', 'From body to organ to tissue to cell - rotate, zoom, pick an organ.')}
           </p>
         </div>
         <div className="flex items-center gap-1.5">
@@ -585,7 +585,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
               handleLevel('body');
               controlsRef.current?.target.set(0, 1.5, 0);
             }}
-            aria-label={L(lang, 'Kamerayı sıfırla', 'Reset camera', 'إعادة الضبط', 'إعادة الضبط')}
+            aria-label={L(lang, 'Kamerayı sıfırla', 'Reset camera')}
             className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -593,7 +593,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
           <button
             type="button"
             onClick={() => setIsFullscreen((v) => !v)}
-            aria-label={L(lang, 'Tam ekran', 'Fullscreen', 'ملء الشاشة', 'ملء الشاشة')}
+            aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
             className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -610,16 +610,16 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
             <div ref={mountRef} className="absolute inset-0" />
             {webglError ? (
               <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-slate-500">
-                {L(lang, 'Bu cihazda WebGL başlatılamadı. Cihaz 3D görünümü desteklemiyor olabilir.', 'WebGL could not start on this device; it may not support 3D.', 'تعذر تشغيل WebGL على هذا الجهاز.', 'تعذّر تشغيل WebGL على هذا الجهاز.')}
+                {L(lang, 'Bu cihazda WebGL başlatılamadı. Cihaz 3D görünümü desteklemiyor olabilir.', 'WebGL could not start on this device; it may not support 3D.')}
               </div>
             ) : (
               <>
                 <div className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-slate-950/70 bio-glass text-[10px] font-mono text-emerald-300 border border-white/10">
-                  {L(lang, 'Eğitim amaçlı stilize 3D model', 'Stylized educational 3D model', 'نموذج تعليمي مبسّط', 'نموذج تعليمي مبسّط')}
+                  {L(lang, 'Eğitim amaçlı stilize 3D model', 'Stylized educational 3D model')}
                 </div>
                 <div className="absolute bottom-3 start-3 end-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-300">
                   <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10">
-                    {L(lang, 'Sürükle: döndür · Tekerlek: yakınlaştır · Organa tıkla', 'Drag: rotate · Wheel: zoom · Click an organ', 'اسحب للتدوير · عجلة للتكبير · انقر عضواً', 'اسحب للتدوير · عجلة للتكبير · انقر عضواً')}
+                    {L(lang, 'Sürükle: döndür · Tekerlek: yakınlaştır · Organa tıkla', 'Drag: rotate · Wheel: zoom · Click an organ')}
                   </span>
                   <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10 inline-flex items-center gap-1">
                     <ZoomIn className="w-3 h-3" /> {LEVEL_LABEL[zoomLevel]}
@@ -633,7 +633,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
         <aside className="xl:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4">
           <div>
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
-              <Scan className="w-3 h-3" /> {L(lang, 'Seçili Organ', 'Selected Organ', 'العضو المحدد', 'العضو المحدد')}
+              <Scan className="w-3 h-3" /> {L(lang, 'Seçili Organ', 'Selected Organ')}
             </div>
             <h3 className="text-lg font-black text-slate-900 dark:text-white mt-1">{lang === 'tr' ? selectedOrgan.name.tr : selectedOrgan.name.en}</h3>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1">
@@ -643,7 +643,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
 
           <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3">
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
-              {L(lang, 'İşlevi', 'Function', 'الوظيفة', 'الوظيفة')}
+              {L(lang, 'İşlevi', 'Function')}
             </div>
             <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
               {lang === 'tr' ? selectedOrgan.function.tr : selectedOrgan.function.en}
@@ -656,7 +656,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
 
           <div>
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5">
-              {L(lang, 'Organ Seç', 'Pick an Organ', 'اختر عضواً', 'اختر عضواً')}
+              {L(lang, 'Organ Seç', 'Pick an Organ')}
             </div>
             <div className="flex flex-wrap gap-1.5">
               {ORGANS.map((organ) => (
@@ -681,12 +681,12 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
             onClick={() => navigate('human-biology', selectedOrgan.system)}
             className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
           >
-            {L(lang, 'İlgili Vücut Sistemini Aç', 'Open Related Body System', 'افتح الجهاز المرتبط', 'افتح الجهاز المرتبط')}
+            {L(lang, 'İlgili Vücut Sistemini Aç', 'Open Related Body System')}
             <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
           </button>
 
           <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            {L(lang, 'Not: Bu model gerçek anatomik ölçülerde değildir; kavramları göstermek için stilize edilmiştir. Tıbbi tanı amacı taşımaz.', 'Note: This model is not anatomically to scale; it is stylized to show concepts and is not for medical use.', 'ملاحظة: هذا النموذج تعليمي مبسّط وليس بمقاسات تشريحية حقيقية.', 'ملاحظة: هذا النموذج تعليمي مبسّط وليس بمقاسات تشريحية حقيقية.')}
+            {L(lang, 'Not: Bu model gerçek anatomik ölçülerde değildir; kavramları göstermek için stilize edilmiştir. Tıbbi tanı amacı taşımaz.', 'Note: This model is not anatomically to scale; it is stylized to show concepts and is not for medical use.')}
           </p>
         </aside>
       </div>

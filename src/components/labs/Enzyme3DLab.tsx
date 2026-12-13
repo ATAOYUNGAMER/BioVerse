@@ -386,12 +386,12 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
   const rate = Math.round(activity * 100);
   const rateLabel =
     rate > 80
-      ? L(lang, 'Optimum', 'Optimal', 'مثالي', 'مثالي')
+      ? L(lang, 'Optimum', 'Optimal')
       : rate > 45
-        ? L(lang, 'Orta', 'Moderate', 'متوسط', 'متوسط')
+        ? L(lang, 'Orta', 'Moderate')
         : rate > 15
-          ? L(lang, 'Düşük', 'Low', 'منخفض', 'منخفض')
-          : L(lang, 'Denatüre', 'Denatured', 'متفسخ', 'متفسخ');
+          ? L(lang, 'Düşük', 'Low')
+          : L(lang, 'Denatüre', 'Denatured');
 
   return (
     <div className="space-y-4">
@@ -399,10 +399,10 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <FlaskConical className="w-4 h-4 text-amber-500" />
-            {L(lang, 'Enzim Kinetiği 3D Laboratuvarı', 'Enzyme Kinetics 3D Lab', 'مختبر حركية الإنزيم', 'مختبر حركية الإنزيم')}
+            {L(lang, 'Enzim Kinetiği 3D Laboratuvarı', 'Enzyme Kinetics 3D Lab')}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            {L(lang, 'Sıcaklık ve pH’ı değiştir; enzimin substratı tanıyıp ürüne çevirmesini izle.', 'Change temperature and pH; watch the enzyme recognise and convert its substrate.', 'غيّر الحرارة وpH وراقب تحويل الركيزة.', 'غيّر الحرارة وpH وراقب تحويل الركيزة.')}
+            {L(lang, 'Sıcaklık ve pH’ı değiştir; enzimin substratı tanıyıp ürüne çevirmesini izle.', 'Change temperature and pH; watch the enzyme recognise and convert its substrate.')}
           </p>
         </div>
         <div className="flex items-center gap-1.5">
@@ -416,12 +416,12 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
             }`}
           >
             <Activity className="w-3 h-3" />
-            {L(lang, 'Döndür', 'Spin', 'تدوير', 'تدوير')}
+            {L(lang, 'Döndür', 'Spin')}
           </button>
           <button
             type="button"
             onClick={resetCamera}
-            aria-label={L(lang, 'Kamerayı sıfırla', 'Reset camera', 'إعادة الضبط', 'إعادة الضبط')}
+            aria-label={L(lang, 'Kamerayı sıfırla', 'Reset camera')}
             className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -429,7 +429,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
           <button
             type="button"
             onClick={() => setIsFullscreen((v) => !v)}
-            aria-label={L(lang, 'Tam ekran', 'Fullscreen', 'ملء الشاشة', 'ملء الشاشة')}
+            aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
             className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -446,21 +446,21 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
             <div ref={mountRef} className="absolute inset-0" />
             {webglError ? (
               <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-slate-500">
-                {L(lang, 'Bu cihazda WebGL başlatılamadı.', 'WebGL could not start on this device.', 'تعذر تشغيل WebGL.', 'تعذّر تشغيل WebGL.')}
+                {L(lang, 'Bu cihazda WebGL başlatılamadı.', 'WebGL could not start on this device.')}
               </div>
             ) : (
               <>
                 <div className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-slate-950/70 bio-glass text-[10px] font-mono text-amber-300 border border-white/10">
                   {denatured
-                    ? L(lang, 'Enzim denatüre — aktif bölge bozuldu', 'Enzyme denatured — active site distorted', 'الإنزيم متفسخ', 'الإنزيم متفسخ')
-                    : L(lang, 'Aktif bölge substratı bekliyor', 'Active site awaiting substrate', 'الموقع النشط بانتظار الركيزة', 'الموقع النشط بانتظار الركيزة')}
+                    ? L(lang, 'Enzim denatüre — aktif bölge bozuldu', 'Enzyme denatured — active site distorted')
+                    : L(lang, 'Aktif bölge substratı bekliyor', 'Active site awaiting substrate')}
                 </div>
                 <div className="absolute bottom-3 start-3 end-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-300">
                   <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10 inline-flex items-center gap-1">
-                    <Zap className="w-3 h-3" /> {L(lang, 'Ürün', 'Products', 'النواتج', 'النواتج')}: {products}
+                    <Zap className="w-3 h-3" /> {L(lang, 'Ürün', 'Products')}: {products}
                   </span>
                   <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10 inline-flex items-center gap-1">
-                    <TrendingUp className="w-3 h-3" /> {L(lang, 'Hız', 'Rate', 'السرعة', 'السرعة')}: {rate}%
+                    <TrendingUp className="w-3 h-3" /> {L(lang, 'Hız', 'Rate')}: {rate}%
                   </span>
                 </div>
               </>
@@ -472,7 +472,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">
-                <Thermometer className="w-3 h-3" /> {L(lang, 'Sıcaklık', 'Temperature', 'الحرارة', 'الحرارة')}
+                <Thermometer className="w-3 h-3" /> {L(lang, 'Sıcaklık', 'Temperature')}
               </span>
               <span className="text-xs font-bold text-slate-900 dark:text-white tabular-nums">{temperature} °C</span>
             </div>
@@ -483,7 +483,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
               value={temperature}
               onChange={(e) => setTemperature(Number(e.target.value))}
               className="w-full accent-emerald-500"
-              aria-label={L(lang, 'Sıcaklık', 'Temperature', 'الحرارة', 'الحرارة')}
+              aria-label={L(lang, 'Sıcaklık', 'Temperature')}
             />
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">pH</span>
@@ -501,7 +501,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
             />
             <div>
               <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400 mb-1">
-                <span>{L(lang, 'Reaksiyon hızı', 'Reaction rate', 'سرعة التفاعل', 'سرعة التفاعل')}</span>
+                <span>{L(lang, 'Reaksiyon hızı', 'Reaction rate')}</span>
                 <span className={`font-bold ${rate > 45 ? 'text-emerald-500' : rate > 15 ? 'text-amber-500' : 'text-rose-500'}`}>
                   {rate}% · {rateLabel}
                 </span>
@@ -521,46 +521,37 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
               className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-semibold hover:bg-teal-600 transition"
             >
               <FlaskConical className="w-3.5 h-3.5" />
-              {L(lang, 'Substrat ekle', 'Add substrate', 'أضف ركيزة', 'أضف ركيزة')}
+              {L(lang, 'Substrat ekle', 'Add substrate')}
             </button>
           </div>
 
           <div className={`rounded-2xl border p-4 transition ${denatured ? 'border-rose-400/50 bg-rose-500/10' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'}`}>
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
               <Activity className="w-3 h-3" />
-              {L(lang, 'Ne oluyor?', 'What is happening?', 'ماذا يحدث؟', 'ماذا يحدث؟')}
+              {L(lang, 'Ne oluyor?', 'What is happening?')}
             </div>
             <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {denatured
                 ? L(
                     lang,
                     'Yüksek sıcaklık veya aşırı pH, enzimin üç boyutlu yapısını bozar. Aktif bölge substratı tanıyamaz; reaksiyon durur. Bu olaya denatürasyon denir ve genellikle geri dönüşü yoktur.',
-                    'High temperature or extreme pH disrupts the enzyme’s 3D shape. The active site can no longer recognise the substrate, so the reaction stops. This is denaturation and is usually irreversible.',
-                    'الحرارة العالية أو pH المتطرف يفسخ بنية الإنزيم فلا يتعرف على الركيزة.',
-                    'الحرارة العالية أو pH المتطرف يفسخ بنية الإنزيم فلا يتعرف على الركيزة.',
-                  )
+                    'High temperature or extreme pH disrupts the enzyme’s 3D shape. The active site can no longer recognise the substrate, so the reaction stops. This is denaturation and is usually irreversible.')
                 : L(
                     lang,
                     'Enzim substratı aktif bölgede tanır, enzim-substrat kompleksi kurulur ve ürünler serbest kalır. Enzim reaksiyondan değişmeden çıkar, yani tekrar kullanılabilir.',
-                    'The enzyme recognises the substrate at its active site, forms an enzyme–substrate complex, then releases the products unchanged and ready to catalyse again.',
-                    'يتعرف الإنزيم على الركيزة في موقعه النشط ويكوّن معقداً ثم يحرر النواتج دون تغيّر.',
-                    'يتعرف الإنزيم على الركيزة في موقعه النشط ويكوّن معقداً ثم يحرر النواتج دون تغيّر.',
-                  )}
+                    'The enzyme recognises the substrate at its active site, forms an enzyme–substrate complex, then releases the products unchanged and ready to catalyse again.')}
             </p>
           </div>
 
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {L(lang, 'İpucu', 'Hint', 'تلميح', 'تلميح')}
+              {L(lang, 'İpucu', 'Hint')}
             </div>
             <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {L(
                 lang,
                 'İnsan vücudundaki çoğu enzim yaklaşık 37 °C ve pH 7,4 civarında en hızlı çalışır. Mide enzimi pepsin ise asidik ortamı (pH ≈ 2) sever.',
-                'Most human enzymes work fastest near 37 °C and pH 7.4, while stomach pepsin prefers an acidic pH of about 2.',
-                'معظم إنزيمات الإنسان تعمل عند 37°C وpH 7.4، أما الببسين فيفضل الحموضة.',
-                'معظم إنزيمات الإنسان تعمل عند 37°C وpH 7.4، أما الببسين فيفضل الحموضة.',
-              )}
+                'Most human enzymes work fastest near 37 °C and pH 7.4, while stomach pepsin prefers an acidic pH of about 2.')}
             </p>
           </div>
         </aside>

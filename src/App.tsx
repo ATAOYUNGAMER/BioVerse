@@ -62,8 +62,6 @@ const BioverseShell: React.FC = () => {
         loc({
           tr: 'Kaynak kodları (.zip) indiriliyor.',
           en: 'Downloading source code (.zip).',
-          fa: 'در حال دانلود کد منبع (.zip).',
-          ar: 'جارٍ تنزيل الشيفرة المصدرية (.zip).',
         }),
       );
     } catch {
@@ -71,8 +69,6 @@ const BioverseShell: React.FC = () => {
         loc({
           tr: 'Kaynak arşivi şu anda indirilemiyor; lütfen daha sonra tekrar deneyin.',
           en: 'The source archive is unavailable right now; please try again later.',
-          fa: 'آرشیو منبع در حال حاضر قابل دانلود نیست.',
-          ar: 'أرشيف المصدر غير متاح الآن، حاول لاحقاً.',
         }),
       );
     } finally {

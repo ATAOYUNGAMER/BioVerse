@@ -618,7 +618,7 @@ export const OrganismsPage: React.FC = () => {
               {org.genetics.chromosomeCount && (
                 <div className="flex justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-1.5">
                   <span className="text-slate-500 dark:text-slate-400 shrink-0">
-                    {loc({ tr: 'Kromozom / Ploidi', en: 'Chromosomes / Ploidy', fa: 'کروموزوم / پلوئیدی', ar: 'الكروموسومات / الصيغة' })}
+                    {loc({ tr: 'Kromozom / Ploidi', en: 'Chromosomes / Ploidy'})}
                   </span>
                   <span className="font-mono font-semibold text-slate-900 dark:text-white text-end tabular-nums">
                     {locDynamic(org.genetics.chromosomeCount, lang)}
@@ -627,7 +627,7 @@ export const OrganismsPage: React.FC = () => {
               )}
               <div className="flex justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-1.5">
                 <span className="text-slate-500 dark:text-slate-400 shrink-0">
-                  {loc({ tr: 'Genom Boyutu', en: 'Genome Size', fa: 'اندازه ژنوم', ar: 'حجم الجينوم' })}
+                  {loc({ tr: 'Genom Boyutu', en: 'Genome Size'})}
                 </span>
                 <span className="font-mono font-semibold text-slate-900 dark:text-white text-end tabular-nums">
                   {locDynamic(org.genetics.genomeSize, lang)}
@@ -1047,7 +1047,7 @@ export const OrganismsPage: React.FC = () => {
                       <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold group-hover:translate-x-0.5 transition">
                         {isLeaf
                           ? t('home.openEntry')
-                          : loc({ tr: 'Keşfet', en: 'Explore', fa: 'کاوش', ar: 'استكشف' })}
+                          : loc({ tr: 'Keşfet', en: 'Explore'})}
                         <ChevronRight className="w-3.5 h-3.5" />
                       </span>
                     </div>

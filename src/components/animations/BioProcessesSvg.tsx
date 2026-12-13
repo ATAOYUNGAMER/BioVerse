@@ -63,10 +63,10 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           {showAnnotations && (
             <text x="260" y="282" textAnchor="middle" className="fill-purple-300 text-[11px] font-medium">
               {phase < 0.35
-                ? L(lang, '1. Tutunma ve dsDNA Enjeksiyonu', '1. Attachment & dsDNA Injection', '۱. اتصال و تزریق DNA', '1. الالتصاق وحقن DNA')
+                ? L(lang, '1. Tutunma ve dsDNA Enjeksiyonu', '1. Attachment & dsDNA Injection')
                 : phase < 0.7
-                  ? L(lang, '2. Konak Ribozomlarıyla Sentez', '2. Biosynthesis & Capsid Assembly', '۲. سنتز و مونتاژ کپسید', '2. التخليق الحيوي والتجميع')
-                  : L(lang, '3. Lizis ve Yeni Fajların Salınımı', '3. Host Lysis & Virion Release', '۳. لیز و رهایش فاژها', '3. التحلل وإطلاق العاثيات')}
+                  ? L(lang, '2. Konak Ribozomlarıyla Sentez', '2. Biosynthesis & Capsid Assembly')
+                  : L(lang, '3. Lizis ve Yeni Fajların Salınımı', '3. Host Lysis & Virion Release')}
             </text>
           )}
         </svg>
@@ -102,7 +102,7 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           )}
           {showAnnotations && (
             <text x="260" y="276" textAnchor="middle" className="fill-sky-300 text-[11px] font-medium">
-              {L(lang, 'Reseptör Bağlanması → RNA Çoğalması → Tomurcuklanma', 'Receptor Binding → Genome Replication → Budding', 'اتصال به گیرنده ← همانندسازی ← جوانه‌زنی', 'الارتباط بالمستقبل ← التضاعف ← التبرعم')}
+              {L(lang, 'Reseptör Bağlanması → RNA Çoğalması → Tomurcuklanma', 'Receptor Binding → Genome Replication → Budding')}
             </text>
           )}
         </svg>
@@ -121,7 +121,7 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx={310 + sep * 0.5} cy="150" r="18" fill="none" stroke="#fde047" strokeWidth="3" strokeDasharray="6 3" />
           {showAnnotations && (
             <text x="260" y="254" textAnchor="middle" className="fill-teal-300 text-[11px] font-medium">
-              {L(lang, 'Prokaryot İkiye Bölünme (DNA Eşlenmesi → Septum)', 'Prokaryotic Binary Fission (oriC Replication → Septum)', 'تقسیم دوتایی پروکاریوتی', 'الانشطار الثنائي في بدائيات النوى')}
+              {L(lang, 'Prokaryot İkiye Bölünme (DNA Eşlenmesi → Septum)', 'Prokaryotic Binary Fission (oriC Replication → Septum)')}
             </text>
           )}
         </svg>
@@ -146,7 +146,7 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <rect x={262 + sep} y="172" width="10" height="22" rx="4" fill="#38bdf8" />
           {showAnnotations && (
             <text x="260" y="275" textAnchor="middle" className="fill-indigo-200 text-[11px] font-medium">
-              {L(lang, 'Mitoz: Profaz → Metafaz → Anafaz → Telofaz (2n→2n)', 'Mitosis: Prophase → Metaphase → Anaphase → Telophase', 'میتوز: جدایش کروماتیدهای خواهری', 'الانقسام المتساوي: انفصال الكروماتيدات')}
+              {L(lang, 'Mitoz: Profaz → Metafaz → Anafaz → Telofaz (2n→2n)', 'Mitosis: Prophase → Metaphase → Anaphase → Telophase')}
             </text>
           )}
         </svg>
@@ -169,8 +169,8 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx={Math.min(eX, 345)} cy="158" r="6" fill="#38bdf8" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="180" y="205" textAnchor="middle" className="fill-emerald-200">{L(lang, 'Işık Reaksiyonları (Tilakoit)', 'Light Reactions', 'واکنش‌های نوری', 'التفاعلات الضوئية')}</text>
-              <text x="355" y="214" textAnchor="middle" className="fill-yellow-200">{L(lang, 'Calvin Döngüsü (Glikoz)', 'Calvin Cycle (Sugar)', 'چرخه کالوین', 'حلقة كالفن')}</text>
+              <text x="180" y="205" textAnchor="middle" className="fill-emerald-200">{L(lang, 'Işık Reaksiyonları (Tilakoit)', 'Light Reactions')}</text>
+              <text x="355" y="214" textAnchor="middle" className="fill-yellow-200">{L(lang, 'Calvin Döngüsü (Glikoz)', 'Calvin Cycle (Sugar)')}</text>
             </g>
           )}
         </svg>
@@ -191,8 +191,8 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx={bloodX} cy="182" r="7" fill="#fca5a5" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="260" y="72" textAnchor="middle" className="fill-sky-300">{L(lang, 'Su Akışı (Solungaç Lamelleri) →', 'Water Flow →', 'جریان آب ←', 'تدفق الماء ←')}</text>
-              <text x="260" y="232" textAnchor="middle" className="fill-rose-300">{L(lang, '← Ters Akım Kan Akışı (%80+ O₂ Difüzyonu)', '← Countercurrent Blood Flow (>80% O₂)', '← جریان خون متقابل', '← تدفق الدم المعاكس')}</text>
+              <text x="260" y="72" textAnchor="middle" className="fill-sky-300">{L(lang, 'Su Akışı (Solungaç Lamelleri) →', 'Water Flow →')}</text>
+              <text x="260" y="232" textAnchor="middle" className="fill-rose-300">{L(lang, '← Ters Akım Kan Akışı (%80+ O₂ Difüzyonu)', '← Countercurrent Blood Flow (>80% O₂)')}</text>
             </g>
           )}
         </svg>
@@ -210,7 +210,7 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx={airX} cy="154" r="7" fill="#bae6fd" />
           {showAnnotations && (
             <text x="260" y="246" textAnchor="middle" className="fill-emerald-300 text-[11px] font-medium">
-              {L(lang, 'Kuşlarda Tek Yönlü Hava Akışı (Arka Keseler → Parabronşlar → Ön Keseler)', 'Unidirectional Avian Airflow (Air Sacs & Parabronchi)', 'جریان هوای یک‌طرفه در پرندگان', 'تدفق الهواء أحادي الاتجاه في الطيور')}
+              {L(lang, 'Kuşlarda Tek Yönlü Hava Akışı (Arka Keseler → Parabronşlar → Ön Keseler)', 'Unidirectional Avian Airflow (Air Sacs & Parabronchi)')}
             </text>
           )}
         </svg>
@@ -238,10 +238,10 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx={forkX - 24} cy="128" r="10" fill="#10b981" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x={forkX} y="120" textAnchor="middle" className="fill-amber-300">{L(lang, 'Helikaz + DNA Pol III', 'Helicase & Pol III', 'هلیکاز و پلی‌مراز III', 'الهيليكاز والبوليميراز')}</text>
-              <text x="150" y="78" textAnchor="middle" className="fill-emerald-300">{L(lang, 'Kesintisiz (Leading 5’→3’)', 'Leading Strand', 'رشته پیشرو', 'الشريط الرائد')}</text>
-              <text x="150" y="236" textAnchor="middle" className="fill-pink-300">{L(lang, 'Okazaki Parçaları (Lagging)', 'Okazaki Fragments', 'قطعات اوکازاکی', 'شظايا أوكازاكي')}</text>
-              <text x="260" y="276" textAnchor="middle" className="fill-sky-300">{L(lang, 'Yarı Korunumlu DNA Replikasyonu', 'Semiconservative DNA Replication', 'همانندسازی نیمه‌حفاظتی DNA', 'تضاعف DNA شبه المحافظ')}</text>
+              <text x={forkX} y="120" textAnchor="middle" className="fill-amber-300">{L(lang, 'Helikaz + DNA Pol III', 'Helicase & Pol III')}</text>
+              <text x="150" y="78" textAnchor="middle" className="fill-emerald-300">{L(lang, 'Kesintisiz (Leading 5’→3’)', 'Leading Strand')}</text>
+              <text x="150" y="236" textAnchor="middle" className="fill-pink-300">{L(lang, 'Okazaki Parçaları (Lagging)', 'Okazaki Fragments')}</text>
+              <text x="260" y="276" textAnchor="middle" className="fill-sky-300">{L(lang, 'Yarı Korunumlu DNA Replikasyonu', 'Semiconservative DNA Replication')}</text>
             </g>
           )}
         </svg>
@@ -268,9 +268,9 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <path d={`M ${riboX} 134 Q ${riboX + 12} 104 ${riboX + 26} 88`} fill="none" stroke="#f43f5e" strokeWidth="5" strokeLinecap="round" strokeDasharray="6 5" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="142" y="70" textAnchor="middle" className="fill-indigo-300">{L(lang, 'Çekirdek: Transkripsiyon', 'Nucleus: Transcription', 'هسته: رونویسی', 'النواة: النسخ')}</text>
-              <text x="380" y="70" textAnchor="middle" className="fill-teal-300">{L(lang, 'Ribozom: Translasyon (Polipeptit)', 'Ribosome: Translation', 'ریبوزوم: ترجمه', 'الريبوسوم: الترجمة')}</text>
-              <text x="260" y="276" textAnchor="middle" className="fill-amber-200">{L(lang, 'Santral Dogma: DNA → mRNA → Protein', 'Central Dogma: DNA → mRNA → Protein', 'دگم مرکزی زیست‌شناسی', 'العقيدة المركزية: DNA ← mRNA ← بروتين')}</text>
+              <text x="142" y="70" textAnchor="middle" className="fill-indigo-300">{L(lang, 'Çekirdek: Transkripsiyon', 'Nucleus: Transcription')}</text>
+              <text x="380" y="70" textAnchor="middle" className="fill-teal-300">{L(lang, 'Ribozom: Translasyon (Polipeptit)', 'Ribosome: Translation')}</text>
+              <text x="260" y="276" textAnchor="middle" className="fill-amber-200">{L(lang, 'Santral Dogma: DNA → mRNA → Protein', 'Central Dogma: DNA → mRNA → Protein')}</text>
             </g>
           )}
         </svg>
@@ -305,9 +305,9 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx="385" cy={195 + pumpProgress * 6} r="9" fill="#ef4444" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="165" y="96" textAnchor="middle" className="fill-emerald-300">{L(lang, 'Kolaylaştırılmış Difüzyon', 'Passive Channel', 'انتشار تسهیل‌شده', 'الانتشار الميسر')}</text>
-              <text x="356" y="96" textAnchor="middle" className="fill-amber-300">{L(lang, 'Aktif Taşıma (ATP)', 'Active Pump (ATP)', 'انتقال فعال (ATP)', 'النقل النشط (ATP)')}</text>
-              <text x="260" y="276" textAnchor="middle" className="fill-sky-300">{L(lang, 'Seçici Geçirgen Fosfolipit Çift Katmanı', 'Selective Phospholipid Bilayer Transport', 'انتقال غشایی انتخابی', 'النقل الغشائي الانتقائي')}</text>
+              <text x="165" y="96" textAnchor="middle" className="fill-emerald-300">{L(lang, 'Kolaylaştırılmış Difüzyon', 'Passive Channel')}</text>
+              <text x="356" y="96" textAnchor="middle" className="fill-amber-300">{L(lang, 'Aktif Taşıma (ATP)', 'Active Pump (ATP)')}</text>
+              <text x="260" y="276" textAnchor="middle" className="fill-sky-300">{L(lang, 'Seçici Geçirgen Fosfolipit Çift Katmanı', 'Selective Phospholipid Bilayer Transport')}</text>
             </g>
           )}
         </svg>
@@ -328,11 +328,11 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx="430" cy="148" r={16 + wave * 2.5} fill="#ef4444" stroke="#fde047" strokeWidth="2" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="99" y="135" textAnchor="middle" className="fill-sky-300">{L(lang, 'Glikoliz', 'Glycolysis', 'گلیکولیز', 'التحلل السكري')}</text>
+              <text x="99" y="135" textAnchor="middle" className="fill-sky-300">{L(lang, 'Glikoliz', 'Glycolysis')}</text>
               <text x="99" y="158" textAnchor="middle" className="fill-slate-300">2 ATP + Pirüvat</text>
-              <text x="285" y="110" textAnchor="middle" className="fill-amber-200">{L(lang, 'Krebs Döngüsü + ETS', 'Krebs Cycle & ETC', 'چرخه کربس و زنجیره الکترون', 'دورة كريبس وسلسلة الإلكترون')}</text>
+              <text x="285" y="110" textAnchor="middle" className="fill-amber-200">{L(lang, 'Krebs Döngüsü + ETS', 'Krebs Cycle & ETC')}</text>
               <text x="430" y="186" textAnchor="middle" className="fill-yellow-300">~30-32 ATP</text>
-              <text x="260" y="276" textAnchor="middle" className="fill-amber-300">{L(lang, 'Hücresel Solunum (Oksidatif Fosforilasyon)', 'Cellular Respiration & ATP Synthase', 'تنفس سلولی و سنتز ATP', 'التنفس الخلوي وتكوين ATP')}</text>
+              <text x="260" y="276" textAnchor="middle" className="fill-amber-300">{L(lang, 'Hücresel Solunum (Oksidatif Fosforilasyon)', 'Cellular Respiration & ATP Synthase')}</text>
             </g>
           )}
         </svg>
@@ -355,9 +355,9 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <path d="M 218 145 L 285 145" stroke="#f43f5e" strokeWidth="3" strokeDasharray="6 4" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="150" y="224" textAnchor="middle" className="fill-indigo-300">{L(lang, 'Mitokondriyel Sitokrom c Sinyali', 'Cytochrome c & Caspase Signal', 'سیگنال سیتوکروم c و کاسپاز', 'إشارة السيتوكروم والكاسباس')}</text>
-              <text x="345" y="224" textAnchor="middle" className="fill-purple-300">{L(lang, 'Apoptotik Cisimcikler (Temiz Fagositoz)', 'Apoptotic Bodies (No Inflammation)', 'اجسام آپوپتوتیک', 'الأجسام الاستماتية')}</text>
-              <text x="260" y="276" textAnchor="middle" className="fill-rose-300">{L(lang, 'Programlı Hücre Ölümü (Apoptoz)', 'Programmed Cell Death (Apoptosis)', 'مرگ برنامه‌ریزی‌شده سلول', 'الموت الخلوي المبرمج')}</text>
+              <text x="150" y="224" textAnchor="middle" className="fill-indigo-300">{L(lang, 'Mitokondriyel Sitokrom c Sinyali', 'Cytochrome c & Caspase Signal')}</text>
+              <text x="345" y="224" textAnchor="middle" className="fill-purple-300">{L(lang, 'Apoptotik Cisimcikler (Temiz Fagositoz)', 'Apoptotic Bodies (No Inflammation)')}</text>
+              <text x="260" y="276" textAnchor="middle" className="fill-rose-300">{L(lang, 'Programlı Hücre Ölümü (Apoptoz)', 'Programmed Cell Death (Apoptosis)')}</text>
             </g>
           )}
         </svg>
@@ -382,9 +382,9 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx="343" cy={phloemY} r="8" fill="#fde047" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="178" y="42" textAnchor="middle" className="fill-sky-300">{L(lang, 'Ksilem (Tek Yönlü Su ↑)', 'Xylem (H₂O Upward ↑)', 'آوند چوبی (صعود آب)', 'الخشب (صعود الماء)')}</text>
-              <text x="343" y="42" textAnchor="middle" className="fill-emerald-300">{L(lang, 'Floem (Çift Yönlü Sakkaroz ↕)', 'Phloem (Sucrose Source→Sink)', 'آوند آبکش (انتقال ساکارز)', 'اللحاء (نقل السكروز)')}</text>
-              <text x="260" y="276" textAnchor="middle" className="fill-teal-200">{L(lang, 'Bitkisel İletim Demetleri (Kohezyon-Gerilim & Basınç Akışı)', 'Vascular Transport (Cohesion-Tension & Pressure Flow)', 'ترابری آوندی در گیاهان', 'النقل الوعائي في النبات')}</text>
+              <text x="178" y="42" textAnchor="middle" className="fill-sky-300">{L(lang, 'Ksilem (Tek Yönlü Su ↑)', 'Xylem (H₂O Upward ↑)')}</text>
+              <text x="343" y="42" textAnchor="middle" className="fill-emerald-300">{L(lang, 'Floem (Çift Yönlü Sakkaroz ↕)', 'Phloem (Sucrose Source→Sink)')}</text>
+              <text x="260" y="276" textAnchor="middle" className="fill-teal-200">{L(lang, 'Bitkisel İletim Demetleri (Kohezyon-Gerilim & Basınç Akışı)', 'Vascular Transport (Cohesion-Tension & Pressure Flow)')}</text>
             </g>
           )}
         </svg>
@@ -407,7 +407,7 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx="276" cy={vaporY} r="6" fill="#38bdf8" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="260" y="256" textAnchor="middle" className="fill-emerald-200">{L(lang, 'K⁺ Turgor Kontrolüyle Stoma Açılması: CO₂ Alımı + Terleme', 'Guard Cell K⁺ Turgor Control: Stomatal Gas Exchange', 'باز و بسته شدن روزنه با تورژسانس', 'تحكم الخلايا الحارسة في الثغور')}</text>
+              <text x="260" y="256" textAnchor="middle" className="fill-emerald-200">{L(lang, 'K⁺ Turgor Kontrolüyle Stoma Açılması: CO₂ Alımı + Terleme', 'Guard Cell K⁺ Turgor Control: Stomatal Gas Exchange')}</text>
             </g>
           )}
         </svg>
@@ -436,7 +436,7 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx={Math.min(drugX - 20, 165)} cy="165" r="7" fill="#fb7185" />
           {showAnnotations && (
             <text x="260" y="262" textAnchor="middle" className="fill-teal-300 text-[11px] font-medium">
-              {L(lang, 'Quorum Sensing & EPS Biyofilm Matrisi (Antibiyotik Difüzyon Engeli)', 'Bacterial EPS Biofilm Matrix Shielding Persister Cells', 'ماتریس بیوفیلم و مقاومت آنتی‌بیوتیکی', 'الأغشية الحيوية البكتيرية ومقاومة المضادات')}
+              {L(lang, 'Quorum Sensing & EPS Biyofilm Matrisi (Antibiyotik Difüzyon Engeli)', 'Bacterial EPS Biofilm Matrix Shielding Persister Cells')}
             </text>
           )}
         </svg>
@@ -454,7 +454,7 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <circle cx={o2x} cy="150" r="6" fill="#38bdf8" />
           {showAnnotations && (
             <text x="260" y="255" textAnchor="middle" className="fill-amber-300 text-[11px] font-medium">
-              {L(lang, 'Spirakulum → Trake → Trakeol (Kan Taşımadan Doğrudan O₂ İletimi)', 'Spiracles → Tracheae → Tracheoles (Direct O₂ to Cells)', 'تبادل مستقیم گاز از راه نایژک‌ها', 'القصيبات الهوائية: توصيل مباشر للأكسجين')}
+              {L(lang, 'Spirakulum → Trake → Trakeol (Kan Taşımadan Doğrudan O₂ İletimi)', 'Spiracles → Tracheae → Tracheoles (Direct O₂ to Cells)')}
             </text>
           )}
         </svg>

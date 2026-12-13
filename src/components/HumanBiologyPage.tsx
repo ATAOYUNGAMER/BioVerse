@@ -21,7 +21,7 @@ interface MajorOrganAtlasCard {
 const MAJOR_ORGAN_ATLAS: MajorOrganAtlasCard[] = [
   {
     key: 'heart',
-    name: { tr: 'Kalp (4 Odacık & 4 Kapakçık)', en: 'Heart (4 Chambers & 4 Valves)', fa: 'قلب (۴ حفره و ۴ دریچه)', ar: 'القلب (4 حجرات و4 صمامات)' },
+    name: { tr: 'Kalp (4 Odacık & 4 Kapakçık)', en: 'Heart (4 Chambers & 4 Valves)'},
     latinName: 'Cor · Endocardium / Myocardium / Epicardium',
     metric: '120/80 mmHg · ~70 mL Stroke Vol.',
     microAnatomy: {
@@ -36,7 +36,7 @@ const MAJOR_ORGAN_ATLAS: MajorOrganAtlasCard[] = [
   },
   {
     key: 'brain',
-    name: { tr: 'Beyin (Loblar, Beyincik & Beyin Sapı)', en: 'Brain (Lobes, Cerebellum & Brainstem)', fa: 'مغز و ساقه مغز', ar: 'الدماغ والمخيخ وجذع الدماغ' },
+    name: { tr: 'Beyin (Loblar, Beyincik & Beyin Sapı)', en: 'Brain (Lobes, Cerebellum & Brainstem)'},
     latinName: 'Encephalon · Frontal / Parietal / Temporal / Occipital',
     metric: '~86B Nöron · %20 O₂ Tüketimi',
     microAnatomy: {
@@ -51,7 +51,7 @@ const MAJOR_ORGAN_ATLAS: MajorOrganAtlasCard[] = [
   },
   {
     key: 'lungs',
-    name: { tr: 'Akciğerler (Alveol & Bronş Ağacı)', en: 'Lungs (Alveoli & Bronchial Tree)', fa: 'ریه‌ها و آلوئول‌ها', ar: 'الرئتان والأسناخ' },
+    name: { tr: 'Akciğerler (Alveol & Bronş Ağacı)', en: 'Lungs (Alveoli & Bronchial Tree)'},
     latinName: 'Pulmones · ~300 Million Alveoli',
     metric: '~75 m² Difüzyon Alanı · 0.5 µm Zar',
     microAnatomy: {
@@ -66,7 +66,7 @@ const MAJOR_ORGAN_ATLAS: MajorOrganAtlasCard[] = [
   },
   {
     key: 'liver',
-    name: { tr: 'Karaciğer (Hepatik Lobüller)', en: 'Liver (Hepatic Lobules)', fa: 'کبد (لوبول‌های کبدی)', ar: 'الكبد (الفصيصات الكبدية)' },
+    name: { tr: 'Karaciğer (Hepatik Lobüller)', en: 'Liver (Hepatic Lobules)'},
     latinName: 'Hepar · Portal Triad & Kupffer Cells',
     metric: '~1.5 kg · 500+ Metabolik İşlev',
     microAnatomy: {
@@ -81,7 +81,7 @@ const MAJOR_ORGAN_ATLAS: MajorOrganAtlasCard[] = [
   },
   {
     key: 'kidneys',
-    name: { tr: 'Böbrekler (~1 Milyon Nefron)', en: 'Kidneys (~1M Nephrons Each)', fa: 'کلیه‌ها و نفرون‌ها', ar: 'الكليتان والنيفرونات' },
+    name: { tr: 'Böbrekler (~1 Milyon Nefron)', en: 'Kidneys (~1M Nephrons Each)'},
     latinName: 'Renes · Glomerulus & Loop of Henle',
     metric: '180 L/gün Süzüntü → 1.5 L İdrar',
     microAnatomy: {
@@ -96,7 +96,7 @@ const MAJOR_ORGAN_ATLAS: MajorOrganAtlasCard[] = [
   },
   {
     key: 'stomach',
-    name: { tr: 'Mide (Parietal & Şef Hücreler)', en: 'Stomach (Gastric Pits & Rugae)', fa: 'معده', ar: 'المعدة' },
+    name: { tr: 'Mide (Parietal & Şef Hücreler)', en: 'Stomach (Gastric Pits & Rugae)'},
     latinName: 'Gaster · Mucosa / Submucosa / Oblique Muscle',
     metric: 'pH 1.5–2.0 · Pepsin + HCl',
     microAnatomy: {
@@ -111,7 +111,7 @@ const MAJOR_ORGAN_ATLAS: MajorOrganAtlasCard[] = [
   },
   {
     key: 'small-intestine',
-    name: { tr: 'İnce Bağırsak (Villus & Lakteal)', en: 'Small Intestine (Villi & Lacteals)', fa: 'روده باریک و پرزها', ar: 'الأمعاء الدقيقة والخملات' },
+    name: { tr: 'İnce Bağırsak (Villus & Lakteal)', en: 'Small Intestine (Villi & Lacteals)'},
     latinName: 'Intestinum tenue · Plicae & Microvilli',
     metric: '~250 m² Fırçamsı Kenar Yüzeyi',
     microAnatomy: {
@@ -204,7 +204,7 @@ export const HumanBiologyPage: React.FC = () => {
               }`}
             >
               {HUMAN_BODY_SYSTEMS.length}{' '}
-              {loc({ tr: 'Vücut Sistemi', en: 'Body Systems', fa: 'دستگاه بدن', ar: 'جهازاً حيوياً' })}
+              {loc({ tr: 'Vücut Sistemi', en: 'Body Systems'})}
             </button>
             <button
               type="button"
@@ -490,7 +490,7 @@ export const HumanBiologyPage: React.FC = () => {
                       {/* Key Physiological Metric */}
                       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 flex items-center justify-between gap-2">
                         <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                          {loc({ tr: 'Fizyolojik Ölçüm', en: 'Key Metric', fa: 'شاخص کلیدی', ar: 'المؤشر الرئيسي' })}
+                          {loc({ tr: 'Fizyolojik Ölçüm', en: 'Key Metric'})}
                         </span>
                         <span className="text-xs font-mono font-bold text-slate-900 dark:text-white tabular-nums text-end">
                           {activeOrgan.keyMetric}

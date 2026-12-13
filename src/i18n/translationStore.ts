@@ -356,15 +356,11 @@ export function resolveAutoLocalized(
 }
 
 /**
- * Drop-in universal helper replacing local `L(lang, tr, en, fa, ar)` functions
- * in interactive labs and SVG diagrams. Automatically translates to all 14 languages.
+ * Drop-in universal helper replacing local `L(lang, tr, en)` functions
+ * in interactive labs and SVG diagrams. Supports Turkish and English.
  */
-export function locText(lang: string, tr: string, en: string, fa?: string, ar?: string): string {
-  if (lang === 'tr') return tr;
-  if (lang === 'en') return en;
-  if (lang === 'fa' && fa) return fa;
-  if (lang === 'ar' && ar) return ar;
-  return resolveAutoLocalized({ tr, en, ...(fa ? { fa } : {}), ...(ar ? { ar } : {}) }, lang);
+export function locText(lang: string, tr: string, en: string): string {
+  return lang === 'en' ? en : tr;
 }
 
 const TURKISH_FIELD_RE =

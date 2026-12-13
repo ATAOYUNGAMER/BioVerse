@@ -61,13 +61,13 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
   const [carryingK, setCarryingK] = useState(500);
 
   const models: Array<{ id: SimulatorModelId; icon: React.ReactNode; label: string }> = [
-    { id: 'enzyme-temp', icon: <Flame className="w-3.5 h-3.5" />, label: L(lang, 'Enzim × Sıcaklık', 'Enzyme × Temp', 'آنزیم × دما', 'الإنزيم × الحرارة') },
-    { id: 'enzyme-ph', icon: <FlaskConical className="w-3.5 h-3.5" />, label: L(lang, 'Enzim × pH', 'Enzyme × pH', 'آنزیم × pH', 'الإنزيم × pH') },
-    { id: 'photosynthesis-curve', icon: <Leaf className="w-3.5 h-3.5" />, label: L(lang, 'Fotosentez × Işık/CO₂', 'Photosynthesis × Light/CO₂', 'فتوسنتز', 'البناء الضوئي') },
-    { id: 'respiration-atp', icon: <Activity className="w-3.5 h-3.5" />, label: L(lang, 'Solunum & ATP Verimi', 'Respiration & ATP', 'تنفس و ATP', 'التنفس و ATP') },
-    { id: 'osmosis-tonicity', icon: <Droplets className="w-3.5 h-3.5" />, label: L(lang, 'Ozmoz & Tonisite', 'Osmosis & Tonicity', 'اسمز و تونیکیته', 'التناضح والضغط') },
-    { id: 'bacterial-growth', icon: <TrendingUp className="w-3.5 h-3.5" />, label: L(lang, 'Bakteri Üreme Eğrisi', 'Bacterial Growth', 'رشد باکتری', 'نمو البكتيريا') },
-    { id: 'population-ecology', icon: <TrendingUp className="w-3.5 h-3.5" />, label: L(lang, 'Popülasyon Dinamiği', 'Population Ecology', 'بوم‌شناسی جمعیت', 'ديناميكية الجماعة') },
+    { id: 'enzyme-temp', icon: <Flame className="w-3.5 h-3.5" />, label: L(lang, 'Enzim × Sıcaklık', 'Enzyme × Temp') },
+    { id: 'enzyme-ph', icon: <FlaskConical className="w-3.5 h-3.5" />, label: L(lang, 'Enzim × pH', 'Enzyme × pH') },
+    { id: 'photosynthesis-curve', icon: <Leaf className="w-3.5 h-3.5" />, label: L(lang, 'Fotosentez × Işık/CO₂', 'Photosynthesis × Light/CO₂') },
+    { id: 'respiration-atp', icon: <Activity className="w-3.5 h-3.5" />, label: L(lang, 'Solunum & ATP Verimi', 'Respiration & ATP') },
+    { id: 'osmosis-tonicity', icon: <Droplets className="w-3.5 h-3.5" />, label: L(lang, 'Ozmoz & Tonisite', 'Osmosis & Tonicity') },
+    { id: 'bacterial-growth', icon: <TrendingUp className="w-3.5 h-3.5" />, label: L(lang, 'Bakteri Üreme Eğrisi', 'Bacterial Growth') },
+    { id: 'population-ecology', icon: <TrendingUp className="w-3.5 h-3.5" />, label: L(lang, 'Popülasyon Dinamiği', 'Population Ecology') },
   ];
 
   // Generate SVG polyline points [0..100] -> canvas (48..572, 200..28)
@@ -125,10 +125,10 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
       <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400">
-            {L(lang, 'Etkileşimli Biyolojik Süreç Simülatörü', 'Interactive Quantitative Biology Simulator', 'شبیه‌ساز کمی فرآیندهای زیستی', 'محاكي العمليات الحيوية الكمي')}
+            {L(lang, 'Etkileşimli Biyolojik Süreç Simülatörü', 'Interactive Quantitative Biology Simulator')}
           </span>
           <h3 className="text-base font-bold text-slate-900 dark:text-white">
-            {L(lang, 'Parametre Değiştir · Anlık Matematiksel Eğriyi Gözlemle', 'Adjust Biological Parameters & Observe Real-Time Response', 'تنظیم پارامترها و مشاهده منحنی پاسخ', 'اضبط المتغيرات وراقب المنحنى الرياضي مباشرة')}
+            {L(lang, 'Parametre Değiştir · Anlık Matematiksel Eğriyi Gözlemle', 'Adjust Biological Parameters & Observe Real-Time Response')}
           </h3>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -157,14 +157,14 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
             <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>{L(lang, 'Ortam Sıcaklığı', 'Reaction Temperature', 'دمای واکنش', 'حرارة التفاعل')}</span>
+                  <span>{L(lang, 'Ortam Sıcaklığı', 'Reaction Temperature')}</span>
                   <span className="font-mono text-sky-600">{tempC} °C</span>
                 </div>
                 <input type="range" min={0} max={90} value={tempC} onChange={(e) => setTempC(Number(e.target.value))} className="w-full accent-sky-600" />
               </div>
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>{L(lang, 'Optimum Enzim Sıcaklığı (T_opt)', 'Enzyme T_opt (Mesophile vs Thermophile)', 'دمای بهینه', 'الحرارة المثلى')}</span>
+                  <span>{L(lang, 'Optimum Enzim Sıcaklığı (T_opt)', 'Enzyme T_opt (Mesophile vs Thermophile)')}</span>
                   <span className="font-mono text-amber-600">{optTempC} °C</span>
                 </div>
                 <input type="range" min={20} max={75} value={optTempC} onChange={(e) => setOptTempC(Number(e.target.value))} className="w-full accent-amber-500" />
@@ -174,12 +174,12 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
                 </div>
               </div>
               <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-xs text-slate-500">{L(lang, 'Bağıl Tepkime Hızı', 'Relative Enzyme Activity', 'سرعت نسبی', 'النشاط الإنزيمي النسبي')}</div>
+                <div className="text-xs text-slate-500">{L(lang, 'Bağıl Tepkime Hızı', 'Relative Enzyme Activity')}</div>
                 <div className="text-2xl font-bold font-mono text-emerald-600">{currentEnzymeTemp}%</div>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                   {tempC > optTempC + 10
-                    ? L(lang, 'Hidrojen bağları koptuğu için tersinmez denatürasyon gerçekleşiyor.', 'Thermal unfolding denatures the 3D active site.', 'دناتوراسیون حرارتی رخ می‌دهد.', 'تمسخ حراري يفقد الإنزيم شكله النشط.')
-                    : L(lang, 'Kinetik çarpışma sıklığı arttıkça enzim-substrat kompleksi hızlanır.', 'Higher kinetic energy boosts enzyme-substrate collision frequency.', 'افزایش برخورد مؤثر آنزیم و سوبسترا.', 'زيادة الطاقة الحركية ترفع تصادم الإنزيم بالركيزة.')}
+                    ? L(lang, 'Hidrojen bağları koptuğu için tersinmez denatürasyon gerçekleşiyor.', 'Thermal unfolding denatures the 3D active site.')
+                    : L(lang, 'Kinetik çarpışma sıklığı arttıkça enzim-substrat kompleksi hızlanır.', 'Higher kinetic energy boosts enzyme-substrate collision frequency.')}
                 </p>
               </div>
             </div>
@@ -189,7 +189,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
             <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>{L(lang, 'Çözelti pH Değeri', 'Solution pH', 'pH محیط', 'الرقم الهيدروجيني pH')}</span>
+                  <span>{L(lang, 'Çözelti pH Değeri', 'Solution pH')}</span>
                   <span className="font-mono text-sky-600">pH {phVal.toFixed(1)}</span>
                 </div>
                 <input type="range" min={0} max={14} step={0.2} value={phVal} onChange={(e) => setPhVal(Number(e.target.value))} className="w-full accent-sky-600" />
@@ -200,7 +200,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
                 <button type="button" onClick={() => { setOptPhVal(8.2); setPhVal(8.2); }} className="px-2.5 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">Trypsin (pH 8.2)</button>
               </div>
               <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-xs text-slate-500">{L(lang, 'Katalitik Aktivite', 'Catalytic Activity', 'فعالیت کاتالیزوری', 'النشاط التحفيزي')}</div>
+                <div className="text-xs text-slate-500">{L(lang, 'Katalitik Aktivite', 'Catalytic Activity')}</div>
                 <div className="text-2xl font-bold font-mono text-indigo-600">{currentEnzymePh}%</div>
               </div>
             </div>
@@ -210,20 +210,20 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
             <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>{L(lang, 'Işık Şiddeti (PAR)', 'Light Intensity (PAR)', 'شدت نور', 'شدة الإضاءة')}</span>
+                  <span>{L(lang, 'Işık Şiddeti (PAR)', 'Light Intensity (PAR)')}</span>
                   <span className="font-mono text-amber-600">{lightPar} µmol/m²·s</span>
                 </div>
                 <input type="range" min={0} max={1600} step={20} value={lightPar} onChange={(e) => setLightPar(Number(e.target.value))} className="w-full accent-amber-500" />
               </div>
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>CO₂ {L(lang, 'Derişimi', 'Concentration', 'غلظت', 'تركيز')}</span>
+                  <span>CO₂ {L(lang, 'Derişimi', 'Concentration')}</span>
                   <span className="font-mono text-emerald-600">{co2Ppm} ppm</span>
                 </div>
                 <input type="range" min={80} max={1200} step={20} value={co2Ppm} onChange={(e) => setCo2Ppm(Number(e.target.value))} className="w-full accent-emerald-600" />
               </div>
               <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-xs text-slate-500">{L(lang, 'Net Fotosentez Hızı', 'Net Carbon Fixation Index', 'نرخ تثبیت کربن', 'معدل البناء الضوئي')}</div>
+                <div className="text-xs text-slate-500">{L(lang, 'Net Fotosentez Hızı', 'Net Carbon Fixation Index')}</div>
                 <div className="text-2xl font-bold font-mono text-emerald-600">{currentPsRate}%</div>
               </div>
             </div>
@@ -233,25 +233,25 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
             <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>{L(lang, 'Glikoz Molekülü', 'Glucose Molecules', 'مولکول گلوکز', 'جزيئات الغلوكوز')}</span>
+                  <span>{L(lang, 'Glikoz Molekülü', 'Glucose Molecules')}</span>
                   <span className="font-mono">{glucoseCount} C₆H₁₂O₆</span>
                 </div>
                 <input type="range" min={1} max={10} value={glucoseCount} onChange={(e) => setGlucoseCount(Number(e.target.value))} className="w-full accent-rose-600" />
               </div>
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>O₂ {L(lang, 'Mezvcudiyeti', 'Availability', 'دسترسی به اکسیژن', 'توافر الأكسجين')}</span>
+                  <span>O₂ {L(lang, 'Mezvcudiyeti', 'Availability')}</span>
                   <span className="font-mono">{oxygenPct}%</span>
                 </div>
                 <input type="range" min={0} max={25} value={oxygenPct} onChange={(e) => setOxygenPct(Number(e.target.value))} className="w-full accent-sky-600" />
               </div>
               <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-xs text-slate-500">{L(lang, 'Tahmini Net ATP Kazancı', 'Estimated Net ATP Yield', 'بازده خالص ATP', 'صافي إنتاج ATP')}</div>
+                <div className="text-xs text-slate-500">{L(lang, 'Tahmini Net ATP Kazancı', 'Estimated Net ATP Yield')}</div>
                 <div className="text-2xl font-bold font-mono text-orange-600">{totalAtp} ATP</div>
                 <div className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                   {oxygenPct < 5
-                    ? L(lang, 'Oksijen yetersiz: Laktik asit / Etanol fermantasyonu (glikoz başına yalnızca 2 ATP)', 'Hypoxic fermentation (~2 ATP/glucose)', 'تخمیر بی‌هوازی (۲ ATP)', 'تخمر لاهوائي (2 ATP فقط)')
-                    : L(lang, 'Aerobik Solunum: Glikoliz + Krebs + Oksidatif Fosforilasyon (~30–32 ATP/glikoz)', 'Aerobic respiration via Oxidative Phosphorylation (~32 ATP/glucose)', 'تنفس هوازی (~۳۲ ATP)', 'تنفس هوائي كامل (~32 ATP)')}
+                    ? L(lang, 'Oksijen yetersiz: Laktik asit / Etanol fermantasyonu (glikoz başına yalnızca 2 ATP)', 'Hypoxic fermentation (~2 ATP/glucose)')
+                    : L(lang, 'Aerobik Solunum: Glikoliz + Krebs + Oksidatif Fosforilasyon (~30–32 ATP/glikoz)', 'Aerobic respiration via Oxidative Phosphorylation (~32 ATP/glucose)')}
                 </div>
               </div>
             </div>
@@ -261,7 +261,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
             <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>{L(lang, 'Dış Ortam Çözünen Derişimi (Hücre İçi = 0.30 M)', 'External Solute Molarity (Cytosol = 0.30 M)', 'غلظت بیرونی', 'التركيز الخارجي')}</span>
+                  <span>{L(lang, 'Dış Ortam Çözünen Derişimi (Hücre İçi = 0.30 M)', 'External Solute Molarity (Cytosol = 0.30 M)')}</span>
                   <span className="font-mono text-sky-600">{extMolar.toFixed(2)} M</span>
                 </div>
                 <input type="range" min={0.05} max={0.8} step={0.05} value={extMolar} onChange={(e) => setExtMolar(Number(e.target.value))} className="w-full accent-sky-600" />
@@ -270,10 +270,10 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
                 <div className="text-xs uppercase font-mono font-bold text-sky-600">{tonicityState}</div>
                 <p className="text-xs text-slate-700 dark:text-slate-300 mt-1">
                   {tonicityState === 'hypotonic'
-                    ? L(lang, 'Su hücre içine akar → Hayvan hücresi şişer (hemoliz); bitki hücresi duvarı sayesinde TURGOR durumuna geçer.', 'Net water influx: Animal cell swells; Plant cell gains healthy Turgor.', 'ورود آب به سلول؛ تورژسانس در گیاه و لیز در جانور.', 'يتدفق الماء للداخل: انتفاخ وامتلاء خلوي.')
+                    ? L(lang, 'Su hücre içine akar → Hayvan hücresi şişer (hemoliz); bitki hücresi duvarı sayesinde TURGOR durumuna geçer.', 'Net water influx: Animal cell swells; Plant cell gains healthy Turgor.')
                     : tonicityState === 'hypertonic'
-                      ? L(lang, 'Su hücre dışına çıkar → Hayvan hücresi büzüşür (krenasyon); bitki hücresinde zar duvardan ayrılır (PLAZMOLİZ).', 'Net water efflux: Crenation in animal cell; Plasmolysis in plant cell.', 'خروج آب از سلول و پلاسمولیز.', 'يخرج الماء فتكمش الخلية (بلزمة).')
-                      : L(lang, 'İç ve dış su potansiyeli eşit; net su geçişi sıfır (Dinamik Denge).', 'Dynamic osmotic equilibrium (0 net water movement).', 'تعادل اسمزی پویا.', 'توازن أسموزي ديناميكي.')}
+                      ? L(lang, 'Su hücre dışına çıkar → Hayvan hücresi büzüşür (krenasyon); bitki hücresinde zar duvardan ayrılır (PLAZMOLİZ).', 'Net water efflux: Crenation in animal cell; Plasmolysis in plant cell.')
+                      : L(lang, 'İç ve dış su potansiyeli eşit; net su geçişi sıfır (Dinamik Denge).', 'Dynamic osmotic equilibrium (0 net water movement).')}
                 </p>
               </div>
             </div>
@@ -283,13 +283,13 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
             <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>{L(lang, 'İkiye Katlanma Süresi (Generasyon)', 'Doubling Time (Generation Time)', 'زمان دو برابر شدن', 'زمن التضاعف')}</span>
+                  <span>{L(lang, 'İkiye Katlanma Süresi (Generasyon)', 'Doubling Time (Generation Time)')}</span>
                   <span className="font-mono text-emerald-600">{doublingMin} min</span>
                 </div>
                 <input type="range" min={15} max={90} step={5} value={doublingMin} onChange={(e) => setDoublingMin(Number(e.target.value))} className="w-full accent-emerald-600" />
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                {L(lang, '4 Evre: 1) Lag (Uyum), 2) Log/Eksponansiyel (2ⁿ), 3) Durağan (Besin sınırlaması), 4) Ölüm.', 'Four classical phases: Lag, Exponential Log, Stationary, and Death.', 'چهار فاز رشد: تأخیر، لگاریتمی، ثابت و مرگ.', 'المراحل الأربع: التكيف، النمو الأسي، الثبات، الموت.')}
+                {L(lang, '4 Evre: 1) Lag (Uyum), 2) Log/Eksponansiyel (2ⁿ), 3) Durağan (Besin sınırlaması), 4) Ölüm.', 'Four classical phases: Lag, Exponential Log, Stationary, and Death.')}
               </p>
             </div>
           )}
@@ -298,14 +298,14 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
             <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>{L(lang, 'İçsel Büyüme Hızı (r)', 'Intrinsic Growth Rate (r)', 'نرخ رشد ذاتی (r)', 'معدل النمو الجوهري (r)')}</span>
+                  <span>{L(lang, 'İçsel Büyüme Hızı (r)', 'Intrinsic Growth Rate (r)')}</span>
                   <span className="font-mono text-emerald-600">{growthRateR.toFixed(2)}</span>
                 </div>
                 <input type="range" min={0.15} max={0.95} step={0.05} value={growthRateR} onChange={(e) => setGrowthRateR(Number(e.target.value))} className="w-full accent-emerald-600" />
               </div>
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span>{L(lang, 'Taşıma Kapasitesi (K)', 'Carrying Capacity (K)', 'ظرفیت برد (K)', 'السعة الاستيعابية (K)')}</span>
+                  <span>{L(lang, 'Taşıma Kapasitesi (K)', 'Carrying Capacity (K)')}</span>
                   <span className="font-mono text-sky-600">{carryingK} birey</span>
                 </div>
                 <input type="range" min={200} max={950} step={50} value={carryingK} onChange={(e) => setCarryingK(Number(e.target.value))} className="w-full accent-sky-600" />

@@ -347,7 +347,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           {/* Anatomical 4-Chambered Heart Split into Clickable Right Heart & Left Heart */}
           <g transform={`translate(195, 162) scale(${pulse}) translate(-195, -162)`}>
             {/* Right Heart (Venous Blue - Atrium & Ventricle) */}
-            <g {...clickableProps('heart-right', L(lang, 'Sağ Kalp (Sağ Kulakçık & Karıncık)', 'Right Heart (Right Atrium & Ventricle)', 'قلب راست', 'القلب الأيمن'))} opacity={pulmOpacity || sysOpacity}>
+            <g {...clickableProps('heart-right', L(lang, 'Sağ Kalp (Sağ Kulakçık & Karıncık)', 'Right Heart (Right Atrium & Ventricle)'))} opacity={pulmOpacity || sysOpacity}>
               <path
                 d="M 195 144 C 180 142, 173 154, 176 168 C 179 178, 188 184, 196 187 L 195 144 Z"
                 fill="#1d4ed8"
@@ -358,7 +358,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
             </g>
 
             {/* Left Heart (Oxygenated Red - Atrium & Thick Ventricle) */}
-            <g {...clickableProps('heart-left', L(lang, 'Sol Kalp (Sol Kulakçık & Karıncık)', 'Left Heart (Left Atrium & Ventricle)', 'قلب چپ', 'القلب الأيسر'))} opacity={pulmOpacity || sysOpacity}>
+            <g {...clickableProps('heart-left', L(lang, 'Sol Kalp (Sol Kulakçık & Karıncık)', 'Left Heart (Left Atrium & Ventricle)'))} opacity={pulmOpacity || sysOpacity}>
               <path
                 d="M 195 144 C 210 142, 217 154, 214 168 C 211 179, 204 185, 196 187 L 195 144 Z"
                 fill="#dc2626"
@@ -400,10 +400,10 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g transform="translate(330, 26)">
             <rect width="248" height="368" rx="14" fill={panelBg} stroke={panelBorder} strokeWidth="1.2" />
             <text x="16" y="26" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Çift Dolaşım Anatomi Atlası', 'Double Circulation Atlas', 'اطلس گردش خون دوگانه', 'أطلس الدوران المزدوج')}
+              {L(lang, 'Çift Dolaşım Anatomi Atlası', 'Double Circulation Atlas')}
             </text>
             <text x="16" y="42" fill={mutedText} className="text-[10px]">
-              {L(lang, 'Organlara tıklayarak inceleyin', 'Click any organ to inspect', 'برای بررسی روی اندام کلیک کنید', 'انقر على العضو للفحص')}
+              {L(lang, 'Organlara tıklayarak inceleyin', 'Click any organ to inspect')}
             </text>
 
             {/* Pulmonary Circuit Card */}
@@ -417,16 +417,16 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
                 strokeWidth="1.2"
               />
               <text x="12" y="20" fill="#0284c7" className="text-[11px] font-bold">
-                {L(lang, '1. Küçük Kan Dolaşımı', '1. Pulmonary Circuit', '۱. گردش خون ششی', '1. الدورة الدموية الصغرى')}
+                {L(lang, '1. Küçük Kan Dolaşımı', '1. Pulmonary Circuit')}
               </text>
               <text x="12" y="38" fill={titleText} className="text-[10px] font-medium">
-                {L(lang, 'Sağ Karıncık → Akciğer Atardamarı', 'Right Ventricle → Pulmonary Artery', 'بطن راست ← سرخرگ ریوی', 'البطين الأيمن ← الشريان الرئوي')}
+                {L(lang, 'Sağ Karıncık → Akciğer Atardamarı', 'Right Ventricle → Pulmonary Artery')}
               </text>
               <text x="12" y="54" fill={titleText} className="text-[10px] font-medium">
-                {L(lang, '→ Alveol Kılcalları (CO₂↓ / O₂↑)', '→ Alveoli (CO₂ off / O₂ bound)', '← مویرگ ریه (تبادل گاز)', '← الأسناخ (تبادل الغازات)')}
+                {L(lang, '→ Alveol Kılcalları (CO₂↓ / O₂↑)', '→ Alveoli (CO₂ off / O₂ bound)')}
               </text>
               <text x="12" y="70" fill={titleText} className="text-[10px] font-medium">
-                {L(lang, '→ Akciğer Toplardamarı → Sol Kulakçık', '→ Pulmonary Veins → Left Atrium', '← سیاهرگ ریوی ← دهلیز چپ', '← الأوردة الرئوية ← الأذين الأيسر')}
+                {L(lang, '→ Akciğer Toplardamarı → Sol Kulakçık', '→ Pulmonary Veins → Left Atrium')}
               </text>
               <text x="12" y="86" fill={mutedText} className="text-[9.5px] font-mono">
                 25/8 mmHg · SpO₂ ~98%
@@ -444,16 +444,16 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
                 strokeWidth="1.2"
               />
               <text x="12" y="20" fill="#dc2626" className="text-[11px] font-bold">
-                {L(lang, '2. Büyük Kan Dolaşımı', '2. Systemic Circuit', '۲. گردش خون عمومی', '2. الدورة الدموية الكبرى')}
+                {L(lang, '2. Büyük Kan Dolaşımı', '2. Systemic Circuit')}
               </text>
               <text x="12" y="38" fill={titleText} className="text-[10px] font-medium">
-                {L(lang, 'Sol Karıncık → Aort Kavsi & İnen Aort', 'Left Ventricle → Aortic Arch & Trunk', 'بطن چپ ← قوس آئورت', 'البطين الأيسر ← الأبهر')}
+                {L(lang, 'Sol Karıncık → Aort Kavsi & İnen Aort', 'Left Ventricle → Aortic Arch & Trunk')}
               </text>
               <text x="12" y="54" fill={titleText} className="text-[10px] font-medium">
-                {L(lang, '→ Organ & Doku Kılcalları (O₂→Hücre)', '→ Systemic Capillaries (O₂→Cells)', '← مویرگ بافت‌ها (تحویل O₂)', '← الشعيرات النسيجية (إمداد O₂)')}
+                {L(lang, '→ Organ & Doku Kılcalları (O₂→Hücre)', '→ Systemic Capillaries (O₂→Cells)')}
               </text>
               <text x="12" y="70" fill={titleText} className="text-[10px] font-medium">
-                {L(lang, '→ Üst/Alt Ana Toplardamar → Sağ Kulakçık', '→ Vena Cava → Right Atrium', '← بزرگ‌سیاهرگ ← دهلیز راست', '← الوريدان الأجوفان ← الأذين الأيمن')}
+                {L(lang, '→ Üst/Alt Ana Toplardamar → Sağ Kulakçık', '→ Vena Cava → Right Atrium')}
               </text>
               <text x="12" y="88" fill={mutedText} className="text-[9.5px] font-mono">
                 120/80 mmHg · ~5.2 L/dk
@@ -464,15 +464,15 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
             <g transform="translate(14, 288)">
               <circle cx="10" cy="14" r="5" fill="#ef4444" />
               <text x="22" y="17" fill={titleText} className="text-[10px]">
-                {L(lang, 'Oksijenli Arteriyel Kan (O₂ Zengin)', 'Oxygenated Arterial Blood', 'خون اکسیژن‌دار (O₂)', 'دم مؤكسج (غني بـ O₂)')}
+                {L(lang, 'Oksijenli Arteriyel Kan (O₂ Zengin)', 'Oxygenated Arterial Blood')}
               </text>
               <circle cx="10" cy="36" r="5" fill="#3b82f6" />
               <text x="22" y="39" fill={titleText} className="text-[10px]">
-                {L(lang, 'Oksijensiz Venöz Kan (CO₂ Zengin)', 'Deoxygenated Venous Blood', 'خون کم‌اکسیژن (CO₂)', 'دم غير مؤكسج (غني بـ CO₂)')}
+                {L(lang, 'Oksijensiz Venöz Kan (CO₂ Zengin)', 'Deoxygenated Venous Blood')}
               </text>
               <circle cx="10" cy="58" r="5" fill="#a855f7" />
               <text x="22" y="61" fill={titleText} className="text-[10px]">
-                {L(lang, 'Kılcal Damar Gaz / Besin Değişimi', 'Capillary Gas & Nutrient Exchange', 'تبادل مویرگی گاز و غذا', 'تبادل الغازات والمغذيات')}
+                {L(lang, 'Kılcal Damar Gaz / Besin Değişimi', 'Capillary Gas & Nutrient Exchange')}
               </text>
             </g>
           </g>
@@ -481,19 +481,19 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           {showAnnotations && (
             <g className="text-[10px] font-semibold">
               <text x="112" y="138" textAnchor="end" fill="#38bdf8">
-                {L(lang, 'Sağ Akciğer', 'R. Lung', 'ریه راست', 'الرئة اليمنى')}
+                {L(lang, 'Sağ Akciğer', 'R. Lung')}
               </text>
               <text x="278" y="138" textAnchor="start" fill="#fb7185">
-                {L(lang, 'Sol Akciğer', 'L. Lung', 'ریه چپ', 'الرئة اليسرى')}
+                {L(lang, 'Sol Akciğer', 'L. Lung')}
               </text>
               <text x="122" y="176" textAnchor="end" fill="#60a5fa">
-                {L(lang, 'Sağ Kalp', 'R. Heart', 'قلب راست', 'القلب الأيمن')}
+                {L(lang, 'Sağ Kalp', 'R. Heart')}
               </text>
               <text x="268" y="176" textAnchor="start" fill="#f87171">
-                {L(lang, 'Sol Kalp / Aort', 'L. Heart / Aorta', 'قلب چپ / آئورت', 'القلب الأيسر')}
+                {L(lang, 'Sol Kalp / Aort', 'L. Heart / Aorta')}
               </text>
               <text x="255" y="250" textAnchor="start" fill="#a5b4fc">
-                {L(lang, 'Sistemik Kılcallar', 'Systemic Beds', 'مویرگ‌های بدن', 'الشعيرات الجهازية')}
+                {L(lang, 'Sistemik Kılcallar', 'Systemic Beds')}
               </text>
             </g>
           )}
@@ -560,11 +560,11 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g {...clickableProps('alveoli', 'Alveoller')} transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={isSel('alveoli') ? '#f59e0b' : panelBorder} strokeWidth={isSel('alveoli') ? 2.5 : 1.2} />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Alveol Gaz Değişim Laboratuvarı', 'Alveolar Gas Exchange', 'آزمایشگاه تبادل گاز آلوئولی', 'مختبر تبادل الغازات السنخي')}
+              {L(lang, 'Alveol Gaz Değişim Laboratuvarı', 'Alveolar Gas Exchange')}
             </text>
             <circle cx="124" cy="148" r="66" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" strokeWidth="2.5" />
             <text x="124" y="112" textAnchor="middle" fill="#38bdf8" className="text-[11px] font-semibold">
-              {L(lang, 'Alveol Boşluğu', 'Alveolar Lumen', 'فضای کیسه هوایی', 'تجويف السنخ')}
+              {L(lang, 'Alveol Boşluğu', 'Alveolar Lumen')}
             </text>
             {/* Capillary wrapping alveolus */}
             <path d="M 40 228 Q 124 252 208 228" fill="none" stroke="url(#capGrad)" strokeWidth="14" strokeLinecap="round" />
@@ -576,10 +576,10 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
 
             <g transform="translate(16, 272)">
               <text x="0" y="14" fill={titleText} className="text-[10.5px] font-semibold">
-                {L(lang, 'Solunum Zarı: ~0.5 µm difüzyon bariyeri', 'Blood-Air Barrier: ~0.5 µm', 'غشای تنفسی: ۰.۵ میکرومتر', 'الحاجز التنفسي: ~0.5 ميكرومتر')}
+                {L(lang, 'Solunum Zarı: ~0.5 µm difüzyon bariyeri', 'Blood-Air Barrier: ~0.5 µm')}
               </text>
               <text x="0" y="34" fill={mutedText} className="text-[10px]">
-                {L(lang, 'Tip II Pnömosit: Sürfaktan salgılayarak çökmeyi önler', 'Type II Pneumocyte secretes surfactant', 'پنوموسیت نوع II ترشح‌کننده سورفاکتانت', 'خلايا النوع الثاني تفرز الفاعل بالسطح')}
+                {L(lang, 'Tip II Pnömosit: Sürfaktan salgılayarak çökmeyi önler', 'Type II Pneumocyte secretes surfactant')}
               </text>
               <text x="0" y="54" fill={mutedText} className="text-[10px] font-mono">
                 ~75 m² · 12–16 / dk
@@ -589,8 +589,8 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
 
           {showAnnotations && (
             <g className="text-[10px] font-semibold">
-              <text x="120" y="96" textAnchor="end" fill="#06b6d4">{L(lang, 'Trake', 'Trachea', 'نای', 'القصبة الهوائية')}</text>
-              <text x="120" y="206" textAnchor="end" fill="#f43f5e">{L(lang, 'Diyafram', 'Diaphragm', 'دیافراگم', 'الحجاب الحاجز')}</text>
+              <text x="120" y="96" textAnchor="end" fill="#06b6d4">{L(lang, 'Trake', 'Trachea')}</text>
+              <text x="120" y="206" textAnchor="end" fill="#f43f5e">{L(lang, 'Diyafram', 'Diaphragm')}</text>
             </g>
           )}
         </svg>
@@ -662,7 +662,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={panelBorder} strokeWidth="1.2" />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Enzimatik Sindirim & Villus Emilimi', 'Enzymatic Digestion & Villus', 'گوارش و جذب پرزی', 'الهضم والامتصاص عبر الخملات')}
+              {L(lang, 'Enzimatik Sindirim & Villus Emilimi', 'Enzymatic Digestion & Villus')}
             </text>
             {/* Villus Finger Projection */}
             <path d="M 52 246 L 82 106 Q 124 72 166 106 L 196 246" fill="rgba(234, 179, 8, 0.14)" stroke="#eab308" strokeWidth="3" />
@@ -672,10 +672,10 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
             <circle cx="96" cy={118 + ((phase * 95) % 95)} r="4.5" fill="#38bdf8" />
             <circle cx="152" cy={118 + ((phase * 95) % 95)} r="4.5" fill="#4ade80" />
             <text x="16" y="284" fill={titleText} className="text-[10.5px] font-semibold">
-              {L(lang, 'Glikoz & Amino Asit → Kan Kılcalı', 'Glucose & Amino Acids → Capillaries', 'قند و آمینواسید ← مویرگ خون', 'الغلوكوز والأحماض ← الشعيرات')}
+              {L(lang, 'Glikoz & Amino Asit → Kan Kılcalı', 'Glucose & Amino Acids → Capillaries')}
             </text>
             <text x="16" y="304" fill="#10b981" className="text-[10.5px] font-semibold">
-              {L(lang, 'Yağ Asitleri (Şilomikron) → Lenf Lakteali', 'Lipids (Chylomicrons) → Lacteal', 'چربی‌ها ← رگ لنفی لاکتئال', 'الدهون ← الوعاء اللمفي')}
+              {L(lang, 'Yağ Asitleri (Şilomikron) → Lenf Lakteali', 'Lipids (Chylomicrons) → Lacteal')}
             </text>
             <text x="16" y="328" fill={mutedText} className="text-[10px] font-mono">
               pH 1.5–2.0 (Mide) → ~250 m² (Bağırsak)
@@ -684,9 +684,9 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
 
           {showAnnotations && (
             <g className="text-[10px] font-semibold">
-              <text x="128" y="198" textAnchor="end" fill="#fca5a5">{L(lang, 'Karaciğer', 'Liver', 'کبد', 'الكبد')}</text>
-              <text x="260" y="198" textAnchor="start" fill="#fcd34d">{L(lang, 'Mide', 'Stomach', 'معده', 'المعدة')}</text>
-              <text x="260" y="256" textAnchor="start" fill="#facc15">{L(lang, 'İnce Bağırsak', 'Small Intestine', 'روده باریک', 'الأمعاء الدقيقة')}</text>
+              <text x="128" y="198" textAnchor="end" fill="#fca5a5">{L(lang, 'Karaciğer', 'Liver')}</text>
+              <text x="260" y="198" textAnchor="start" fill="#fcd34d">{L(lang, 'Mide', 'Stomach')}</text>
+              <text x="260" y="256" textAnchor="start" fill="#facc15">{L(lang, 'İnce Bağırsak', 'Small Intestine')}</text>
             </g>
           )}
         </svg>
@@ -739,7 +739,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g {...clickableProps('neuron-synapse', 'Miyelinli Nöron ve Sinaps')} transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={isSel('neuron-synapse') ? '#f59e0b' : panelBorder} strokeWidth={isSel('neuron-synapse') ? 2.5 : 1.2} />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Sıçramalı Aksiyon Potansiyeli', 'Saltatory Action Potential', 'هدایت جهشی پتانسیل عمل', 'التوصيل القافز للسيال العصبي')}
+              {L(lang, 'Sıçramalı Aksiyon Potansiyeli', 'Saltatory Action Potential')}
             </text>
             {/* Soma */}
             <circle cx="46" cy="148" r="22" fill="#7c3aed" stroke="#ddd6fe" strokeWidth="1.8" />
@@ -756,17 +756,17 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
               -70 mV → +30 mV (Na⁺/K⁺)
             </text>
             <text x="16" y="242" fill={titleText} className="text-[10.5px]">
-              {L(lang, 'Ranvier boğumlarından sıçramalı iletim', 'Jumps across nodes of Ranvier', 'جهش از گره‌های رانویه', 'يقفز عبر عقد رانفييه')}
+              {L(lang, 'Ranvier boğumlarından sıçramalı iletim', 'Jumps across nodes of Ranvier')}
             </text>
             <text x="16" y="264" fill={mutedText} className="text-[10px] font-mono">
-              {L(lang, 'Azami iletim hızı: ~120 m/s', 'Peak velocity: ~120 m/s', 'سرعت: ~۱۲۰ متر/ثانیه', 'السرعة القصوى: ~120 م/ث')}
+              {L(lang, 'Azami iletim hızı: ~120 m/s', 'Peak velocity: ~120 m/s')}
             </text>
           </g>
 
           {showAnnotations && (
             <g className="text-[10px] font-semibold">
-              <text x="162" y="48" textAnchor="end" fill="#ddd6fe">{L(lang, 'Beyin', 'Brain', 'مغز', 'الدماغ')}</text>
-              <text x="162" y="168" textAnchor="end" fill="#c4b5fd">{L(lang, 'Omurilik', 'Spinal Cord', 'نخاع', 'النخاع')}</text>
+              <text x="162" y="48" textAnchor="end" fill="#ddd6fe">{L(lang, 'Beyin', 'Brain')}</text>
+              <text x="162" y="168" textAnchor="end" fill="#c4b5fd">{L(lang, 'Omurilik', 'Spinal Cord')}</text>
             </g>
           )}
         </svg>
@@ -799,7 +799,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g {...clickableProps('sarcomere', 'Sarkomer (Aktin & Miyozin)')} transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={isSel('sarcomere') ? '#f59e0b' : panelBorder} strokeWidth={isSel('sarcomere') ? 2.5 : 1.2} />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Sarkomer: Kayan İplikçikler', 'Sarcomere: Sliding Filaments', 'سارکومر: رشته‌های لغزنده', 'القطعة العضلية: الخيوط المنزلقة')}
+              {L(lang, 'Sarkomer: Kayan İplikçikler', 'Sarcomere: Sliding Filaments')}
             </text>
             <line x1={40 + pull} y1="86" x2={40 + pull} y2="214" stroke="#38bdf8" strokeWidth="6" />
             <line x1={208 - pull} y1="86" x2={208 - pull} y2="214" stroke="#38bdf8" strokeWidth="6" />
@@ -813,10 +813,10 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
               <line key={y} x1="84" y1={y} x2="164" y2={y} stroke="#f97316" strokeWidth="7" strokeLinecap="round" />
             ))}
             <text x="16" y="266" fill="#4ade80" className="text-[10.5px] font-semibold">
-              {L(lang, 'Aktin (İnce) + Miyozin (Kalın)', 'Actin (Thin) + Myosin (Thick)', 'اکتین (نازک) + میوزین (ضخیم)', 'أكتين (رفيع) + ميوسين (سميك)')}
+              {L(lang, 'Aktin (İnce) + Miyozin (Kalın)', 'Actin (Thin) + Myosin (Thick)')}
             </text>
             <text x="16" y="288" fill={mutedText} className="text-[10px]">
-              {L(lang, 'Ca²⁺ + ATP hidrolizi Z çizgilerini yaklaştırır', 'Ca²⁺ + ATP pulls Z-discs inward', 'کلسیم و ATP خطوط Z را به هم نزدیک می‌کنند', 'الكالسيوم وATP يقربان خطي Z')}
+              {L(lang, 'Ca²⁺ + ATP hidrolizi Z çizgilerini yaklaştırır', 'Ca²⁺ + ATP pulls Z-discs inward')}
             </text>
           </g>
         </svg>
@@ -857,7 +857,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={panelBorder} strokeWidth="1.2" />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Osteon & Sinovyal Eklem Kaldıracı', 'Cortical Bone & Joint Lever', 'استخوان متراکم و مفصل', 'العظم الكثيف والمفصل الزليلي')}
+              {L(lang, 'Osteon & Sinovyal Eklem Kaldıracı', 'Cortical Bone & Joint Lever')}
             </text>
             <rect x="42" y="138" width="90" height="22" rx="11" fill="#e2e8f0" />
             <rect x="54" y="145" width="66" height="8" rx="4" fill="#dc2626" />
@@ -866,10 +866,10 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
               <rect x="0" y="-9" width="84" height="18" rx="9" fill="#cbd5e1" />
             </g>
             <text x="16" y="246" fill="#f87171" className="text-[10.5px] font-semibold">
-              {L(lang, 'Kırmızı İlik: ~2 milyon alyuvar/sn', 'Red Marrow: ~2M RBC/sec', 'مغز قرمز: ۲ میلیون گلبول/ثانیه', 'النخاع الأحمر: مليونا كرية/ث')}
+              {L(lang, 'Kırmızı İlik: ~2 milyon alyuvar/sn', 'Red Marrow: ~2M RBC/sec')}
             </text>
             <text x="16" y="270" fill={mutedText} className="text-[10px]">
-              {L(lang, 'Havers kanalları + hidroksiapatit matriks', 'Haversian osteons + hydroxyapatite', 'استئون‌ها و هیدروکسی‌آپاتیت', 'قنوات هافرس ومصفوفة كلسية')}
+              {L(lang, 'Havers kanalları + hidroksiapatit matriks', 'Haversian osteons + hydroxyapatite')}
             </text>
           </g>
         </svg>
@@ -911,20 +911,20 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={panelBorder} strokeWidth="1.2" />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Negatif Geri Bildirim Döngüsü', 'Hormonal Negative Feedback', 'چرخه بازخورد منفی هورمونی', 'حلقة التغذية الراجعة السلبية')}
+              {L(lang, 'Negatif Geri Bildirim Döngüsü', 'Hormonal Negative Feedback')}
             </text>
             <path d="M 124 78 L 200 206 L 48 206 Z" fill="none" stroke="#64748b" strokeWidth="2.5" strokeDasharray="7 5" strokeDashoffset={-phase * 64} />
             <circle cx="124" cy="78" r="24" fill="#7e22ce" />
             <text x="124" y="82" textAnchor="middle" fill="#ffffff" className="text-[10px] font-semibold">
-              {L(lang, 'Hipofiz', 'Pituitary', 'هیپوفیز', 'النخامية')}
+              {L(lang, 'Hipofiz', 'Pituitary')}
             </text>
             <circle cx="200" cy="206" r="24" fill="#d97706" />
             <text x="200" y="210" textAnchor="middle" fill="#ffffff" className="text-[10px] font-semibold">
-              {L(lang, 'Tiroid', 'Thyroid', 'تیروئید', 'الدرقية')}
+              {L(lang, 'Tiroid', 'Thyroid')}
             </text>
             <circle cx="48" cy="206" r="24" fill="#0f766e" />
             <text x="48" y="210" textAnchor="middle" fill="#ffffff" className="text-[10px] font-semibold">
-              {L(lang, 'Pankreas', 'Pancreas', 'لوزالمعده', 'البنكرياس')}
+              {L(lang, 'Pankreas', 'Pancreas')}
             </text>
             <circle
               cx={124 + Math.cos(phase * Math.PI * 2 - Math.PI / 2) * 66}
@@ -933,7 +933,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
               fill="#f472b6"
             />
             <text x="16" y="274" fill={titleText} className="text-[10.5px] font-semibold">
-              {L(lang, 'İnsülin (β) ↔ Glukagon (α) Glikoz Dengesi', 'Insulin ↔ Glucagon Clamp', 'انسولین و گلوکاگون: تعادل قند', 'الإنسولين والغلوكاغون')}
+              {L(lang, 'İnsülin (β) ↔ Glukagon (α) Glikoz Dengesi', 'Insulin ↔ Glucagon Clamp')}
             </text>
             <text x="16" y="294" fill={mutedText} className="text-[10px] font-mono">
               70–99 mg/dL (~5.0 mmol/L)
@@ -962,16 +962,16 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g {...clickableProps('henle-collecting', 'Henle Kulpu ve Toplama Kanalı')} transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={isSel('henle-collecting') ? '#f59e0b' : panelBorder} strokeWidth={isSel('henle-collecting') ? 2.5 : 1.2} />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Nefron Ultrafiltrasyon & Geri Emilim', 'Nephron Filtration & Loop of Henle', 'نفرون: تصفیه و بازجذب', 'النفرون والترشيح')}
+              {L(lang, 'Nefron Ultrafiltrasyon & Geri Emilim', 'Nephron Filtration & Loop of Henle')}
             </text>
             <circle cx="46" cy="116" r="18" fill="#be123c" stroke="#fda4af" strokeWidth="2" />
             <path d="M 64 116 L 106 116 L 122 224 L 154 224 L 170 116 L 216 116 L 216 230" fill="none" stroke="#eab308" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
             <circle cx={Math.min(filtX, 216)} cy={filtX > 110 && filtX < 164 ? 224 : 116} r="5.5" fill="#fef08a" />
             <text x="16" y="274" fill={titleText} className="text-[10.5px] font-semibold">
-              {L(lang, '180 L Süzüntü → %99 Geri Emilim → 1.5 L İdrar', '180 L Filtrate → 99% Reabsorbed', '۱۸۰ لیتر تراوش ← ۱.۵ لیتر ادرار', '180 لتر مرشح ← 1.5 لتر بول')}
+              {L(lang, '180 L Süzüntü → %99 Geri Emilim → 1.5 L İdrar', '180 L Filtrate → 99% Reabsorbed')}
             </text>
             <text x="16" y="294" fill={mutedText} className="text-[10px]">
-              {L(lang, 'ADH akuaporinleri su dengesini ayarlar', 'ADH aquaporins tune urine concentration', 'تنظیم آب توسط هورمون ADH', 'ضبط الماء عبر ADH')}
+              {L(lang, 'ADH akuaporinleri su dengesini ayarlar', 'ADH aquaporins tune urine concentration')}
             </text>
           </g>
         </svg>
@@ -997,14 +997,14 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={panelBorder} strokeWidth="1.2" />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Mayoz Bölünme: 2n (46) → n (23)', 'Meiosis: 2n (46) → n (23)', 'تقسیم میوز: ۲n به n', 'الانقسام المنصف: 2n إلى n')}
+              {L(lang, 'Mayoz Bölünme: 2n (46) → n (23)', 'Meiosis: 2n (46) → n (23)')}
             </text>
             <circle cx={124 - split} cy="154" r="38" fill="rgba(219, 39, 119, 0.25)" stroke="#ec4899" strokeWidth="2.5" />
             <circle cx={124 + split} cy="154" r="38" fill="rgba(99, 102, 241, 0.25)" stroke="#818cf8" strokeWidth="2.5" />
             <circle cx={124 - split} cy="154" r="7" fill="#f472b6" />
             <circle cx={124 + split} cy="154" r="7" fill="#818cf8" />
             <text x="16" y="264" fill={titleText} className="text-[10.5px] font-semibold">
-              {L(lang, 'Krossing-Over ile genetik çeşitlilik sağlanır', 'Crossing-over drives genetic diversity', 'کراسینگ‌اور تنوع ژنتیکی می‌آفریند', 'العبور الوراثي يولد التنوع')}
+              {L(lang, 'Krossing-Over ile genetik çeşitlilik sağlanır', 'Crossing-over drives genetic diversity')}
             </text>
             <text x="16" y="286" fill={mutedText} className="text-[10px] font-mono">
               n=23 + n=23 → 2n=46 Zigot
@@ -1035,7 +1035,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g {...clickableProps('macrophage', 'Makrofajlar ve Nötrofiller')} transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={isSel('macrophage') ? '#f59e0b' : panelBorder} strokeWidth={isSel('macrophage') ? 2.5 : 1.2} />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Fagositoz & Antijen Sunumu', 'Phagocytosis & MHC Presentation', 'فاگوسیتوز و عرضه آنتی‌ژن', 'البلعمة وعرض المستضد')}
+              {L(lang, 'Fagositoz & Antijen Sunumu', 'Phagocytosis & MHC Presentation')}
             </text>
             <path
               d={`M 98 112 C 60 112, 48 158, 70 188 C 94 218, 144 206, 152 174 C ${156 - engulf * 22} 160, ${156 - engulf * 22} 140, 146 126 Z`}
@@ -1049,7 +1049,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
               <text x="0" y="4" textAnchor="middle" fill="#ffffff" className="text-[10px] font-bold">Ag</text>
             </g>
             <text x="16" y="264" fill={titleText} className="text-[10.5px] font-semibold">
-              {L(lang, 'Makrofaj fagositozu → MHC-II → B/T Lenfosit', 'Macrophage → MHC-II → B/T Cells', 'ماکروفاژ ← فعال‌سازی لنفوسیت B و T', 'البلعمة ← تنشيط الخلايا B وT')}
+              {L(lang, 'Makrofaj fagositozu → MHC-II → B/T Lenfosit', 'Macrophage → MHC-II → B/T Cells')}
             </text>
           </g>
         </svg>
@@ -1090,14 +1090,14 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={panelBorder} strokeWidth="1.2" />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Tek Yönlü Lenf Drenajı', 'Unidirectional Lymphatic Flow', 'جریان یک‌طرفه لنف', 'التصريف اللمفي أحادي الاتجاه')}
+              {L(lang, 'Tek Yönlü Lenf Drenajı', 'Unidirectional Lymphatic Flow')}
             </text>
             <path d="M 32 230 L 96 170 L 160 170 L 216 112" fill="none" stroke="#10b981" strokeWidth="8" strokeDasharray="10 6" strokeDashoffset={-phase * 64} />
             <circle cx="96" cy="170" r="18" fill="#047857" />
             <circle cx="160" cy="170" r="18" fill="#0f766e" />
             <circle cx={32 + phase * 184} cy={230 - phase * 118} r="5.5" fill="#a7f3d0" />
             <text x="16" y="274" fill={titleText} className="text-[10.5px] font-semibold">
-              {L(lang, 'Doku Sıvısı → Lenf Düğümü → Göğüs Kanalı', 'Interstitial → Node → Thoracic Duct', 'مایع بافتی ← گره لنفی ← مجرای سینه‌ای', 'السائل الخلالي ← العقدة ← القناة الصدرية')}
+              {L(lang, 'Doku Sıvısı → Lenf Düğümü → Göğüs Kanalı', 'Interstitial → Node → Thoracic Duct')}
             </text>
             <text x="16" y="294" fill={mutedText} className="text-[10px] font-mono">
               2–3 L/gün · ~600 Lenf Düğümü
@@ -1124,7 +1124,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
           <g transform="translate(330, 32)">
             <rect width="248" height="356" rx="14" fill={panelBg} stroke={panelBorder} strokeWidth="1.2" />
             <text x="16" y="28" fill={titleText} className="text-[12px] font-bold">
-              {L(lang, 'Deri Katmanları & Termoregülasyon', 'Skin Layers & Thermoregulation', 'لایه‌های پوست و تنظیم دما', 'طبقات الجلد وتنظيم الحرارة')}
+              {L(lang, 'Deri Katmanları & Termoregülasyon', 'Skin Layers & Thermoregulation')}
             </text>
             <g {...clickableProps('epidermis-dermis', 'Epidermis ve Dermis')}>
               <rect x="24" y="136" width="200" height="32" rx="6" fill="rgba(217, 119, 6, 0.8)" stroke={organStroke('epidermis-dermis', '#fcd34d')} strokeWidth={organStrokeW('epidermis-dermis')} />
@@ -1135,13 +1135,13 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
             </g>
             <circle cx="124" cy={sweatY} r="5.5" fill="#7dd3fc" opacity={1 - phase * 0.7} />
             <text x="34" y="156" fill="#fef3c7" className="text-[10.5px] font-semibold">
-              {L(lang, 'Epidermis (Melanin & D3)', 'Epidermis', 'اپیدرم', 'البشرة')}
+              {L(lang, 'Epidermis (Melanin & D3)', 'Epidermis')}
             </text>
             <text x="34" y="210" fill="#ffe4e6" className="text-[10.5px] font-semibold">
-              {L(lang, 'Dermis (Damarlar & Ter Bezi)', 'Dermis (Vessels & Glands)', 'درم', 'الأدمة')}
+              {L(lang, 'Dermis (Damarlar & Ter Bezi)', 'Dermis (Vessels & Glands)')}
             </text>
             <text x="16" y="278" fill={titleText} className="text-[10.5px] font-semibold">
-              {L(lang, 'Buharlaşmalı soğutma: ~1.8 m² yüzey', 'Evaporative cooling (~1.8 m²)', 'خنک‌سازی تبخیری پوست', 'التبريد بالتعرق (~1.8 م²)')}
+              {L(lang, 'Buharlaşmalı soğutma: ~1.8 m² yüzey', 'Evaporative cooling (~1.8 m²)')}
             </text>
           </g>
         </svg>
@@ -1363,12 +1363,12 @@ export const LayeredHumanAnatomySvg: React.FC<LayeredAnatomyProps> = ({
       {/* Callout Labels */}
       {showLabels && (
         <g className="text-[10px] font-semibold">
-          {has('nervous') && <text x="155" y="48" textAnchor="end" fill="#c4b5fd">{L(lang, 'Beyin', 'Brain', 'مغز', 'الدماغ')}</text>}
-          {has('respiratory') && <text x="128" y="148" textAnchor="end" fill="#38bdf8">{L(lang, 'Akciğer', 'Lungs', 'ریه', 'الرئة')}</text>}
-          {has('circulatory') && <text x="256" y="164" textAnchor="start" fill="#f87171">{L(lang, 'Kalp', 'Heart', 'قلب', 'القلب')}</text>}
-          {has('digestive') && <text x="132" y="200" textAnchor="end" fill="#fca5a5">{L(lang, 'Karaciğer', 'Liver', 'کبد', 'الكبد')}</text>}
-          {has('digestive') && <text x="256" y="202" textAnchor="start" fill="#fbbf24">{L(lang, 'Mide', 'Stomach', 'معده', 'المعدة')}</text>}
-          {has('reproductive') && <text x="256" y="226" textAnchor="start" fill="#fb7185">{L(lang, 'Böbrek', 'Kidneys', 'کلیه', 'الكلى')}</text>}
+          {has('nervous') && <text x="155" y="48" textAnchor="end" fill="#c4b5fd">{L(lang, 'Beyin', 'Brain')}</text>}
+          {has('respiratory') && <text x="128" y="148" textAnchor="end" fill="#38bdf8">{L(lang, 'Akciğer', 'Lungs')}</text>}
+          {has('circulatory') && <text x="256" y="164" textAnchor="start" fill="#f87171">{L(lang, 'Kalp', 'Heart')}</text>}
+          {has('digestive') && <text x="132" y="200" textAnchor="end" fill="#fca5a5">{L(lang, 'Karaciğer', 'Liver')}</text>}
+          {has('digestive') && <text x="256" y="202" textAnchor="start" fill="#fbbf24">{L(lang, 'Mide', 'Stomach')}</text>}
+          {has('reproductive') && <text x="256" y="226" textAnchor="start" fill="#fb7185">{L(lang, 'Böbrek', 'Kidneys')}</text>}
         </g>
       )}
 
@@ -1376,10 +1376,10 @@ export const LayeredHumanAnatomySvg: React.FC<LayeredAnatomyProps> = ({
       <g transform="translate(330, 26)">
         <rect width="248" height="368" rx="14" fill={panelBg} stroke={panelBorder} strokeWidth="1.2" />
         <text x="16" y="28" fill={titleColor} className="text-[12px] font-bold">
-          {L(lang, 'Katmanlı İnsan Anatomisi', 'Layered Human Anatomy', 'آناتومی لایه‌ای انسان', 'التشريح البشري متعدد الطبقات')}
+          {L(lang, 'Katmanlı İnsan Anatomisi', 'Layered Human Anatomy')}
         </text>
         <text x="16" y="46" fill={mutedColor} className="text-[10px]">
-          {L(lang, `Aktif katman: ${activeLayers.length} / 9 · Organa tıklayın`, `Active layers: ${activeLayers.length} / 9 · Click organ`, `${activeLayers.length} از ۹ لایه فعال`, `الطبقات النشطة: ${activeLayers.length} / 9`)}
+          {L(lang, `Aktif katman: ${activeLayers.length} / 9 · Organa tıklayın`, `Active layers: ${activeLayers.length} / 9 · Click organ`)}
         </text>
 
         {(
@@ -1401,7 +1401,7 @@ export const LayeredHumanAnatomySvg: React.FC<LayeredAnatomyProps> = ({
               <rect width="216" height="24" rx="6" fill={isDark ? 'rgba(30, 41, 59, 0.55)' : 'rgba(241, 245, 249, 0.9)'} />
               <circle cx="14" cy="12" r="5" fill={item.color} />
               <text x="26" y="15.5" fill={titleColor} className="text-[10.5px] font-medium">
-                {L(lang, item.tr, item.en, item.en, item.en)}
+                {L(lang, item.tr, item.en)}
               </text>
               <text x="204" y="15.5" textAnchor="end" fill={on ? '#10b981' : mutedColor} className="text-[9.5px] font-mono">
                 {on ? 'ON' : 'OFF'}

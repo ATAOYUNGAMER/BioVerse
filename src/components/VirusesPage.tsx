@@ -148,8 +148,8 @@ export const VirusesPage: React.FC = () => {
     }
   };
 
-  const envelopedLabel = loc({ tr: 'Zarflı', en: 'Enveloped', fa: 'پوشش‌دار', ar: 'مغلف' });
-  const nonEnvelopedLabel = loc({ tr: 'Zarfsız', en: 'Non-enveloped', fa: 'بدون پوشش', ar: 'غير مغلف' });
+  const envelopedLabel = loc({ tr: 'Zarflı', en: 'Enveloped'});
+  const nonEnvelopedLabel = loc({ tr: 'Zarfsız', en: 'Non-enveloped'});
 
   if (activeVirus) {
     return (
@@ -228,10 +228,10 @@ export const VirusesPage: React.FC = () => {
         {/* ICTV Taxonomy + Capsid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { k: loc({ tr: 'ICTV Âlemi', en: 'ICTV Realm', fa: 'قلمرو ICTV', ar: 'عالم ICTV' }), v: activeVirus.taxonomy.realm },
-            { k: loc({ tr: 'Familya', en: 'Family', fa: 'تیره', ar: 'الفصيلة' }), v: activeVirus.taxonomy.family },
-            { k: loc({ tr: 'Cins', en: 'Genus', fa: 'سرده', ar: 'الجنس' }), v: activeVirus.taxonomy.genus },
-            { k: loc({ tr: 'Kapsit Simetrisi', en: 'Capsid Symmetry', fa: 'تقارن کپسید', ar: 'تناظر القفيصة' }), v: loc(activeVirus.capsidSymmetry) },
+            { k: loc({ tr: 'ICTV Âlemi', en: 'ICTV Realm'}), v: activeVirus.taxonomy.realm },
+            { k: loc({ tr: 'Familya', en: 'Family'}), v: activeVirus.taxonomy.family },
+            { k: loc({ tr: 'Cins', en: 'Genus'}), v: activeVirus.taxonomy.genus },
+            { k: loc({ tr: 'Kapsit Simetrisi', en: 'Capsid Symmetry'}), v: loc(activeVirus.capsidSymmetry) },
           ].map((x) => (
             <div key={x.k} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5">
               <div className="text-[11px] font-mono text-slate-500">{x.k}</div>
@@ -317,7 +317,7 @@ export const VirusesPage: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{t('viruses.subtitle')}</p>
         </div>
         <span className="px-3 py-1 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
-          {VIRUSES.length} ICTV · {loc({ tr: '7 Baltimore Grubu', en: '7 Baltimore Groups', fa: '۷ گروه بالتیمور', ar: '7 مجموعات بالتيمور' })}
+          {VIRUSES.length} ICTV · {loc({ tr: '7 Baltimore Grubu', en: '7 Baltimore Groups'})}
         </span>
       </div>
 

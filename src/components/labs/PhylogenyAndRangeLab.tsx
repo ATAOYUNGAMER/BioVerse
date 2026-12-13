@@ -104,10 +104,10 @@ export const PhylogenyAndRangeLab: React.FC<PhylogenyAndRangeLabProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-            {L(lang, 'Evrimsel Filogeni, Yaşam Zaman Çizelgesi & Biyocoğrafya', 'Phylogenetic Tree, Life Timeline & Biogeography', 'درخت تبارزایی و جغرافیای زیستی', 'شجرة التطور والخط الزمني والجغرافيا الحيوية')}
+            {L(lang, 'Evrimsel Filogeni, Yaşam Zaman Çizelgesi & Biyocoğrafya', 'Phylogenetic Tree, Life Timeline & Biogeography')}
           </span>
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-            {L(lang, 'Yaşamın 3.8 Milyar Yıllık Ağacı ve Dünya Dağılımı', '3.8 Billion Years of Evolutionary Diversification', '۳.۸ میلیارد سال تنوع زیستی', '3.8 مليار سنة من تنوع الحياة')}
+            {L(lang, 'Yaşamın 3.8 Milyar Yıllık Ağacı ve Dünya Dağılımı', '3.8 Billion Years of Evolutionary Diversification')}
           </h3>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -121,7 +121,7 @@ export const PhylogenyAndRangeLab: React.FC<PhylogenyAndRangeLabProps> = ({
             }`}
           >
             <GitBranch className="w-3.5 h-3.5" />
-            {L(lang, 'Filogenetik Ağaç', 'Phylogenetic Tree', 'درخت تبارزایی', 'شجرة التطور')}
+            {L(lang, 'Filogenetik Ağaç', 'Phylogenetic Tree')}
           </button>
           <button
             type="button"
@@ -133,7 +133,7 @@ export const PhylogenyAndRangeLab: React.FC<PhylogenyAndRangeLabProps> = ({
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
-            {L(lang, 'Yaşam Zaman Çizelgesi', 'Life Timeline', 'گاه‌شمار حیات', 'الخط الزمني للحياة')}
+            {L(lang, 'Yaşam Zaman Çizelgesi', 'Life Timeline')}
           </button>
           <button
             type="button"
@@ -145,7 +145,7 @@ export const PhylogenyAndRangeLab: React.FC<PhylogenyAndRangeLabProps> = ({
             }`}
           >
             <Globe2 className="w-3.5 h-3.5" />
-            {L(lang, 'Coğrafi Dağılım Haritası', 'Geographic Range Map', 'نقشه پراکندگی', 'خريطة التوزيع الجغرافي')}
+            {L(lang, 'Coğrafi Dağılım Haritası', 'Geographic Range Map')}
           </button>
         </div>
       </div>

@@ -8,18 +8,18 @@ import type { Atom3D, MoleculeEntry } from '../types/bioverse';
 
 const ELEMENT_STYLE: Record<
   Atom3D['element'],
-  { color: number; hex: string; radius: number; atomicNumber: number; nameTr: string; nameEn: string; nameFa: string; nameAr: string }
+  { color: number; hex: string; radius: number; atomicNumber: number; nameTr: string; nameEn: string }
 > = {
-  H: { color: 0xf1f5f9, hex: '#f1f5f9', radius: 0.24, atomicNumber: 1, nameTr: 'Hidrojen (H)', nameEn: 'Hydrogen (H)', nameFa: 'هیدروژن (H)', nameAr: 'هيدروجين (H)' },
-  C: { color: 0x334155, hex: '#334155', radius: 0.38, atomicNumber: 6, nameTr: 'Karbon (C)', nameEn: 'Carbon (C)', nameFa: 'کربن (C)', nameAr: 'كربون (C)' },
-  N: { color: 0x2563eb, hex: '#2563eb', radius: 0.36, atomicNumber: 7, nameTr: 'Azot (N)', nameEn: 'Nitrogen (N)', nameFa: 'نیتروژن (N)', nameAr: 'نيتروجين (N)' },
-  O: { color: 0xdc2626, hex: '#dc2626', radius: 0.36, atomicNumber: 8, nameTr: 'Oksijen (O)', nameEn: 'Oxygen (O)', nameFa: 'اکسیژن (O)', nameAr: 'أكسجين (O)' },
-  P: { color: 0xea580c, hex: '#ea580c', radius: 0.43, atomicNumber: 15, nameTr: 'Fosfor (P)', nameEn: 'Phosphorus (P)', nameFa: 'فسفر (P)', nameAr: 'فسفور (P)' },
-  S: { color: 0xeab308, hex: '#eab308', radius: 0.42, atomicNumber: 16, nameTr: 'Kükürt (S)', nameEn: 'Sulfur (S)', nameFa: 'گوگرد (S)', nameAr: 'كبريت (S)' },
-  Na: { color: 0x7c3aed, hex: '#7c3aed', radius: 0.44, atomicNumber: 11, nameTr: 'Sodyum (Na⁺)', nameEn: 'Sodium (Na⁺)', nameFa: 'سدیم (Na⁺)', nameAr: 'صوديوم (Na⁺)' },
-  Cl: { color: 0x16a34a, hex: '#16a34a', radius: 0.48, atomicNumber: 17, nameTr: 'Klor (Cl⁻)', nameEn: 'Chlorine (Cl⁻)', nameFa: 'کلر (Cl⁻)', nameAr: 'كلور (Cl⁻)' },
-  Mg: { color: 0x059669, hex: '#059669', radius: 0.44, atomicNumber: 12, nameTr: 'Magnezyum (Mg²⁺)', nameEn: 'Magnesium (Mg²⁺)', nameFa: 'منیزیم (Mg²⁺)', nameAr: 'مغنيسيوم (Mg²⁺)' },
-  Fe: { color: 0xb91c1c, hex: '#b91c1c', radius: 0.46, atomicNumber: 26, nameTr: 'Demir (Fe²⁺)', nameEn: 'Iron (Fe²⁺)', nameFa: 'آهن (Fe²⁺)', nameAr: 'حديد (Fe²⁺)' },
+  H: { color: 0xf1f5f9, hex: '#f1f5f9', radius: 0.24, atomicNumber: 1, nameTr: 'Hidrojen (H)', nameEn: 'Hydrogen (H)' },
+  C: { color: 0x334155, hex: '#334155', radius: 0.38, atomicNumber: 6, nameTr: 'Karbon (C)', nameEn: 'Carbon (C)' },
+  N: { color: 0x2563eb, hex: '#2563eb', radius: 0.36, atomicNumber: 7, nameTr: 'Azot (N)', nameEn: 'Nitrogen (N)' },
+  O: { color: 0xdc2626, hex: '#dc2626', radius: 0.36, atomicNumber: 8, nameTr: 'Oksijen (O)', nameEn: 'Oxygen (O)' },
+  P: { color: 0xea580c, hex: '#ea580c', radius: 0.43, atomicNumber: 15, nameTr: 'Fosfor (P)', nameEn: 'Phosphorus (P)' },
+  S: { color: 0xeab308, hex: '#eab308', radius: 0.42, atomicNumber: 16, nameTr: 'Kükürt (S)', nameEn: 'Sulfur (S)' },
+  Na: { color: 0x7c3aed, hex: '#7c3aed', radius: 0.44, atomicNumber: 11, nameTr: 'Sodyum (Na⁺)', nameEn: 'Sodium (Na⁺)' },
+  Cl: { color: 0x16a34a, hex: '#16a34a', radius: 0.48, atomicNumber: 17, nameTr: 'Klor (Cl⁻)', nameEn: 'Chlorine (Cl⁻)' },
+  Mg: { color: 0x059669, hex: '#059669', radius: 0.44, atomicNumber: 12, nameTr: 'Magnezyum (Mg²⁺)', nameEn: 'Magnesium (Mg²⁺)' },
+  Fe: { color: 0xb91c1c, hex: '#b91c1c', radius: 0.46, atomicNumber: 26, nameTr: 'Demir (Fe²⁺)', nameEn: 'Iron (Fe²⁺)' },
 };
 
 interface Molecule3DViewerProps {
@@ -146,20 +146,20 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
         {
           a: 0x2563eb,
           b: 0xea580c,
-          la: locText(lang, 'Adenin (A)', 'Adenine (A)', 'آدنین (A)', 'أدينين (A)'),
-          lb: locText(lang, 'Timin (T)', 'Thymine (T)', 'تیمین (T)', 'ثايمين (T)'),
+          la: locText(lang, 'Adenin (A)', 'Adenine (A)'),
+          lb: locText(lang, 'Timin (T)', 'Thymine (T)'),
         },
         {
           a: 0x16a34a,
           b: 0xdc2626,
-          la: locText(lang, 'Guanin (G)', 'Guanine (G)', 'گوانین (G)', 'غوانين (G)'),
-          lb: locText(lang, 'Sitozin (C)', 'Cytosine (C)', 'سیتوزین (C)', 'سايتوسين (C)'),
+          la: locText(lang, 'Guanin (G)', 'Guanine (G)'),
+          lb: locText(lang, 'Sitozin (C)', 'Cytosine (C)'),
         },
       ];
 
       let prevP1: THREE.Vector3 | null = null;
       let prevP2: THREE.Vector3 | null = null;
-      const phosphateLabel = locText(lang, 'Fosfat Grubu', 'Phosphate Group', 'گروه فسفات', 'مجموعة فوسفات');
+      const phosphateLabel = locText(lang, 'Fosfat Grubu', 'Phosphate Group');
 
       for (let i = 0; i < pairs; i++) {
         const angle = i * twist;
@@ -368,13 +368,13 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
 
   const getElementName = (el: Atom3D['element']) => {
     const info = ELEMENT_STYLE[el] ?? ELEMENT_STYLE.C;
-    return locText(lang, info.nameTr, info.nameEn, info.nameFa, info.nameAr);
+    return locText(lang, info.nameTr, info.nameEn);
   };
 
-  const manualLabel = locText(lang, 'Manuel', 'Manual', 'دستی', 'يدوي');
-  const zoomInLabel = locText(lang, 'Yakınlaştır', 'Zoom in', 'بزرگ‌نمایی', 'تكبير');
-  const zoomOutLabel = locText(lang, 'Uzaklaştır', 'Zoom out', 'کوچک‌نمایی', 'تصغير');
-  const resetCamLabel = locText(lang, 'Kamerayı sıfırla', 'Reset camera', 'بازنشانی دوربین', 'إعادة ضبط الكاميرا');
+  const manualLabel = locText(lang, 'Manuel', 'Manual');
+  const zoomInLabel = locText(lang, 'Yakınlaştır', 'Zoom in');
+  const zoomOutLabel = locText(lang, 'Uzaklaştır', 'Zoom out');
+  const resetCamLabel = locText(lang, 'Kamerayı sıfırla', 'Reset camera');
 
   return (
     <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 overflow-hidden">

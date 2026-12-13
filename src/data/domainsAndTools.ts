@@ -27,12 +27,10 @@ export const DOMAIN_TOPICS: DomainTopicEntry[] = [
     id: 'eukaryotic-cell-3d',
     domain: 'cell-molecular',
     subbranch: 'Hücre Yapısı & Organeller',
-    title: { tr: 'Ökaryotik ve Prokaryotik Hücre Mimarisi', en: 'Eukaryotic & Prokaryotic Cell Architecture', fa: 'معماری سلول یوکاریوتی و پروکاریوتی', ar: 'بنية الخلية حقيقية وبدائية النواة' },
+    title: { tr: 'Ökaryotik ve Prokaryotik Hücre Mimarisi', en: 'Eukaryotic & Prokaryotic Cell Architecture'},
     summary: {
       tr: 'Zarlı çekirdek, mitokondri, endoplazmik retikulum, Golgi aygıtı ve lizozomlardan oluşan ökaryotik kompartmanlaşma ile çekirdeksiz prokaryot (bakteri ve arke) hücre organizasyonunun karşılaştırması.',
       en: 'Compartmentalized eukaryotic organelle network (nucleus, mitochondria, ER, Golgi, lysosomes) contrasted with nucleus-free prokaryotic (Bacteria & Archaea) cells.',
-      fa: 'مقایسه اندامک‌های غشادار سلول یوکاریوتی با سازمان‌یافتگی فشرده سلول پروکاریوتی.',
-      ar: 'مقارنة بين العضيات الغشائية في حقيقيات النوى والتنظيم الخلوي لبدائيات النوى.',
     },
     keyPrinciples: [
       { tr: 'Prokaryotlar (Bacteria & Archaea) gerçek zarlı çekirdek içermez; DNA nükleoid bölgesinde halkasal olarak yoğunlaşmıştır.', en: 'Prokaryotes lack a membrane-bound nucleus; circular DNA compacts inside the cytoplasmic nucleoid.' },
@@ -52,7 +50,7 @@ export const DOMAIN_TOPICS: DomainTopicEntry[] = [
     id: 'mitosis-cell-division',
     domain: 'cell-molecular',
     subbranch: 'Hücre Bölünmesi (Mitoz & Mayoz)',
-    title: { tr: 'Mitoz ve Hücre Döngüsü Kontrolü', en: 'Mitosis & Cell Cycle Checkpoints', fa: 'میتوز و نقاط وارسی چرخه سلولی', ar: 'الانقسام المتساوي ودورة الخلية' },
+    title: { tr: 'Mitoz ve Hücre Döngüsü Kontrolü', en: 'Mitosis & Cell Cycle Checkpoints'},
     summary: {
       tr: 'İnterfaz (G1, S, G2) sırasında DNA’nın eşlenmesinin ardından Profaz, Prometafaz, Metafaz, Anafaz ve Telofaz/Sitokinez evreleriyle iki genetik olarak özdeş yavru hücre oluşumu.',
       en: 'Equational nuclear division (Prophase, Prometaphase, Metaphase, Anaphase, Telophase) preceded by S-phase DNA replication to yield two diploid daughter cells.',
@@ -73,7 +71,7 @@ export const DOMAIN_TOPICS: DomainTopicEntry[] = [
     id: 'photosynthesis-respiration',
     domain: 'cell-molecular',
     subbranch: 'Hücresel Enerji (Fotosentez & Solunum)',
-    title: { tr: 'Fotosentez ve Hücresel Solunum Enerjetikleri', en: 'Photosynthesis & Cellular Respiration', fa: 'فتوسنتز و تنفس سلولی', ar: 'البناء الضوئي والتنفس الخلوي' },
+    title: { tr: 'Fotosentez ve Hücresel Solunum Enerjetikleri', en: 'Photosynthesis & Cellular Respiration'},
     summary: {
       tr: 'Kloroplastlarda ışık enerjisiyle suyun parçalanıp glikoz sentezlenmesi (6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂) ile mitokondride glikozdan ~30–32 ATP üretimi.',
       en: 'Coupled global bioenergetics: chloroplast light reactions/Calvin cycle storing solar energy in glucose, and mitochondrial respiration harvesting ATP.',
@@ -136,7 +134,7 @@ export const DOMAIN_TOPICS: DomainTopicEntry[] = [
     id: 'genetics-central-dogma',
     domain: 'genetics',
     subbranch: 'DNA, Gen İfadesi ve Epigenetik',
-    title: { tr: 'Santral Dogma, Transkripsiyon ve Translasyon', en: 'Central Dogma, Transcription & Translation', fa: 'دگم مرکزی، وراثت و اپی‌ژنتیک', ar: 'العقيدة المركزية والوراثة وعلم التخلق' },
+    title: { tr: 'Santral Dogma, Transkripsiyon ve Translasyon', en: 'Central Dogma, Transcription & Translation'},
     summary: {
       tr: 'Genetik bilginin DNA → RNA → Protein akışı, intron kırpılması (splicing), 64 kodonlu ribozomal çeviri ve DNA dizisini değiştirmeden gen ifadesini yöneten epigenetik işaretler.',
       en: 'Information flow from nuclear RNA Polymerase II transcription and spliceosomal maturation to ribosomal polypeptide synthesis and heritable chromatin epigenetics.',
@@ -179,7 +177,7 @@ export const DOMAIN_TOPICS: DomainTopicEntry[] = [
     id: 'evolution-phylogenetics',
     domain: 'ecology',
     subbranch: 'Evrimsel Biyoloji & Filogenetik',
-    title: { tr: 'Doğal Seçilim, Türleşme ve Filogenetik Ağaçlar', en: 'Natural Selection, Speciation & Phylogeny', fa: 'انتخاب طبیعی، سازگاری و نیای مشترک', ar: 'الانتخاب الطبيعي والتكيف والأصل المشترك' },
+    title: { tr: 'Doğal Seçilim, Türleşme ve Filogenetik Ağaçlar', en: 'Natural Selection, Speciation & Phylogeny'},
     summary: {
       tr: 'Varyasyon, kalıtım ve seçilim baskısı altında popülasyonların zamanla değişimi; allopatrik/simpatrik türleşme, fosil kayıtları ve moleküler saat filogenetiği.',
       en: 'Descent with modification driven by natural selection, genetic drift, gene flow, and reproductive isolation traced through fossils and molecular phylogenetics.',
@@ -199,7 +197,7 @@ export const DOMAIN_TOPICS: DomainTopicEntry[] = [
     id: 'ecology-biomes-cycles',
     domain: 'ecology',
     subbranch: 'Ekosistemler, Biyomlar & Madde Döngüleri',
-    title: { tr: 'Ekosistem Dinamikleri, Besin Ağları ve Madde Döngüleri', en: 'Ecosystems, Food Webs & Biogeochemical Cycles', fa: 'بوم‌سازگان‌ها، شبکه غذایی و چرخه‌های ماده', ar: 'النظم البيئية والشبكات الغذائية ودورات المادة' },
+    title: { tr: 'Ekosistem Dinamikleri, Besin Ağları ve Madde Döngüleri', en: 'Ecosystems, Food Webs & Biogeochemical Cycles'},
     summary: {
       tr: 'Üreticilerden tüketicilere ve ayrıştırıcılara %10 enerji aktarımı kuralı, karasal/sucul biyomlar ile karbon, azot ve su döngüleri.',
       en: 'Trophic energy pyramids (~10% ecological transfer efficiency), terrestrial/aquatic biomes, and global carbon, nitrogen, and water cycles.',
@@ -360,33 +358,25 @@ export const BIOLOGY_FACTS_OF_DAY: LocalizedString[] = [
   {
     tr: 'Bir insan hücresindeki yaklaşık 2 metre uzunluğundaki DNA sarmalı, yalnızca 6 mikrometre çapındaki hücre çekirdeğine histon proteinleri sayesinde sığdırılır.',
     en: 'Roughly 2 meters of DNA fits inside a 6-micrometer human cell nucleus by wrapping tightly around histone octamers into chromatin.',
-    fa: 'حدود ۲ متر DNA در هر سلول انسان به‌کمک پروتئین‌های هیستون درون هسته‌ای به قطر تنها ۶ میکرومتر فشرده می‌شود.',
-    ar: 'يتسع نحو مترين من الحمض النووي DNA داخل نواة خلوية قطرها 6 ميكرومترات فقط بفضل التفافه حول بروتينات الهستون.',
   },
   {
     tr: 'Mavi balinanın kalbi dakikada yalnızca 4–8 kez atarken, bir sinekkuşunun kalbi uçuş sırasında dakikada 1.200 atıma ulaşabilir.',
     en: 'A blue whale’s heart beats as slowly as 4–8 times per minute during deep dives, whereas a hummingbird’s can exceed 1,200 bpm in flight.',
-    fa: 'قلب نهنگ آبی در غواصی ۴ تا ۸ بار در دقیقه می‌تپد، در حالی که قلب مرغ مگس‌خوار در پرواز به بیش از ۱۲۰۰ ضربه می‌رسد.',
-    ar: 'ينبض قلب الحوت الأزرق 4–8 مرات في الدقيقة أثناء الغوص، بينما يتجاوز نبض الطنان 1200 نبضة في الدقيقة.',
   },
   {
     tr: 'Halobacterium salinarum gibi aşırı tuzcul arkeler, klorofil yerine mor renkli bakteriorodopsin proteiniyle güneş ışığından doğrudan ATP üretir.',
     en: 'Extreme halophilic archaea such as Halobacterium salinarum harvest sunlight using purple bacteriorhodopsin proton pumps rather than chlorophyll.',
-    fa: 'آرکئاهای نمک‌دوست مانند Halobacterium salinarum به جای کلروفیل، با پروتئین بنفش باکتریورودوپسین از نور خورشید ATP می‌سازند.',
-    ar: 'تستخدم العتائق المحبة للملوحة مثل Halobacterium salinarum بروتين البكتيريورودوبسين الأرجواني بدلاً من الكلوروفيل لإنتاج ATP.',
   },
   {
     tr: 'Okyanuslardaki bakteriyofaj virüslerinin sayısı Dünya’daki tüm kum tanelerinden fazladır (~10³¹ parçacık) ve her gün denizel bakterilerin %20–40’ını dönüştürürler.',
     en: 'Oceanic bacteriophages (~10³¹ particles) outnumber every grain of sand on Earth and recycle 20–40% of marine bacterial biomass daily.',
-    fa: 'تعداد باکتریوفاژهای اقیانوس‌ها (~۱۰³¹) از تمام دانه‌های شن زمین بیشتر است و روزانه ۲۰ تا ۴۰٪ باکتری‌های دریایی را بازیافت می‌کنند.',
-    ar: 'يفوق عدد العاثيات في المحيطات (~10³¹) عدد حبات الرمل على الأرض، وتعيد تدوير 20–40% من البكتيريا البحرية يومياً.',
   },
 ];
 
 export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     id: 'homeostasis',
-    term: { tr: 'Homeostazi', en: 'Homeostasis', fa: 'هم‌ایستایی (هموستاز)', ar: 'الاستتباب' },
+    term: { tr: 'Homeostazi', en: 'Homeostasis'},
     scientificRoot: 'Gr. homoios + stasis',
     category: 'Fizyoloji',
     definition: {
@@ -396,7 +386,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'chemiosmosis',
-    term: { tr: 'Kemiosmoz', en: 'Chemiosmosis', fa: 'شیمی‌اسمز', ar: 'الأسموزية الكيميائية' },
+    term: { tr: 'Kemiosmoz', en: 'Chemiosmosis'},
     scientificRoot: 'Peter Mitchell (1961)',
     category: 'Biyokimya',
     definition: {
@@ -406,7 +396,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'neoteny',
-    term: { tr: 'Neoteni (Pedomorfoz)', en: 'Neoteny', fa: 'نئوتنی', ar: 'استبقاء الصفات اليرقية' },
+    term: { tr: 'Neoteni (Pedomorfoz)', en: 'Neoteny'},
     scientificRoot: 'Gr. neos + teinein',
     category: 'Evrim & Gelişim',
     definition: {
@@ -416,7 +406,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'bacteriorhodopsin',
-    term: { tr: 'Bakteriorodopsin', en: 'Bacteriorhodopsin', fa: 'باکتریورودوپسین', ar: 'بكتيريورودوبسين' },
+    term: { tr: 'Bakteriorodopsin', en: 'Bacteriorhodopsin'},
     scientificRoot: 'Halobacterium membrane protein',
     category: 'Mikrobiyoloji',
     definition: {
@@ -426,7 +416,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'apoptosis',
-    term: { tr: 'Apoptoz (Programlı Hücre Ölümü)', en: 'Apoptosis', fa: 'آپوپتوز (مرگ برنامه‌ریزی‌شده سلول)', ar: 'الموت الخلوي المبرمج' },
+    term: { tr: 'Apoptoz (Programlı Hücre Ölümü)', en: 'Apoptosis'},
     scientificRoot: 'Gr. apo + ptosis',
     category: 'Hücre Biyolojisi',
     definition: {
@@ -436,7 +426,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'epigenetics',
-    term: { tr: 'Epigenetik', en: 'Epigenetics', fa: 'اپی‌ژنتیک', ar: 'علم التخلق' },
+    term: { tr: 'Epigenetik', en: 'Epigenetics'},
     scientificRoot: 'C. H. Waddington (1942)',
     category: 'Genetik',
     definition: {
@@ -446,7 +436,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'saltatory-conduction',
-    term: { tr: 'Sıçramalı İletim', en: 'Saltatory Conduction', fa: 'هدایت جهشی', ar: 'التوصيل القفزي' },
+    term: { tr: 'Sıçramalı İletim', en: 'Saltatory Conduction'},
     scientificRoot: 'Lat. saltare (to jump)',
     category: 'Nörobiyoloji',
     definition: {
@@ -456,7 +446,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'allopatric-speciation',
-    term: { tr: 'Allopatrik Türleşme', en: 'Allopatric Speciation', fa: 'گونه‌زایی آلوپاتریک', ar: 'الانتواع متباين الموطن' },
+    term: { tr: 'Allopatrik Türleşme', en: 'Allopatric Speciation'},
     scientificRoot: 'Gr. allos + patris',
     category: 'Evrim',
     definition: {
@@ -649,7 +639,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
 export const FLASHCARDS: FlashcardItem[] = [
   {
     id: 'fc-1',
-    category: { tr: 'Mikrobiyoloji', en: 'Microbiology', fa: 'میکروبیولوژی', ar: 'الأحياء الدقيقة' },
+    category: { tr: 'Mikrobiyoloji', en: 'Microbiology'},
     front: {
       tr: 'Halobacterium salinarum hangi üst âleme aittir ve ışığı nasıl kullanır?',
       en: 'Which domain does Halobacterium salinarum belong to, and how does it harvest light?',
@@ -662,7 +652,7 @@ export const FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-2',
-    category: { tr: 'İnsan Biyolojisi', en: 'Human Biology', fa: 'زیست‌شناسی انسان', ar: 'بيولوجيا الإنسان' },
+    category: { tr: 'İnsan Biyolojisi', en: 'Human Biology'},
     front: {
       tr: 'Sağ kalpten çıkan kan hangi damarla nereye gider?',
       en: 'Where does blood ejected from the human right ventricle travel?',
@@ -675,7 +665,7 @@ export const FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-3',
-    category: { tr: 'Viroloji', en: 'Virology', fa: 'ویروس‌شناسی', ar: 'علم الفيروسات' },
+    category: { tr: 'Viroloji', en: 'Virology'},
     front: {
       tr: 'Bakteriyofaj T4 enfeksiyonu sırasında bakterinin içine ne girer, dışarıda ne kalır?',
       en: 'During Bacteriophage T4 infection, what enters the bacterium and what remains outside?',
@@ -688,7 +678,7 @@ export const FLASHCARDS: FlashcardItem[] = [
   },
   {
     id: 'fc-4',
-    category: { tr: 'Biyokimya', en: 'Biochemistry', fa: 'بیوشیمی', ar: 'الكيمياء الحيوية' },
+    category: { tr: 'Biyokimya', en: 'Biochemistry'},
     front: {
       tr: 'Kan pH’ını 7.35–7.45 aralığında tutan başlıca tampon çifti nedir?',
       en: 'What is the main physiological buffer pair clamping blood pH at 7.35–7.45?',
@@ -786,8 +776,6 @@ export const LEARNING_PATHS: LearningPath[] = [
     title: {
       tr: '1. Başlangıç: Hücreden Canlılar Âlemine',
       en: '1. Beginner: From Cell to Tree of Life',
-      fa: 'مسیر مقدماتی: از سلول تا درخت حیات',
-      ar: 'المسار المبتدئ: من الخلية إلى شجرة الحياة',
     },
     description: {
       tr: 'Temel hücre yapısı (3D), suyun ve ATP’nin rolü, insan dolaşım sistemi ve üç temel canlı üst âlemini keşfedin.',
@@ -806,8 +794,6 @@ export const LEARNING_PATHS: LearningPath[] = [
     title: {
       tr: '2. Orta Düzey: Fotosentez, Genetik ve Viroloji',
       en: '2. Intermediate: Photosynthesis, Genetics & Virology',
-      fa: 'مسیر متوسط: فتوسنتز، ژنتیک و ویروس‌شناسی',
-      ar: 'المسار المتوسط: البناء الضوئي والوراثة والفيروسات',
     },
     description: {
       tr: '3D kloroplast & ışık/Calvin tepkimeleri, DNA çift sarmalı, bakteriyofaj T4 döngüsü ve hayvan solunumunu inceleyin.',

@@ -11,8 +11,8 @@ const POPULAR_SEARCHES: Array<{ key: string; label?: LocalizedString; fixed?: st
   { key: 'phage-t4', fixed: 'Bacteriophage T4' },
   { key: 'atp', fixed: 'ATP' },
   { key: 'dna', fixed: 'DNA' },
-  { key: 'heart', label: { tr: 'Kalp', en: 'Heart', fa: 'قلب', ar: 'قلب' } },
-  { key: 'mitosis', label: { tr: 'Mitoz', en: 'Mitosis', fa: 'میتوز', ar: 'الانقسام المتساوي' } },
+  { key: 'heart', label: { tr: 'Kalp', en: 'Heart'} },
+  { key: 'mitosis', label: { tr: 'Mitoz', en: 'Mitosis'} },
   { key: 'crispr', fixed: 'CRISPR' },
 ];
 
@@ -63,7 +63,7 @@ export const SearchPage: React.FC = () => {
       <div className="relative overflow-hidden rounded-[2rem] bio-panel-strong px-5 sm:px-6 py-5">
         <div className="absolute -top-24 -end-16 w-64 h-64 rounded-full bg-sky-400/15 blur-[80px]" aria-hidden="true" />
         <span className="bio-chip !text-sky-600 dark:!text-sky-300">
-          {loc({ tr: 'Akıllı arama', en: 'Smart search', fa: 'جستجوی هوشمند', ar: 'بحث ذكي' })}
+          {loc({ tr: 'Akıllı arama', en: 'Smart search'})}
         </span>
         <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mt-2.5">
           {t('search.title')}
@@ -72,8 +72,6 @@ export const SearchPage: React.FC = () => {
           {loc({
             tr: 'Yazım hatalarına toleranslı akıllı arama; bilimsel isimler, eş anlamlılar ve kavramlar arasında anında eşleşme sağlar.',
             en: 'Typo-tolerant smart search across scientific names, common names, synonyms, and biological concepts.',
-            fa: 'جستجوی هوشمند مقاوم در برابر خطای تایپی در میان نام‌های علمی، مترادف‌ها و مفاهیم زیستی.',
-            ar: 'بحث ذكي متسامح مع الأخطاء الإملائية عبر الأسماء العلمية والمرادفات والمفاهيم الحيوية.',
           })}
         </p>
       </div>

@@ -8,17 +8,17 @@ import { Molecule3DViewer } from './Molecule3DViewer';
 import { SourcesPanel } from './SourcesPanel';
 
 const SUBGROUP_LABELS: Record<string, LocalizedString> = {
-  water: { tr: 'Su', en: 'Water', fa: 'آب', ar: 'الماء' },
-  acid: { tr: 'Asitler', en: 'Acids', fa: 'اسیدها', ar: 'الأحماض' },
-  base: { tr: 'Bazlar', en: 'Bases', fa: 'بازها', ar: 'القواعد' },
-  mineral: { tr: 'Mineraller', en: 'Minerals', fa: 'مواد معدنی', ar: 'المعادن' },
-  salt: { tr: 'Tuzlar ve İyonlar', en: 'Salts & Ions', fa: 'نمک‌ها و یون‌ها', ar: 'الأملاح والأيونات' },
-  carbohydrate: { tr: 'Karbonhidratlar', en: 'Carbohydrates', fa: 'کربوهیدرات‌ها', ar: 'الكربوهيدرات' },
-  lipid: { tr: 'Lipitler', en: 'Lipids', fa: 'لیپیدها', ar: 'الدهون' },
-  protein: { tr: 'Proteinler', en: 'Proteins', fa: 'پروتئین‌ها', ar: 'البروتينات' },
-  'nucleic-acid': { tr: 'Nükleik Asitler', en: 'Nucleic Acids', fa: 'اسیدهای نوکلئیک', ar: 'الأحماض النووية' },
-  atp: { tr: 'Hücresel Enerji (ATP)', en: 'Cellular Energy (ATP)', fa: 'انرژی سلولی (ATP)', ar: 'الطاقة الخلوية (ATP)' },
-  vitamin: { tr: 'Vitaminler ve Koenzimler', en: 'Vitamins & Coenzymes', fa: 'ویتامین‌ها و کوآنزیم‌ها', ar: 'الفيتامينات ومرافقات الإنزيم' },
+  water: { tr: 'Su', en: 'Water'},
+  acid: { tr: 'Asitler', en: 'Acids'},
+  base: { tr: 'Bazlar', en: 'Bases'},
+  mineral: { tr: 'Mineraller', en: 'Minerals'},
+  salt: { tr: 'Tuzlar ve İyonlar', en: 'Salts & Ions'},
+  carbohydrate: { tr: 'Karbonhidratlar', en: 'Carbohydrates'},
+  lipid: { tr: 'Lipitler', en: 'Lipids'},
+  protein: { tr: 'Proteinler', en: 'Proteins'},
+  'nucleic-acid': { tr: 'Nükleik Asitler', en: 'Nucleic Acids'},
+  atp: { tr: 'Hücresel Enerji (ATP)', en: 'Cellular Energy (ATP)'},
+  vitamin: { tr: 'Vitaminler ve Koenzimler', en: 'Vitamins & Coenzymes'},
 };
 
 export const BiochemistryPage: React.FC = () => {
@@ -155,7 +155,7 @@ export const BiochemistryPage: React.FC = () => {
           </div>
 
           {[
-            { title: loc({ tr: 'Kimyasal Yapı', en: 'Chemical Structure', fa: 'ساختار شیمیایی', ar: 'البنية الكيميائية' }), body: loc(activeMolecule.chemicalStructureDesc) },
+            { title: loc({ tr: 'Kimyasal Yapı', en: 'Chemical Structure'}), body: loc(activeMolecule.chemicalStructureDesc) },
             { title: t('molecules.functions'), body: loc(activeMolecule.functions) },
             { title: t('molecules.occurrence'), body: loc(activeMolecule.occurrence) },
             { title: t('molecules.importance'), body: loc(activeMolecule.biologicalImportance) },
