@@ -17,13 +17,13 @@ interface SoftenOptions {
 }
 
 export function softenColor(color: THREE.Color, options: SoftenOptions = {}): void {
-  const { saturationFactor = 0.48, maxLightness = 0.68 } = options;
+  const { saturationFactor = 0.9, maxLightness = 0.66 } = options;
   const hsl = { h: 0, s: 0, l: 0 };
   color.getHSL(hsl);
-  if (hsl.s < 0.09) return;
+  if (hsl.s < 0.08) return;
   const lightness =
-    hsl.l > maxLightness ? maxLightness - (hsl.l - maxLightness) * 0.35 : hsl.l;
-  color.setHSL(hsl.h, hsl.s * saturationFactor, lightness);
+    hsl.l > maxLightness ? maxLightness - (hsl.l - maxLightness) * 0.25 : hsl.l;
+  color.setHSL(hsl.h, Math.min(1, hsl.s * saturationFactor), lightness);
 }
 
 /** Deterministic PRNG (Mulberry32) for repeatable organic textures. */

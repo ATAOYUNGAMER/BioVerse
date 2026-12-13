@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Crosshair,
   Eye,
@@ -22,7 +21,14 @@ import {
 } from '../../data/flagshipLabsData';
 import { pickLocalized } from '../../i18n/translations';
 import { locText as L, useTranslationStoreSnapshot } from '../../i18n/translationStore';
-import { softenSceneMaterials } from '../../utils/threeRealism';
+import {
+  attachWebGLContextHandlers,
+  createContactShadowPlane,
+  createStudioEnvironment,
+  setupStudioLighting,
+  softenSceneMaterials,
+} from '../../utils/threeRealism';
+import { LabViewportFrame } from './LabViewportFrame';
 
 interface Cell3DLabProps {
   lang: string;
@@ -57,10 +63,11 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
   const [isolateSelected, setIsolateSelected] = useState(false);
   const [exploded, setExploded] = useState(false);
   const [cutawayPct, setCutawayPct] = useState(65);
-  const [showLabels, setShowLabels] = useState(true);
+  const [labelMode, setLabelMode] = useState<'selected' | 'all' | 'off'>('selected');
   const [autoRotate, setAutoRotate] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [webglError, setWebglError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [projectedLabels, setProjectedLabels] = useState<ProjectedLabel[]>([]);
 
   const activeCell = useMemo(
@@ -100,8 +107,10 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
   layerRef.current = activeLayer;
   const explodedRef = useRef(exploded);
   explodedRef.current = exploded;
-  const showLabelsRef = useRef(showLabels);
-  showLabelsRef.current = showLabels;
+  const labelModeRef = useRef(labelMode);
+  labelModeRef.current = labelMode;
+  const showLabelsRef = useRef(labelMode !== 'off');
+  showLabelsRef.current = labelMode !== 'off';
   const autoRotateRef = useRef(autoRotate);
   autoRotateRef.current = autoRotate;
 
@@ -125,8 +134,10 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.12;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = !isSoftwareGl;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.setClearAlpha(0);
     const width = container.clientWidth || 680;
     const height = container.clientHeight || 440;
@@ -134,37 +145,22 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
+    const detachContextHandlers = attachWebGLContextHandlers(
+      renderer.domElement,
+      () => setWebglError(true),
+      () => setWebglError(false),
+    );
+
     const scene = new THREE.Scene();
-    // Şeffaf zemin: stüdyo aydınlatması CSS arka planıyla birleşir.
     scene.background = null;
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
-    scene.environment = envTarget.texture;
+    const studioEnv = createStudioEnvironment(renderer, scene);
+    const studioLights = setupStudioLighting(scene, isDark, { enableShadows: !isSoftwareGl });
+    const contactShadow = createContactShadowPlane(4.4, cellId === 'plant' ? -2.45 : -2.6, isDark);
+    scene.add(contactShadow.mesh);
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
     camera.position.set(0.4, 3.8, cellId === 'neuron' || cellId === 'sperm' ? 8.2 : 6.6);
     cameraRef.current = camera;
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
-    keyLight.position.set(5, 8, 6);
-    keyLight.castShadow = false;
-    scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0xbfe9ff, 1.0);
-    rimLight.position.set(-6, 3, -5);
-    scene.add(rimLight);
-
-    // Yumuşak dolgu ışığı: gölgede kalan organelleri okunur kılar.
-    const fillLight = new THREE.DirectionalLight(0xffffff, 0.55);
-    fillLight.position.set(-4, 1.5, 6);
-    scene.add(fillLight);
-
-    // Alttan yansıma: cam üzerinde duran model hissi.
-    const bounceLight = new THREE.PointLight(0xd8f3ef, 0.5, 30, 2);
-    bounceLight.position.set(0, -4, 2);
-    scene.add(bounceLight);
-
-    scene.add(new THREE.HemisphereLight(0xffffff, isDark ? 0x16262b : 0xd7ddd9, 0.85));
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = !isSoftwareGl;
@@ -1115,8 +1111,10 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     };
 
     let renderQueued = false;
+    let pendingRenderRaf = 0;
     const renderFrame = () => {
       renderQueued = false;
+      pendingRenderRaf = 0;
       syncVisibilityAndHighlights();
       controls.update();
       renderer.render(scene, camera);
@@ -1126,15 +1124,17 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     const requestRender = () => {
       if (!renderQueued) {
         renderQueued = true;
-        requestAnimationFrame(renderFrame);
+        pendingRenderRaf = requestAnimationFrame(renderFrame);
       }
     };
     requestRenderRef.current = requestRender;
 
-    // Microscopy-inspired muted material pass (keeps hues, removes toy-like saturation).
-    softenSceneMaterials(
+    // Rich, realistic microscopy/BioDigital material pass with organic bump & roughness variation.
+    const disposeMaterialPass = softenSceneMaterials(
       scene,
-      isDark ? { saturationFactor: 0.45, maxLightness: 0.66 } : { saturationFactor: 0.72, maxLightness: 0.58 },
+      isDark
+        ? { saturationFactor: 0.9, maxLightness: 0.65, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28 }
+        : { saturationFactor: 0.95, maxLightness: 0.62, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28 },
     );
 
     // Initial render
@@ -1200,24 +1200,28 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     return () => {
       alive = false;
       cancelAnimationFrame(rafLoop);
+      if (pendingRenderRaf) cancelAnimationFrame(pendingRenderRaf);
       ro.disconnect();
+      detachContextHandlers();
       controls.removeEventListener('change', onControlChange);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
       controls.dispose();
+      disposeMaterialPass();
+      contactShadow.dispose();
+      studioLights.dispose();
+      studioEnv.dispose();
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());
-      envTarget.dispose();
-      pmrem.dispose();
       renderer.dispose();
       requestRenderRef.current = null;
     };
-  }, [cellId, cutawayPct, isDark, lang]);
+  }, [cellId, cutawayPct, isDark, lang, retryKey]);
 
   // Trigger re-render when UI state or translation cache updates without rebuilding scene
   useEffect(() => {
     requestRenderRef.current?.();
-  }, [selectedOrgId, hiddenMap, isolateSelected, activeLayer, exploded, showLabels, translationSnap.version]);
+  }, [selectedOrgId, hiddenMap, isolateSelected, activeLayer, exploded, labelMode, translationSnap.version]);
 
   const toggleHideOrganelle = (id: string) => {
     setHiddenMap((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -1287,15 +1291,21 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
 
             <button
               type="button"
-              onClick={() => setShowLabels((v) => !v)}
+              onClick={() =>
+                setLabelMode((prev) => (prev === 'selected' ? 'all' : prev === 'all' ? 'off' : 'selected'))
+              }
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
-                showLabels
-                  ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300'
+                labelMode !== 'off'
+                  ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
               }`}
             >
               <Tag className="w-3.5 h-3.5" />
-              {L(lang, '3D Etiketler', '3D Labels', 'برچسب‌ها', 'التسميات')}
+              {labelMode === 'selected'
+                ? L(lang, 'Etiket: Seçili', 'Label: Selected', 'برچسب: انتخابی', 'التسمية: المحدد')
+                : labelMode === 'all'
+                  ? L(lang, 'Etiket: Tümü', 'Label: All', 'برچسب: همه', 'التسمية: الكل')
+                  : L(lang, 'Etiket: Kapalı', 'Label: Off', 'برچسب: خاموش', 'التسمية: إيقاف')}
             </button>
 
             <button
@@ -1425,46 +1435,51 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
             </label>
           </div>
 
-          {/* WebGL Viewport + Non-Blocking 3D Label Overlay */}
-          <div className="relative bg-[radial-gradient(ellipse_at_50%_38%,#ffffff_0%,#eef2ef_55%,#e2e7e3_100%)] dark:bg-[radial-gradient(ellipse_at_50%_35%,#1c2b31_0%,#111b1f_55%,#0a1214_100%)]">
-            {webglError ? (
-              <div className="h-[430px] flex items-center justify-center p-6 text-sm text-slate-500">
-                {L(lang, '3D WebGL görünümü başlatılamadı; sağ panelden tüm organelleri inceleyebilirsiniz.', '3D WebGL unavailable; inspect all organelles from the panel.', 'نمایش سه‌بعدی در دسترس نیست.', 'تعذر تفعيل العرض ثلاثي الأبعاد.')}
-              </div>
-            ) : (
-              <>
-                <div
-                  ref={mountRef}
-                  className={`w-full ${isFullscreen ? 'h-[540px]' : 'h-[430px]'} cursor-grab active:cursor-grabbing`}
-                />
-                {showLabels && projectedLabels.length > 0 && (
-                  <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                    {projectedLabels.map((lbl) => {
+          {/* WebGL Viewport + Clean Label Overlay (Default: selected organelle only) */}
+          <div className="p-2.5 bg-slate-50/40 dark:bg-[#0e1317]/40">
+            <LabViewportFrame
+              isDark={isDark}
+              error={webglError}
+              onRetry={() => {
+                setWebglError(false);
+                setRetryKey((k) => k + 1);
+              }}
+              className={isFullscreen ? 'h-[540px]' : 'h-[430px]'}
+              hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom', 'بکشید: چرخش', 'اسحب: تدوير')}
+            >
+              <div
+                ref={mountRef}
+                className="w-full h-full cursor-grab active:cursor-grabbing"
+              />
+              {labelMode !== 'off' && projectedLabels.length > 0 && (
+                <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                  {projectedLabels
+                    .filter((lbl) => (labelMode === 'all' ? true : lbl.id === selectedOrgId))
+                    .map((lbl) => {
                       const isSel = lbl.id === selectedOrgId;
                       return (
                         <div
                           key={lbl.id}
                           style={{ left: `${lbl.x}px`, top: `${lbl.y}px` }}
-                          className={`-translate-x-1/2 -translate-y-1/2 absolute px-2 py-0.5 rounded-md text-[10px] font-semibold whitespace-nowrap border shadow-xs ${
+                          className={`-translate-x-1/2 -translate-y-1/2 absolute px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap border shadow-sm backdrop-blur-sm ${
                             isSel
-                              ? 'bg-slate-900 text-white border-amber-400 scale-105 z-10'
+                              ? 'bg-slate-900/90 text-white border-white/25 z-10'
                               : isDark
-                                ? 'bg-slate-900/85 text-slate-200 border-slate-700'
+                                ? 'bg-slate-900/80 text-slate-200 border-slate-700'
                                 : 'bg-white/90 text-slate-800 border-slate-300'
                           }`}
                         >
                           <span
-                            className="inline-block w-1.5 h-1.5 rounded-full me-1"
+                            className="inline-block w-2 h-2 rounded-full me-1.5"
                             style={{ backgroundColor: lbl.hex }}
                           />
                           {lbl.name.split('(')[0].split('+')[0].trim().slice(0, 26)}
                         </div>
                       );
                     })}
-                  </div>
-                )}
-              </>
-            )}
+                </div>
+              )}
+            </LabViewportFrame>
           </div>
 
           {/* Cell Key Highlights Footer */}
