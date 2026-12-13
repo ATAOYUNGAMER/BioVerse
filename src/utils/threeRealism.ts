@@ -239,6 +239,12 @@ export function setupStudioLighting(
   if (enableShadows) {
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.near = 0.5;
+    key.shadow.camera.far = 35;
+    key.shadow.camera.left = -8;
+    key.shadow.camera.right = 8;
+    key.shadow.camera.top = 8;
+    key.shadow.camera.bottom = -8;
     key.shadow.bias = -0.0005;
     key.shadow.normalBias = 0.02;
     key.shadow.radius = 3;
@@ -288,6 +294,114 @@ export function attachWebGLContextHandlers(
   };
 }
 
+export interface SafeRendererOptions {
+  isDark?: boolean;
+  enableShadows?: boolean;
+  maxPixelRatio?: number;
+  exposure?: number;
+}
+
+/**
+ * Safely creates a physically-calibrated WebGLRenderer (ACES Filmic tone mapping,
+ * sRGB output, soft shadows) or returns null if WebGL is unavailable on the device.
+ */
+export function createSafeWebGLRenderer(
+  options: SafeRendererOptions = {},
+): THREE.WebGLRenderer | null {
+  const {
+    isDark = false,
+    enableShadows = true,
+    maxPixelRatio = 2,
+    exposure,
+  } = options;
+  try {
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = exposure ?? (isDark ? 1.06 : 1.0);
+    if (enableShadows) {
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    }
+    return renderer;
+  } catch {
+    return null;
+  }
+}
+
+export interface BioPhysicalUpgradeOptions extends SoftenOptions {
+  /** Shared organic bump map to attach when the material has no bump/normal map. */
+  bumpTexture?: THREE.Texture | null;
+  /** Shared roughness variation map to attach when the material has no roughness map. */
+  roughnessTexture?: THREE.Texture | null;
+  bumpScale?: number;
+  minRoughness?: number;
+  /** Optional BioDigital-style moist clearcoat (applied on MeshPhysicalMaterial). */
+  clearcoat?: number;
+  clearcoatRoughness?: number;
+}
+
+/**
+ * Upgrades a single Three.js material (or material array) with natural color
+ * softening, organic bump/roughness variation, and optional physical clearcoat.
+ */
+export function upgradeMaterialToBioPhysical(
+  material: THREE.Material | THREE.Material[] | null | undefined,
+  options: BioPhysicalUpgradeOptions = {},
+): void {
+  if (!material) return;
+  const {
+    bumpTexture = null,
+    roughnessTexture = null,
+    bumpScale = 0.03,
+    minRoughness = 0.36,
+    clearcoat,
+    clearcoatRoughness = 0.28,
+    ...softenOpts
+  } = options;
+
+  const list = Array.isArray(material) ? material : [material];
+  for (const item of list) {
+    const standard = item as THREE.MeshStandardMaterial;
+    if (!standard) continue;
+
+    if (standard.color) softenColor(standard.color, softenOpts);
+    if (standard.emissive) {
+      softenColor(standard.emissive, softenOpts);
+      if (typeof standard.emissiveIntensity === 'number' && standard.emissiveIntensity > 0.16) {
+        standard.emissiveIntensity = 0.16;
+      }
+    }
+
+    const physical = item as THREE.MeshPhysicalMaterial;
+    const isPbr = standard.isMeshStandardMaterial || physical.isMeshPhysicalMaterial;
+    if (!isPbr || standard.wireframe) continue;
+
+    if (typeof standard.roughness === 'number' && standard.roughness < minRoughness && !standard.transparent) {
+      standard.roughness = minRoughness;
+    }
+    if (bumpTexture && !standard.bumpMap && !standard.normalMap) {
+      standard.bumpMap = bumpTexture;
+      standard.bumpScale = standard.transparent ? bumpScale * 0.45 : bumpScale;
+      standard.needsUpdate = true;
+    }
+    if (roughnessTexture && !standard.roughnessMap && !standard.transparent) {
+      standard.roughnessMap = roughnessTexture;
+      standard.needsUpdate = true;
+    }
+    if (typeof clearcoat === 'number' && physical.isMeshPhysicalMaterial) {
+      physical.clearcoat = Math.max(physical.clearcoat || 0, clearcoat);
+      physical.clearcoatRoughness = clearcoatRoughness;
+      physical.needsUpdate = true;
+    }
+  }
+}
+
 export interface BioMaterialPassOptions extends SoftenOptions {
   /** Apply organic procedural bump map to untextured opaque/semi-opaque meshes. */
   addOrganicBump?: boolean;
@@ -296,6 +410,9 @@ export interface BioMaterialPassOptions extends SoftenOptions {
   addRoughnessMap?: boolean;
   /** Override minimum roughness to prevent plastic mirror reflections. */
   minRoughness?: number;
+  /** Optional clearcoat applied to MeshPhysicalMaterial instances. */
+  clearcoat?: number;
+  clearcoatRoughness?: number;
 }
 
 /**
@@ -313,48 +430,26 @@ export function softenSceneMaterials(
     bumpScale = 0.03,
     addRoughnessMap = false,
     minRoughness = 0.36,
+    clearcoat,
+    clearcoatRoughness,
     ...softenOpts
   } = options;
 
-  let bumpTex: THREE.CanvasTexture | null = null;
-  let roughTex: THREE.CanvasTexture | null = null;
+  const bumpTex = addOrganicBump ? createOrganicBumpTexture(42, 256) : null;
+  const roughTex = addRoughnessMap ? createTissueRoughnessTexture(99, 128) : null;
 
   root.traverse((object) => {
     const mesh = object as THREE.Mesh;
     if (!mesh.isMesh) return;
-    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    for (const material of materials) {
-      const standard = material as THREE.MeshStandardMaterial;
-      if (!standard) continue;
-
-      if (standard.color) softenColor(standard.color, softenOpts);
-      if (standard.emissive) {
-        softenColor(standard.emissive, softenOpts);
-        if (typeof standard.emissiveIntensity === 'number' && standard.emissiveIntensity > 0.16) {
-          standard.emissiveIntensity = 0.16;
-        }
-      }
-
-      if (
-        (standard.isMeshStandardMaterial || (standard as THREE.MeshPhysicalMaterial).isMeshPhysicalMaterial) &&
-        !standard.wireframe
-      ) {
-        if (typeof standard.roughness === 'number' && standard.roughness < minRoughness && !standard.transparent) {
-          standard.roughness = minRoughness;
-        }
-        if (addOrganicBump && !standard.bumpMap && !standard.normalMap) {
-          if (!bumpTex) bumpTex = createOrganicBumpTexture(42, 256);
-          standard.bumpMap = bumpTex;
-          standard.bumpScale = standard.transparent ? bumpScale * 0.45 : bumpScale;
-          standard.needsUpdate = true;
-        }
-        if (addRoughnessMap && !standard.roughnessMap && !standard.transparent) {
-          if (!roughTex) roughTex = createTissueRoughnessTexture(99, 128);
-          standard.roughnessMap = roughTex;
-          standard.needsUpdate = true;
-        }
-      }
-    }
+    upgradeMaterialToBioPhysical(mesh.material, {
+      ...softenOpts,
+      bumpTexture: bumpTex,
+      roughnessTexture: roughTex,
+      bumpScale,
+      minRoughness,
+      clearcoat,
+      clearcoatRoughness,
+    });
   });
 
   return () => {
