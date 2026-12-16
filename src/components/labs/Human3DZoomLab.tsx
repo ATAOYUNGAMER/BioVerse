@@ -1,11 +1,24 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { ArrowRight, Layers, Maximize2, Minimize2, RotateCcw, Scan, UserRound, ZoomIn } from 'lucide-react';
 import { useBioverse } from '../../context/BioverseContext';
 import { locText as L } from '../../i18n/translationStore';
-import { softenSceneMaterials } from '../../utils/threeRealism';
+import {
+  attachWebGLContextHandlers,
+  createContactShadowPlane,
+  createSafeWebGLRenderer,
+  createStudioEnvironment,
+  setupStudioLighting,
+  softenSceneMaterials,
+} from '../../utils/threeRealism';
+import {
+  buildAnatomicalBodyShell,
+  buildRealisticOrganGroup,
+  createBrainSurfaceTextures,
+  createVascularTissueTexture,
+} from './humanAnatomyBuilders';
+import { LabViewportFrame } from './LabViewportFrame';
 
 interface Human3DZoomLabProps {
   lang: string;
@@ -165,6 +178,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
   const [zoomLevel, setZoomLevel] = useState<ZoomLevel>('body');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [webglError, setWebglError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
 
   const selectedOrgan = useMemo(
     () => ORGANS.find((o) => o.id === selectedOrganId) ?? ORGANS[0],
@@ -181,28 +195,27 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
     const container = containerRef.current;
     if (!mount || !container) return;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    } catch {
+    const renderer = createSafeWebGLRenderer({ isDark, enableShadows: true, exposure: 1.06 });
+    if (!renderer) {
       setWebglError(true);
       return;
     }
+    setWebglError(false);
     const width = container.clientWidth || 640;
     const height = container.clientHeight || 520;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
+    renderer.setClearAlpha(0);
     mount.innerHTML = '';
     mount.appendChild(renderer.domElement);
 
-    // Fiziksel tabanlı aydınlatma: PBR yansımaları için ortam haritası ve filmik ton eşlemesi.
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const detachContextHandlers = attachWebGLContextHandlers(
+      renderer.domElement,
+      () => setWebglError(true),
+      () => setWebglError(false),
+    );
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(isDark ? 0x050b16 : 0xeef4f8);
-    scene.fog = new THREE.Fog(isDark ? 0x050b16 : 0xeef4f8, 12, 22);
+    scene.background = null;
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.05, 100);
     camera.position.set(0, 1.6, 8.5);
@@ -216,25 +229,13 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
     controls.target.set(0, 1.5, 0);
     controlsRef.current = controls;
 
-    scene.add(new THREE.AmbientLight(0xffffff, isDark ? 0.55 : 0.8));
-    const key = new THREE.DirectionalLight(0xffffff, isDark ? 1.6 : 1.2);
-    key.position.set(4, 8, 6);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0xc3d6dd, 0.65);
-    rim.position.set(-5, 3, -6);
-    scene.add(rim);
-    const under = new THREE.PointLight(0xc0ccc0, 0.5, 20);
-    under.position.set(0, -3, 4);
-    scene.add(under);
-
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmrem.fromScene(roomEnv, 0.04);
-    roomEnv.dispose();
-    scene.environment = envTarget.texture;
+    const studioEnv = createStudioEnvironment(renderer, scene);
+    const studioLights = setupStudioLighting(scene, isDark, { enableShadows: true, keyPosition: [4, 8, 6] });
+    const contactShadow = createContactShadowPlane(3.0, -1.28, isDark);
+    scene.add(contactShadow.mesh);
 
     const disposables: Array<{ dispose: () => void }> = [];
-    const track = <T extends THREE.BufferGeometry | THREE.Material>(item: T): T => {
+    const track = <T extends THREE.BufferGeometry | THREE.Material | THREE.Texture>(item: T): T => {
       disposables.push(item);
       return item;
     };
@@ -242,121 +243,44 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
     const human = new THREE.Group();
     scene.add(human);
 
-    const skinMat = track(
-      new THREE.MeshStandardMaterial({
-        color: 0xcdbfb4,
-        transparent: true,
-        opacity: 0.22,
-        roughness: 0.45,
-        metalness: 0.04,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      }),
-    );
-    const organMatCache = new Map<number, THREE.MeshStandardMaterial>();
+    buildAnatomicalBodyShell(human, isDark, track);
 
-    const addPart = (geo: THREE.BufferGeometry, material: THREE.Material, pos: [number, number, number], rot?: [number, number, number]) => {
-      const mesh = new THREE.Mesh(geo, material);
-      mesh.position.set(...pos);
-      if (rot) mesh.rotation.set(...rot);
-      human.add(mesh);
-      return mesh;
-    };
+    const brainTextures = createBrainSurfaceTextures(track);
+    const vascularBump = createVascularTissueTexture(track);
+    const organMatCache = new Map<number, THREE.MeshPhysicalMaterial>();
 
-    addPart(track(new THREE.SphereGeometry(0.42, 32, 32)), skinMat, [0, 3.28, 0]);
-    addPart(track(new THREE.CylinderGeometry(0.12, 0.15, 0.22, 16)), skinMat, [0, 2.9, 0]);
-    addPart(track(new THREE.CapsuleGeometry(0.52, 1.05, 8, 24)), skinMat, [0, 1.95, 0]);
-    addPart(track(new THREE.CapsuleGeometry(0.42, 0.9, 8, 24)), skinMat, [0, 0.98, 0]);
-    addPart(track(new THREE.CapsuleGeometry(0.13, 1.1, 8, 16)), skinMat, [-0.78, 1.95, 0], [0, 0, 0.22]);
-    addPart(track(new THREE.CapsuleGeometry(0.13, 1.1, 8, 16)), skinMat, [0.78, 1.95, 0], [0, 0, -0.22]);
-    addPart(track(new THREE.CapsuleGeometry(0.17, 1.25, 8, 16)), skinMat, [-0.24, -0.45, 0]);
-    addPart(track(new THREE.CapsuleGeometry(0.17, 1.25, 8, 16)), skinMat, [0.24, -0.45, 0]);
-
-    // Organs — assembled from a few primitives so each reads as an anatomical
-    // shape instead of a single coloured sphere.
+    // Organs — sculpted multi-part anatomical meshes with vascular & surface textures.
     organMeshesRef.current = [];
     organGroupsRef.current = [];
-    const buildOrgan = (organ: OrganSpec, material: THREE.MeshStandardMaterial) => {
-      const group = new THREE.Group();
-      group.position.set(...organ.position);
-      group.scale.set(...organ.scale);
-      group.userData.organId = organ.id;
-
-      const add = (
-        geometry: THREE.BufferGeometry,
-        position: [number, number, number],
-        scale: [number, number, number] = [1, 1, 1],
-        rotation: [number, number, number] = [0, 0, 0],
-      ) => {
-        const mesh = new THREE.Mesh(track(geometry), material);
-        mesh.position.set(...position);
-        mesh.scale.set(...scale);
-        mesh.rotation.set(...rotation);
-        mesh.userData.organId = organ.id;
-        group.add(mesh);
-        organMeshesRef.current.push(mesh);
-      };
-
-      if (organ.id === 'brain') {
-        add(track(new THREE.SphereGeometry(0.62, 26, 22)), [-0.36, 0.08, 0], [1.05, 0.98, 0.92]);
-        add(track(new THREE.SphereGeometry(0.62, 26, 22)), [0.36, 0.08, 0], [1.05, 0.98, 0.92]);
-        add(track(new THREE.SphereGeometry(0.34, 20, 18)), [0, -0.38, 0.22], [1.1, 0.8, 1]);
-        add(track(new THREE.CapsuleGeometry(0.13, 0.34, 6, 14)), [0, -0.66, 0.02]);
-      } else if (organ.id === 'lungs') {
-        add(track(new THREE.SphereGeometry(0.78, 24, 20)), [-0.44, 0.02, 0], [0.52, 1.02, 0.46]);
-        add(track(new THREE.SphereGeometry(0.78, 24, 20)), [0.44, 0.02, 0], [0.52, 1.02, 0.46]);
-        add(track(new THREE.CylinderGeometry(0.1, 0.12, 0.6, 14)), [0, 0.82, 0]);
-        add(track(new THREE.CylinderGeometry(0.06, 0.08, 0.4, 12)), [-0.2, 0.52, 0], [1, 1, 1], [0, 0, 0.5]);
-        add(track(new THREE.CylinderGeometry(0.06, 0.08, 0.4, 12)), [0.2, 0.52, 0], [1, 1, 1], [0, 0, -0.5]);
-      } else if (organ.id === 'heart') {
-        add(track(new THREE.SphereGeometry(0.72, 26, 22)), [0, 0.08, 0], [1, 0.98, 0.86]);
-        add(track(new THREE.ConeGeometry(0.5, 0.7, 22)), [0.08, -0.56, 0], [1, 1, 0.9], [0, 0, Math.PI]);
-        add(track(new THREE.TorusGeometry(0.3, 0.08, 10, 24)), [-0.18, 0.6, 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
-        add(track(new THREE.CylinderGeometry(0.1, 0.1, 0.55, 12)), [0.28, 0.48, 0], [1, 1, 1], [0, 0, -0.35]);
-      } else if (organ.id === 'liver') {
-        add(track(new THREE.SphereGeometry(0.82, 24, 20)), [-0.34, 0, 0], [1.02, 0.52, 0.82]);
-        add(track(new THREE.SphereGeometry(0.66, 24, 20)), [0.42, 0.04, 0.02], [0.92, 0.46, 0.78]);
-      } else if (organ.id === 'stomach') {
-        add(track(new THREE.SphereGeometry(0.7, 24, 20)), [-0.1, -0.04, 0], [1.05, 0.82, 0.8]);
-        add(track(new THREE.CapsuleGeometry(0.2, 0.62, 8, 16)), [0.44, 0.28, 0], [1, 1, 1], [0, 0, -0.7]);
-        add(track(new THREE.CapsuleGeometry(0.13, 0.4, 8, 14)), [-0.44, 0.32, 0], [1, 1, 1], [0, 0, 0.85]);
-      } else if (organ.id === 'kidneys') {
-        add(track(new THREE.SphereGeometry(0.66, 22, 18)), [-0.52, 0, 0], [0.4, 0.9, 0.5]);
-        add(track(new THREE.SphereGeometry(0.66, 22, 18)), [0.52, 0, 0], [0.4, 0.9, 0.5]);
-        add(track(new THREE.CapsuleGeometry(0.05, 0.5, 6, 10)), [-0.34, -0.7, 0.05], [1, 1, 1], [0, 0, 0.12]);
-        add(track(new THREE.CapsuleGeometry(0.05, 0.5, 6, 10)), [0.34, -0.7, 0.05], [1, 1, 1], [0, 0, -0.12]);
-      } else {
-        // Intestines: coiled tubular loops.
-        for (let i = 0; i < 4; i += 1) {
-          add(
-            track(new THREE.TorusGeometry(0.52 + i * 0.07, 0.09, 10, 32)),
-            [0, 0.25 - i * 0.22, 0],
-            [1.15, 0.82, 1],
-            [Math.PI / 2, 0.18 * i, 0],
-          );
-        }
-        add(track(new THREE.CapsuleGeometry(0.1, 0.5, 6, 12)), [0.58, 0.2, 0], [1, 1, 1], [0, 0, -0.25]);
-      }
-
-      human.add(group);
-      organGroupsRef.current.push(group);
-    };
 
     for (const organ of ORGANS) {
       let material = organMatCache.get(organ.color);
       if (!material) {
         material = track(
-          new THREE.MeshStandardMaterial({
+          new THREE.MeshPhysicalMaterial({
             color: organ.color,
-            roughness: 0.38,
-            metalness: 0.08,
+            roughness: 0.36,
+            metalness: 0.06,
+            clearcoat: 0.24,
+            clearcoatRoughness: 0.26,
             emissive: organ.color,
-            emissiveIntensity: 0.12,
+            emissiveIntensity: 0.08,
           }),
         );
         organMatCache.set(organ.color, material);
       }
-      buildOrgan(organ, material);
+      const group = buildRealisticOrganGroup(
+        organ.id,
+        organ.position,
+        organ.scale,
+        material,
+        brainTextures,
+        vascularBump,
+        track,
+        organMeshesRef.current,
+      );
+      human.add(group);
+      organGroupsRef.current.push(group);
     }
 
     // Tissue view: a grid of stylized cells around the selected organ.
@@ -421,7 +345,14 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    let downX = 0;
+    let downY = 0;
     const handlePointerDown = (event: PointerEvent) => {
+      downX = event.clientX;
+      downY = event.clientY;
+    };
+    const handlePointerUp = (event: PointerEvent) => {
+      if (Math.hypot(event.clientX - downX, event.clientY - downY) > 6) return;
       if (levelRef.current !== 'body' && levelRef.current !== 'organ') return;
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
@@ -432,6 +363,7 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
       if (organId) setSelectedOrganId(organId);
     };
     renderer.domElement.addEventListener('pointerdown', handlePointerDown);
+    renderer.domElement.addEventListener('pointerup', handlePointerUp);
 
     let frameId = 0;
     const clock = new THREE.Clock();
@@ -441,9 +373,17 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
       const organ = organRef.current;
       const level = levelRef.current;
       for (const group of organGroupsRef.current) {
-        const isSelected = group.userData.organId === organ.id;
-        const pulse = isSelected ? 1 + Math.sin(t * 2.2) * 0.05 : 1;
-        const spec = ORGANS.find((o) => o.id === group.userData.organId);
+        const id = group.userData.organId as string;
+        const isSelected = id === organ.id;
+        let pulse = 1;
+        if (id === 'heart') {
+          const lub = Math.pow(Math.max(0, Math.sin(t * 3.6)), 6) * 0.045;
+          const dub = Math.pow(Math.max(0, Math.sin(t * 3.6 - 0.55)), 8) * 0.028;
+          pulse = 1 + lub + dub + (isSelected ? 0.03 : 0);
+        } else if (isSelected) {
+          pulse = 1 + Math.sin(t * 2.4) * 0.045;
+        }
+        const spec = ORGANS.find((o) => o.id === id);
         if (spec) {
           group.scale.set(
             spec.scale[0] * pulse,
@@ -452,8 +392,8 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
           );
         }
       }
-      tissue.position.copy(new THREE.Vector3(...organ.position));
-      cell.position.copy(new THREE.Vector3(...organ.position));
+      tissue.position.set(organ.position[0], organ.position[1], organ.position[2]);
+      cell.position.set(organ.position[0], organ.position[1], organ.position[2]);
       tissue.rotation.y = t * 0.35;
       cell.rotation.y = t * 0.4;
       tissue.visible = level === 'tissue';
@@ -472,12 +412,12 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
       controls.update();
       renderer.render(scene, camera);
     };
-    // Realistic vibrant BioDigital material pass with organic bump variation.
+    // Realistic vibrant BioDigital material pass with organic bump, roughness variation & clearcoat.
     const disposeMaterialPass = softenSceneMaterials(
       scene,
       isDark
-        ? { saturationFactor: 0.92, maxLightness: 0.66, addOrganicBump: true, minRoughness: 0.3 }
-        : { saturationFactor: 0.96, maxLightness: 0.62, addOrganicBump: true, minRoughness: 0.3 },
+        ? { saturationFactor: 0.92, maxLightness: 0.66, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28, clearcoat: 0.22 }
+        : { saturationFactor: 0.96, maxLightness: 0.62, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28, clearcoat: 0.22 },
     );
     animate();
 
@@ -497,16 +437,19 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
       cancelAnimationFrame(frameId);
       observer.disconnect();
       window.removeEventListener('resize', handleResize);
+      detachContextHandlers();
       renderer.domElement.removeEventListener('pointerdown', handlePointerDown);
+      renderer.domElement.removeEventListener('pointerup', handlePointerUp);
       controls.dispose();
       for (const item of disposables) item.dispose();
       disposeMaterialPass();
-      envTarget.dispose();
-      pmrem.dispose();
+      contactShadow.dispose();
+      studioLights.dispose();
+      studioEnv.dispose();
       renderer.dispose();
       mount.innerHTML = '';
     };
-  }, [isDark]);
+  }, [isDark, retryKey]);
 
   // Camera choreography follows the chosen zoom level and organ.
   const applyZoom = (level: ZoomLevel, organ: OrganSpec) => {
@@ -603,30 +546,29 @@ export const Human3DZoomLab: React.FC<Human3DZoomLabProps> = ({ lang, isDark }) 
 
       <div className={`grid grid-cols-1 xl:grid-cols-12 gap-4 ${isFullscreen ? 'fixed inset-3 z-50 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl overflow-auto' : ''}`}>
         <div className="xl:col-span-8">
-          <div
-            ref={containerRef}
-            className="relative w-full h-[420px] sm:h-[520px] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-100 dark:bg-slate-950"
-          >
-            <div ref={mountRef} className="absolute inset-0" />
-            {webglError ? (
-              <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-slate-500">
-                {L(lang, 'Bu cihazda WebGL başlatılamadı. Cihaz 3D görünümü desteklemiyor olabilir.', 'WebGL could not start on this device; it may not support 3D.')}
-              </div>
-            ) : (
-              <>
-                <div className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-slate-950/70 bio-glass text-[10px] font-mono text-emerald-300 border border-white/10">
+          <div ref={containerRef}>
+            <LabViewportFrame
+              isDark={isDark}
+              error={webglError}
+              onRetry={() => {
+                setWebglError(false);
+                setRetryKey((k) => k + 1);
+              }}
+              className="h-[420px] sm:h-[520px]"
+              topLeft={
+                <span className="inline-flex items-center rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 shadow-sm backdrop-blur-sm">
                   {L(lang, 'Eğitim amaçlı stilize 3D model', 'Stylized educational 3D model')}
-                </div>
-                <div className="absolute bottom-3 start-3 end-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-300">
-                  <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10">
-                    {L(lang, 'Sürükle: döndür · Tekerlek: yakınlaştır · Organa tıkla', 'Drag: rotate · Wheel: zoom · Click an organ')}
-                  </span>
-                  <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10 inline-flex items-center gap-1">
-                    <ZoomIn className="w-3 h-3" /> {LEVEL_LABEL[zoomLevel]}
-                  </span>
-                </div>
-              </>
-            )}
+                </span>
+              }
+              topRight={
+                <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-2.5 py-1 text-[11px] font-semibold text-slate-800 dark:text-slate-100 shadow-sm backdrop-blur-sm">
+                  <ZoomIn className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> {LEVEL_LABEL[zoomLevel]}
+                </span>
+              }
+              hint={L(lang, 'Sürükle: döndür · Kaydır: yakınlaştır · Organa tıkla', 'Drag: rotate · Scroll: zoom · Click an organ')}
+            >
+              <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
+            </LabViewportFrame>
           </div>
         </div>
 
