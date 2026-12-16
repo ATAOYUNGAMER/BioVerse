@@ -5,58 +5,24 @@ import {
   Atom,
   BookOpen,
   Box,
-  Compass,
-  Dna,
-  FlaskConical,
-  GitBranch,
   HeartPulse,
-  Leaf,
   Microscope,
   RefreshCw,
   Search,
-  ShieldAlert,
   Sparkles,
-  Star,
 } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
 import { BIOLOGY_FACTS_OF_DAY } from '../data/domainsAndTools';
 import { GRADE9_LESSONS } from '../data/grade9/lessons';
+import { HUMAN_BODY_SYSTEMS } from '../data/humanSystems';
+import { MOLECULES } from '../data/molecules';
 import { ORGANISMS } from '../data/organisms';
-import type { AnimationType, BiologySectionId } from '../types/bioverse';
+import type { BiologySectionId } from '../types/bioverse';
 import { computeLevelFromXp } from '../utils/grade9Engine';
-import { BiologicalAnimationStage } from './BiologicalAnimationStage';
-import {
-  buildCategoryCards,
-  buildFlagshipLabs,
-  buildLabAnimationOptions,
-} from './home/homeBuilders';
-
-const CATEGORY_ICONS: Record<BiologySectionId, React.ReactNode> = {
-  home: <Sparkles className="w-4 h-4" />,
-  organisms: <Microscope className="w-4 h-4" />,
-  'human-biology': <Activity className="w-4 h-4" />,
-  viruses: <ShieldAlert className="w-4 h-4" />,
-  biochemistry: <Atom className="w-4 h-4" />,
-  'cell-molecular': <FlaskConical className="w-4 h-4" />,
-  genetics: <Dna className="w-4 h-4" />,
-  ecology: <Leaf className="w-4 h-4" />,
-  grade9: <BookOpen className="w-4 h-4" />,
-  scientists: <Star className="w-4 h-4" />,
-  'everyday-biology': <HeartPulse className="w-4 h-4" />,
-  evolution: <GitBranch className="w-4 h-4" />,
-  'plant-care': <Leaf className="w-4 h-4" />,
-  discover: <Compass className="w-4 h-4" />,
-  search: <Search className="w-4 h-4" />,
-  tools: <Box className="w-4 h-4" />,
-  settings: <Box className="w-4 h-4" />,
-  labs: <Box className="w-4 h-4" />,
-};
+import { buildFlagshipLabs } from './home/homeBuilders';
 
 export const HomePage: React.FC = () => {
   const {
-    lang,
-    theme,
-    settings,
     navigate,
     setSearchQuery,
     recordSearch,
@@ -67,16 +33,45 @@ export const HomePage: React.FC = () => {
 
   const [heroSearch, setHeroSearch] = useState('');
   const [factOffset, setFactOffset] = useState(0);
-  const [labPreset, setLabPreset] = useState<AnimationType>('circulation');
 
   const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
   const activeFact = BIOLOGY_FACTS_OF_DAY[(dayIndex + factOffset) % BIOLOGY_FACTS_OF_DAY.length];
 
-  const categoryCards = useMemo(() => buildCategoryCards(loc, t), [loc, t]);
   const flagshipLabs = useMemo(() => buildFlagshipLabs(loc), [loc]);
-  const labOptions = useMemo(() => buildLabAnimationOptions(loc), [loc]);
   const levelInfo = useMemo(() => computeLevelFromXp(grade9Progress.xp), [grade9Progress.xp]);
   const heroOrganism = ORGANISMS.find((o) => o.id === 'ambystoma-mexicanum') ?? ORGANISMS[0];
+
+  const quickLinks: Array<{
+    id: BiologySectionId;
+    title: string;
+    subtitle: string;
+    icon: React.ReactNode;
+  }> = [
+    {
+      id: 'organisms',
+      title: t('nav.organisms'),
+      subtitle: loc({ tr: `${ORGANISMS.length} kayıtlı tür`, en: `${ORGANISMS.length} cataloged species` }),
+      icon: <Microscope className="w-4 h-4" />,
+    },
+    {
+      id: 'human-biology',
+      title: t('nav.humanBiology'),
+      subtitle: loc({ tr: `${HUMAN_BODY_SYSTEMS.length} vücut sistemi`, en: `${HUMAN_BODY_SYSTEMS.length} body systems` }),
+      icon: <Activity className="w-4 h-4" />,
+    },
+    {
+      id: 'biochemistry',
+      title: t('nav.biochemistry'),
+      subtitle: loc({ tr: `${MOLECULES.length} 3B molekül`, en: `${MOLECULES.length} 3D molecules` }),
+      icon: <Atom className="w-4 h-4" />,
+    },
+    {
+      id: 'everyday-biology',
+      title: loc({ tr: 'Günlük Biyoloji', en: 'Everyday Biology' }),
+      subtitle: loc({ tr: 'Gündelik süreçlerin bilimi', en: 'Science of daily physiology' }),
+      icon: <HeartPulse className="w-4 h-4" />,
+    },
+  ];
 
   const handleHeroSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,7 +81,7 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 sm:space-y-10 pb-12">
+    <div className="space-y-7 sm:space-y-9 pb-12">
       {/* ============ 1. GİRİŞ ============ */}
       <section className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center pt-1">
         <div className="lg:col-span-7">
@@ -181,7 +176,7 @@ export const HomePage: React.FC = () => {
                   {loc({ tr: 'Dersler, testler ve yazılılar', en: 'Lessons, tests and exams' })}
                 </h2>
               </div>
-              <span className="shrink-0 rounded-md bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
+              <span className="shrink-0 rounded-md bg-slate-100 dark:bg-white/10 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
                 {grade9Progress.xp} XP
               </span>
             </div>
@@ -282,89 +277,32 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ============ 3. GÖRSEL BİYOLOJİ ALANLARI ============ */}
-      <section>
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-            {t('home.categoriesTitle')}
-          </h2>
+      {/* ============ 3. SADE HIZLI ERİŞİM ŞERİDİ ============ */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {quickLinks.map((item) => (
           <button
+            key={item.id}
             type="button"
-            onClick={() => navigate('discover')}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+            onClick={() => navigate(item.id)}
+            className="group bio-panel bio-lift p-4 text-start flex items-center gap-3"
           >
-            {loc({ tr: 'Tümü', en: 'See all' })}
-            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+            <span className="w-9 h-9 shrink-0 rounded-lg bg-slate-100 dark:bg-white/10 grid place-items-center text-slate-700 dark:text-slate-200">
+              {item.icon}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-slate-900 dark:text-white truncate">
+                {item.title}
+              </span>
+              <span className="block text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                {item.subtitle}
+              </span>
+            </span>
+            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition shrink-0 rtl:rotate-180" />
           </button>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {categoryCards.map((card) => (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => navigate(card.id)}
-              className="group bio-panel bio-lift overflow-hidden text-start flex flex-col"
-            >
-              {card.image ? (
-                <div className="relative h-24 sm:h-28 w-full overflow-hidden bg-slate-100 dark:bg-white/5">
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
-                    loading="lazy"
-                  />
-                </div>
-              ) : (
-                <div className="h-24 sm:h-28 w-full bg-slate-100 dark:bg-white/5 grid place-items-center text-slate-500 dark:text-slate-400">
-                  {CATEGORY_ICONS[card.id]}
-                </div>
-              )}
-              <div className="p-3 sm:p-3.5 flex items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white truncate">{card.title}</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{card.metric}</p>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white shrink-0 rtl:rotate-180" />
-              </div>
-            </button>
-          ))}
-        </div>
+        ))}
       </section>
 
-      {/* ============ 4. CANLI SAHNE ============ */}
-      <section className="bio-panel p-4 sm:p-5 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-            {t('home.interactiveLab')}
-          </h2>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {labOptions.map((opt) => (
-              <button
-                key={opt.type}
-                type="button"
-                onClick={() => setLabPreset(opt.type)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
-                  labPreset === opt.type
-                    ? 'border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900'
-                    : 'border-slate-300 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-slate-400'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <BiologicalAnimationStage
-          animationType={labPreset}
-          title={labOptions.find((o) => o.type === labPreset)?.label ?? labPreset}
-          lang={lang}
-          autoPlay={settings.autoPlayAnimations}
-          isDark={theme === 'dark'}
-        />
-      </section>
-
-      {/* ============ 5. GÜNÜN KISA BİLGİSİ ============ */}
+      {/* ============ 4. GÜNÜN KISA BİLGİSİ ============ */}
       <section className="bio-panel px-4 py-3.5 flex items-center justify-between gap-3">
         <div className="min-w-0 flex items-start sm:items-center gap-3">
           <span className="shrink-0 inline-flex w-8 h-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200">

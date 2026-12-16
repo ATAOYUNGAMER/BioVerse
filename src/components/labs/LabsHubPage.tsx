@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Activity, Box, Dna, FlaskConical, GitBranch, Microscope, Sun, UserRound } from 'lucide-react';
+import { Activity, Box, Dna, FlaskConical, GitBranch, Microscope, PlayCircle, Sun } from 'lucide-react';
 import { useBioverse } from '../../context/BioverseContext';
 import { Cell3DLab } from './Cell3DLab';
 import { CellDivisionLab } from './CellDivisionLab';
 import { ChloroplastPhotosynthesisLab } from './ChloroplastPhotosynthesisLab';
 import { Dna3DLab } from './Dna3DLab';
 import { Enzyme3DLab } from './Enzyme3DLab';
-import { Human3DZoomLab } from './Human3DZoomLab';
+import { InteractiveBiologyLab } from './InteractiveBiologyLab';
 import { MicroscopeScaleLab } from './MicroscopeScaleLab';
 import { PhylogenyAndRangeLab } from './PhylogenyAndRangeLab';
 import { ProcessSimulatorLab } from './ProcessSimulatorLab';
@@ -14,7 +14,7 @@ import { locText as L, useTranslationStoreSnapshot } from '../../i18n/translatio
 
 type HubTabId =
   | 'cell-3d'
-  | 'human-3d'
+  | 'interactive-bio'
   | 'dna-3d'
   | 'enzyme-3d'
   | 'chloroplast'
@@ -25,7 +25,7 @@ type HubTabId =
 
 const VALID_TABS = new Set<string>([
   'cell-3d',
-  'human-3d',
+  'interactive-bio',
   'dna-3d',
   'enzyme-3d',
   'chloroplast',
@@ -65,11 +65,11 @@ export const LabsHubPage: React.FC = () => {
       blurb: L(lang, 'Hücre mimarisi ve organeller', 'Cell architecture and organelles'),
     },
     {
-      id: 'human-3d',
-      icon: <UserRound className="w-4 h-4" />,
-      label: L(lang, 'İnsan Anatomisi', 'Human Anatomy'),
-      badge: '3D',
-      blurb: L(lang, 'Vücut, organ, doku, hücre', 'Body, organ, tissue, cell'),
+      id: 'interactive-bio',
+      icon: <PlayCircle className="w-4 h-4" />,
+      label: L(lang, 'İnteraktif Biyoloji Lab', 'Interactive Biology Lab'),
+      badge: '13',
+      blurb: L(lang, 'Fizyoloji, hücre ve viroloji', 'Physiology, cell and virology'),
     },
     {
       id: 'dna-3d',
@@ -183,7 +183,7 @@ export const LabsHubPage: React.FC = () => {
             </div>
             <div className="p-0">
               {activeTab === 'cell-3d' && <Cell3DLab lang={lang} isDark={isDark} />}
-              {activeTab === 'human-3d' && <Human3DZoomLab lang={lang} isDark={isDark} />}
+              {activeTab === 'interactive-bio' && <InteractiveBiologyLab lang={lang} isDark={isDark} />}
               {activeTab === 'dna-3d' && <Dna3DLab lang={lang} isDark={isDark} />}
               {activeTab === 'enzyme-3d' && <Enzyme3DLab lang={lang} isDark={isDark} />}
               {activeTab === 'chloroplast' && <ChloroplastPhotosynthesisLab lang={lang} isDark={isDark} />}
