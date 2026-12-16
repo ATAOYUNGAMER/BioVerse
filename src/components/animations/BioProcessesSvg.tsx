@@ -154,23 +154,44 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
     }
 
     case 'photosynthesis': {
-      const photonY = 25 + phase * 110;
-      const eX = 155 + phase * 210;
+      const photonY = 28 + Math.min(phase * 1.4, 1) * 102;
+      const carrierT = phase;
+      // Upper arc (Tilakoit -> Calvin): ATP & NADPH
+      const atpX = 222 + carrierT * 118;
+      const atpY = 140 - Math.sin(carrierT * Math.PI) * 34;
+      // Lower return arc (Calvin -> Tilakoit): ADP & NADP+
+      const adpX = 340 - carrierT * 118;
+      const adpY = 180 + Math.sin(carrierT * Math.PI) * 32;
       return (
         <svg viewBox="0 0 520 300" className="w-full h-full select-none">
           <rect width="520" height="300" rx="16" className="fill-slate-950" />
-          {/* Chloroplast Thylakoid & Stroma */}
-          <ellipse cx="260" cy="160" rx="190" ry="95" fill="#052e16" stroke="#22c55e" strokeWidth="4" />
-          <rect x="135" y="130" width="90" height="58" rx="12" fill="#15803d" stroke="#86efac" strokeWidth="2" />
-          <circle cx="355" cy="160" r="36" fill="none" stroke="#eab308" strokeWidth="4" strokeDasharray="8 5" strokeDashoffset={-phase * 70} />
+          {/* Chloroplast Outer & Inner Envelope */}
+          <ellipse cx="260" cy="158" rx="196" ry="98" fill="#052e16" stroke="#22c55e" strokeWidth="4" />
+          <ellipse cx="260" cy="158" rx="184" ry="87" fill="none" stroke="#16a34a" strokeWidth="1.5" strokeDasharray="4 4" />
+          {/* Grana / Thylakoid Stack */}
+          <g>
+            <rect x="135" y="122" width="84" height="16" rx="7" fill="#15803d" stroke="#86efac" strokeWidth="1.5" />
+            <rect x="135" y="142" width="84" height="16" rx="7" fill="#166534" stroke="#86efac" strokeWidth="1.5" />
+            <rect x="135" y="162" width="84" height="16" rx="7" fill="#15803d" stroke="#86efac" strokeWidth="1.5" />
+            <rect x="135" y="182" width="84" height="16" rx="7" fill="#166534" stroke="#86efac" strokeWidth="1.5" />
+          </g>
+          {/* Energy Transfer Arcs */}
+          <path d="M 222 140 Q 281 106 340 140" fill="none" stroke="#38bdf8" strokeWidth="2" strokeDasharray="5 4" opacity="0.6" />
+          <path d="M 340 180 Q 281 212 222 180" fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5 4" opacity="0.5" />
+          {/* Calvin Cycle */}
+          <circle cx="372" cy="160" r="36" fill="none" stroke="#eab308" strokeWidth="4" strokeDasharray="8 5" strokeDashoffset={-phase * 70} />
           {/* Photon */}
-          <circle cx="178" cy={photonY} r="7" fill="#fde047" />
-          {/* ATP/NADPH carrier */}
-          <circle cx={Math.min(eX, 345)} cy="158" r="6" fill="#38bdf8" />
+          <circle cx="177" cy={photonY} r="7" fill="#fde047" />
+          {/* ATP/NADPH carrier along curved path */}
+          <circle cx={atpX} cy={atpY} r="6.5" fill="#38bdf8" />
+          {/* ADP/NADP+ return carrier */}
+          <circle cx={adpX} cy={adpY} r="5" fill="#cbd5e1" opacity="0.85" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="180" y="205" textAnchor="middle" className="fill-emerald-200">{L(lang, 'Işık Reaksiyonları (Tilakoit)', 'Light Reactions')}</text>
-              <text x="355" y="214" textAnchor="middle" className="fill-yellow-200">{L(lang, 'Calvin Döngüsü (Glikoz)', 'Calvin Cycle (Sugar)')}</text>
+              <text x="177" y="218" textAnchor="middle" className="fill-emerald-200">{L(lang, 'Işık Reaksiyonları (Tilakoit)', 'Light Reactions')}</text>
+              <text x="281" y="96" textAnchor="middle" className="fill-sky-300">ATP + NADPH →</text>
+              <text x="281" y="224" textAnchor="middle" className="fill-slate-400">← ADP + NADP⁺</text>
+              <text x="372" y="214" textAnchor="middle" className="fill-yellow-200">{L(lang, 'Calvin Döngüsü (Glikoz)', 'Calvin Cycle (Sugar)')}</text>
             </g>
           )}
         </svg>
@@ -249,8 +270,10 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
     }
 
     case 'transcription-translation': {
-      const rnapX = 95 + phase * 140;
-      const riboX = 275 + Math.sin(phase * Math.PI) * 105;
+      const rnapX = 92 + phase * 126;
+      const riboX = 285 + phase * 145;
+      const aaCount = Math.max(1, Math.floor(phase * 6) + 1);
+      const aaColors = ['#f43f5e', '#fb923c', '#facc15', '#34d399', '#38bdf8', '#a855f7'];
       return (
         <svg viewBox="0 0 520 300" className="w-full h-full select-none">
           <rect width="520" height="300" rx="16" className="fill-slate-950" />
@@ -260,12 +283,22 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           <path d="M 55 135 L 225 135" stroke="#38bdf8" strokeWidth="5" />
           <ellipse cx={rnapX} cy="135" rx="20" ry="14" fill="#a855f7" />
           {/* mRNA leaving nuclear pore to ribosome */}
-          <path d={`M ${rnapX} 145 Q 235 170 295 162 L 470 162`} fill="none" stroke="#facc15" strokeWidth="4" />
+          <path d={`M ${rnapX} 145 Q 235 170 280 162 L 470 162`} fill="none" stroke="#facc15" strokeWidth="4" />
           {/* Ribosome */}
           <ellipse cx={riboX} cy="152" rx="26" ry="18" fill="#0f766e" stroke="#2dd4bf" strokeWidth="2" />
           <ellipse cx={riboX} cy="172" rx="20" ry="12" fill="#115e59" stroke="#2dd4bf" strokeWidth="2" />
-          {/* Growing polypeptide chain */}
-          <path d={`M ${riboX} 134 Q ${riboX + 12} 104 ${riboX + 26} 88`} fill="none" stroke="#f43f5e" strokeWidth="5" strokeLinecap="round" strokeDasharray="6 5" />
+          {/* Growing polypeptide chain of amino acid beads */}
+          {Array.from({ length: aaCount }).map((_, idx) => (
+            <circle
+              key={idx}
+              cx={riboX + idx * 8}
+              cy={132 - idx * 9}
+              r="5.5"
+              fill={aaColors[idx % aaColors.length]}
+              stroke="#0f172a"
+              strokeWidth="1"
+            />
+          ))}
           {showAnnotations && (
             <g className="text-[11px] font-medium">
               <text x="142" y="70" textAnchor="middle" className="fill-indigo-300">{L(lang, 'Çekirdek: Transkripsiyon', 'Nucleus: Transcription')}</text>
@@ -315,24 +348,65 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
     }
 
     case 'cellular-respiration': {
-      const eFlow = phase * 220;
+      // Build exact sinusoidal/helical cristae curve from x=274 to x=414 so the carrier follows it smoothly
+      const cristaPoints: string[] = [];
+      for (let i = 0; i <= 36; i += 1) {
+        const u = i / 36;
+        const px = 274 + u * 140;
+        const py = 148 - Math.sin(u * Math.PI * 4) * 26;
+        cristaPoints.push(`${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`);
+      }
+      const cristaPath = cristaPoints.join(' ');
+
+      // Carrier particle position along: Glycolysis (0..0.24) -> Krebs Circle (0.24..0.52) -> Cristae Helix (0.52..1.0)
+      let carrierX = 154;
+      let carrierY = 148;
+      let carrierColor = '#38bdf8';
+      if (phase < 0.24) {
+        const u = phase / 0.24;
+        carrierX = 154 + u * 64;
+        carrierY = 148 - Math.sin(u * Math.PI) * 14;
+        carrierColor = '#38bdf8';
+      } else if (phase < 0.52) {
+        const u = (phase - 0.24) / 0.28;
+        const ang = -Math.PI + u * Math.PI * 2;
+        carrierX = 242 + Math.cos(ang) * 24;
+        carrierY = 148 + Math.sin(ang) * 24;
+        carrierColor = '#fbbf24';
+      } else {
+        const u = (phase - 0.52) / 0.48;
+        carrierX = 274 + u * 140;
+        carrierY = 148 - Math.sin(u * Math.PI * 4) * 26;
+        carrierColor = '#34d399';
+      }
+
       return (
         <svg viewBox="0 0 520 300" className="w-full h-full select-none">
           <rect width="520" height="300" rx="16" className="fill-slate-950" />
           {/* Cytosol Glycolysis box */}
-          <rect x="42" y="90" width="115" height="115" rx="16" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
-          {/* Mitochondrion */}
-          <ellipse cx="330" cy="148" rx="145" ry="92" fill="#451a03" stroke="#f59e0b" strokeWidth="4" />
-          <path d="M 225 148 Q 250 105 275 148 T 325 148 T 375 148 T 425 148" fill="none" stroke="#fbbf24" strokeWidth="3" />
-          <circle cx={155 + Math.min(eFlow, 230)} cy="148" r="7" fill="#34d399" />
-          <circle cx="430" cy="148" r={16 + wave * 2.5} fill="#ef4444" stroke="#fde047" strokeWidth="2" />
+          <rect x="38" y="92" width="114" height="112" rx="16" fill="#1e293b" stroke="#38bdf8" strokeWidth="2" />
+          {/* Pyruvate entry bridge */}
+          <path d="M 152 148 Q 185 130 218 148" fill="none" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 4" opacity="0.65" />
+          {/* Mitochondrion outer & inner membrane */}
+          <ellipse cx="336" cy="148" rx="146" ry="92" fill="#451a03" stroke="#f59e0b" strokeWidth="4" />
+          <ellipse cx="336" cy="148" rx="134" ry="80" fill="none" stroke="#d97706" strokeWidth="1.5" strokeDasharray="5 4" opacity="0.7" />
+          {/* Krebs Cycle ring */}
+          <circle cx="242" cy="148" r="24" fill="none" stroke="#fbbf24" strokeWidth="3" strokeDasharray="7 4" strokeDashoffset={-phase * 90} />
+          {/* Sinusoidal Cristae / ETC path */}
+          <path d={cristaPath} fill="none" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round" />
+          {/* Carrier particle following exact path */}
+          <circle cx={carrierX} cy={carrierY} r="7" fill={carrierColor} stroke="#0f172a" strokeWidth="1.5" />
+          {/* ATP Synthase rotor */}
+          <circle cx="434" cy="148" r={16 + wave * 2.5} fill="#ef4444" stroke="#fde047" strokeWidth="2.5" />
+          <circle cx="434" cy="148" r="6" fill="#fde047" />
           {showAnnotations && (
             <g className="text-[11px] font-medium">
-              <text x="99" y="135" textAnchor="middle" className="fill-sky-300">{L(lang, 'Glikoliz', 'Glycolysis')}</text>
-              <text x="99" y="158" textAnchor="middle" className="fill-slate-300">2 ATP + Pirüvat</text>
-              <text x="285" y="110" textAnchor="middle" className="fill-amber-200">{L(lang, 'Krebs Döngüsü + ETS', 'Krebs Cycle & ETC')}</text>
-              <text x="430" y="186" textAnchor="middle" className="fill-yellow-300">~30-32 ATP</text>
-              <text x="260" y="276" textAnchor="middle" className="fill-amber-300">{L(lang, 'Hücresel Solunum (Oksidatif Fosforilasyon)', 'Cellular Respiration & ATP Synthase')}</text>
+              <text x="95" y="135" textAnchor="middle" className="fill-sky-300">{L(lang, 'Glikoliz', 'Glycolysis')}</text>
+              <text x="95" y="158" textAnchor="middle" className="fill-slate-300">2 ATP + Pirüvat</text>
+              <text x="242" y="106" textAnchor="middle" className="fill-amber-200">{L(lang, 'Krebs', 'Krebs')}</text>
+              <text x="345" y="106" textAnchor="middle" className="fill-amber-200">{L(lang, 'Krista ETS', 'Cristae ETC')}</text>
+              <text x="434" y="186" textAnchor="middle" className="fill-yellow-300">~30-32 ATP</text>
+              <text x="260" y="276" textAnchor="middle" className="fill-amber-300">{L(lang, 'Hücresel Solunum (Glikoliz → Krebs → Krista ETS → ATP)', 'Cellular Respiration (Glycolysis → Krebs → Cristae ETC)')}</text>
             </g>
           )}
         </svg>

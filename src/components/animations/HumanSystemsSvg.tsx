@@ -944,7 +944,22 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
     }
 
     case 'excretory-nephron': {
-      const filtX = 48 + phase * 168;
+      // Follow exact nephron tubule polyline: (64,116) -> (106,116) -> (122,224) -> (154,224) -> (170,116) -> (216,116) -> (216,230)
+      const pts: Array<[number, number]> = [
+        [64, 116],
+        [106, 116],
+        [122, 224],
+        [154, 224],
+        [170, 116],
+        [216, 116],
+        [216, 230],
+      ];
+      const segCount = pts.length - 1;
+      const scaled = phase * segCount;
+      const idx = Math.min(segCount - 1, Math.floor(scaled));
+      const localT = scaled - idx;
+      const filtCx = pts[idx][0] + (pts[idx + 1][0] - pts[idx][0]) * localT;
+      const filtCy = pts[idx][1] + (pts[idx + 1][1] - pts[idx][1]) * localT;
       return (
         <svg viewBox="0 0 600 420" className="w-full h-full select-none">
           {renderGridBg()}
@@ -966,7 +981,7 @@ export const HumanSystemsSvg: React.FC<SvgProps> = ({
             </text>
             <circle cx="46" cy="116" r="18" fill="#be123c" stroke="#fda4af" strokeWidth="2" />
             <path d="M 64 116 L 106 116 L 122 224 L 154 224 L 170 116 L 216 116 L 216 230" fill="none" stroke="#eab308" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" />
-            <circle cx={Math.min(filtX, 216)} cy={filtX > 110 && filtX < 164 ? 224 : 116} r="5.5" fill="#fef08a" />
+            <circle cx={filtCx} cy={filtCy} r="5.5" fill="#fef08a" stroke="#713f12" strokeWidth="1" />
             <text x="16" y="274" fill={titleText} className="text-[10.5px] font-semibold">
               {L(lang, '180 L Süzüntü → %99 Geri Emilim → 1.5 L İdrar', '180 L Filtrate → 99% Reabsorbed')}
             </text>
