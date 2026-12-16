@@ -54,8 +54,8 @@ const ENZYME_PROFILES: Record<EnzymeProfileId, EnzymeProfile> = {
     name: { tr: 'Pepsin (Mide · Asidik)', en: 'Pepsin (Stomach · Acidic)' },
     optTemp: 37,
     optPh: 2.0,
-    phSpread: 1.3,
-    phMin: 1.0,
+    phSpread: 1.4,
+    phMin: 0.8,
     phMax: 5.5,
   },
   trypsin: {
@@ -493,8 +493,8 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
           )
         : L(
             lang,
-            `Seçili enzim (${lang === 'en' ? profile.name.en : profile.name.tr}) için aşırı pH değeri, aktif bölgedeki iyonik yükleri bozarak yapıyı denatüre eder.`,
-            `Extreme pH for ${profile.name.en} disrupts ionic charges in the active site, denaturing the enzyme.`,
+            `Seçili enzim (${profile.name.tr}, optimum pH ${profile.optPh}) için pH ${ph.toFixed(1)} aşırı değerdir; aktif bölgedeki iyonik yükleri bozarak yapıyı denatüre eder.${profileId !== 'pepsin' && ph < 4 ? ' Asidik ortamda çalışan Pepsin’i üstten seçerek pH 1–2’de aktiviteyi gözlemleyebilirsiniz.' : ''}`,
+            `pH ${ph.toFixed(1)} is extreme for ${profile.name.en} (optimal pH ${profile.optPh}) and disrupts active-site ionic charges.${profileId !== 'pepsin' && ph < 4 ? ' Select Pepsin above to observe catalysis at pH 1–2.' : ''}`,
           )
     : coldInhibited
       ? L(
