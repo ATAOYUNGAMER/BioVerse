@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Activity,
   FlaskConical,
@@ -13,16 +12,68 @@ import {
   Zap,
 } from 'lucide-react';
 import { locText as L } from '../../i18n/translationStore';
+import {
+  attachWebGLContextHandlers,
+  createContactShadowPlane,
+  createSafeWebGLRenderer,
+  createStudioEnvironment,
+  setupStudioLighting,
+  softenSceneMaterials,
+} from '../../utils/threeRealism';
+import { LabViewportFrame } from './LabViewportFrame';
 
 interface Enzyme3DLabProps {
   lang: string;
   isDark: boolean;
 }
 
+type EnzymeProfileId = 'catalase' | 'pepsin' | 'trypsin';
+
+interface EnzymeProfile {
+  id: EnzymeProfileId;
+  name: { tr: string; en: string };
+  optTemp: number;
+  optPh: number;
+  phSpread: number;
+  phMin: number;
+  phMax: number;
+}
+
+const ENZYME_PROFILES: Record<EnzymeProfileId, EnzymeProfile> = {
+  catalase: {
+    id: 'catalase',
+    name: { tr: 'Katalaz / Amilaz (Nötr)', en: 'Catalase / Amylase (Neutral)' },
+    optTemp: 37,
+    optPh: 7.4,
+    phSpread: 1.9,
+    phMin: 4.0,
+    phMax: 10.0,
+  },
+  pepsin: {
+    id: 'pepsin',
+    name: { tr: 'Pepsin (Mide · Asidik)', en: 'Pepsin (Stomach · Acidic)' },
+    optTemp: 37,
+    optPh: 2.0,
+    phSpread: 1.3,
+    phMin: 1.0,
+    phMax: 5.5,
+  },
+  trypsin: {
+    id: 'trypsin',
+    name: { tr: 'Tripsin (Bağırsak · Bazik)', en: 'Trypsin (Intestine · Basic)' },
+    optTemp: 37,
+    optPh: 8.5,
+    phSpread: 1.6,
+    phMin: 5.0,
+    phMax: 11.2,
+  },
+};
+
 interface Particle {
   group: THREE.Group;
-  phase: 'approach' | 'bind' | 'leave' | 'retreat';
+  phase: 'approach' | 'bind' | 'retreat';
   t: number;
+  velocity?: THREE.Vector3;
   products?: THREE.Group[];
 }
 
@@ -37,30 +88,51 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
   const enzymeRef = useRef<THREE.Group | null>(null);
-  const enzymeMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  const enzymeMatRef = useRef<THREE.MeshPhysicalMaterial | null>(null);
   const particlesRef = useRef<Particle[]>([]);
   const spawnRef = useRef(false);
   const activityRef = useRef(1);
+  const denaturedRef = useRef(false);
+  const coldRef = useRef(false);
   const productsCounterRef = useRef(0);
 
+  const [profileId, setProfileId] = useState<EnzymeProfileId>('catalase');
   const [temperature, setTemperature] = useState(37);
   const [ph, setPh] = useState(7.4);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [webglError, setWebglError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [products, setProducts] = useState(0);
   const [autoRotate, setAutoRotate] = useState(true);
 
-  const activity = useMemo(() => {
-    const tempFactor = gaussian(temperature, 37, 12);
-    const phFactor = gaussian(ph, 7.4, 1.9);
-    return clamp01(tempFactor * phFactor);
-  }, [temperature, ph]);
+  const profile = ENZYME_PROFILES[profileId];
 
-  const denatured = temperature > 58 || ph < 4 || ph > 10;
+  const tempDenatured = temperature > 55;
+  const phDenatured = ph < profile.phMin || ph > profile.phMax;
+  const denatured = tempDenatured || phDenatured;
+  const coldInhibited = !denatured && temperature < 12;
+
+  const activity = useMemo(() => {
+    if (denatured || temperature <= 0) return 0;
+    const tempFactor =
+      temperature <= profile.optTemp
+        ? gaussian(temperature, profile.optTemp, 13.5)
+        : gaussian(temperature, profile.optTemp, 9.5);
+    const phFactor = gaussian(ph, profile.optPh, profile.phSpread);
+    return clamp01(tempFactor * phFactor);
+  }, [temperature, ph, profile, denatured]);
 
   useEffect(() => {
     activityRef.current = activity;
-  }, [activity]);
+    denaturedRef.current = denatured;
+    coldRef.current = coldInhibited;
+  }, [activity, denatured, coldInhibited]);
+
+  const handleSelectProfile = (nextId: EnzymeProfileId) => {
+    setProfileId(nextId);
+    setPh(ENZYME_PROFILES[nextId].optPh);
+    setTemperature(ENZYME_PROFILES[nextId].optTemp);
+  };
 
   const handleAddSubstrate = () => {
     spawnRef.current = true;
@@ -77,27 +149,28 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       return item;
     };
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
+    const renderer = createSafeWebGLRenderer({ isDark, enableShadows: true, exposure: 1.04 });
+    if (!renderer) {
       setWebglError(true);
       return;
     }
 
     setWebglError(false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth || 640, container.clientHeight || 480);
+    renderer.setClearAlpha(0);
     mount.innerHTML = '';
     mount.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // Fiziksel tabanlı aydınlatma: PBR yansımaları için ortam haritası ve filmik ton eşlemesi.
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const detachContextHandlers = attachWebGLContextHandlers(
+      renderer.domElement,
+      () => setWebglError(true),
+      () => setWebglError(false),
+    );
 
     const scene = new THREE.Scene();
+    scene.background = null;
+
     const camera = new THREE.PerspectiveCamera(
       45,
       (container.clientWidth || 640) / (container.clientHeight || 480),
@@ -115,33 +188,23 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
     controls.target.set(0, 0.8, 0);
     controlsRef.current = controls;
     controls.autoRotate = autoRotate;
-    controls.autoRotateSpeed = 0.7;
+    controls.autoRotateSpeed = 0.65;
 
-    scene.add(track(new THREE.AmbientLight(0xffffff, isDark ? 0.85 : 1.1)));
-    const key = track(new THREE.DirectionalLight(0xffffff, 1.6));
-    key.position.set(4, 7, 6);
-    scene.add(key);
-    const fill = track(new THREE.PointLight(0x44b9ff, 6, 24));
-    fill.position.set(-5, 2, 3);
-    scene.add(fill);
-    const warm = track(new THREE.PointLight(0xffca5c, 4, 20));
-    warm.position.set(4, -2, 2);
-    scene.add(warm);
-
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmrem.fromScene(roomEnv, 0.04);
-    roomEnv.dispose();
-    scene.environment = envTarget.texture;
+    const studioEnv = createStudioEnvironment(renderer, scene);
+    const studioLights = setupStudioLighting(scene, isDark, { enableShadows: true, keyPosition: [4, 7, 6] });
+    const contactShadow = createContactShadowPlane(3.1, -1.85, isDark);
+    scene.add(contactShadow.mesh);
 
     // Enzyme body with an organic, protein-like surface and a visible active-site cleft.
     const bodyMat = track(
-      new THREE.MeshStandardMaterial({
-        color: 0x3f8f86,
-        emissive: 0x0b3f3c,
+      new THREE.MeshPhysicalMaterial({
+        color: 0x3b82a6,
+        emissive: 0x0f2942,
         emissiveIntensity: 0.08,
-        roughness: 0.62,
-        metalness: 0.05,
+        roughness: 0.52,
+        metalness: 0.04,
+        clearcoat: 0.24,
+        clearcoatRoughness: 0.28,
       }),
     );
     enzymeMatRef.current = bodyMat;
@@ -165,7 +228,8 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
     const enzymeGroup = new THREE.Group();
     const body = new THREE.Mesh(bodyGeo, bodyMat);
     body.scale.set(1.15, 0.92, 1.05);
-    body.position.y = 0;
+    body.castShadow = true;
+    body.receiveShadow = true;
     enzymeGroup.add(body);
 
     // Smaller lobes that make the enzyme read as a folded protein rather than a plain sphere.
@@ -179,6 +243,8 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       const lobe = new THREE.Mesh(track(new THREE.SphereGeometry(spec.r, 28, 28)), bodyMat);
       lobe.position.set(spec.p[0], spec.p[1], spec.p[2]);
       lobe.scale.set(1.05, 0.9, 1);
+      lobe.castShadow = true;
+      lobe.receiveShadow = true;
       enzymeGroup.add(lobe);
     }
     scene.add(enzymeGroup);
@@ -186,10 +252,10 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
 
     const cleftMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0x0a2422,
-        emissive: 0x0b3f3c,
+        color: 0x0f172a,
+        emissive: 0x1e293b,
         emissiveIntensity: 0.04,
-        roughness: 0.8,
+        roughness: 0.78,
       }),
     );
     const cleft = new THREE.Mesh(track(new THREE.CylinderGeometry(0.62, 0.72, 0.42, 32)), cleftMat);
@@ -197,11 +263,12 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
     enzymeGroup.add(cleft);
 
     const rimMat = track(
-      new THREE.MeshStandardMaterial({
+      new THREE.MeshPhysicalMaterial({
         color: 0xc9a24f,
         emissive: 0xc9a24f,
         emissiveIntensity: 0.1,
-        roughness: 0.5,
+        roughness: 0.42,
+        clearcoat: 0.25,
       }),
     );
     const rim = new THREE.Mesh(track(new THREE.TorusGeometry(0.66, 0.1, 14, 40)), rimMat);
@@ -209,22 +276,14 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
     rim.position.set(0, 1.5, 0);
     enzymeGroup.add(rim);
 
-    // Soft ground halo.
-    const halo = new THREE.Mesh(
-      track(new THREE.CircleGeometry(3.1, 64)),
-      track(
-        new THREE.MeshBasicMaterial({
-          color: isDark ? 0x64748b : 0x475569,
-          transparent: true,
-          opacity: isDark ? 0.14 : 0.12,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        }),
-      ),
-    );
-    halo.rotation.x = -Math.PI / 2;
-    halo.position.y = -1.85;
-    scene.add(halo);
+    const disposeMaterialPass = softenSceneMaterials(scene, {
+      saturationFactor: 0.92,
+      maxLightness: 0.64,
+      addOrganicBump: true,
+      addRoughnessMap: true,
+      minRoughness: 0.34,
+      clearcoat: 0.2,
+    });
 
     const substrateGeo = track(new THREE.SphereGeometry(0.26, 20, 20));
     const productGeo = track(new THREE.SphereGeometry(0.22, 18, 18));
@@ -232,11 +291,12 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
     const makeSubstrate = (): THREE.Group => {
       const group = new THREE.Group();
       const mat = track(
-        new THREE.MeshStandardMaterial({
+        new THREE.MeshPhysicalMaterial({
           color: 0xb45d6b,
           emissive: 0xb45d6b,
-          emissiveIntensity: 0.1,
-          roughness: 0.45,
+          emissiveIntensity: 0.08,
+          roughness: 0.4,
+          clearcoat: 0.22,
         }),
       );
       const a = new THREE.Mesh(substrateGeo, mat);
@@ -252,14 +312,19 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
     let frameId = 0;
     const clock = new THREE.Clock();
     const spawnPoint = new THREE.Vector3(0, 1.75, 0);
+    const normalColor = new THREE.Color(0x3b82a6);
+    const coldColor = new THREE.Color(0x60a5fa);
+    const denatColor = new THREE.Color(0x64748b);
+    const awayVec = new THREE.Vector3();
 
     const animate = () => {
       frameId = requestAnimationFrame(animate);
       const dt = Math.min(0.05, clock.getDelta());
       const t = clock.getElapsedTime();
       const act = activityRef.current;
+      const isDenat = denaturedRef.current;
+      const isCold = coldRef.current;
 
-      // Spawn on demand.
       if (spawnRef.current) {
         spawnRef.current = false;
         const sub = makeSubstrate();
@@ -268,13 +333,13 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       }
 
       if (enzymeRef.current && enzymeMatRef.current) {
-        const denat = act < 0.18;
-        const wobble = denat ? Math.sin(t * 22) * 0.06 : 0;
+        // Only thermally/pH denatured enzymes distort and wobble; cold enzymes stay intact!
+        const wobble = isDenat ? Math.sin(t * 20) * 0.055 : 0;
         enzymeRef.current.scale.set(1.15 + wobble, 0.92 - wobble * 0.5, 1.05 + wobble * 0.6);
-        enzymeRef.current.rotation.z = denat ? Math.sin(t * 18) * 0.05 : 0;
-        const target = new THREE.Color(denat ? 0x64748b : 0x3f8f86);
+        enzymeRef.current.rotation.z = isDenat ? Math.sin(t * 16) * 0.05 : 0;
+        const target = isDenat ? denatColor : isCold ? coldColor : normalColor;
         enzymeMatRef.current.color.lerp(target, 0.08);
-        enzymeMatRef.current.emissiveIntensity = denat ? 0.02 : 0.08 + act * 0.04;
+        enzymeMatRef.current.emissiveIntensity = isDenat ? 0.02 : isCold ? 0.04 : 0.08 + act * 0.04;
       }
 
       for (let i = particlesRef.current.length - 1; i >= 0; i -= 1) {
@@ -282,21 +347,22 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
         p.t += dt;
 
         if (p.phase === 'approach') {
-          p.group.position.lerp(spawnPoint, 1 - Math.pow(0.001, dt));
-          p.group.rotation.y += dt * 2;
+          const speedScale = isCold ? 0.45 : 1;
+          p.group.position.lerp(spawnPoint, 1 - Math.pow(0.001, dt * speedScale));
+          p.group.rotation.y += dt * (isCold ? 0.6 : 2);
           if (p.group.position.distanceTo(spawnPoint) < 0.22) {
-            if (act > 0.35) {
+            if (!isDenat && act > 0.28) {
               p.phase = 'bind';
               p.t = 0;
-              // Split into two products that will leave the active site.
               scene.remove(p.group);
               const productsGroup = new THREE.Group();
               const pmat = track(
-                new THREE.MeshStandardMaterial({
-                  color: 0x9bab5f,
-                  emissive: 0x9bab5f,
+                new THREE.MeshPhysicalMaterial({
+                  color: 0x3b82f6,
+                  emissive: 0x1d4ed8,
                   emissiveIntensity: 0.08,
-                  roughness: 0.45,
+                  roughness: 0.38,
+                  clearcoat: 0.25,
                 }),
               );
               const a = new THREE.Mesh(productGeo, pmat);
@@ -307,6 +373,11 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
               productsGroup.position.copy(spawnPoint);
               scene.add(productsGroup);
               p.products = [productsGroup];
+              p.velocity = new THREE.Vector3(
+                (Math.random() - 0.5) * 1.4,
+                2.2 + Math.random() * 0.8,
+                (Math.random() - 0.5) * 1.2,
+              );
               productsCounterRef.current += 1;
               setProducts(productsCounterRef.current);
             } else {
@@ -316,20 +387,18 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
           }
         } else if (p.phase === 'bind') {
           const prod = p.products?.[0];
-          if (prod) {
-            const dir = new THREE.Vector3(0.9 + Math.random() * 0.4, 2.6 + Math.random(), 0.6);
-            prod.position.addScaledVector(dir, dt * 1.7);
+          if (prod && p.velocity) {
+            prod.position.addScaledVector(p.velocity, dt * 1.4);
             prod.rotation.x += dt * 3;
             prod.rotation.y += dt * 2;
-            (prod.children[0] as THREE.Mesh).scale.setScalar(1 + Math.sin(p.t * 10) * 0.1);
           }
           if (p.t > 1.4) {
             if (p.products?.[0]) scene.remove(p.products[0]);
             particlesRef.current.splice(i, 1);
           }
         } else if (p.phase === 'retreat') {
-          const away = p.group.position.clone().sub(spawnPoint).normalize().multiplyScalar(2.6);
-          p.group.position.addScaledVector(away, dt);
+          awayVec.copy(p.group.position).sub(spawnPoint).normalize().multiplyScalar(2.4);
+          p.group.position.addScaledVector(awayVec, dt);
           p.group.rotation.y += dt * 2;
           if (p.t > 1.2) {
             scene.remove(p.group);
@@ -359,10 +428,13 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       cancelAnimationFrame(frameId);
       observer.disconnect();
       window.removeEventListener('resize', handleResize);
+      detachContextHandlers();
       controls.dispose();
+      disposeMaterialPass();
+      contactShadow.dispose();
+      studioLights.dispose();
+      studioEnv.dispose();
       for (const item of disposables) item.dispose();
-      envTarget.dispose();
-      pmrem.dispose();
       renderer.dispose();
       mount.innerHTML = '';
       particlesRef.current = [];
@@ -371,7 +443,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       controlsRef.current = null;
       enzymeMatRef.current = null;
     };
-  }, [isDark]);
+  }, [isDark, retryKey]);
 
   useEffect(() => {
     if (controlsRef.current) controlsRef.current.autoRotate = autoRotate;
@@ -384,17 +456,60 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
   };
 
   const rate = Math.round(activity * 100);
-  const rateLabel =
-    rate > 80
-      ? L(lang, 'Optimum', 'Optimal')
-      : rate > 45
-        ? L(lang, 'Orta', 'Moderate')
-        : rate > 15
-          ? L(lang, 'Düşük', 'Low')
-          : L(lang, 'Denatüre', 'Denatured');
+  const rateLabel = denatured
+    ? L(lang, 'Denatüre', 'Denatured')
+    : coldInhibited
+      ? L(lang, 'Soğuk İnaktif', 'Cold Inactive')
+      : rate > 75
+        ? L(lang, 'Optimum', 'Optimal')
+        : rate > 35
+          ? L(lang, 'Orta', 'Moderate')
+          : L(lang, 'Düşük', 'Low');
+
+  const statusBadgeText = denatured
+    ? L(lang, 'Enzim denatüre — 3B aktif bölge bozuldu', 'Enzyme denatured — active site distorted')
+    : coldInhibited
+      ? L(lang, 'Düşük sıcaklık — kinetik enerji düşük (yapı sağlam)', 'Low temperature — low kinetic energy (structure intact)')
+      : L(lang, 'Aktif bölge substratı bekliyor', 'Active site awaiting substrate');
+
+  const explanationTitle = denatured
+    ? L(lang, 'Denatürasyon (Geri Dönüşümsüz)', 'Denaturation (Irreversible)')
+    : coldInhibited
+      ? L(lang, 'Soğuk İnaktivasyon (Geri Dönüşlü)', 'Cold Inactivation (Reversible)')
+      : L(lang, 'Kataliz Döngüsü', 'Catalytic Cycle');
+
+  const explanationBody = denatured
+    ? tempDenatured && phDenatured
+      ? L(
+          lang,
+          'Yüksek sıcaklık (>55 °C) ve aşırı pH, enzimin üç boyutlu yapısını bozar. Aktif bölge substratı tanıyamaz; reaksiyon durur.',
+          'High temperature (>55 °C) and extreme pH disrupt the enzyme’s 3D structure so the active site can no longer bind substrate.',
+        )
+      : tempDenatured
+        ? L(
+            lang,
+            'Yüksek sıcaklık (>55 °C) hidrojen ve iyonik bağları kopararak enzimin üç boyutlu yapısını bozar. Aktif bölge bozulduğu için reaksiyon durur (denatürasyon).',
+            'High temperature (>55 °C) breaks stabilizing bonds and distorts the 3D active site, halting catalysis (denaturation).',
+          )
+        : L(
+            lang,
+            `Seçili enzim (${lang === 'en' ? profile.name.en : profile.name.tr}) için aşırı pH değeri, aktif bölgedeki iyonik yükleri bozarak yapıyı denatüre eder.`,
+            `Extreme pH for ${profile.name.en} disrupts ionic charges in the active site, denaturing the enzyme.`,
+          )
+    : coldInhibited
+      ? L(
+          lang,
+          '0–12 °C arası düşük sıcaklıkta enzim DENATÜRE OLMAZ. Sadece moleküllerin kinetik enerjisi ve çarpışma hızı azaldığı için reaksiyon yavaşlar/durur; sıcaklık 37 °C’ye dönünce tekrar çalışır.',
+          'At low temperatures (0–12 °C) the enzyme does NOT denature. Lower kinetic energy slows collisions; warming back to 37 °C restores full activity.',
+        )
+      : L(
+          lang,
+          'Enzim substratı aktif bölgede tanır, enzim-substrat kompleksi kurulur ve ürünler serbest kalır. Enzim reaksiyondan değişmeden çıkar.',
+          'The enzyme recognises the substrate at its active site, forms an enzyme–substrate complex, and releases products unchanged.',
+        );
 
   return (
-    <div className="space-y-4">
+    <div className="p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -402,16 +517,20 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
             {L(lang, 'Enzim Kinetiği 3D Laboratuvarı', 'Enzyme Kinetics 3D Lab')}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            {L(lang, 'Sıcaklık ve pH’ı değiştir; enzimin substratı tanıyıp ürüne çevirmesini izle.', 'Change temperature and pH; watch the enzyme recognise and convert its substrate.')}
+            {L(
+              lang,
+              'Enzim türünü, sıcaklığı ve pH’ı değiştir; denatürasyon ile soğuk inaktivasyon farkını gözlemle.',
+              'Adjust enzyme type, temperature, and pH; compare denaturation with reversible cold inactivation.',
+            )}
           </p>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setAutoRotate((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
               autoRotate
-                ? 'bg-emerald-600 text-white border-emerald-600'
+                ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
             }`}
           >
@@ -437,42 +556,73 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
         </div>
       </div>
 
+      {/* Enzyme Profile Selector */}
+      <div className="flex flex-wrap gap-1.5">
+        {(Object.values(ENZYME_PROFILES) as EnzymeProfile[]).map((item) => {
+          const active = profileId === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleSelectProfile(item.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+                active
+                  ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+                  : 'border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+              }`}
+            >
+              {lang === 'en' ? item.name.en : item.name.tr}
+            </button>
+          );
+        })}
+      </div>
+
       <div className={`grid grid-cols-1 xl:grid-cols-12 gap-4 ${isFullscreen ? 'fixed inset-3 z-50 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl overflow-auto' : ''}`}>
         <div className="xl:col-span-8">
-          <div
-            ref={containerRef}
-            className="relative w-full h-[420px] sm:h-[540px] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-950 dark:to-[#0a0f14]"
-          >
-            <div ref={mountRef} className="absolute inset-0" />
-            {webglError ? (
-              <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-slate-500">
-                {L(lang, 'Bu cihazda WebGL başlatılamadı.', 'WebGL could not start on this device.')}
-              </div>
-            ) : (
-              <>
-                <div className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-slate-950/70 bio-glass text-[10px] font-mono text-amber-300 border border-white/10">
-                  {denatured
-                    ? L(lang, 'Enzim denatüre — aktif bölge bozuldu', 'Enzyme denatured — active site distorted')
-                    : L(lang, 'Aktif bölge substratı bekliyor', 'Active site awaiting substrate')}
-                </div>
-                <div className="absolute bottom-3 start-3 end-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-300">
-                  <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10 inline-flex items-center gap-1">
-                    <Zap className="w-3 h-3" /> {L(lang, 'Ürün', 'Products')}: {products}
+          <div ref={containerRef}>
+            <LabViewportFrame
+              isDark={isDark}
+              error={webglError}
+              onRetry={() => {
+                setWebglError(false);
+                setRetryKey((k) => k + 1);
+              }}
+              className="h-[420px] sm:h-[520px]"
+              topLeft={
+                <span
+                  className={`inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-medium shadow-sm backdrop-blur-sm ${
+                    denatured
+                      ? 'border-rose-300/60 bg-rose-950/80 text-rose-200'
+                      : coldInhibited
+                        ? 'border-sky-300/60 bg-sky-950/80 text-sky-200'
+                        : 'border-slate-200/80 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 text-slate-800 dark:text-slate-100'
+                  }`}
+                >
+                  {statusBadgeText}
+                </span>
+              }
+              bottomBar={
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                    <Zap className="w-3 h-3 text-amber-300" /> {L(lang, 'Ürün', 'Products')}: {products}
                   </span>
-                  <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10 inline-flex items-center gap-1">
-                    <TrendingUp className="w-3 h-3" /> {L(lang, 'Hız', 'Rate')}: {rate}%
+                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                    <TrendingUp className="w-3 h-3 text-sky-300" /> {L(lang, 'Hız', 'Rate')}: {rate}%
                   </span>
                 </div>
-              </>
-            )}
+              }
+              hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom')}
+            >
+              <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
+            </LabViewportFrame>
           </div>
         </div>
 
         <aside className="xl:col-span-4 space-y-3">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">
-                <Thermometer className="w-3 h-3" /> {L(lang, 'Sıcaklık', 'Temperature')}
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 inline-flex items-center gap-1.5">
+                <Thermometer className="w-3.5 h-3.5" /> {L(lang, 'Sıcaklık', 'Temperature')}
               </span>
               <span className="text-xs font-bold text-slate-900 dark:text-white tabular-nums">{temperature} °C</span>
             </div>
@@ -482,34 +632,50 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
               max={80}
               value={temperature}
               onChange={(e) => setTemperature(Number(e.target.value))}
-              className="w-full accent-emerald-500"
+              className="w-full accent-blue-600"
               aria-label={L(lang, 'Sıcaklık', 'Temperature')}
             />
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">pH</span>
+              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">pH</span>
               <span className="text-xs font-bold text-slate-900 dark:text-white tabular-nums">{ph.toFixed(1)}</span>
             </div>
             <input
               type="range"
-              min={2}
+              min={1}
               max={12}
               step={0.1}
               value={ph}
               onChange={(e) => setPh(Number(e.target.value))}
-              className="w-full accent-sky-500"
+              className="w-full accent-sky-600"
               aria-label="pH"
             />
             <div>
-              <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400 mb-1">
+              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
                 <span>{L(lang, 'Reaksiyon hızı', 'Reaction rate')}</span>
-                <span className={`font-bold ${rate > 45 ? 'text-emerald-500' : rate > 15 ? 'text-amber-500' : 'text-rose-500'}`}>
+                <span
+                  className={`font-bold ${
+                    denatured
+                      ? 'text-rose-600 dark:text-rose-400'
+                      : coldInhibited
+                        ? 'text-sky-600 dark:text-sky-400'
+                        : rate > 45
+                          ? 'text-blue-600 dark:text-blue-400'
+                          : 'text-amber-600 dark:text-amber-400'
+                  }`}
+                >
                   {rate}% · {rateLabel}
                 </span>
               </div>
               <div className="h-2 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all ${
-                    rate > 45 ? 'bg-gradient-to-r from-emerald-400 to-teal-500' : rate > 15 ? 'bg-gradient-to-r from-amber-400 to-orange-500' : 'bg-rose-500'
+                    denatured
+                      ? 'bg-rose-500'
+                      : coldInhibited
+                        ? 'bg-sky-500'
+                        : rate > 45
+                          ? 'bg-blue-600'
+                          : 'bg-amber-500'
                   }`}
                   style={{ width: `${rate}%` }}
                 />
@@ -518,40 +684,41 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
             <button
               type="button"
               onClick={handleAddSubstrate}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-semibold hover:bg-teal-600 transition"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition"
             >
               <FlaskConical className="w-3.5 h-3.5" />
               {L(lang, 'Substrat ekle', 'Add substrate')}
             </button>
           </div>
 
-          <div className={`rounded-2xl border p-4 transition ${denatured ? 'border-rose-400/50 bg-rose-500/10' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'}`}>
-            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
-              <Activity className="w-3 h-3" />
-              {L(lang, 'Ne oluyor?', 'What is happening?')}
+          <div
+            className={`rounded-xl border p-4 transition ${
+              denatured
+                ? 'border-rose-400/50 bg-rose-500/10'
+                : coldInhibited
+                  ? 'border-sky-400/50 bg-sky-500/10'
+                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+            }`}
+          >
+            <div className="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <Activity className="w-3.5 h-3.5" />
+              {explanationTitle}
             </div>
             <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              {denatured
-                ? L(
-                    lang,
-                    'Yüksek sıcaklık veya aşırı pH, enzimin üç boyutlu yapısını bozar. Aktif bölge substratı tanıyamaz; reaksiyon durur. Bu olaya denatürasyon denir ve genellikle geri dönüşü yoktur.',
-                    'High temperature or extreme pH disrupts the enzyme’s 3D shape. The active site can no longer recognise the substrate, so the reaction stops. This is denaturation and is usually irreversible.')
-                : L(
-                    lang,
-                    'Enzim substratı aktif bölgede tanır, enzim-substrat kompleksi kurulur ve ürünler serbest kalır. Enzim reaksiyondan değişmeden çıkar, yani tekrar kullanılabilir.',
-                    'The enzyme recognises the substrate at its active site, forms an enzyme–substrate complex, then releases the products unchanged and ready to catalyse again.')}
+              {explanationBody}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+            <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
               {L(lang, 'İpucu', 'Hint')}
             </div>
             <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {L(
                 lang,
-                'İnsan vücudundaki çoğu enzim yaklaşık 37 °C ve pH 7,4 civarında en hızlı çalışır. Mide enzimi pepsin ise asidik ortamı (pH ≈ 2) sever.',
-                'Most human enzymes work fastest near 37 °C and pH 7.4, while stomach pepsin prefers an acidic pH of about 2.')}
+                'Mide enzimi pepsin pH 2,0’da en hızlı çalışırken; katalaz pH 7,4’te optimumdur. Düşük sıcaklık (0 °C) enzimi bozmaz, yalnızca yavaşlatır.',
+                'Stomach pepsin peaks at pH 2.0 while catalase peaks at pH 7.4. Freezing (0 °C) slows catalysis without denaturing the enzyme.',
+              )}
             </p>
           </div>
         </aside>
