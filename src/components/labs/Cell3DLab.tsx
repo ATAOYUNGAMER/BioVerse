@@ -1530,6 +1530,15 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     requestRenderRef.current?.();
   }, [selectedOrgId, hiddenMap, isolateSelected, activeLayer, exploded, labelMode, lang, translationSnap.version]);
 
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullscreen]);
+
   const toggleHideOrganelle = (id: string) => {
     setHiddenMap((prev) => ({ ...prev, [id]: !prev[id] }));
   };
@@ -1748,7 +1757,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className={isFullscreen ? 'h-[540px]' : 'h-[430px]'}
+              className={isFullscreen ? 'h-[calc(100vh-19rem)] min-h-[480px]' : 'h-[430px]'}
               topLeft={
                 labelMode === 'selected' && activeOrganelle ? (
                   <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm backdrop-blur-sm">

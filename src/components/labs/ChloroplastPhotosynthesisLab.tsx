@@ -696,6 +696,12 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
     requestRenderRef.current?.();
   }, [selectedPartId, exploded, labelMode, lang, translationSnap.version]);
 
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
   const toggleFullscreen = () => {
     const el = outerRef.current;
     if (!el) return;
@@ -828,7 +834,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className="h-[360px] sm:h-[400px]"
+              className={isFullscreen ? 'h-[calc(100vh-16rem)] min-h-[440px]' : 'h-[360px] sm:h-[400px]'}
               topLeft={
                 labelMode === 'selected' && activePart ? (
                   <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm backdrop-blur-sm">

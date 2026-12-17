@@ -177,9 +177,6 @@ export const LabsHubPage: React.FC = () => {
                 {activeMeta.icon}
                 <span className="truncate">{activeMeta.label}</span>
               </div>
-              <span className="shrink-0 rounded-md bg-slate-100 dark:bg-white/10 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
-                {activeMeta.badge}
-              </span>
             </div>
             <div className="p-0">
               {activeTab === 'cell-3d' && <Cell3DLab lang={lang} isDark={isDark} />}

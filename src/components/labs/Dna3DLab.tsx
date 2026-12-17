@@ -89,6 +89,15 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
   }, [selected]);
 
   useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullscreen]);
+
+  useEffect(() => {
     const container = containerRef.current;
     const mount = mountRef.current;
     if (!container || !mount) return;
@@ -383,7 +392,13 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
   const selectedBondCount = selected ? BONDS_OF[selected.left] : 0;
 
   return (
-    <div className="p-4 sm:p-5 space-y-4">
+    <div
+      className={
+        isFullscreen
+          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 sm:p-5 overflow-auto shadow-2xl space-y-4'
+          : 'p-4 sm:p-5 space-y-4'
+      }
+    >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -438,7 +453,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
         </div>
       </div>
 
-      <div className={`grid grid-cols-1 xl:grid-cols-12 gap-4 ${isFullscreen ? 'fixed inset-3 z-50 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl overflow-auto' : ''}`}>
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         <div className="xl:col-span-8">
           <div ref={containerRef}>
             <LabViewportFrame
@@ -448,7 +463,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className="h-[420px] sm:h-[520px]"
+              className={isFullscreen ? 'h-[calc(100vh-11rem)] min-h-[460px]' : 'h-[420px] sm:h-[520px]'}
               topLeft={
                 <span className="inline-flex items-center rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-2.5 py-1 text-[11px] font-medium text-slate-800 dark:text-slate-100 shadow-sm backdrop-blur-sm">
                   {selected
