@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Dna,
   Maximize2,
@@ -14,6 +13,15 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { locText as L } from '../../i18n/translationStore';
+import {
+  attachWebGLContextHandlers,
+  createContactShadowPlane,
+  createSafeWebGLRenderer,
+  createStudioEnvironment,
+  setupStudioLighting,
+  softenSceneMaterials,
+} from '../../utils/threeRealism';
+import { LabViewportFrame } from './LabViewportFrame';
 
 interface Dna3DLabProps {
   lang: string;
@@ -62,6 +70,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
   const [replicating, setReplicating] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [webglError, setWebglError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [selected, setSelected] = useState<PairInfo | null>(null);
 
   const sequence = useMemo(() => buildSequence(24), []);
@@ -90,27 +99,27 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
       return item;
     };
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
+    const renderer = createSafeWebGLRenderer({ isDark, enableShadows: true, exposure: 1.06 });
+    if (!renderer) {
       setWebglError(true);
       return;
     }
 
     setWebglError(false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth || 640, container.clientHeight || 480);
+    renderer.setClearAlpha(0);
     mount.innerHTML = '';
     mount.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // Fiziksel tabanlı aydınlatma: PBR yansımaları için ortam haritası ve filmik ton eşlemesi.
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const detachContextHandlers = attachWebGLContextHandlers(
+      renderer.domElement,
+      () => setWebglError(true),
+      () => setWebglError(false),
+    );
 
     const scene = new THREE.Scene();
+    scene.background = null;
     const camera = new THREE.PerspectiveCamera(
       45,
       (container.clientWidth || 640) / (container.clientHeight || 480),
@@ -128,45 +137,37 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
     controls.target.set(0, 0, 0);
     controlsRef.current = controls;
 
-    scene.add(track(new THREE.AmbientLight(0xffffff, isDark ? 0.9 : 1.15)));
-    const key = track(new THREE.DirectionalLight(0xffffff, isDark ? 1.6 : 1.2));
-    key.position.set(4, 6, 8);
-    scene.add(key);
-    const rim = track(new THREE.PointLight(0x2de2c5, 8, 30));
-    rim.position.set(-6, -2, 4);
-    scene.add(rim);
-    const rim2 = track(new THREE.PointLight(0xa78bfa, 5, 30));
-    rim2.position.set(6, 3, -5);
-    scene.add(rim2);
-
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmrem.fromScene(roomEnv, 0.04);
-    roomEnv.dispose();
-    scene.environment = envTarget.texture;
+    const studioEnv = createStudioEnvironment(renderer, scene);
+    const studioLights = setupStudioLighting(scene, isDark, { enableShadows: true, keyPosition: [4, 6, 8] });
+    const contactShadow = createContactShadowPlane(3.2, -4.3, isDark);
+    scene.add(contactShadow.mesh);
 
     const makeHelix = (opacity: number, offsetX: number): THREE.Group => {
       const group = new THREE.Group();
       group.position.x = offsetX;
-      const strandGeo = track(new THREE.SphereGeometry(0.13, 14, 14));
+      const strandGeo = track(new THREE.SphereGeometry(0.13, 16, 16));
       const matA = track(
-        new THREE.MeshStandardMaterial({
-          color: 0x3f8f86,
-          emissive: 0x0a3a36,
-          emissiveIntensity: 0.18,
-          roughness: 0.55,
-          metalness: 0.1,
+        new THREE.MeshPhysicalMaterial({
+          color: 0x2563eb,
+          emissive: 0x0f172a,
+          emissiveIntensity: 0.1,
+          roughness: 0.28,
+          metalness: 0.08,
+          clearcoat: 0.42,
+          clearcoatRoughness: 0.18,
           transparent: opacity < 1,
           opacity,
         }),
       );
       const matB = track(
-        new THREE.MeshStandardMaterial({
-          color: 0x3d7fa6,
-          emissive: 0x0a2f42,
-          emissiveIntensity: 0.16,
-          roughness: 0.55,
-          metalness: 0.1,
+        new THREE.MeshPhysicalMaterial({
+          color: 0x0284c7,
+          emissive: 0x0f172a,
+          emissiveIntensity: 0.1,
+          roughness: 0.28,
+          metalness: 0.08,
+          clearcoat: 0.42,
+          clearcoatRoughness: 0.18,
           transparent: opacity < 1,
           opacity,
         }),
@@ -220,12 +221,14 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
           const dir = new THREE.Vector3().subVectors(to, from);
           const len = dir.length();
           const material = track(
-            new THREE.MeshStandardMaterial({
+            new THREE.MeshPhysicalMaterial({
               color: BASE_COLORS[base],
               emissive: BASE_COLORS[base],
               emissiveIntensity: 0.06,
-              roughness: 0.5,
-              metalness: 0.08,
+              roughness: 0.3,
+              metalness: 0.06,
+              clearcoat: 0.36,
+              clearcoatRoughness: 0.2,
               transparent: opacity < 1,
               opacity,
             }),
@@ -237,15 +240,16 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
             new THREE.Vector3(0, 1, 0),
             dir.clone().normalize(),
           );
+          mesh.castShadow = opacity === 1;
           mesh.userData = { index: i, left, right };
           group.add(mesh);
           return mesh;
         };
 
         const center = new THREE.Vector3(0, y, 0);
-        makeHalf(a, center, left);
-        const other = makeHalf(center, new THREE.Vector3(-a.x, y, -a.z), right);
-        if (offsetX === 0) pairMeshesRef.current.push(other);
+        const firstHalf = makeHalf(a, center, left);
+        const secondHalf = makeHalf(center, new THREE.Vector3(-a.x, y, -a.z), right);
+        if (offsetX === 0) pairMeshesRef.current.push(firstHalf, secondHalf);
       });
 
       return group;
@@ -263,25 +267,24 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
     scene.add(copy);
     copyRef.current = copy;
 
-    // Ground glow disc
-    const discGeo = track(new THREE.CircleGeometry(3.4, 64));
-    const discMat = track(
-      new THREE.MeshBasicMaterial({
-        color: isDark ? 0x64748b : 0x475569,
-        transparent: true,
-        opacity: isDark ? 0.14 : 0.12,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      }),
-    );
-    const disc = new THREE.Mesh(discGeo, discMat);
-    disc.rotation.x = -Math.PI / 2;
-    disc.position.y = -4.3;
-    scene.add(disc);
+    const disposeMaterialPass = softenSceneMaterials(scene, {
+      saturationFactor: 0.94,
+      maxLightness: 0.65,
+      addOrganicBump: false,
+      minRoughness: 0.24,
+      clearcoat: 0.36,
+    });
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    let downX = 0;
+    let downY = 0;
     const handlePointerDown = (event: PointerEvent) => {
+      downX = event.clientX;
+      downY = event.clientY;
+    };
+    const handlePointerUp = (event: PointerEvent) => {
+      if (Math.hypot(event.clientX - downX, event.clientY - downY) > 6) return;
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
@@ -291,6 +294,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
       if (info) setSelected({ index: info.index, left: info.left, right: info.right });
     };
     renderer.domElement.addEventListener('pointerdown', handlePointerDown);
+    renderer.domElement.addEventListener('pointerup', handlePointerUp);
 
     let frameId = 0;
     const clock = new THREE.Clock();
@@ -346,18 +350,22 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
       cancelAnimationFrame(frameId);
       observer.disconnect();
       window.removeEventListener('resize', handleResize);
+      detachContextHandlers();
       renderer.domElement.removeEventListener('pointerdown', handlePointerDown);
+      renderer.domElement.removeEventListener('pointerup', handlePointerUp);
       controls.dispose();
+      disposeMaterialPass();
+      contactShadow.dispose();
+      studioLights.dispose();
+      studioEnv.dispose();
       for (const item of disposables) item.dispose();
-      envTarget.dispose();
-      pmrem.dispose();
       renderer.dispose();
       mount.innerHTML = '';
       rendererRef.current = null;
       cameraRef.current = null;
       controlsRef.current = null;
     };
-  }, [isDark, sequence]);
+  }, [isDark, sequence, retryKey]);
 
   const resetCamera = () => {
     cameraRef.current?.position.set(0, 0.4, 9.4);
@@ -375,11 +383,11 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
   const selectedBondCount = selected ? BONDS_OF[selected.left] : 0;
 
   return (
-    <div className="space-y-4">
+    <div className="p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Dna className="w-4 h-4 text-emerald-500" />
+            <Dna className="w-4 h-4 text-blue-600 dark:text-blue-400" />
             {L(lang, 'DNA Çift Sarmalı 3D Laboratuvarı', 'DNA Double Helix 3D Lab')}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -390,9 +398,9 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
           <button
             type="button"
             onClick={() => setAutoRotate((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
               autoRotate
-                ? 'bg-emerald-600 text-white border-emerald-600'
+                ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
             }`}
           >
@@ -432,39 +440,42 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
 
       <div className={`grid grid-cols-1 xl:grid-cols-12 gap-4 ${isFullscreen ? 'fixed inset-3 z-50 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl overflow-auto' : ''}`}>
         <div className="xl:col-span-8">
-          <div
-            ref={containerRef}
-            className="relative w-full h-[420px] sm:h-[540px] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-gradient-to-br from-slate-50 to-sky-50 dark:from-[#050d12] dark:to-[#07161d]"
-          >
-            <div ref={mountRef} className="absolute inset-0" />
-            {webglError ? (
-              <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-slate-500">
-                {L(lang, 'Bu cihazda WebGL başlatılamadı.', 'WebGL could not start on this device.')}
-              </div>
-            ) : (
-              <>
-                <div className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-slate-950/70 bio-glass text-[10px] font-mono text-emerald-300 border border-white/10">
-                  {L(lang, 'Baz çiftine tıkla', 'Click a base pair')}
-                </div>
-                <div className="absolute bottom-3 start-3 end-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-300">
-                  <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10 inline-flex items-center gap-1">
-                    <ZoomIn className="w-3 h-3" />
-                    {L(lang, 'Sürükle: döndür · Tekerlek: yakınlaştır', 'Drag: rotate · Wheel: zoom')}
-                  </span>
-                  <span className="px-2 py-1 rounded-md bg-slate-950/70 bio-glass border border-white/10">
-                    {sequence.length} {L(lang, 'baz çifti', 'base pairs')}
-                  </span>
-                </div>
+          <div ref={containerRef}>
+            <LabViewportFrame
+              isDark={isDark}
+              error={webglError}
+              onRetry={() => {
+                setWebglError(false);
+                setRetryKey((k) => k + 1);
+              }}
+              className="h-[420px] sm:h-[520px]"
+              topLeft={
+                <span className="inline-flex items-center rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-2.5 py-1 text-[11px] font-medium text-slate-800 dark:text-slate-100 shadow-sm backdrop-blur-sm">
+                  {selected
+                    ? `#${selected.index + 1} · ${selected.left} — ${selected.right} (${selectedBondCount} H)`
+                    : L(lang, 'Baz çiftine tıkla', 'Click a base pair')}
+                </span>
+              }
+              topRight={
                 <button
                   type="button"
                   onClick={() => setSelected({ index: 0, left: 'A', right: 'T' })}
-                  className="absolute top-3 end-3 p-2 rounded-lg bg-slate-950/70 bio-glass border border-white/10 text-emerald-300 hover:text-white"
+                  className="p-2 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 shadow-sm backdrop-blur-sm transition"
                   aria-label={L(lang, 'Baz çifti seç', 'Pick a base pair')}
                 >
                   <MousePointerClick className="w-4 h-4" />
                 </button>
-              </>
-            )}
+              }
+              bottomBar={
+                <span className="inline-flex items-center gap-1 rounded-md bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                  <ZoomIn className="w-3 h-3 text-sky-300" />
+                  {sequence.length} {L(lang, 'baz çifti', 'base pairs')}
+                </span>
+              }
+              hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom')}
+            >
+              <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
+            </LabViewportFrame>
           </div>
         </div>
 
