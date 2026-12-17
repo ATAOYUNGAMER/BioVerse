@@ -3,6 +3,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Dna,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   Repeat,
@@ -30,6 +32,16 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState<0.25 | 0.5 | 1 | 2>(1);
   const [looping, setLooping] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullscreen]);
 
   const phases = useMemo(() => {
     if (viewMode === 'mitosis') {
@@ -90,7 +102,13 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
   };
 
   return (
-    <div className="bg-white dark:bg-slate-950 overflow-hidden">
+    <div
+      className={
+        isFullscreen
+          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-y-auto shadow-2xl'
+          : 'bg-white dark:bg-slate-950 overflow-hidden'
+      }
+    >
       {/* Header Toolbar */}
       <div className="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -131,6 +149,14 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
               {label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((v) => !v)}
+            aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
+            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
         </div>
       </div>
 

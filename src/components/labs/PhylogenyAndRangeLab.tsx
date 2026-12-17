@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Clock, Globe2, GitBranch } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Clock, Globe2, GitBranch, Maximize2, Minimize2 } from 'lucide-react';
 import { ORGANISMS } from '../../data/organisms';
 import { pickLocalized } from '../../i18n/translations';
 import { locText as L, useTranslationStoreSnapshot } from '../../i18n/translationStore';
@@ -86,6 +86,16 @@ export const PhylogenyAndRangeLab: React.FC<PhylogenyAndRangeLabProps> = ({
   const [selectedCladeId, setSelectedCladeId] = useState('archaea');
   const [selectedEraId, setSelectedEraId] = useState('proterozoic');
   const [selectedRegion, setSelectedRegion] = useState('Palearctic');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullscreen]);
 
   const activeClade = CLADES.find((c) => c.id === selectedCladeId) ?? CLADES[0];
   const activeEra = GEOLOGICAL_ERAS.find((e) => e.id === selectedEraId) ?? GEOLOGICAL_ERAS[0];
@@ -100,7 +110,13 @@ export const PhylogenyAndRangeLab: React.FC<PhylogenyAndRangeLabProps> = ({
   }, [selectedRegion]);
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-5 space-y-4 shadow-sm">
+    <div
+      className={
+        isFullscreen
+          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-5 space-y-4 overflow-y-auto shadow-2xl'
+          : 'p-5 space-y-4'
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
@@ -146,6 +162,14 @@ export const PhylogenyAndRangeLab: React.FC<PhylogenyAndRangeLabProps> = ({
           >
             <Globe2 className="w-3.5 h-3.5" />
             {L(lang, 'Coğrafi Dağılım Haritası', 'Geographic Range Map')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((v) => !v)}
+            aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
+            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
         </div>
       </div>

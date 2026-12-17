@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Microscope, ZoomIn, ZoomOut } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Maximize2, Microscope, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
 import { pickLocalized } from '../../i18n/translations';
 import { locText as L, useTranslationStoreSnapshot } from '../../i18n/translationStore';
 import type { LocalizedString } from '../../types/bioverse';
@@ -120,6 +120,16 @@ interface MicroscopeScaleLabProps {
 export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) => {
   useTranslationStoreSnapshot();
   const [logScale, setLogScale] = useState(-5.8);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullscreen]);
 
   const closest = SCALE_SPECIMENS.reduce((best, cur) =>
     Math.abs(cur.logMeters - logScale) < Math.abs(best.logMeters - logScale) ? cur : best,
@@ -134,7 +144,13 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-5 space-y-5 shadow-sm">
+    <div
+      className={
+        isFullscreen
+          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-5 space-y-5 overflow-y-auto shadow-2xl'
+          : 'p-5 space-y-5'
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-teal-600 dark:text-teal-400">
@@ -164,6 +180,14 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
             aria-label="Zoom out to larger scale"
           >
             <ZoomOut className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((v) => !v)}
+            aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
+            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
         </div>
       </div>

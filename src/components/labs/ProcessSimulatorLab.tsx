@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Activity, Droplets, Flame, FlaskConical, Leaf, TrendingUp } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Activity, Droplets, Flame, FlaskConical, Leaf, Maximize2, Minimize2, TrendingUp } from 'lucide-react';
 import { locText as L, useTranslationStoreSnapshot } from '../../i18n/translationStore';
 
 export type SimulatorModelId =
@@ -59,6 +59,16 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
   const [doublingMin, setDoublingMin] = useState(25);
   const [growthRateR, setGrowthRateR] = useState(0.45);
   const [carryingK, setCarryingK] = useState(500);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullscreen]);
 
   const models: Array<{ id: SimulatorModelId; icon: React.ReactNode; label: string }> = [
     { id: 'enzyme-temp', icon: <Flame className="w-3.5 h-3.5" />, label: L(lang, 'Enzim × Sıcaklık', 'Enzyme × Temp') },
@@ -121,7 +131,13 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
     extMolar < 0.27 ? 'hypotonic' : extMolar > 0.33 ? 'hypertonic' : 'isotonic';
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
+    <div
+      className={
+        isFullscreen
+          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-y-auto shadow-2xl'
+          : 'bg-white dark:bg-slate-950 overflow-hidden'
+      }
+    >
       <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400">
@@ -147,6 +163,14 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
               {m.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((v) => !v)}
+            aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
+            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
         </div>
       </div>
 

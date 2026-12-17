@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   ArrowRight,
@@ -7,6 +7,8 @@ import {
   Dna,
   FlaskConical,
   Leaf,
+  Maximize2,
+  Minimize2,
   ShieldAlert,
   SlidersHorizontal,
 } from 'lucide-react';
@@ -462,6 +464,16 @@ export const InteractiveBiologyLab: React.FC<InteractiveBiologyLabProps> = ({
   const { navigate, settings } = useBioverse();
   const [category, setCategory] = useState<LabCategory>('all');
   const [selectedType, setSelectedType] = useState<AnimationType>('circulation');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsFullscreen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullscreen]);
 
   const categories: Array<{ id: LabCategory; label: string; icon: React.ReactNode }> = [
     { id: 'all', label: L(lang, 'Tümü', 'All'), icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
@@ -499,7 +511,13 @@ export const InteractiveBiologyLab: React.FC<InteractiveBiologyLabProps> = ({
   };
 
   return (
-    <div className="p-4 sm:p-5 space-y-5">
+    <div
+      className={
+        isFullscreen
+          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 sm:p-5 overflow-y-auto shadow-2xl space-y-5'
+          : 'p-4 sm:p-5 space-y-5'
+      }
+    >
       {/* Header & Category Filter */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
         <div>
@@ -535,6 +553,14 @@ export const InteractiveBiologyLab: React.FC<InteractiveBiologyLabProps> = ({
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((v) => !v)}
+            aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
+            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
         </div>
       </div>
 
