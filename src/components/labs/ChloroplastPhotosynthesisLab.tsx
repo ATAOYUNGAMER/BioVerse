@@ -429,9 +429,89 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
     let downX = 0;
     let downY = 0;
 
+    // Sleek, crisp target ring (amber halo + white center dot) on the exact chloroplast part
+    const markerGroup = new THREE.Group();
+    markerGroup.visible = false;
+    markerGroup.renderOrder = 99;
+    const markerRingGeo = regGeo(new THREE.TorusGeometry(0.15, 0.018, 10, 32));
+    const markerDotGeo = regGeo(new THREE.SphereGeometry(0.042, 16, 16));
+    const markerRingMat = regMat(
+      new THREE.MeshBasicMaterial({
+        color: 0xfacc15,
+        depthTest: false,
+        transparent: true,
+        opacity: 0.96,
+      }),
+    );
+    const markerDotMat = regMat(
+      new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        depthTest: false,
+        transparent: true,
+        opacity: 0.98,
+      }),
+    );
+    const markerRing = new THREE.Mesh(markerRingGeo, markerRingMat);
+    markerRing.renderOrder = 99;
+    const markerDot = new THREE.Mesh(markerDotGeo, markerDotMat);
+    markerDot.renderOrder = 100;
+    markerGroup.add(markerRing, markerDot);
+    scene.add(markerGroup);
+
+    const markerBox = new THREE.Box3();
+    const markerCenter = new THREE.Vector3();
+    const markerTmpVec = new THREE.Vector3();
+    const SHELL_PART_IDS = new Set(['outer-membrane', 'inner-membrane', 'stroma']);
+
+    const resolvePartMarkerPoint = (grp: THREE.Group, id: string, out: THREE.Vector3): boolean => {
+      grp.updateMatrixWorld(true);
+      if (SHELL_PART_IDS.has(id)) {
+        let bestMesh: THREE.Mesh | null = null;
+        grp.traverse((obj) => {
+          if (!bestMesh && (obj as THREE.Mesh).isMesh) {
+            bestMesh = obj as THREE.Mesh;
+          }
+        });
+        if (bestMesh) {
+          const mesh = bestMesh as THREE.Mesh;
+          const posAttr = mesh.geometry?.getAttribute('position');
+          if (posAttr && posAttr.count > 0) {
+            let bestScore = -Infinity;
+            const bestLocal = new THREE.Vector3();
+            const step = Math.max(1, Math.floor(posAttr.count / 120));
+            for (let i = 0; i < posAttr.count; i += step) {
+              markerTmpVec.fromBufferAttribute(posAttr, i).applyMatrix4(mesh.matrixWorld);
+              const score = markerTmpVec.z * 1.4 - markerTmpVec.y * 0.4;
+              if (score > bestScore) {
+                bestScore = score;
+                bestLocal.copy(markerTmpVec);
+              }
+            }
+            out.copy(bestLocal);
+            return true;
+          }
+        }
+      }
+
+      const target: THREE.Object3D = grp.children.length > 0 ? grp.children[0] : grp;
+      markerBox.setFromObject(target);
+      if (!markerBox.isEmpty()) {
+        markerBox.getCenter(out);
+        return true;
+      }
+      markerBox.setFromObject(grp);
+      if (!markerBox.isEmpty()) {
+        markerBox.getCenter(out);
+        return true;
+      }
+      return false;
+    };
+
     const syncGroupMaterialsAndRender = () => {
       const sel = selectedPartRef.current;
       const isExp = explodedRef.current;
+      let markerPlaced = false;
+
       groups.forEach((grp, id) => {
         const off = offsets.get(id);
         if (off) {
@@ -442,18 +522,29 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           const m = (child as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
           if (m && 'emissive' in m) {
             if (isSel) {
-              m.emissive.setHex(0xd8cfa0);
-              m.emissiveIntensity = 0.2;
+              m.emissive.setHex(0xf59e0b);
+              m.emissiveIntensity = 0.36;
             } else if (id === 'thylakoid-lumen') {
               m.emissive.setHex(0x6f95a2);
-              m.emissiveIntensity = 0.24;
+              m.emissiveIntensity = 0.22;
             } else {
               m.emissive.setHex(0x000000);
               m.emissiveIntensity = 0;
             }
           }
         });
+
+        if (isSel && resolvePartMarkerPoint(grp, id, markerCenter)) {
+          markerGroup.position.copy(markerCenter);
+          markerGroup.quaternion.copy(camera.quaternion);
+          markerGroup.visible = true;
+          markerPlaced = true;
+        }
       });
+
+      if (!markerPlaced) {
+        markerGroup.visible = false;
+      }
 
       renderer.render(scene, camera);
 
