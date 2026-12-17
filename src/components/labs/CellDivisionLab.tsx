@@ -90,11 +90,11 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
+    <div className="bg-white dark:bg-slate-950 overflow-hidden">
       {/* Header Toolbar */}
-      <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-indigo-50/50 dark:bg-indigo-950/20 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-400">
             <Dna className="w-3.5 h-3.5" />
             {L(
               lang,
@@ -343,7 +343,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div className="rounded-xl p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                   <div className="text-[11px] font-semibold uppercase text-slate-500">
                     {L(lang, 'Çekirdek Zarı', 'Nuclear Envelope')}
