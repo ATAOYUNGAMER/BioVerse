@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   ChevronLeft,
   ChevronRight,
@@ -23,7 +22,15 @@ import {
 } from '../../data/flagshipLabsData';
 import { pickLocalized } from '../../i18n/translations';
 import { locText as L, useTranslationStoreSnapshot } from '../../i18n/translationStore';
-import { softenSceneMaterials } from '../../utils/threeRealism';
+import {
+  attachWebGLContextHandlers,
+  createContactShadowPlane,
+  createSafeWebGLRenderer,
+  createStudioEnvironment,
+  setupStudioLighting,
+  softenSceneMaterials,
+} from '../../utils/threeRealism';
+import { LabViewportFrame } from './LabViewportFrame';
 
 interface ChloroplastPhotosynthesisLabProps {
   lang: string;
@@ -61,10 +68,11 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
   const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
   const [cutawayPct, setCutawayPct] = useState(65);
   const [exploded, setExploded] = useState(false);
-  const [showLabels, setShowLabels] = useState(true);
+  const [labelMode, setLabelMode] = useState<'selected' | 'all' | 'off'>('selected');
   const [autoRotate, setAutoRotate] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [webglError, setWebglError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [labels, setLabels] = useState<ProjectedChloroLabel[]>([]);
 
   const visibleSteps = useMemo(() => {
@@ -107,20 +115,24 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
   selectedPartRef.current = selectedPartId;
   const explodedRef = useRef(exploded);
   explodedRef.current = exploded;
-  const showLabelsRef = useRef(showLabels);
-  showLabelsRef.current = showLabels;
+  const labelModeRef = useRef(labelMode);
+  labelModeRef.current = labelMode;
   const autoRotateRef = useRef(autoRotate);
   autoRotateRef.current = autoRotate;
+  const cutawayPctRef = useRef(cutawayPct);
+  cutawayPctRef.current = cutawayPct;
+  const cutawayUpdaterRef = useRef<((pct: number) => void) | null>(null);
+  const autoRotateStarterRef = useRef<(() => void) | null>(null);
+  const langRef = useRef(lang);
+  langRef.current = lang;
 
   // Build 3D Procedural Chloroplast Scene
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    } catch {
+    const renderer = createSafeWebGLRenderer({ isDark, enableShadows: true, exposure: 1.06 });
+    if (!renderer) {
       setWebglError(true);
       return;
     }
@@ -129,40 +141,38 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
     const gl = renderer.getContext();
     const rendererInfo = gl ? String(gl.getParameter(gl.RENDERER) || '') : '';
     const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererInfo);
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    if (isSoftwareGl) {
+      renderer.setPixelRatio(1);
+      renderer.shadowMap.enabled = false;
+    }
+    renderer.setClearAlpha(0);
     const width = container.clientWidth || 640;
     const height = container.clientHeight || 420;
     renderer.setSize(width, height);
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
+    const detachContextHandlers = attachWebGLContextHandlers(
+      renderer.domElement,
+      () => setWebglError(true),
+      () => setWebglError(false),
+    );
+
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(isDark ? 0x07120e : 0xf0fdf4);
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmrem.fromScene(roomEnv, 0.04);
-    roomEnv.dispose();
-    scene.environment = envTarget.texture;
+    scene.background = null;
+    const studioEnv = createStudioEnvironment(renderer, scene);
+    const studioLights = setupStudioLighting(scene, isDark, { enableShadows: !isSoftwareGl, keyPosition: [5, 7, 5] });
+    const contactShadow = createContactShadowPlane(3.6, -1.65, isDark);
+    scene.add(contactShadow.mesh);
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
     camera.position.set(0.3, 3.2, 5.9);
     cameraRef.current = camera;
 
-    const key = new THREE.DirectionalLight(0xffffff, 1.8);
-    key.position.set(5, 7, 5);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0x86efac, 0.75);
-    rim.position.set(-5, 2, -4);
-    scene.add(rim);
-    scene.add(new THREE.HemisphereLight(0xecfdf5, 0x14532d, 0.75));
-
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
-    controls.autoRotate = autoRotateRef.current;
+    controls.autoRotate = !isSoftwareGl && autoRotateRef.current;
     controls.autoRotateSpeed = 0.65;
     controls.minDistance = 3.0;
     controls.maxDistance = 12.0;
@@ -176,9 +186,15 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
     const offsets = new Map<string, THREE.Vector3>();
 
     const seg = isSoftwareGl ? 18 : 32;
-    const cutNorm = cutawayPct / 100;
-    const phiLen = Math.PI * (2 - cutNorm * 0.85);
-    const thetaStart = Math.PI * (0.04 + cutNorm * 0.25);
+    const calcCutParams = (pct: number) => {
+      const cutNorm = pct / 100;
+      return {
+        phiLen: Math.PI * (2 - cutNorm * 0.85),
+        thetaStart: Math.PI * (0.04 + cutNorm * 0.25),
+      };
+    };
+    const { phiLen, thetaStart } = calcCutParams(cutawayPctRef.current);
+    const cutawayUpdaters: Array<(pct: number) => void> = [];
 
     const addPartGroup = (
       id: string,
@@ -205,6 +221,14 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       geos.push(g);
       return g;
     };
+    const replaceGeo = (mesh: THREE.Mesh, nextGeo: THREE.BufferGeometry) => {
+      const prev = mesh.geometry;
+      const idx = geos.indexOf(prev);
+      if (idx !== -1) geos.splice(idx, 1);
+      prev.dispose();
+      geos.push(nextGeo);
+      mesh.geometry = nextGeo;
+    };
     const regMat = <T extends THREE.Material>(m: T): T => {
       mats.push(m);
       return m;
@@ -227,6 +251,12 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       const mesh = new THREE.Mesh(geo, mat);
       mesh.renderOrder = 1;
       g.add(mesh);
+      cutawayUpdaters.push((pct) => {
+        const p = calcCutParams(pct);
+        const next = new THREE.SphereGeometry(2.35, seg, seg, 0, p.phiLen, p.thetaStart, Math.PI - p.thetaStart);
+        next.scale(1.25, 0.56, 0.82);
+        replaceGeo(mesh, next);
+      });
     });
 
     // 2. Inner Membrane & Intermembrane space
@@ -246,6 +276,12 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       const mesh = new THREE.Mesh(geo, mat);
       mesh.renderOrder = 2;
       g.add(mesh);
+      cutawayUpdaters.push((pct) => {
+        const p = calcCutParams(pct);
+        const next = new THREE.SphereGeometry(2.16, seg, seg, 0, p.phiLen, p.thetaStart + 0.03, Math.PI - (p.thetaStart + 0.03));
+        next.scale(1.23, 0.53, 0.80);
+        replaceGeo(mesh, next);
+      });
     });
 
     // 3. Stroma translucent matrix floor
@@ -376,13 +412,17 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
     partCentersRef.current = centers;
     baseOffsetsRef.current = offsets;
 
-    // Vibrant, realistic chloroplast material pass with organic bump variation.
+    // Vibrant, realistic chloroplast material pass with organic bump, roughness variation & clearcoat.
     const disposeMaterialPass = softenSceneMaterials(
       scene,
       isDark
-        ? { saturationFactor: 0.92, maxLightness: 0.66, addOrganicBump: true, minRoughness: 0.28 }
-        : { saturationFactor: 0.96, maxLightness: 0.62, addOrganicBump: true, minRoughness: 0.28 },
+        ? { saturationFactor: 0.92, maxLightness: 0.66, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28, clearcoat: 0.16 }
+        : { saturationFactor: 0.96, maxLightness: 0.62, addOrganicBump: true, addRoughnessMap: true, minRoughness: 0.28, clearcoat: 0.16 },
     );
+
+    cutawayUpdaterRef.current = (pct: number) => {
+      cutawayUpdaters.forEach((fn) => fn(pct));
+    };
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
@@ -417,7 +457,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
 
       renderer.render(scene, camera);
 
-      if (showLabelsRef.current) {
+      if (labelModeRef.current === 'all') {
         const w = container.clientWidth || 640;
         const h = container.clientHeight || 420;
         const nextLabels: ProjectedChloroLabel[] = [];
@@ -429,15 +469,32 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           if (isExp && off) v.add(off);
           v.project(camera);
           const inFront = v.z < 1 && v.z > -1;
+          if (!inFront) return;
           nextLabels.push({
             id: part.id,
-            name: pickLocalized(part.name, lang).split(' (')[0],
+            name: pickLocalized(part.name, langRef.current).split(' (')[0],
             hex: part.colorHex,
-            x: (v.x * 0.5 + 0.5) * w,
-            y: (-v.y * 0.5 + 0.5) * h,
-            visible: inFront,
+            x: Math.max(66, Math.min(w - 66, (v.x * 0.5 + 0.5) * w)),
+            y: Math.max(22, Math.min(h - 22, (-v.y * 0.5 + 0.5) * h)),
+            visible: true,
           });
         });
+        // Gentle 2D collision repulsion so adjacent labels never overlap
+        for (let iter = 0; iter < 6; iter += 1) {
+          for (let i = 0; i < nextLabels.length; i += 1) {
+            for (let j = i + 1; j < nextLabels.length; j += 1) {
+              const a = nextLabels[i];
+              const b = nextLabels[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              if (Math.abs(dx) < 108 && Math.abs(dy) < 26) {
+                const pushY = dy >= 0 ? 13 : -13;
+                a.y = Math.max(22, Math.min(h - 22, a.y - pushY));
+                b.y = Math.max(22, Math.min(h - 22, b.y + pushY));
+              }
+            }
+          }
+        }
         setLabels(nextLabels);
       } else {
         setLabels([]);
@@ -474,15 +531,31 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
 
     const spinLoop = () => {
       if (!alive) return;
-      if (autoRotateRef.current) {
+      if (autoRotateRef.current && !isSoftwareGl) {
         controls.autoRotate = true;
         controls.update();
         syncGroupMaterialsAndRender();
+        rafId = requestAnimationFrame(spinLoop);
+      } else {
+        controls.autoRotate = false;
+        rafId = 0;
       }
-      rafId = requestAnimationFrame(spinLoop);
     };
+    const startAutoRotate = () => {
+      if (!alive || isSoftwareGl) return;
+      if (autoRotateRef.current && !rafId) {
+        rafId = requestAnimationFrame(spinLoop);
+      } else if (!autoRotateRef.current) {
+        controls.autoRotate = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+    };
+    autoRotateStarterRef.current = startAutoRotate;
     if (!isSoftwareGl && autoRotateRef.current) {
-      spinLoop();
+      rafId = requestAnimationFrame(spinLoop);
     }
 
     const ro = new ResizeObserver(() => {
@@ -500,6 +573,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       alive = false;
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      detachContextHandlers();
       controls.removeEventListener('change', onControlsChange);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
@@ -507,18 +581,29 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());
       disposeMaterialPass();
-      envTarget.dispose();
-      pmrem.dispose();
+      contactShadow.dispose();
+      studioLights.dispose();
+      studioEnv.dispose();
       renderer.dispose();
+      requestRenderRef.current = null;
+      cutawayUpdaterRef.current = null;
+      autoRotateStarterRef.current = null;
     };
-  }, [cutawayPct, isDark, lang]);
+  }, [isDark, retryKey]);
 
   useEffect(() => {
-    if (controlsRef.current) {
-      controlsRef.current.autoRotate = autoRotate;
-    }
+    cutawayUpdaterRef.current?.(cutawayPct);
     requestRenderRef.current?.();
-  }, [selectedPartId, exploded, showLabels, autoRotate, translationSnap.version]);
+  }, [cutawayPct]);
+
+  useEffect(() => {
+    autoRotateStarterRef.current?.();
+    requestRenderRef.current?.();
+  }, [autoRotate]);
+
+  useEffect(() => {
+    requestRenderRef.current?.();
+  }, [selectedPartId, exploded, labelMode, lang, translationSnap.version]);
 
   const toggleFullscreen = () => {
     const el = outerRef.current;
@@ -583,15 +668,21 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
 
           <button
             type="button"
-            onClick={() => setShowLabels((v) => !v)}
+            onClick={() =>
+              setLabelMode((prev) => (prev === 'selected' ? 'all' : prev === 'all' ? 'off' : 'selected'))
+            }
             className={`px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1 border transition ${
-              showLabels
+              labelMode !== 'off'
                 ? 'bg-slate-900 dark:bg-white border-slate-900 dark:border-white text-white dark:text-slate-900'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
             }`}
           >
             <Tag className="w-3.5 h-3.5" />
-            {L(lang, 'Etiketler', 'Labels')}
+            {labelMode === 'selected'
+              ? L(lang, 'Etiket: Seçili', 'Label: Selected')
+              : labelMode === 'all'
+                ? L(lang, 'Etiket: Tümü', 'Label: All')
+                : L(lang, 'Etiket: Kapalı', 'Label: Off')}
           </button>
 
           <button
@@ -638,41 +729,57 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       <div className="grid grid-cols-1 xl:grid-cols-12">
         {/* Left: Interactive 3D Chloroplast Stage + Part Picker */}
         <div className="xl:col-span-6 border-b xl:border-b-0 xl:border-e border-slate-200 dark:border-slate-800 flex flex-col">
-          <div className="relative h-[360px] sm:h-[400px] bg-emerald-50/40 dark:bg-slate-900 overflow-hidden">
-            {webglError ? (
-              <div className="h-full flex items-center justify-center p-6 text-sm text-slate-500">
-                {L(lang, '3D Kloroplast Kesiti', '3D Chloroplast Cutaway')}
-              </div>
-            ) : (
-              <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
-            )}
-
-            {/* Projected 3D labels */}
-            {showLabels &&
-              labels.map((lbl) =>
-                lbl.visible ? (
-                  <button
-                    key={lbl.id}
-                    type="button"
-                    onClick={() => setSelectedPartId(lbl.id)}
-                    style={{
-                      left: `${Math.max(18, Math.min(lbl.x, 540))}px`,
-                      top: `${Math.max(16, Math.min(lbl.y, 370))}px`,
-                    }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md text-[10px] font-semibold shadow-sm border transition pointer-events-auto ${
-                      selectedPartId === lbl.id
-                        ? 'bg-emerald-600 text-white border-emerald-400 scale-105 z-20'
-                        : 'bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700 z-10'
-                    }`}
-                  >
+          <div className="p-2.5 bg-slate-50/40 dark:bg-[#0e1317]/40">
+            <LabViewportFrame
+              isDark={isDark}
+              error={webglError}
+              onRetry={() => {
+                setWebglError(false);
+                setRetryKey((k) => k + 1);
+              }}
+              className="h-[360px] sm:h-[400px]"
+              topLeft={
+                labelMode === 'selected' && activePart ? (
+                  <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm backdrop-blur-sm">
                     <span
-                      className="inline-block w-1.5 h-1.5 rounded-full me-1"
-                      style={{ backgroundColor: lbl.hex }}
+                      className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: activePart.colorHex }}
                     />
-                    {lbl.name}
-                  </button>
-                ) : null,
+                    <span className="truncate max-w-[200px] sm:max-w-[260px]">
+                      {pickLocalized(activePart.name, lang).split(' (')[0]}
+                    </span>
+                  </div>
+                ) : undefined
+              }
+              hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom')}
+            >
+              <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
+
+              {/* Projected 3D labels (only when labelMode === 'all') */}
+              {labelMode === 'all' && labels.length > 0 && (
+                <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                  {labels.map((lbl) => (
+                    <button
+                      key={lbl.id}
+                      type="button"
+                      onClick={() => setSelectedPartId(lbl.id)}
+                      style={{ left: `${lbl.x}px`, top: `${lbl.y}px` }}
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap shadow-sm border transition pointer-events-auto backdrop-blur-sm ${
+                        selectedPartId === lbl.id
+                          ? 'bg-slate-900/90 text-white border-white/25 z-20'
+                          : 'bg-white/90 dark:bg-slate-900/85 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-slate-700 z-10'
+                      }`}
+                    >
+                      <span
+                        className="inline-block w-2 h-2 rounded-full me-1.5"
+                        style={{ backgroundColor: lbl.hex }}
+                      />
+                      {lbl.name}
+                    </button>
+                  ))}
+                </div>
               )}
+            </LabViewportFrame>
           </div>
 
           {/* 3D Structure Part Selector + Inspector */}
