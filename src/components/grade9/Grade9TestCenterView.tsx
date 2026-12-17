@@ -298,7 +298,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
               'border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800';
             if (answered) {
               if (isCorrect) {
-                cls = 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-100 font-semibold';
+                cls = 'border-green-600 bg-green-50 dark:bg-green-950/60 text-green-900 dark:text-green-100 font-semibold';
               } else if (isPicked) {
                 cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
               }
@@ -324,7 +324,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
                   <strong className="font-mono me-2">{String.fromCharCode(65 + idx)})</strong>
                   {opt}
                 </span>
-                {answered && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
+                {answered && isCorrect && <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400 shrink-0" />}
                 {answered && isPicked && !isCorrect && <XCircle className="w-4 h-4 text-rose-600 shrink-0" />}
               </button>
             );
@@ -404,9 +404,9 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
-              <div className="rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50/60 dark:bg-emerald-950/30 p-3">
+              <div className="rounded-lg border border-green-200 dark:border-green-900 bg-green-50/60 dark:bg-green-950/30 p-3">
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">Doğru</div>
-                <div className="text-xl font-bold font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">
+                <div className="text-xl font-bold font-mono text-green-700 dark:text-green-400 tabular-nums">
                   {evaluation.attempt.correctCount}
                 </div>
               </div>
