@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   ArrowRight,
@@ -21,6 +21,7 @@ import { SCIENTISTS, SCIENTIST_FIELDS } from '../data/scientists';
 import type { BiologySectionId } from '../types/bioverse';
 import { computeLevelFromXp } from '../utils/grade9Engine';
 import { buildFlagshipLabs } from './home/homeBuilders';
+import bioverseLogo from '../assets/images/bioverse-logo.jpg';
 
 export const HomePage: React.FC = () => {
   const {
@@ -34,6 +35,7 @@ export const HomePage: React.FC = () => {
 
   const [heroSearch, setHeroSearch] = useState('');
   const [factOffset, setFactOffset] = useState(0);
+  const [scientistPhotoUrl, setScientistPhotoUrl] = useState<string | null>(null);
 
   const now = new Date();
   const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / (1000 * 60 * 60 * 24));
@@ -56,6 +58,25 @@ export const HomePage: React.FC = () => {
         .map((part) => part[0]?.toUpperCase() ?? '')
         .join('')
     : '';
+
+  useEffect(() => {
+    if (!scientistOfDay?.name) return;
+    let active = true;
+    const title = encodeURIComponent(scientistOfDay.name.replace(/\s+/g, '_'));
+    fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${title}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { thumbnail?: { source?: string }; originalimage?: { source?: string } } | null) => {
+        if (!active) return;
+        const url = data?.originalimage?.source ?? data?.thumbnail?.source ?? null;
+        setScientistPhotoUrl(url);
+      })
+      .catch(() => {
+        if (active) setScientistPhotoUrl(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [scientistOfDay?.name]);
 
   const quickLinks: Array<{
     id: BiologySectionId;
@@ -148,34 +169,14 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <button
-            type="button"
-            onClick={() => navigate('organisms', heroOrganism?.id)}
-            className="group w-full text-start bio-panel overflow-hidden"
-          >
-            <div className="relative">
-              <img
-                src={heroOrganism?.image}
-                alt={heroOrganism?.scientificName}
-                className="w-full aspect-[16/10] max-h-[240px] object-cover group-hover:scale-[1.02] transition duration-500"
-              />
-              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-md bg-slate-950/75 text-xs font-medium text-white">
-                {heroOrganism?.scientificName}
-              </span>
-            </div>
-            <div className="px-4 py-3 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {loc({ tr: 'Günün Canlısı', en: 'Organism of the Day' })}
-                </div>
-                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
-                  {loc(heroOrganism?.commonName)}
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition rtl:rotate-180 shrink-0" />
-            </div>
-          </button>
+        <div className="lg:col-span-5 flex items-center justify-center">
+          <div className="w-full max-w-[320px] sm:max-w-[340px] aspect-square rounded-3xl overflow-hidden bg-[#081320] border border-slate-200/80 dark:border-white/10 shadow-sm">
+            <img
+              src={bioverseLogo}
+              alt="Bioverse"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
@@ -318,41 +319,86 @@ export const HomePage: React.FC = () => {
         ))}
       </section>
 
-      {/* ============ GÜNÜN BİLİM İNSANI ============ */}
-      {scientistOfDay && (
-        <section className="bio-panel p-5 sm:p-6">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <span className="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white font-black text-base grid place-items-center">
-              {scientistInitials}
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                {loc({ tr: 'Günün Bilim İnsanı', en: 'Scientist of the Day' })}
-              </div>
-              <div className="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
-                {scientistOfDay.name}
-                <span className="ms-2 text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
-                  {scientistOfDay.years}
-                </span>
-              </div>
-              <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                {loc(scientistFieldLabel)} · {loc(scientistOfDay.field)}
-              </div>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
-                {loc(scientistOfDay.bio)}
-              </p>
+      {/* ============ 4. GÜNÜN BİLİM İNSANI & GÜNÜN CANLISI ============ */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+        {scientistOfDay && (
+          <button
+            type="button"
+            onClick={() => navigate('scientists', scientistOfDay.id)}
+            className="group w-full h-full text-start bio-panel overflow-hidden flex flex-col"
+          >
+            <div className="relative w-full aspect-[16/10] max-h-[240px] bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 overflow-hidden">
+              {scientistPhotoUrl ? (
+                <img
+                  src={scientistPhotoUrl}
+                  alt={scientistOfDay.name}
+                  onError={() => setScientistPhotoUrl(null)}
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition duration-500"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-emerald-900/80 via-slate-900 to-teal-950">
+                  <span className="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 text-white font-black text-xl grid place-items-center">
+                    {scientistInitials}
+                  </span>
+                  <span className="text-xs font-medium text-emerald-200/80">
+                    {loc(scientistFieldLabel)}
+                  </span>
+                </div>
+              )}
+              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-md bg-slate-950/75 text-xs font-medium text-white">
+                {scientistOfDay.years}
+              </span>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate('scientists', scientistOfDay.id)}
-              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:border-slate-400 transition"
-            >
-              {loc({ tr: 'Profili Aç', en: 'Open Profile' })}
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
-          </div>
-        </section>
-      )}
+            <div className="px-4 py-3.5 flex-1 flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  {loc({ tr: 'Günün Bilim İnsanı', en: 'Scientist of the Day' })}
+                </div>
+                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                  {scientistOfDay.name}
+                </div>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                  {loc(scientistOfDay.bio)}
+                </p>
+              </div>
+              <ArrowRight className="w-4 h-4 mt-1 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition rtl:rotate-180 shrink-0" />
+            </div>
+          </button>
+        )}
+
+        {heroOrganism && (
+          <button
+            type="button"
+            onClick={() => navigate('organisms', heroOrganism.id)}
+            className="group w-full h-full text-start bio-panel overflow-hidden flex flex-col"
+          >
+            <div className="relative w-full aspect-[16/10] max-h-[240px] overflow-hidden">
+              <img
+                src={heroOrganism.image}
+                alt={heroOrganism.scientificName}
+                className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500"
+              />
+              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-md bg-slate-950/75 text-xs font-medium text-white">
+                {heroOrganism.scientificName}
+              </span>
+            </div>
+            <div className="px-4 py-3.5 flex-1 flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  {loc({ tr: 'Günün Canlısı', en: 'Organism of the Day' })}
+                </div>
+                <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                  {loc(heroOrganism.commonName)}
+                </div>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                  {loc(heroOrganism.summary)}
+                </p>
+              </div>
+              <ArrowRight className="w-4 h-4 mt-1 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition rtl:rotate-180 shrink-0" />
+            </div>
+          </button>
+        )}
+      </section>
 
       {/* ============ 4. GÜNÜN KISA BİLGİSİ ============ */}
       <section className="bio-panel px-4 py-3.5 flex items-center justify-between gap-3">
