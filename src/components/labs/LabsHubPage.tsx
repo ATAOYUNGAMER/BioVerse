@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Activity, Box, Dna, FlaskConical, GitBranch, Microscope, PlayCircle, Sun } from 'lucide-react';
+import { Activity, Box, ChevronDown, Dna, FlaskConical, GitBranch, Microscope, PlayCircle, Sun } from 'lucide-react';
 import { useBioverse } from '../../context/BioverseContext';
 import { Cell3DLab } from './Cell3DLab';
 import { CellDivisionLab } from './CellDivisionLab';
@@ -41,6 +41,7 @@ export const LabsHubPage: React.FC = () => {
 
   const initialTab: HubTabId = selectedId && VALID_TABS.has(selectedId) ? (selectedId as HubTabId) : 'cell-3d';
   const [activeTab, setActiveTab] = useState<HubTabId>(initialTab);
+  const [mobilePickerOpen, setMobilePickerOpen] = useState(false);
   const isDark = theme === 'dark';
 
   useEffect(() => {
@@ -137,7 +138,63 @@ export const LabsHubPage: React.FC = () => {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         <aside className="xl:col-span-3 min-w-0">
-          <div className="flex xl:flex-col gap-1.5 overflow-x-auto pb-1 xl:pb-0 xl:sticky xl:top-20 bio-panel p-1.5">
+          {/* Mobil / Tablet Kompakt Laboratuvar Seçici */}
+          <div className="xl:hidden bio-panel p-2.5 space-y-2.5">
+            <button
+              type="button"
+              onClick={() => setMobilePickerOpen((prev) => !prev)}
+              aria-expanded={mobilePickerOpen}
+              className="w-full flex items-center justify-between gap-3 rounded-lg px-2 py-1 text-start"
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span className="w-9 h-9 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 grid place-items-center shrink-0">
+                  {activeMeta.icon}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-slate-900 dark:text-white truncate">
+                    {activeMeta.label}
+                  </span>
+                  <span className="block text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    {activeMeta.blurb}
+                  </span>
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200 shrink-0">
+                <span>{L(lang, 'Değiştir', 'Switch')}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${mobilePickerOpen ? 'rotate-180' : ''}`} />
+              </span>
+            </button>
+
+            {mobilePickerOpen && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 pt-2 border-t border-slate-200 dark:border-white/10">
+                {tabs.map((tab) => {
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(tab.id);
+                        navigate('labs', tab.id);
+                        setMobilePickerOpen(false);
+                      }}
+                      className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-start text-xs font-semibold transition-colors ${
+                        active
+                          ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                          : 'bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200'
+                      }`}
+                    >
+                      <span className="shrink-0">{tab.icon}</span>
+                      <span className="truncate">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Masaüstü Sol Liste */}
+          <div className="hidden xl:flex xl:flex-col gap-1.5 xl:sticky xl:top-20 bio-panel p-1.5">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -172,7 +229,7 @@ export const LabsHubPage: React.FC = () => {
 
         <div className="xl:col-span-9 min-w-0">
           <div className="bio-panel overflow-hidden">
-            <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-200 dark:border-white/10">
+            <div className="hidden xl:flex items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-200 dark:border-white/10">
               <div className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-800 dark:text-slate-100 min-w-0 truncate">
                 {activeMeta.icon}
                 <span className="truncate">{activeMeta.label}</span>

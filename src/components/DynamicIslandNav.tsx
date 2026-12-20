@@ -1,0 +1,292 @@
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  Activity,
+  Atom,
+  BookOpen,
+  Box,
+  ChevronDown,
+  Compass,
+  Dna,
+  GitBranch,
+  Globe2,
+  HeartPulse,
+  Home,
+  Leaf,
+  Microscope,
+  Moon,
+  Search,
+  Settings,
+  ShieldAlert,
+  Sun,
+  Users,
+  Wrench,
+  X,
+} from 'lucide-react';
+import { useBioverse } from '../context/BioverseContext';
+import { getLanguageMeta } from '../i18n/languages';
+import type { UIKey } from '../i18n/translations';
+import type { BiologySectionId } from '../types/bioverse';
+
+/**
+ * Bağımsız ve tek noktadan kaldırılabilir Dinamik Ada (Dynamic Island) gezinme bileşeni.
+ * Beğenilmezse Header.tsx içindeki `ENABLE_DYNAMIC_ISLAND_NAV` bayrağı `false` yapılarak
+ * veya bu dosya silinerek klasik menüye anında dönülebilir.
+ */
+
+interface IslandLink {
+  id: BiologySectionId;
+  labelTr: string;
+  labelEn: string;
+  key?: UIKey;
+  icon: React.ReactNode;
+  accent?: string;
+}
+
+const QUICK_DESTINATIONS: IslandLink[] = [
+  { id: 'home', labelTr: 'Ana Sayfa', labelEn: 'Home', icon: <Home className="w-4 h-4" />, accent: 'text-sky-300' },
+  { id: 'labs', labelTr: '3D Lab', labelEn: '3D Lab', icon: <Box className="w-4 h-4" />, accent: 'text-emerald-300' },
+  { id: 'grade9', labelTr: '9. Sınıf', labelEn: 'Grade 9', icon: <BookOpen className="w-4 h-4" />, accent: 'text-amber-300' },
+  { id: 'viruses', labelTr: 'Virüsler', labelEn: 'Viruses', icon: <ShieldAlert className="w-4 h-4" />, accent: 'text-rose-300' },
+];
+
+const TOPIC_GROUPS: Array<{
+  id: string;
+  titleTr: string;
+  titleEn: string;
+  items: IslandLink[];
+}> = [
+  {
+    id: 'life',
+    titleTr: 'Canlılar ve Yaşam',
+    titleEn: 'Life & Organisms',
+    items: [
+      { id: 'organisms', key: 'nav.organisms', labelTr: 'Canlılar', labelEn: 'Organisms', icon: <Microscope className="w-3.5 h-3.5" /> },
+      { id: 'human-biology', key: 'nav.humanBiology', labelTr: 'İnsan Biyolojisi', labelEn: 'Human Biology', icon: <Activity className="w-3.5 h-3.5" /> },
+      { id: 'ecology', key: 'nav.ecology', labelTr: 'Ekoloji', labelEn: 'Ecology', icon: <Leaf className="w-3.5 h-3.5" /> },
+      { id: 'evolution', labelTr: 'Evrim Merkezi', labelEn: 'Evolution Center', icon: <GitBranch className="w-3.5 h-3.5" /> },
+    ],
+  },
+  {
+    id: 'molecular',
+    titleTr: 'Hücre ve Moleküler',
+    titleEn: 'Cell & Molecular',
+    items: [
+      { id: 'biochemistry', key: 'nav.biochemistry', labelTr: 'Biyokimya', labelEn: 'Biochemistry', icon: <Atom className="w-3.5 h-3.5" /> },
+      { id: 'genetics', key: 'nav.genetics', labelTr: 'Genetik', labelEn: 'Genetics', icon: <Dna className="w-3.5 h-3.5" /> },
+    ],
+  },
+  {
+    id: 'culture',
+    titleTr: 'Keşif ve Kültür',
+    titleEn: 'Discovery & Culture',
+    items: [
+      { id: 'scientists', labelTr: 'Bilim İnsanları', labelEn: 'Scientists', icon: <Users className="w-3.5 h-3.5" /> },
+      { id: 'everyday-biology', labelTr: 'Günlük Biyoloji', labelEn: 'Everyday Biology', icon: <HeartPulse className="w-3.5 h-3.5" /> },
+      { id: 'plant-care', labelTr: 'Bitki Bakımı', labelEn: 'Plant Care', icon: <Leaf className="w-3.5 h-3.5" /> },
+      { id: 'discover', key: 'nav.discover', labelTr: 'Keşfet', labelEn: 'Discover', icon: <Compass className="w-3.5 h-3.5" /> },
+      { id: 'tools', key: 'nav.tools', labelTr: 'Araçlar', labelEn: 'Tools', icon: <Wrench className="w-3.5 h-3.5" /> },
+    ],
+  },
+];
+
+export const DynamicIslandNav: React.FC = () => {
+  const { activeSection, navigate, theme, toggleTheme, lang, setLanguageModalOpen, t, loc } = useBioverse();
+  const [expanded, setExpanded] = useState(false);
+  const langMeta = getLanguageMeta(lang);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setExpanded(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [expanded]);
+
+  const allItems: IslandLink[] = [
+    ...QUICK_DESTINATIONS,
+    ...TOPIC_GROUPS.flatMap((g) => g.items),
+    { id: 'search', labelTr: 'Arama', labelEn: 'Search', icon: <Search className="w-4 h-4" /> },
+    { id: 'settings', labelTr: 'Ayarlar', labelEn: 'Settings', icon: <Settings className="w-4 h-4" /> },
+  ];
+
+  const currentItem = allItems.find((item) => item.id === activeSection) ?? QUICK_DESTINATIONS[0];
+  const currentLabel = currentItem.key ? t(currentItem.key) : loc({ tr: currentItem.labelTr, en: currentItem.labelEn });
+
+  const go = (id: BiologySectionId) => {
+    navigate(id);
+    setExpanded(false);
+  };
+
+  return (
+    <>
+      {/* Kapalı Dinamik Ada Kapsülü */}
+      <motion.button
+        type="button"
+        layout
+        onClick={() => setExpanded((prev) => !prev)}
+        aria-expanded={expanded}
+        aria-label={loc({ tr: 'Dinamik Ada Menüsü', en: 'Dynamic Island Menu' })}
+        whileTap={{ scale: 0.96 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+        className="relative inline-flex items-center gap-2 sm:gap-3 rounded-full bg-slate-950 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 border border-white/15 shadow-[0_8px_24px_rgba(2,6,23,0.35)] hover:border-emerald-400/45 transition-colors max-w-[230px] sm:max-w-[280px]"
+      >
+        <span className="relative flex h-2 w-2 shrink-0">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+        </span>
+        <span className={`shrink-0 ${currentItem.accent ?? 'text-emerald-300'}`}>{currentItem.icon}</span>
+        <span className="text-xs font-semibold tracking-tight truncate">{currentLabel}</span>
+        <span className="hidden sm:inline-flex items-center rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-300">
+          {loc({ tr: 'Menü', en: 'Menu' })}
+        </span>
+        <ChevronDown
+          className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
+            expanded ? 'rotate-180 text-emerald-300' : ''
+          }`}
+        />
+      </motion.button>
+
+      {/* Genişlemiş Dinamik Ada Paneli */}
+      <AnimatePresence>
+        {expanded && (
+          <div className="fixed inset-0 z-50 flex items-start justify-center pt-3 px-3 sm:pt-4">
+            <motion.button
+              type="button"
+              aria-label={loc({ tr: 'Menüyü kapat', en: 'Close menu' })}
+              onClick={() => setExpanded(false)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-slate-950/55 backdrop-blur-xs"
+            />
+
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Bioverse Dynamic Island"
+              initial={{ opacity: 0, scale: 0.88, y: -16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: -12 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+              className="relative z-10 w-full max-w-md rounded-[28px] bg-slate-950 text-white border border-white/15 shadow-[0_24px_60px_rgba(2,6,23,0.7)] p-4 sm:p-5 space-y-4 max-h-[86vh] overflow-y-auto"
+            >
+              {/* Üst Bar: Ada Başlığı ve Araçlar */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0" />
+                  <span className="text-xs font-bold tracking-wider uppercase text-slate-300 truncate">
+                    Bioverse · {currentLabel}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => go('search')}
+                    aria-label={t('nav.search')}
+                    className="p-2 rounded-full bg-white/8 hover:bg-white/15 text-slate-200 transition"
+                  >
+                    <Search className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExpanded(false);
+                      setLanguageModalOpen(true);
+                    }}
+                    aria-label="Language"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/8 hover:bg-white/15 text-[11px] font-semibold text-slate-200 transition"
+                  >
+                    <Globe2 className="w-3.5 h-3.5" />
+                    <span>{langMeta.code.toUpperCase()}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={theme === 'dark' ? t('common.lightTheme') : t('common.darkTheme')}
+                    className="p-2 rounded-full bg-white/8 hover:bg-white/15 text-slate-200 transition"
+                  >
+                    {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => go('settings')}
+                    aria-label={t('nav.settings')}
+                    className="p-2 rounded-full bg-white/8 hover:bg-white/15 text-slate-200 transition"
+                  >
+                    <Settings className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setExpanded(false)}
+                    aria-label={loc({ tr: 'Kapat', en: 'Close' })}
+                    className="p-2 rounded-full bg-white/12 hover:bg-white/20 text-white transition"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Hızlı Geçişler (Ana Sayfa, 3D Lab, 9. Sınıf, Virüsler) */}
+              <div className="grid grid-cols-2 gap-2">
+                {QUICK_DESTINATIONS.map((item) => {
+                  const active = activeSection === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => go(item.id)}
+                      className={`flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-start border transition ${
+                        active
+                          ? 'bg-emerald-500/20 border-emerald-400/60 text-white'
+                          : 'bg-white/[0.06] border-white/10 text-slate-200 hover:bg-white/12'
+                      }`}
+                    >
+                      <span className={`shrink-0 ${item.accent ?? 'text-emerald-300'}`}>{item.icon}</span>
+                      <span className="text-xs font-semibold truncate">
+                        {loc({ tr: item.labelTr, en: item.labelEn })}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Konu Grupları */}
+              <div className="space-y-3 pt-1 border-t border-white/10">
+                {TOPIC_GROUPS.map((group) => (
+                  <div key={group.id}>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 px-1">
+                      {loc({ tr: group.titleTr, en: group.titleEn })}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.items.map((item) => {
+                        const active = activeSection === item.id;
+                        const label = item.key ? t(item.key) : loc({ tr: item.labelTr, en: item.labelEn });
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => go(item.id)}
+                            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium border transition ${
+                              active
+                                ? 'bg-white text-slate-950 border-white font-semibold'
+                                : 'bg-white/[0.05] border-white/10 text-slate-200 hover:bg-white/12'
+                            }`}
+                          >
+                            {item.icon}
+                            <span>{label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};

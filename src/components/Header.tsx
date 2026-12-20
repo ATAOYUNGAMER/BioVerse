@@ -30,6 +30,10 @@ import { getLanguageMeta } from '../i18n/languages';
 import type { UIKey } from '../i18n/translations';
 import type { BiologySectionId } from '../types/bioverse';
 import bioverseLogo from '../assets/images/bioverse-logo.jpg';
+import { DynamicIslandNav } from './DynamicIslandNav';
+
+/** Beğenilmezse false yapılarak veya DynamicIslandNav silinerek klasik menüye dönülebilir. */
+const ENABLE_DYNAMIC_ISLAND_NAV = true;
 
 type NavLabel = { tr: string; en: string; fa?: string; ar?: string };
 
@@ -187,8 +191,13 @@ export const Header: React.FC = () => {
             </span>
           </button>
 
-          {/* Masaüstü ve Tablet Ana Gezinme (Açılır Dallar) */}
-          <nav ref={navRef} className="hidden md:flex items-center gap-1 mx-auto" aria-label="Ana gezinme">
+          {/* Dinamik Ada Gezinmesi (aktifse üstte ortada, mobilde büyük alt bar yerine) */}
+          {ENABLE_DYNAMIC_ISLAND_NAV ? (
+            <div className="mx-auto flex items-center justify-center">
+              <DynamicIslandNav />
+            </div>
+          ) : (
+            <nav ref={navRef} className="hidden md:flex items-center gap-1 mx-auto" aria-label="Ana gezinme">
             <button
               type="button"
               onClick={() => go('home')}
@@ -275,6 +284,7 @@ export const Header: React.FC = () => {
               <span>{loc({ tr: DIRECT_LINKS[3].labelTr, en: DIRECT_LINKS[3].labelEn })}</span>
             </button>
           </nav>
+          )}
 
           {/* Sağ Araçlar */}
           <div className="ms-auto md:ms-0 flex items-center gap-1 shrink-0">
@@ -326,7 +336,8 @@ export const Header: React.FC = () => {
         </div>
       </header>
 
-      {/* Mobil Alt Gezinme (Sadece telefonlar: < 768px) */}
+      {/* Mobil Alt Gezinme (Sadece klasik menüde: < 768px) */}
+      {!ENABLE_DYNAMIC_ISLAND_NAV && (
       <nav
         aria-label="Mobil gezinme"
         className="md:hidden fixed bottom-2.5 inset-x-2.5 z-40 rounded-xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#151b21]/95 bio-glass shadow-lg px-1.5 py-1 flex items-center justify-between"
@@ -364,6 +375,7 @@ export const Header: React.FC = () => {
           <span>{loc({ tr: 'Konular', en: 'Topics' })}</span>
         </button>
       </nav>
+      )}
 
       {/* Mobil Konular Çekmecesi */}
       {mobileMenuOpen && (

@@ -43,7 +43,7 @@ export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
   bottomBar,
   hint,
   touchHint,
-  className = 'h-[420px] sm:h-[520px]',
+  className = 'h-[350px] sm:h-[520px]',
   children,
 }) => {
   const { theme, loc } = useBioverse();
@@ -102,7 +102,7 @@ export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
             {bottomBar}
           </div>
           {resolvedHint && (
-            <span className="inline-block ms-auto max-w-full rounded-md bg-slate-900/65 px-2.5 py-1 text-[10px] sm:text-[11px] font-medium text-white/90 backdrop-blur-sm">
+            <span className="hidden sm:inline-block ms-auto max-w-full rounded-md bg-slate-900/65 px-2.5 py-1 text-[10px] sm:text-[11px] font-medium text-white/90 backdrop-blur-sm">
               {resolvedHint}
             </span>
           )}
