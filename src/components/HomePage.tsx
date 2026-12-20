@@ -329,12 +329,20 @@ export const HomePage: React.FC = () => {
           >
             <div className="relative w-full aspect-[16/10] max-h-[240px] bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 overflow-hidden">
               {scientistPhotoUrl ? (
-                <img
-                  src={scientistPhotoUrl}
-                  alt={scientistOfDay.name}
-                  onError={() => setScientistPhotoUrl(null)}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition duration-500"
-                />
+                <>
+                  <img
+                    src={scientistPhotoUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-35"
+                  />
+                  <img
+                    src={scientistPhotoUrl}
+                    alt={scientistOfDay.name}
+                    onError={() => setScientistPhotoUrl(null)}
+                    className="relative w-full h-full object-contain group-hover:scale-[1.02] transition duration-500"
+                  />
+                </>
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-emerald-900/80 via-slate-900 to-teal-950">
                   <span className="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 text-white font-black text-xl grid place-items-center">
@@ -372,11 +380,17 @@ export const HomePage: React.FC = () => {
             onClick={() => navigate('organisms', heroOrganism.id)}
             className="group w-full h-full text-start bio-panel overflow-hidden flex flex-col"
           >
-            <div className="relative w-full aspect-[16/10] max-h-[240px] overflow-hidden">
+            <div className="relative w-full aspect-[16/10] max-h-[240px] bg-slate-950 overflow-hidden">
+              <img
+                src={heroOrganism.image}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-40"
+              />
               <img
                 src={heroOrganism.image}
                 alt={heroOrganism.scientificName}
-                className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500"
+                className="relative w-full h-full object-contain group-hover:scale-[1.02] transition duration-500"
               />
               <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-md bg-slate-950/75 text-xs font-medium text-white">
                 {heroOrganism.scientificName}
