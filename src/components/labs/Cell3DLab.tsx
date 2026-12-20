@@ -1564,31 +1564,31 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         isFullscreen
           ? 'fixed inset-3 z-50 overflow-y-auto shadow-2xl'
           : 'relative'
-      } rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm`}
+      } rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm`}
     >
       {/* Top Header & Core 4 + Specialized Cell Selector */}
-      <div className="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-semibold">
-              <span>{L(lang, '3D HÜCRE MİMARİSİ LABORATUVARI', '3D CELL ARCHITECTURE LABORATORY')}</span>
+      <div className="px-3.5 sm:px-5 py-3 sm:py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-2.5 sm:space-y-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-semibold">
+              <span className="truncate">{L(lang, '3D HÜCRE MİMARİSİ LABORATUVARI', '3D CELL ARCHITECTURE LABORATORY')}</span>
               <span>·</span>
-              <span>{activeCell.domainLabel}</span>
+              <span className="shrink-0">{activeCell.domainLabel}</span>
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+            <h3 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
               {pickLocalized(activeCell.title, lang)}
               <span className="ms-2 text-xs font-mono font-normal text-slate-500">({activeCell.sizeRange})</span>
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 max-w-3xl">
+            <p className="hidden sm:block text-xs text-slate-600 dark:text-slate-300 mt-0.5 max-w-3xl">
               {pickLocalized(activeCell.subtitle, lang)}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
             <button
               type="button"
               onClick={() => setExploded((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
                 exploded
                   ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
@@ -1603,7 +1603,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
               onClick={() =>
                 setLabelMode((prev) => (prev === 'selected' ? 'all' : prev === 'all' ? 'off' : 'selected'))
               }
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
                 labelMode !== 'off'
                   ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
@@ -1620,7 +1620,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
             <button
               type="button"
               onClick={() => setAutoRotate((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
                 autoRotate
                   ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
@@ -1651,8 +1651,8 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         </div>
 
         {/* Core 4 Domains + Specialized Cell Types */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
+          <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
             {coreCells.map((c) => {
               const active = c.id === cellId;
               return (
@@ -1660,7 +1660,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                   key={c.id}
                   type="button"
                   onClick={() => setCellId(c.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
                     active
                       ? 'border-slate-900 dark:border-emerald-600 bg-slate-900 dark:bg-emerald-600 text-white shadow-xs'
                       : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-emerald-500/60'
@@ -1709,14 +1709,14 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       <div className="grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-e border-slate-200 dark:border-slate-800">
           {/* Layer Tabs + Cutaway Control */}
-          <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap gap-1">
+          <div className="px-3 sm:px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-nowrap sm:flex-wrap gap-1 overflow-x-auto max-w-full pb-0.5 sm:pb-0">
               {layerTabs.map((lt) => (
                 <button
                   key={lt.id}
                   type="button"
                   onClick={() => setActiveLayer(lt.id)}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-medium transition ${
+                  className={`shrink-0 whitespace-nowrap px-2 py-1 rounded-lg text-[11px] font-medium transition ${
                     activeLayer === lt.id
                       ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'

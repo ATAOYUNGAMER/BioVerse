@@ -722,8 +722,8 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           </h3>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto w-full sm:w-auto pb-0.5 sm:pb-0">
+          <div className="shrink-0 flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs">
             <Scissors className="w-3.5 h-3.5 text-emerald-600" />
             <span className="text-slate-600 dark:text-slate-300">
               {L(lang, 'Kesit', 'Cutaway')}
@@ -743,7 +743,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           <button
             type="button"
             onClick={() => setExploded((v) => !v)}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1 border transition ${
+            className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1 border transition ${
               exploded
                 ? 'bg-emerald-600 border-emerald-600 text-white'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
@@ -758,7 +758,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
             onClick={() =>
               setLabelMode((prev) => (prev === 'selected' ? 'all' : prev === 'all' ? 'off' : 'selected'))
             }
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1 border transition ${
+            className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1 border transition ${
               labelMode !== 'off'
                 ? 'bg-slate-900 dark:bg-white border-slate-900 dark:border-white text-white dark:text-slate-900'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
@@ -775,7 +775,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
           <button
             type="button"
             onClick={() => setAutoRotate((v) => !v)}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1 border transition ${
+            className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1 border transition ${
               autoRotate
                 ? 'bg-amber-500 border-amber-500 text-white'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'

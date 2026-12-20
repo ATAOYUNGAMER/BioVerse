@@ -572,7 +572,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       </div>
 
       {/* Enzyme Profile Selector */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
         {(Object.values(ENZYME_PROFILES) as EnzymeProfile[]).map((item) => {
           const active = profileId === item.id;
           return (
@@ -580,7 +580,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
               key={item.id}
               type="button"
               onClick={() => handleSelectProfile(item.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+              className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
                 active
                   ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
                   : 'border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300'

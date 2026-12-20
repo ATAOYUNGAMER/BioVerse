@@ -147,13 +147,13 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
             {L(lang, 'Parametre Değiştir · Anlık Matematiksel Eğriyi Gözlemle', 'Adjust Biological Parameters & Observe Real-Time Response')}
           </h3>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto w-full sm:w-auto pb-0.5 sm:pb-0">
           {models.map((m) => (
             <button
               key={m.id}
               type="button"
               onClick={() => setModelId(m.id)}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition ${
+              className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition ${
                 modelId === m.id
                   ? 'bg-sky-600 border-sky-600 text-white'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'

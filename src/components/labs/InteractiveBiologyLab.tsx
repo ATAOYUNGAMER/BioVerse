@@ -565,7 +565,7 @@ export const InteractiveBiologyLab: React.FC<InteractiveBiologyLabProps> = ({
       </div>
 
       {/* Simulation Selector Pills */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
         {visiblePresets.map((preset) => {
           const active = activePreset.type === preset.type;
           return (
@@ -573,7 +573,7 @@ export const InteractiveBiologyLab: React.FC<InteractiveBiologyLabProps> = ({
               key={preset.type}
               type="button"
               onClick={() => setSelectedType(preset.type)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+              className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
                 active
                   ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
                   : 'border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-white/20'

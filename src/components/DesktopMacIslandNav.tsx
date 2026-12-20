@@ -126,19 +126,29 @@ export const DesktopMacIslandNav: React.FC = () => {
     setOpenGroup(null);
   };
 
+  const activePillId: string | null = openGroup
+    ? `group-${openGroup}`
+    : activeSection === 'home'
+      ? 'home'
+      : DIRECT_LINKS.some((l) => l.id === activeSection)
+        ? activeSection
+        : GROUPS.find((g) => g.items.some((item) => item.id === activeSection))
+          ? `group-${GROUPS.find((g) => g.items.some((item) => item.id === activeSection))!.id}`
+          : null;
+
   const pillBtn = (active: boolean) =>
-    `relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+    `relative z-10 shrink-0 inline-flex items-center gap-1.5 rounded-full px-2.5 lg:px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
       active ? 'text-slate-950 font-semibold' : 'text-slate-300 hover:text-white'
     }`;
 
   return (
     <div
       ref={barRef}
-      className="hidden md:flex flex-1 items-center justify-between gap-2 rounded-full bg-slate-950/95 text-white border border-white/15 shadow-[0_10px_32px_rgba(2,6,23,0.35)] px-2.5 py-1.5 backdrop-blur-xl min-w-0"
+      className="hidden md:flex flex-1 items-center justify-between gap-1.5 lg:gap-2 rounded-full bg-slate-950/95 text-white border border-white/15 shadow-[0_10px_32px_rgba(2,6,23,0.35)] px-2 lg:px-2.5 py-1.5 backdrop-blur-xl min-w-0 overflow-visible"
     >
       {/* Sol: Canlı Ada Durum Noktası + Ana Sayfa */}
       <div className="flex items-center gap-1 shrink-0">
-        <span className="relative flex h-2 w-2 mx-1.5 shrink-0" title="Bioverse Live">
+        <span className="hidden lg:flex relative h-2 w-2 mx-1.5 shrink-0" title="Bioverse Live">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
         </span>
@@ -146,28 +156,27 @@ export const DesktopMacIslandNav: React.FC = () => {
         <button
           type="button"
           onClick={() => go('home')}
-          className={pillBtn(activeSection === 'home')}
+          className={pillBtn(activePillId === 'home')}
         >
-          {activeSection === 'home' && (
+          {activePillId === 'home' && (
             <motion.span
               layoutId="desktop-mac-island-pill"
               transition={{ type: 'spring', stiffness: 420, damping: 30 }}
               className="absolute inset-0 -z-10 rounded-full bg-white"
             />
           )}
-          <Home className="w-3.5 h-3.5" />
+          <Home className="w-3.5 h-3.5 shrink-0" />
           <span>{loc({ tr: 'Ana Sayfa', en: 'Home' })}</span>
         </button>
       </div>
 
       {/* Orta: Uzun Gezinme Hattı */}
-      <nav aria-label="Ana gezinme" className="flex items-center gap-0.5 lg:gap-1 min-w-0">
+      <nav aria-label="Ana gezinme" className="flex items-center gap-0.5 lg:gap-1 shrink-0">
         {GROUPS.map((group) => {
           const isOpen = openGroup === group.id;
-          const containsActive = group.items.some((item) => item.id === activeSection);
-          const highlighted = isOpen || containsActive;
+          const highlighted = activePillId === `group-${group.id}`;
           return (
-            <div key={group.id} className="relative">
+            <div key={group.id} className="relative shrink-0">
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -184,7 +193,7 @@ export const DesktopMacIslandNav: React.FC = () => {
                 )}
                 <span className="hidden xl:inline">{loc({ tr: group.labelTr, en: group.labelEn })}</span>
                 <span className="xl:hidden">{loc({ tr: group.shortTr, en: group.shortEn })}</span>
-                <ChevronDown className={`w-3 h-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3 h-3 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
               </button>
 
               <AnimatePresence>
@@ -230,7 +239,7 @@ export const DesktopMacIslandNav: React.FC = () => {
         <span className="h-4 w-px bg-white/15 mx-1 shrink-0" aria-hidden="true" />
 
         {DIRECT_LINKS.map((item) => {
-          const active = activeSection === item.id;
+          const active = activePillId === item.id;
           return (
             <button
               key={item.id}

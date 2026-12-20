@@ -400,11 +400,11 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
             {L(lang, 'Sarmalı döndür, baz çiftine tıkla, replikasyonu adım adım izle.', 'Spin the helix, click a base pair, watch replication step by step.')}
           </p>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-0.5 sm:pb-0">
           <button
             type="button"
             onClick={() => setAutoRotate((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
               autoRotate
                 ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
@@ -416,7 +416,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
           <button
             type="button"
             onClick={() => setReplicating((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
               replicating
                 ? 'bg-violet-600 text-white border-violet-600'
                 : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'

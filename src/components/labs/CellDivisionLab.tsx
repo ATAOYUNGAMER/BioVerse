@@ -127,7 +127,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
           </h3>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-0.5 sm:pb-0">
           {(
             [
               ['mitosis', L(lang, 'Mitoz (7 Evre)', 'Mitosis (7 Phases)')],
@@ -139,7 +139,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
               key={id}
               type="button"
               onClick={() => setViewMode(id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition ${
+              className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition ${
                 viewMode === id
                   ? 'bg-indigo-600 border-indigo-600 text-white'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
