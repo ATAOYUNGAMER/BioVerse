@@ -164,32 +164,32 @@ export const Grade9HubPage: React.FC = () => {
   return (
     <div className="space-y-4 sm:space-y-5 pb-12">
       {/* Başlık ve kısa özet */}
-      <section className="flex flex-wrap items-center justify-between gap-3">
+      <section className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div>
-          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-lg sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
             {loc({ tr: '9. Sınıf Biyoloji', en: 'Grade 9 Biology' })}
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-slate-500 dark:text-slate-400">
             {watchedCount}/{GRADE9_LESSONS.length} konu tamamlandı · %{watchedPct}
           </p>
         </div>
 
-        <div className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151b21] px-3.5 py-2">
-          <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+        <div className="flex items-center gap-2 sm:gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#151b21] px-2.5 py-1.5 sm:px-3.5 sm:py-2">
+          <span className="text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300">
             {loc({ tr: `Seviye ${levelInfo.level}`, en: `Level ${levelInfo.level}` })} · {levelInfo.title}
           </span>
-          <span className="w-px h-4 bg-slate-200 dark:bg-white/10" />
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
-            <Award className="w-3.5 h-3.5" />
+          <span className="w-px h-3.5 sm:h-4 bg-slate-200 dark:bg-white/10" />
+          <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
+            <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             {grade9Progress.xp} XP
           </span>
         </div>
       </section>
 
-      {/* Ana bölüm sekmeleri: 4 sade başlık */}
-      <div className="bio-panel p-1.5">
+      {/* Ana bölüm sekmeleri: telefonda tek satır kompakt, masaüstünde 4 geniş başlık */}
+      <div className="bio-panel p-1 sm:p-1.5">
         <nav
-          className="grid grid-cols-2 sm:grid-cols-4 gap-1.5"
+          className="grid grid-cols-4 gap-1 sm:gap-1.5"
           aria-label="9. sınıf ana bölümleri"
         >
           {MAIN_TABS.map((tab) => {
@@ -200,15 +200,15 @@ export const Grade9HubPage: React.FC = () => {
                 type="button"
                 onClick={() => handleMainTab(tab.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-start transition-colors ${
+                className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-lg px-1.5 py-1.5 sm:px-3 sm:py-2.5 text-center sm:text-start transition-colors ${
                   active
                     ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5'
                 }`}
               >
                 <span className="shrink-0">{tab.icon}</span>
-                <span className="min-w-0">
-                  <span className="block text-xs sm:text-[13px] font-semibold leading-tight">{tab.label}</span>
+                <span className="min-w-0 max-w-full">
+                  <span className="block text-[10px] sm:text-[13px] font-semibold leading-tight truncate">{tab.label}</span>
                   <span className={`hidden sm:block text-[10.5px] leading-snug mt-0.5 truncate ${active ? 'opacity-70' : 'opacity-60'}`}>
                     {tab.description}
                   </span>
