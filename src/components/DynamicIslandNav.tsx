@@ -130,7 +130,7 @@ export const DynamicIslandNav: React.FC = () => {
         aria-label={loc({ tr: 'Dinamik Ada Menüsü', en: 'Dynamic Island Menu' })}
         whileTap={{ scale: 0.96 }}
         transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-        className="relative inline-flex items-center gap-2 sm:gap-3 rounded-full bg-slate-950 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 border border-white/15 shadow-[0_8px_24px_rgba(2,6,23,0.35)] hover:border-emerald-400/45 transition-colors max-w-[230px] sm:max-w-[280px]"
+        className="relative inline-flex items-center gap-2 sm:gap-3 rounded-full bg-gradient-to-b from-slate-900/95 to-slate-950/95 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_10px_28px_rgba(2,6,23,0.45)] backdrop-blur-xl hover:border-emerald-400/45 transition-colors max-w-[230px] sm:max-w-[280px]"
       >
         <span className="relative flex h-2 w-2 shrink-0">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />

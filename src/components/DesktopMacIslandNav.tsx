@@ -148,17 +148,17 @@ export const DesktopMacIslandNav: React.FC = () => {
   const activeGroupObj = openGroup ? GROUPS.find((g) => g.id === openGroup) ?? null : null;
 
   return (
-    <div ref={barRef} className="hidden md:block relative flex-1 min-w-0 h-10">
+    <div ref={barRef} className="hidden md:block relative flex-1 min-w-0 max-w-[920px] mx-auto h-10">
       <div
-        className={`absolute inset-x-0 top-0 z-50 w-full bg-slate-950/95 text-white border border-white/15 shadow-[0_14px_38px_rgba(2,6,23,0.45)] backdrop-blur-xl transition-all duration-200 ${
+        className={`absolute inset-x-0 top-0 z-50 w-full bg-gradient-to-b from-slate-900/95 to-slate-950/95 text-white border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_14px_40px_rgba(2,6,23,0.48)] backdrop-blur-2xl transition-all duration-200 ${
           ENABLE_EXPANDING_ISLAND_SUBMENU && activeGroupObj
             ? 'rounded-[26px]'
             : 'rounded-full'
         }`}
       >
-        <div className="flex items-center justify-between gap-1.5 lg:gap-2 px-2 lg:px-2.5 py-1.5 min-w-0">
+        <div className="flex items-center gap-2 lg:gap-3 px-2 lg:px-2.5 py-1.5 min-w-0">
       {/* Sol: Canlı Ada Durum Noktası + Ana Sayfa */}
-      <div className="flex items-center gap-1 shrink-0">
+      <div className="flex items-center gap-1.5 shrink-0">
         <span className="hidden lg:flex relative h-2 w-2 mx-1.5 shrink-0" title="Bioverse Live">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
@@ -173,7 +173,7 @@ export const DesktopMacIslandNav: React.FC = () => {
             <motion.span
               layoutId="desktop-mac-island-pill"
               transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-              className="absolute inset-0 -z-10 rounded-full bg-white"
+              className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_2px_10px_rgba(255,255,255,0.25)]"
             />
           )}
           <Home className="w-3.5 h-3.5 shrink-0" />
@@ -181,8 +181,10 @@ export const DesktopMacIslandNav: React.FC = () => {
         </button>
       </div>
 
-      {/* Orta: Uzun Gezinme Hattı */}
-      <nav aria-label="Ana gezinme" className="flex items-center gap-0.5 lg:gap-1 shrink-0">
+      <span className="h-4 w-px bg-white/12 shrink-0" aria-hidden="true" />
+
+      {/* Orta: Dengeli Gezinme Hattı */}
+      <nav aria-label="Ana gezinme" className="flex items-center gap-1 lg:gap-1.5 shrink-0">
         {GROUPS.map((group) => {
           const isOpen = openGroup === group.id;
           const highlighted = activePillId === `group-${group.id}`;
@@ -274,8 +276,8 @@ export const DesktopMacIslandNav: React.FC = () => {
         })}
       </nav>
 
-      {/* Sağ: Sistem Araçları (Spotlight Arama, Dil, Tema, Ayarlar) */}
-      <div className="flex items-center gap-1 shrink-0 ps-1 border-s border-white/15">
+      {/* Sağ: Sistem Araçları Kapsülü */}
+      <div className="ms-auto flex items-center gap-0.5 shrink-0 rounded-full bg-white/[0.07] border border-white/10 px-1 py-0.5">
         <button
           type="button"
           onClick={() => go('search')}
