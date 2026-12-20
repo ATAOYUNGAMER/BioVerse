@@ -31,9 +31,11 @@ import type { UIKey } from '../i18n/translations';
 import type { BiologySectionId } from '../types/bioverse';
 import bioverseLogo from '../assets/images/bioverse-logo.jpg';
 import { DynamicIslandNav } from './DynamicIslandNav';
+import { DesktopMacIslandNav } from './DesktopMacIslandNav';
 
-/** Beğenilmezse false yapılarak veya DynamicIslandNav silinerek klasik menüye dönülebilir. */
+/** Beğenilmezse false yapılarak veya ilgili dosya silinerek klasik menüye dönülebilir. */
 const ENABLE_DYNAMIC_ISLAND_NAV = true;
+const ENABLE_DESKTOP_MAC_ISLAND = true;
 
 type NavLabel = { tr: string; en: string; fa?: string; ar?: string };
 
@@ -198,8 +200,11 @@ export const Header: React.FC = () => {
             </div>
           )}
 
-          {/* Masaüstü ve Tablet Ana Gezinme (Açılır Dallar) */}
-          <nav ref={navRef} className="hidden md:flex items-center gap-1 mx-auto" aria-label="Ana gezinme">
+          {/* Masaüstü Uzun Dinamik Ada (MacBook Ultra tarzı) veya Klasik Gezinme */}
+          {ENABLE_DESKTOP_MAC_ISLAND ? (
+            <DesktopMacIslandNav />
+          ) : (
+            <nav ref={navRef} className="hidden md:flex items-center gap-1 mx-auto" aria-label="Ana gezinme">
             <button
               type="button"
               onClick={() => go('home')}
@@ -286,9 +291,10 @@ export const Header: React.FC = () => {
               <span>{loc({ tr: DIRECT_LINKS[3].labelTr, en: DIRECT_LINKS[3].labelEn })}</span>
             </button>
           </nav>
+          )}
 
-          {/* Sağ Araçlar */}
-          <div className="ms-auto md:ms-0 flex items-center gap-1 shrink-0">
+          {/* Sağ Araçlar (Masaüstü Mac Adası açıkken sadece mobilde görünür) */}
+          <div className={`${ENABLE_DESKTOP_MAC_ISLAND ? 'md:hidden ' : ''}ms-auto md:ms-0 flex items-center gap-1 shrink-0`}>
             <button
               type="button"
               onClick={() => go('search')}

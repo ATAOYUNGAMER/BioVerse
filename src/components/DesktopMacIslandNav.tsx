@@ -1,0 +1,300 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  Activity,
+  Atom,
+  BookOpen,
+  Box,
+  ChevronDown,
+  Compass,
+  Dna,
+  GitBranch,
+  Globe2,
+  HeartPulse,
+  Home,
+  Leaf,
+  Microscope,
+  Moon,
+  Search,
+  Settings,
+  ShieldAlert,
+  Sun,
+  Users,
+  Wrench,
+} from 'lucide-react';
+import { useBioverse } from '../context/BioverseContext';
+import { getLanguageMeta } from '../i18n/languages';
+import type { UIKey } from '../i18n/translations';
+import type { BiologySectionId } from '../types/bioverse';
+
+/**
+ * Masaüstü (md+) için MacBook Ultra konseptinden esinlenen uzun Dinamik Ada gezinme çubuğu.
+ * Beğenilmezse Header.tsx içindeki `ENABLE_DESKTOP_MAC_ISLAND` bayrağı `false` yapılarak
+ * veya bu dosya silinerek klasik masaüstü menüye anında dönülebilir.
+ */
+
+interface NavItem {
+  id: BiologySectionId;
+  key?: UIKey;
+  labelTr: string;
+  labelEn: string;
+  icon: React.ReactNode;
+}
+
+interface NavGroup {
+  id: 'life' | 'molecular' | 'culture';
+  labelTr: string;
+  labelEn: string;
+  shortTr: string;
+  shortEn: string;
+  items: NavItem[];
+}
+
+const GROUPS: NavGroup[] = [
+  {
+    id: 'life',
+    labelTr: 'Canlılar ve Yaşam',
+    labelEn: 'Life & Organisms',
+    shortTr: 'Canlılar',
+    shortEn: 'Life',
+    items: [
+      { id: 'organisms', key: 'nav.organisms', labelTr: 'Canlılar', labelEn: 'Organisms', icon: <Microscope className="w-4 h-4" /> },
+      { id: 'human-biology', key: 'nav.humanBiology', labelTr: 'İnsan Biyolojisi', labelEn: 'Human Biology', icon: <Activity className="w-4 h-4" /> },
+      { id: 'ecology', key: 'nav.ecology', labelTr: 'Ekoloji', labelEn: 'Ecology', icon: <Leaf className="w-4 h-4" /> },
+      { id: 'evolution', labelTr: 'Evrim Merkezi', labelEn: 'Evolution Center', icon: <GitBranch className="w-4 h-4" /> },
+    ],
+  },
+  {
+    id: 'molecular',
+    labelTr: 'Hücre ve Moleküler',
+    labelEn: 'Cell & Molecular',
+    shortTr: 'Hücre',
+    shortEn: 'Cell',
+    items: [
+      { id: 'biochemistry', key: 'nav.biochemistry', labelTr: 'Biyokimya', labelEn: 'Biochemistry', icon: <Atom className="w-4 h-4" /> },
+      { id: 'genetics', key: 'nav.genetics', labelTr: 'Genetik', labelEn: 'Genetics', icon: <Dna className="w-4 h-4" /> },
+    ],
+  },
+  {
+    id: 'culture',
+    labelTr: 'Keşif ve Kültür',
+    labelEn: 'Discovery & Culture',
+    shortTr: 'Keşif',
+    shortEn: 'Discover',
+    items: [
+      { id: 'scientists', labelTr: 'Bilim İnsanları', labelEn: 'Scientists', icon: <Users className="w-4 h-4" /> },
+      { id: 'everyday-biology', labelTr: 'Günlük Biyoloji', labelEn: 'Everyday Biology', icon: <HeartPulse className="w-4 h-4" /> },
+      { id: 'plant-care', labelTr: 'Bitki Bakımı', labelEn: 'Plant Care', icon: <Leaf className="w-4 h-4" /> },
+      { id: 'discover', key: 'nav.discover', labelTr: 'Keşfet', labelEn: 'Discover', icon: <Compass className="w-4 h-4" /> },
+      { id: 'tools', key: 'nav.tools', labelTr: 'Araçlar', labelEn: 'Tools', icon: <Wrench className="w-4 h-4" /> },
+    ],
+  },
+];
+
+const DIRECT_LINKS: NavItem[] = [
+  { id: 'viruses', labelTr: 'Virüsler', labelEn: 'Viruses', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
+  { id: 'labs', labelTr: '3D Lab', labelEn: '3D Lab', icon: <Box className="w-3.5 h-3.5" /> },
+  { id: 'grade9', labelTr: '9. Sınıf', labelEn: 'Grade 9', icon: <BookOpen className="w-3.5 h-3.5" /> },
+];
+
+export const DesktopMacIslandNav: React.FC = () => {
+  const { activeSection, navigate, theme, toggleTheme, lang, setLanguageModalOpen, t, loc } = useBioverse();
+  const [openGroup, setOpenGroup] = useState<NavGroup['id'] | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const langMeta = getLanguageMeta(lang);
+
+  useEffect(() => {
+    if (!openGroup) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (barRef.current && !barRef.current.contains(event.target as Node)) {
+        setOpenGroup(null);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenGroup(null);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [openGroup]);
+
+  const go = (id: BiologySectionId) => {
+    navigate(id);
+    setOpenGroup(null);
+  };
+
+  const pillBtn = (active: boolean) =>
+    `relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+      active ? 'text-slate-950 font-semibold' : 'text-slate-300 hover:text-white'
+    }`;
+
+  return (
+    <div
+      ref={barRef}
+      className="hidden md:flex flex-1 items-center justify-between gap-2 rounded-full bg-slate-950/95 text-white border border-white/15 shadow-[0_10px_32px_rgba(2,6,23,0.35)] px-2.5 py-1.5 backdrop-blur-xl min-w-0"
+    >
+      {/* Sol: Canlı Ada Durum Noktası + Ana Sayfa */}
+      <div className="flex items-center gap-1 shrink-0">
+        <span className="relative flex h-2 w-2 mx-1.5 shrink-0" title="Bioverse Live">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+        </span>
+
+        <button
+          type="button"
+          onClick={() => go('home')}
+          className={pillBtn(activeSection === 'home')}
+        >
+          {activeSection === 'home' && (
+            <motion.span
+              layoutId="desktop-mac-island-pill"
+              transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+              className="absolute inset-0 -z-10 rounded-full bg-white"
+            />
+          )}
+          <Home className="w-3.5 h-3.5" />
+          <span>{loc({ tr: 'Ana Sayfa', en: 'Home' })}</span>
+        </button>
+      </div>
+
+      {/* Orta: Uzun Gezinme Hattı */}
+      <nav aria-label="Ana gezinme" className="flex items-center gap-0.5 lg:gap-1 min-w-0">
+        {GROUPS.map((group) => {
+          const isOpen = openGroup === group.id;
+          const containsActive = group.items.some((item) => item.id === activeSection);
+          const highlighted = isOpen || containsActive;
+          return (
+            <div key={group.id} className="relative">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-haspopup="menu"
+                onClick={() => setOpenGroup((prev) => (prev === group.id ? null : group.id))}
+                className={pillBtn(highlighted)}
+              >
+                {highlighted && (
+                  <motion.span
+                    layoutId="desktop-mac-island-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-white"
+                  />
+                )}
+                <span className="hidden xl:inline">{loc({ tr: group.labelTr, en: group.labelEn })}</span>
+                <span className="xl:hidden">{loc({ tr: group.shortTr, en: group.shortEn })}</span>
+                <ChevronDown className={`w-3 h-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              <AnimatePresence>
+                {isOpen && (
+                  <motion.div
+                    role="menu"
+                    initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+                    className="absolute start-0 top-full mt-3 w-60 rounded-2xl border border-white/15 bg-slate-950/95 text-white shadow-[0_20px_50px_rgba(2,6,23,0.65)] backdrop-blur-xl p-1.5 z-50"
+                  >
+                    <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      {loc({ tr: group.labelTr, en: group.labelEn })}
+                    </div>
+                    {group.items.map((item) => {
+                      const active = activeSection === item.id;
+                      const label = item.key ? t(item.key) : loc({ tr: item.labelTr, en: item.labelEn });
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="menuitem"
+                          onClick={() => go(item.id)}
+                          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-start transition-colors ${
+                            active
+                              ? 'bg-emerald-500/20 text-emerald-300 font-semibold'
+                              : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                          }`}
+                        >
+                          {item.icon}
+                          <span>{label}</span>
+                        </button>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+
+        <span className="h-4 w-px bg-white/15 mx-1 shrink-0" aria-hidden="true" />
+
+        {DIRECT_LINKS.map((item) => {
+          const active = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => go(item.id)}
+              className={pillBtn(active)}
+            >
+              {active && (
+                <motion.span
+                  layoutId="desktop-mac-island-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                  className="absolute inset-0 -z-10 rounded-full bg-white"
+                />
+              )}
+              {item.icon}
+              <span>{loc({ tr: item.labelTr, en: item.labelEn })}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Sağ: Sistem Araçları (Spotlight Arama, Dil, Tema, Ayarlar) */}
+      <div className="flex items-center gap-1 shrink-0 ps-1 border-s border-white/15">
+        <button
+          type="button"
+          onClick={() => go('search')}
+          aria-label={t('nav.search')}
+          className={`p-1.5 rounded-full transition-colors ${
+            activeSection === 'search' ? 'bg-white text-slate-950' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+          }`}
+        >
+          <Search className="w-3.5 h-3.5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setLanguageModalOpen(true)}
+          aria-label="Language"
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+        >
+          <Globe2 className="w-3.5 h-3.5" />
+          <span>{langMeta.code.toUpperCase()}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? t('common.lightTheme') : t('common.darkTheme')}
+          className="p-1.5 rounded-full text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+        >
+          {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => go('settings')}
+          aria-label={t('nav.settings')}
+          className={`p-1.5 rounded-full transition-colors ${
+            activeSection === 'settings' ? 'bg-white text-slate-950' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+          }`}
+        >
+          <Settings className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+};
