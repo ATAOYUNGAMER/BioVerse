@@ -191,13 +191,15 @@ export const Header: React.FC = () => {
             </span>
           </button>
 
-          {/* Dinamik Ada Gezinmesi (aktifse üstte ortada, mobilde büyük alt bar yerine) */}
-          {ENABLE_DYNAMIC_ISLAND_NAV ? (
-            <div className="mx-auto flex items-center justify-center">
+          {/* Dinamik Ada Gezinmesi (sadece telefonlarda < 768px) */}
+          {ENABLE_DYNAMIC_ISLAND_NAV && (
+            <div className="md:hidden mx-auto flex items-center justify-center">
               <DynamicIslandNav />
             </div>
-          ) : (
-            <nav ref={navRef} className="hidden md:flex items-center gap-1 mx-auto" aria-label="Ana gezinme">
+          )}
+
+          {/* Masaüstü ve Tablet Ana Gezinme (Açılır Dallar) */}
+          <nav ref={navRef} className="hidden md:flex items-center gap-1 mx-auto" aria-label="Ana gezinme">
             <button
               type="button"
               onClick={() => go('home')}
@@ -284,7 +286,6 @@ export const Header: React.FC = () => {
               <span>{loc({ tr: DIRECT_LINKS[3].labelTr, en: DIRECT_LINKS[3].labelEn })}</span>
             </button>
           </nav>
-          )}
 
           {/* Sağ Araçlar */}
           <div className="ms-auto md:ms-0 flex items-center gap-1 shrink-0">
