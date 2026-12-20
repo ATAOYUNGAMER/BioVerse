@@ -17,6 +17,7 @@ import { GRADE9_LESSONS } from '../data/grade9/lessons';
 import { HUMAN_BODY_SYSTEMS } from '../data/humanSystems';
 import { MOLECULES } from '../data/molecules';
 import { ORGANISMS } from '../data/organisms';
+import { SCIENTISTS, SCIENTIST_FIELDS } from '../data/scientists';
 import type { BiologySectionId } from '../types/bioverse';
 import { computeLevelFromXp } from '../utils/grade9Engine';
 import { buildFlagshipLabs } from './home/homeBuilders';
@@ -34,12 +35,27 @@ export const HomePage: React.FC = () => {
   const [heroSearch, setHeroSearch] = useState('');
   const [factOffset, setFactOffset] = useState(0);
 
-  const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+  const now = new Date();
+  const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / (1000 * 60 * 60 * 24));
   const activeFact = BIOLOGY_FACTS_OF_DAY[(dayIndex + factOffset) % BIOLOGY_FACTS_OF_DAY.length];
 
   const flagshipLabs = useMemo(() => buildFlagshipLabs(loc), [loc]);
   const levelInfo = useMemo(() => computeLevelFromXp(grade9Progress.xp), [grade9Progress.xp]);
-  const heroOrganism = ORGANISMS.find((o) => o.id === 'ambystoma-mexicanum') ?? ORGANISMS[0];
+  // Her takvim gününde farklı bir canlı gösterilir; seçim gün numarasına göre belirlenir.
+  const heroOrganism = ORGANISMS.length > 0 ? ORGANISMS[dayIndex % ORGANISMS.length] : undefined;
+  // Her takvim gününde farklı bir bilim insanı gösterilir.
+  const scientistOfDay = SCIENTISTS.length > 0 ? SCIENTISTS[dayIndex % SCIENTISTS.length] : undefined;
+  const scientistFieldLabel = scientistOfDay
+    ? SCIENTIST_FIELDS.find((f) => f.id === scientistOfDay.fieldGroup)?.label
+    : undefined;
+  const scientistInitials = scientistOfDay
+    ? scientistOfDay.name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase() ?? '')
+        .join('')
+    : '';
 
   const quickLinks: Array<{
     id: BiologySectionId;
@@ -151,7 +167,7 @@ export const HomePage: React.FC = () => {
             <div className="px-4 py-3 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {loc({ tr: 'Örnek Canlı', en: 'Featured Species' })}
+                  {loc({ tr: 'Günün Canlısı', en: 'Organism of the Day' })}
                 </div>
                 <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                   {loc(heroOrganism?.commonName)}
@@ -301,6 +317,42 @@ export const HomePage: React.FC = () => {
           </button>
         ))}
       </section>
+
+      {/* ============ GÜNÜN BİLİM İNSANI ============ */}
+      {scientistOfDay && (
+        <section className="bio-panel p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <span className="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white font-black text-base grid place-items-center">
+              {scientistInitials}
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                {loc({ tr: 'Günün Bilim İnsanı', en: 'Scientist of the Day' })}
+              </div>
+              <div className="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
+                {scientistOfDay.name}
+                <span className="ms-2 text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
+                  {scientistOfDay.years}
+                </span>
+              </div>
+              <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                {loc(scientistFieldLabel)} · {loc(scientistOfDay.field)}
+              </div>
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                {loc(scientistOfDay.bio)}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('scientists', scientistOfDay.id)}
+              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:border-slate-400 transition"
+            >
+              {loc({ tr: 'Profili Aç', en: 'Open Profile' })}
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* ============ 4. GÜNÜN KISA BİLGİSİ ============ */}
       <section className="bio-panel px-4 py-3.5 flex items-center justify-between gap-3">

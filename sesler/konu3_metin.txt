@@ -1,0 +1,13 @@
+KONU 3 — Canlıların Ortak Özellikleri ve Virüsler
+
+Merhaba arkadaşlar. Bugün canlıları canlı yapan özellikleri ve virüslerin neden canlılık sınırında durduğunu konuşacağız.
+
+Canlıların ortak özellikleri vardır: hücresel yapı, beslenme, solunum, boşaltım, hareket, uyarılara tepki, metabolizma, homeostazi, uyum, üreme ve büyüme. Bu özellikler tek tek değil, birlikte anlam kazanır. Tek bir ölçüt canlılığı tanımlamak için yetmez. Homeostazi, organizmanın iç dengesini kararlı tutma yeteneğidir.
+
+Şimdi virüslere bakalım. Virüs, hücresel olmayan bir parçacıktır. En temel yapısı protein bir kılıf, yani kapsit ve içinde bir genetik materyalden oluşur. Genetik materyal ya d n a ya da r n a'dır; ikisi aynı anda bulunmaz. Virüslerin hücre zarı, sitoplazması ve ribozomu yoktur. Bu yüzden protein sentezi yapamaz, kendi a te pe'sini üretemez ve konak dışında kristal gibi durur. Ama bir canlı hücreye girince çoğalmaya başlar. Bu ikili davranış, canlılık tanımını zorlar. Virüsler bu yüzden zorunlu hücre içi parazit olarak adlandırılır.
+
+Bakterilerle karşılaştırınca resim netleşir: bakteri tam bir hücredir; ribozomu, sitoplazması ve hücre duvarı vardır. Bitki ve hayvan hücreleri ise ökaryottur; çekirdekleri ve zarlı organelleri vardır. Virüs ise kapsit ve genetik materyalden oluşan hücresel olmayan bir yapıdır. Bu nedenle virüsler antibiyotiklerden etkilenmez. Çünkü antibiyotikler bakterilerin hücre duvarını veya ribozomunu hedefler; virüslerde bunların ikisi de yoktur. Grip ve soğuk algınlığı virüs kaynaklıdır; antibiyotik işe yaramaz, dinlenme ve destek tedavisi uygulanır.
+
+Virüslerin de mutasyon geçirebildiğini unutmayalım ve aşı çalışmaları sayesinde bağışıklık sistemimizi virüslere karşı hazırlayabiliriz.
+
+Sınavda virüs sorularında üç anahtar ifadeyi ara: yalnızca konak içinde çoğalma, tek tip nükleik asit ve ribozom yokluğu. Bir sonraki konuda yaşamın temel maddesi olan suyu, mineralleri ve pe ha dengesini inceleyeceğiz. Görüşmek üzere.

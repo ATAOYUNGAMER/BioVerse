@@ -321,6 +321,9 @@ export function createSafeWebGLRenderer(
       powerPreference: 'high-performance',
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
+    // Mobile browsers keep orbit/pinch gestures on the canvas instead of scrolling the page.
+    renderer.domElement.style.touchAction = 'none';
+    renderer.domElement.style.display = 'block';
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = exposure ?? (isDark ? 1.06 : 1.0);

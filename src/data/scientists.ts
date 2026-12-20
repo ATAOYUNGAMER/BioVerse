@@ -1,10 +1,50 @@
 import type { LocalizedString } from '../types/bioverse';
+import { EXTRA_SCIENTISTS } from './scientistsExtra';
+import { MORE_SCIENTISTS_E } from './scientistsMoreE';
+import { MORE_SCIENTISTS_F } from './scientistsMoreF';
+import { MORE_SCIENTISTS_G } from './scientistsBioG';
+import { MORE_SCIENTISTS_H } from './scientistsBioH';
+import { MORE_SCIENTISTS_I } from './scientistsBioI';
+import { MORE_SCIENTISTS_FAMOUS_A } from './scientistsFamousA';
+import { MORE_SCIENTISTS_FAMOUS_B } from './scientistsFamousB';
+import { MORE_SCIENTISTS_FAMOUS_C } from './scientistsFamousC';
+import { MORE_SCIENTISTS_FAMOUS_D } from './scientistsFamousD';
+import { MORE_SCIENTISTS_FAMOUS_E } from './scientistsFamousE';
+
+export type ScientistFieldId =
+  | 'evolution'
+  | 'genetics'
+  | 'microbiology'
+  | 'cell'
+  | 'physiology'
+  | 'biochemistry'
+  | 'ecology'
+  | 'botany'
+  | 'neuroscience';
+
+export interface ScientistField {
+  id: ScientistFieldId;
+  label: LocalizedString;
+}
+
+export const SCIENTIST_FIELDS: ScientistField[] = [
+  { id: 'evolution', label: { tr: 'Evrim ve Doğa Tarihi', en: 'Evolution & Natural History' } },
+  { id: 'genetics', label: { tr: 'Genetik ve Moleküler Biyoloji', en: 'Genetics & Molecular Biology' } },
+  { id: 'microbiology', label: { tr: 'Mikrobiyoloji ve İmmünoloji', en: 'Microbiology & Immunology' } },
+  { id: 'cell', label: { tr: 'Hücre Biyolojisi ve Mikroskopi', en: 'Cell Biology & Microscopy' } },
+  { id: 'physiology', label: { tr: 'Anatomi, Fizyoloji ve Tıp', en: 'Anatomy, Physiology & Medicine' } },
+  { id: 'biochemistry', label: { tr: 'Biyokimya ve Biyofizik', en: 'Biochemistry & Biophysics' } },
+  { id: 'ecology', label: { tr: 'Ekoloji ve Çevre Bilimi', en: 'Ecology & Environmental Science' } },
+  { id: 'botany', label: { tr: 'Botanik, Mikoloji ve Taksonomi', en: 'Botany, Mycology & Taxonomy' } },
+  { id: 'neuroscience', label: { tr: 'Nörobilim ve Davranış', en: 'Neuroscience & Behavior' } },
+];
 
 export interface ScientistEntry {
   id: string;
   name: string;
   years: string;
   country: LocalizedString;
+  fieldGroup: ScientistFieldId;
   field: LocalizedString;
   bio: LocalizedString;
   discoveries: LocalizedString[];
@@ -17,11 +57,12 @@ export interface ScientistEntry {
  * Contributions are described with collaborators in mind; no discovery is
  * attributed to a single person when the historical record shows teamwork.
  */
-export const SCIENTISTS: ScientistEntry[] = [
+const SCIENTISTS_BASE: ScientistEntry[] = [
   {
     id: 'charles-darwin',
     name: 'Charles Darwin',
     years: '1809–1882',
+    fieldGroup: 'evolution',
     country: { tr: 'İngiltere', en: 'England' },
     field: { tr: 'Evrim biyolojisi · Doğa tarihi', en: 'Evolutionary biology · Natural history' },
     bio: {
@@ -46,6 +87,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'gregor-mendel',
     name: 'Gregor Mendel',
     years: '1822–1884',
+    fieldGroup: 'genetics',
     country: { tr: 'Avusturya-Macaristan (Brno)', en: 'Austria-Hungary (Brno)' },
     field: { tr: 'Kalıtım genetiği · Botanik', en: 'Heredity · Botany' },
     bio: {
@@ -70,6 +112,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'louis-pasteur',
     name: 'Louis Pasteur',
     years: '1822–1895',
+    fieldGroup: 'microbiology',
     country: { tr: 'Fransa', en: 'France' },
     field: { tr: 'Mikrobiyoloji · Kimya', en: 'Microbiology · Chemistry' },
     bio: {
@@ -94,6 +137,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'rosalind-franklin',
     name: 'Rosalind Franklin',
     years: '1920–1958',
+    fieldGroup: 'genetics',
     country: { tr: 'İngiltere', en: 'England' },
     field: { tr: 'X-ışını kırınımı · Moleküler biyoloji', en: 'X-ray crystallography · Molecular biology' },
     bio: {
@@ -117,6 +161,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'james-watson',
     name: 'James Watson',
     years: '1928–',
+    fieldGroup: 'genetics',
     country: { tr: 'ABD', en: 'United States' },
     field: { tr: 'Moleküler biyoloji', en: 'Molecular biology' },
     bio: {
@@ -139,6 +184,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'francis-crick',
     name: 'Francis Crick',
     years: '1916–2004',
+    fieldGroup: 'genetics',
     country: { tr: 'İngiltere', en: 'England' },
     field: { tr: 'Moleküler biyoloji · Nörobilim', en: 'Molecular biology · Neuroscience' },
     bio: {
@@ -163,6 +209,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'barbara-mcclintock',
     name: 'Barbara McClintock',
     years: '1902–1992',
+    fieldGroup: 'genetics',
     country: { tr: 'ABD', en: 'United States' },
     field: { tr: 'Sitogenetik · Genetik', en: 'Cytogenetics · Genetics' },
     bio: {
@@ -186,6 +233,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'alexander-fleming',
     name: 'Alexander Fleming',
     years: '1881–1955',
+    fieldGroup: 'microbiology',
     country: { tr: 'İskoçya', en: 'Scotland' },
     field: { tr: 'Mikrobiyoloji · Bakteriyoloji', en: 'Microbiology · Bacteriology' },
     bio: {
@@ -209,6 +257,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'carl-linnaeus',
     name: 'Carl Linnaeus',
     years: '1707–1778',
+    fieldGroup: 'botany',
     country: { tr: 'İsveç', en: 'Sweden' },
     field: { tr: 'Taksonomi · Botanik', en: 'Taxonomy · Botany' },
     bio: {
@@ -232,6 +281,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'antonie-van-leeuwenhoek',
     name: 'Antonie van Leeuwenhoek',
     years: '1632–1723',
+    fieldGroup: 'cell',
     country: { tr: 'Hollanda', en: 'Netherlands' },
     field: { tr: 'Mikroskopi · Doğa gözlemi', en: 'Microscopy · Natural observation' },
     bio: {
@@ -255,6 +305,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'robert-hooke',
     name: 'Robert Hooke',
     years: '1635–1703',
+    fieldGroup: 'cell',
     country: { tr: 'İngiltere', en: 'England' },
     field: { tr: 'Biyoloji · Fizik · Mimarlık', en: 'Biology · Physics · Architecture' },
     bio: {
@@ -278,6 +329,7 @@ export const SCIENTISTS: ScientistEntry[] = [
     id: 'rachel-carson',
     name: 'Rachel Carson',
     years: '1907–1964',
+    fieldGroup: 'ecology',
     country: { tr: 'ABD', en: 'United States' },
     field: { tr: 'Deniz biyolojisi · Çevre koruma', en: 'Marine biology · Environmental science' },
     bio: {
@@ -297,4 +349,19 @@ export const SCIENTISTS: ScientistEntry[] = [
       en: 'A pioneer of the modern environmental movement and the concept of bioaccumulation.',
     },
   },
+];
+
+export const SCIENTISTS: ScientistEntry[] = [
+  ...SCIENTISTS_BASE,
+  ...EXTRA_SCIENTISTS,
+  ...MORE_SCIENTISTS_E,
+  ...MORE_SCIENTISTS_F,
+  ...MORE_SCIENTISTS_G,
+  ...MORE_SCIENTISTS_H,
+  ...MORE_SCIENTISTS_I,
+  ...MORE_SCIENTISTS_FAMOUS_A,
+  ...MORE_SCIENTISTS_FAMOUS_B,
+  ...MORE_SCIENTISTS_FAMOUS_C,
+  ...MORE_SCIENTISTS_FAMOUS_D,
+  ...MORE_SCIENTISTS_FAMOUS_E,
 ];

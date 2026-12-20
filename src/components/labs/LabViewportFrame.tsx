@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertCircle, RotateCcw } from 'lucide-react';
 import { useBioverse } from '../../context/BioverseContext';
+import { useDeviceProfile } from '../../utils/device';
 
 interface LabViewportFrameProps {
   /** Optional theme override; defaults to BioverseContext theme. */
@@ -19,6 +20,8 @@ interface LabViewportFrameProps {
   bottomBar?: React.ReactNode;
   /** Optional hint text rendered discretely on bottom-right. */
   hint?: string;
+  /** Touch-device variant of the hint (drag/pinch/tap wording instead of scroll). */
+  touchHint?: string;
   /** Extra classes for height/sizing. */
   className?: string;
   children: React.ReactNode;
@@ -39,11 +42,14 @@ export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
   topRight,
   bottomBar,
   hint,
+  touchHint,
   className = 'h-[420px] sm:h-[520px]',
   children,
 }) => {
   const { theme, loc } = useBioverse();
+  const { isTouch } = useDeviceProfile();
   const resolvedDark = isDark ?? theme === 'dark';
+  const resolvedHint = isTouch && touchHint ? touchHint : hint;
 
   const resolvedErrorTitle =
     errorTitle ??
@@ -90,14 +96,14 @@ export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
       )}
 
       {/* Floating Bottom Controls */}
-      {(bottomBar || hint) && (
+      {(bottomBar || resolvedHint) && (
         <div className="pointer-events-none absolute bottom-2.5 inset-x-2.5 sm:bottom-3 sm:inset-x-3 z-20 flex flex-wrap items-end justify-between gap-2">
           <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 min-w-0">
             {bottomBar}
           </div>
-          {hint && (
-            <span className="hidden sm:inline-block ms-auto rounded-md bg-slate-900/65 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm">
-              {hint}
+          {resolvedHint && (
+            <span className="inline-block ms-auto max-w-full rounded-md bg-slate-900/65 px-2.5 py-1 text-[10px] sm:text-[11px] font-medium text-white/90 backdrop-blur-sm">
+              {resolvedHint}
             </span>
           )}
         </div>

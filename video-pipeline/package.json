@@ -10,11 +10,14 @@
     "check": "node scripts/check-deps.mjs",
     "voices:discover": "node scripts/discover-elevenlabs-voices.mjs",
     "audio:grade9": "node scripts/generate-grade9-audio.mjs",
-    "audio:grade9:force": "node scripts/generate-grade9-audio.mjs --force"
+    "audio:grade9:force": "node scripts/generate-grade9-audio.mjs --force",
+    "video:grade9:animated": "node scripts/build-grade9-animated-videos.mjs"
   },
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@napi-rs/canvas": "^1.2.1",
+    "@resvg/resvg-js": "^2.6.2",
     "msedge-tts": "^2.1.1",
     "sharp": "^0.35.6"
   }

@@ -373,6 +373,15 @@ const BASE_VIRUSES: VirusEntry[] = [
   },
 ];
 
+// Katalogdaki bazı kısaltılmış bilimsel adlar NCBI Taxonomy'de bulunmaz; bu virüsler için NCBI'da geçerli sorguyu kullan.
+const NCBI_QUERY_OVERRIDES: Record<string, string> = {
+  'Coronaviridae SARS1': 'Severe acute respiratory syndrome-related coronavirus',
+  'Baculovirus autographacalifornica': 'Autographa californica nucleopolyhedrovirus',
+  'Iridovirus armadillidium': 'Armadillidium vulgare iridescent virus',
+  'Siphovirus Phi29': 'Bacillus phage phi29',
+  'Megavirus chilensis': 'Megavirus chiliensis',
+};
+
 const seenVirusIds = new Set<string>();
 const seenVirusNames = new Set<string>();
 
@@ -390,6 +399,7 @@ export const VIRUSES: VirusEntry[] = [
   })
   .map((v) => ({
     ...v,
+    ncbiQuery: v.ncbiQuery ?? NCBI_QUERY_OVERRIDES[v.scientificName],
     image: resolveEntityImage('virus', { id: v.id, label: v.commonName.en }),
   }));
 

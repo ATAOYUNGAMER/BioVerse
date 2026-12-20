@@ -258,21 +258,31 @@ export const OrganismsPage: React.FC = () => {
   };
 
   const handleVerifyExternal = async (org: OrganismEntry) => {
-    setVerifyState((prev) => ({ ...prev, [org.id]: { loading: true } }));
+    // Önceki doğrulama sonucunu koru; yeniden doğrularken panel kaybolup geri gelmesin.
+    setVerifyState((prev) => ({
+      ...prev,
+      [org.id]: { ...prev[org.id], loading: true, error: undefined },
+    }));
     try {
-      const q = encodeURIComponent(org.scientificName);
+      const gbifQuery = encodeURIComponent(org.gbifQuery ?? org.scientificName);
+      const ncbiQuery = encodeURIComponent(org.ncbiQuery ?? org.scientificName);
       const [gbifRes, ncbiRes] = await Promise.all([
-        fetch(`/api/taxonomy/gbif?q=${q}`).then((r) => (r.ok ? r.json() : null)),
-        fetch(`/api/taxonomy/ncbi?q=${q}`).then((r) => (r.ok ? r.json() : null)),
+        fetch(`/api/taxonomy/gbif?q=${gbifQuery}`).then((r) => (r.ok ? r.json() : null)),
+        fetch(`/api/taxonomy/ncbi?q=${ncbiQuery}`).then((r) => (r.ok ? r.json() : null)),
       ]);
+      const gbifMatched = gbifRes && gbifRes.usageKey ? gbifRes : undefined;
+      const ncbiMatched = ncbiRes && ncbiRes.taxId ? ncbiRes : undefined;
       setVerifyState((prev) => ({
         ...prev,
         [org.id]: {
           loading: false,
-          gbif: gbifRes,
-          ncbi: ncbiRes,
-          error: !gbifRes && !ncbiRes
-            ? loc({ tr: 'Dış doğrulama servislerine geçici olarak ulaşılamıyor.', en: 'Upstream verification services temporarily unavailable.' })
+          gbif: gbifMatched,
+          ncbi: ncbiMatched,
+          error: !gbifMatched && !ncbiMatched
+            ? loc({
+                tr: 'GBIF ve NCBI’da bu canlı için eşleşme bulunamadı.',
+                en: 'No matching record was found on GBIF or NCBI for this organism.',
+              })
             : undefined,
         },
       }));
@@ -534,7 +544,7 @@ export const OrganismsPage: React.FC = () => {
             {loc({ tr: 'GBIF & NCBI Doğrula', en: 'Verify on GBIF & NCBI' })}
           </button>
 
-          {ext && !ext.loading && (
+          {ext && (ext.gbif || ext.ncbi || ext.error) && (
             <div className="w-full pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {ext.gbif && (
                 <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between gap-2">

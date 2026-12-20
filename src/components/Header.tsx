@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Compass,
   Dna,
-  FlaskConical,
   GitBranch,
   Globe2,
   HeartPulse,
@@ -60,7 +59,6 @@ const NAV_GROUPS: NavGroup[] = [
     shortEn: 'Life',
     items: [
       { id: 'organisms', key: 'nav.organisms', icon: <Microscope className={ICON} /> },
-      { id: 'viruses', key: 'nav.viruses', icon: <ShieldAlert className={ICON} /> },
       { id: 'human-biology', key: 'nav.humanBiology', icon: <Activity className={ICON} /> },
       { id: 'ecology', key: 'nav.ecology', icon: <Leaf className={ICON} /> },
       { id: 'evolution', label: { tr: 'Evrim Merkezi', en: 'Evolution Center' }, icon: <GitBranch className={ICON} /> },
@@ -73,7 +71,6 @@ const NAV_GROUPS: NavGroup[] = [
     shortTr: 'Hücre',
     shortEn: 'Cell',
     items: [
-      { id: 'cell-molecular', key: 'nav.cellMolecular', icon: <FlaskConical className={ICON} /> },
       { id: 'biochemistry', key: 'nav.biochemistry', icon: <Atom className={ICON} /> },
       { id: 'genetics', key: 'nav.genetics', icon: <Dna className={ICON} /> },
     ],
@@ -96,8 +93,9 @@ const NAV_GROUPS: NavGroup[] = [
 
 const DIRECT_LINKS: Array<{ id: BiologySectionId; labelTr: string; labelEn: string; icon: React.ReactNode }> = [
   { id: 'home', labelTr: 'Ana Sayfa', labelEn: 'Home', icon: <Home className={ICON} /> },
-  { id: 'grade9', labelTr: '9. Sınıf', labelEn: 'Grade 9', icon: <BookOpen className={ICON} /> },
+  { id: 'viruses', labelTr: 'Virüsler', labelEn: 'Viruses', icon: <ShieldAlert className={ICON} /> },
   { id: 'labs', labelTr: '3D Lab', labelEn: '3D Lab', icon: <Box className={ICON} /> },
+  { id: 'grade9', labelTr: '9. Sınıf', labelEn: 'Grade 9', icon: <BookOpen className={ICON} /> },
 ];
 
 const labelOf = (item: NavItem, t: (key: UIKey) => string, loc: (text: NavLabel) => string): string =>
@@ -249,6 +247,15 @@ export const Header: React.FC = () => {
 
             <button
               type="button"
+              onClick={() => go('viruses')}
+              className={tabClass(activeSection === 'viruses')}
+            >
+              {DIRECT_LINKS[1].icon}
+              <span>{loc({ tr: DIRECT_LINKS[1].labelTr, en: DIRECT_LINKS[1].labelEn })}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => go('labs')}
               className={tabClass(activeSection === 'labs')}
             >
@@ -261,8 +268,8 @@ export const Header: React.FC = () => {
               onClick={() => go('grade9')}
               className={tabClass(activeSection === 'grade9')}
             >
-              {DIRECT_LINKS[1].icon}
-              <span>{loc({ tr: DIRECT_LINKS[1].labelTr, en: DIRECT_LINKS[1].labelEn })}</span>
+              {DIRECT_LINKS[3].icon}
+              <span>{loc({ tr: DIRECT_LINKS[3].labelTr, en: DIRECT_LINKS[3].labelEn })}</span>
             </button>
           </nav>
 
@@ -385,6 +392,29 @@ export const Header: React.FC = () => {
             </div>
 
             <div className="mt-4 space-y-5">
+              <div className="grid grid-cols-1 gap-1 bg-white dark:bg-[#151b21] rounded-xl border border-slate-200 dark:border-white/10 p-1.5">
+                {DIRECT_LINKS.filter((link) => link.id === 'viruses').map((link) => {
+                  const active = activeSection === link.id;
+                  return (
+                    <button
+                      key={link.id}
+                      type="button"
+                      onClick={() => go(link.id)}
+                      className={`w-full min-h-[44px] flex items-center justify-between rounded-lg px-3 py-2 text-start text-sm font-medium transition-colors ${
+                        active
+                          ? 'bg-teal-700/10 text-teal-800 dark:bg-teal-500/15 dark:text-teal-300'
+                          : 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/5'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <span className="text-teal-700 dark:text-teal-400">{link.icon}</span>
+                        <span>{loc({ tr: link.labelTr, en: link.labelEn })}</span>
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-slate-400 rtl:rotate-180" />
+                    </button>
+                  );
+                })}
+              </div>
               {NAV_GROUPS.map((group) => (
                 <div key={group.id}>
                   <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">

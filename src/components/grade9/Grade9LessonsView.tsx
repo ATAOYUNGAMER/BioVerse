@@ -127,6 +127,30 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
   const outcome = OUTCOME_MAP[activeLesson.outcomeId];
   const watchedCount = grade9Progress.watchedLessonIds.length;
   const progressPct = Math.round((watchedCount / GRADE9_LESSONS.length) * 100);
+  const activeIndex = GRADE9_LESSONS.findIndex((l) => l.id === activeLesson.id);
+  // Yazılı filtresi seçiliyken her yazılının konu anlatımları 1'den başlar.
+  const activeGroup = examFilter === 'all'
+    ? GRADE9_LESSONS
+    : GRADE9_LESSONS.filter((l) => l.examSlotId === examFilter);
+  const activeGroupIndex = activeGroup.findIndex((l) => l.id === activeLesson.id);
+  const lessonPosition = activeGroupIndex >= 0 ? activeGroupIndex + 1 : activeIndex + 1;
+  const lessonTotal = activeGroup.length || GRADE9_LESSONS.length;
+  const prevLesson = activeGroupIndex > 0 ? activeGroup[activeGroupIndex - 1] : null;
+  const nextLesson =
+    activeGroupIndex >= 0 && activeGroupIndex < activeGroup.length - 1 ? activeGroup[activeGroupIndex + 1] : null;
+  const selectLesson = (lessonId: string) => {
+    setSelectedLessonId(lessonId);
+    setMobileListOpen(false);
+    setStudyTab('objectives');
+  };
+  const handleExamFilter = (next: 'all' | Grade9ExamSlotId) => {
+    setExamFilter(next);
+    if (next === 'all') return;
+    const group = GRADE9_LESSONS.filter((l) => l.examSlotId === next);
+    if (group.length && !group.some((l) => l.id === selectedLessonId)) {
+      selectLesson(group[0].id);
+    }
+  };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -175,7 +199,7 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
               <button
                 key={f.id}
                 type="button"
-                onClick={() => setExamFilter(f.id)}
+                onClick={() => handleExamFilter(f.id)}
                 className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition shrink-0 ${
                   examFilter === f.id
                     ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
@@ -196,15 +220,13 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
             {filteredLessons.map((lesson) => {
               const active = lesson.id === activeLesson.id;
               const done = grade9Progress.watchedLessonIds.includes(lesson.id);
-              const order = GRADE9_LESSONS.findIndex((l) => l.id === lesson.id) + 1;
+              const groupList = examFilter === 'all' ? GRADE9_LESSONS : GRADE9_LESSONS.filter((l) => l.examSlotId === examFilter);
+              const order = groupList.findIndex((l) => l.id === lesson.id) + 1;
               return (
                 <button
                   key={lesson.id}
                   type="button"
-                  onClick={() => {
-                    setSelectedLessonId(lesson.id);
-                    setMobileListOpen(false);
-                  }}
+                  onClick={() => selectLesson(lesson.id)}
                   className={`group flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-start transition ${
                     active
                       ? 'bg-blue-700/10 dark:bg-blue-500/15'
@@ -220,7 +242,7 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
                           : 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400'
                     }`}
                   >
-                    {done && !active ? <CheckCircle2 className="w-3.5 h-3.5" /> : String(order).padStart(2, '0')}
+                    {done && !active ? <CheckCircle2 className="w-3.5 h-3.5" /> : order}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className={`block text-[13px] font-medium leading-snug truncate ${active ? 'text-blue-900 dark:text-blue-100' : 'text-slate-800 dark:text-slate-100'}`}>
@@ -247,7 +269,7 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
                   {outcome?.codeLabel}
                 </span>
                 <span className="rounded-md bg-slate-100 dark:bg-white/5 px-2 py-0.5 text-slate-500 dark:text-slate-400">
-                  Konu anlatımı
+                  Konu {lessonPosition}/{lessonTotal}
                 </span>
               </div>
               <h1 className="mt-2 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight">
@@ -272,6 +294,12 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
           </div>
 
           <div className="mt-4">
+            <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-teal-700 dark:bg-teal-500 text-[11px] font-bold text-white dark:text-slate-950">
+                1
+              </span>
+              Video anlatım
+            </p>
             <Grade9VideoPlayer
               key={activeLesson.id}
               lessonId={activeLesson.id}
@@ -311,6 +339,12 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
         </section>
 
         <section className="bio-panel p-4 sm:p-5">
+          <p className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-blue-700 dark:bg-blue-500 text-[11px] font-bold text-white">
+              2
+            </span>
+            Konu özeti ve çalışma notları
+          </p>
           <div className="flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-white/5 pb-2">
             {STUDY_TABS.map((tb) => {
               const Icon = tb.icon;
@@ -402,6 +436,9 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
 
         <section className="bio-panel p-4 sm:p-5">
           <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 flex items-center gap-1.5">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-600 dark:bg-amber-400 text-[11px] font-bold text-white dark:text-slate-950">
+              3
+            </span>
             <FileQuestion className="w-4 h-4 text-teal-700 dark:text-teal-300" />
             Mini kontrol
             <span className="text-[11px] font-mono font-normal text-slate-400">
@@ -449,6 +486,32 @@ export const Grade9LessonsView: React.FC<Grade9LessonsViewProps> = ({
             })}
           </div>
         </section>
+
+        {/* Önceki / Sonraki konu */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {prevLesson ? (
+            <button
+              type="button"
+              onClick={() => selectLesson(prevLesson.id)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-white/10 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500 transition max-w-full"
+            >
+              <ChevronRight className="w-3.5 h-3.5 rotate-180 shrink-0 rtl:rotate-0" />
+              <span className="truncate">Önceki: {prevLesson.title}</span>
+            </button>
+          ) : (
+            <span />
+          )}
+          {nextLesson ? (
+            <button
+              type="button"
+              onClick={() => selectLesson(nextLesson.id)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800 transition max-w-full ms-auto"
+            >
+              <span className="truncate">Sonraki: {nextLesson.title}</span>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0 rtl:rotate-180" />
+            </button>
+          ) : null}
+        </div>
       </div>
     </div>
   );

@@ -128,23 +128,62 @@ export const VirusesPage: React.FC = () => {
     return filtered.slice(start, start + PAGE_SIZE);
   }, [filtered, safePage]);
 
-  const verifyVirusNcbi = async (sciName: string) => {
-    setNcbiState({ loading: true });
+  const verifyVirusNcbi = async (virus: VirusEntry) => {
+    // Önceki sonucu koru; yeniden doğrularken sonuç paneli kaybolup geri gelmesin.
+    setNcbiState((prev) => ({ ...prev, loading: true, error: undefined }));
+    const cleanName = (value: string) => value.replace(/\([^)]*\)/g, '').trim();
+    const candidates = [
+      virus.ncbiQuery,
+      virus.scientificName,
+      virus.commonName.en,
+      cleanName(virus.commonName.en),
+      cleanName(virus.commonName.tr),
+    ].filter((q): q is string => Boolean(q && q.trim()));
+    const queries = [...new Set(candidates)];
+    type NcbiResult = {
+      taxId?: string | null;
+      scientificName?: string | null;
+      division?: string | null;
+      ncbiUrl?: string;
+    };
     try {
-      const res = await fetch(`/api/taxonomy/ncbi?q=${encodeURIComponent(sciName)}`);
-      const data = res.ok ? await res.json() : null;
+      let data: NcbiResult | null = null;
+      for (const query of queries) {
+        const res = await fetch(`/api/taxonomy/ncbi?q=${encodeURIComponent(query)}`);
+        const json = (res.ok ? await res.json() : null) as NcbiResult | null;
+        if (json?.taxId) {
+          data = json;
+          break;
+        }
+      }
+      if (!data) {
+        setNcbiState((prev) => ({
+          ...prev,
+          loading: false,
+          taxId: null,
+          scientificName: null,
+          division: null,
+          ncbiUrl: undefined,
+          error: loc({
+            tr: 'NCBI taksonomi veritabanında bu virüs için eşleşme bulunamadı.',
+            en: 'No matching record was found in the NCBI Taxonomy database.',
+          }),
+        }));
+        return;
+      }
       setNcbiState({
         loading: false,
-        taxId: data?.taxId ?? null,
-        scientificName: data?.scientificName ?? null,
-        division: data?.division ?? null,
-        ncbiUrl: data?.ncbiUrl,
+        taxId: data.taxId ?? null,
+        scientificName: data.scientificName ?? null,
+        division: data.division ?? null,
+        ncbiUrl: data.ncbiUrl,
       });
     } catch {
-      setNcbiState({
+      setNcbiState((prev) => ({
+        ...prev,
         loading: false,
         error: loc({ tr: 'Doğrulama servisine ulaşılamadı.', en: 'Verification service unreachable.' }),
-      });
+      }));
     }
   };
 
@@ -248,7 +287,7 @@ export const VirusesPage: React.FC = () => {
             </span>
             <button
               type="button"
-              onClick={() => verifyVirusNcbi(activeVirus.scientificName)}
+              onClick={() => verifyVirusNcbi(activeVirus)}
               disabled={ncbiState.loading}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold disabled:opacity-60"
             >

@@ -1898,19 +1898,44 @@ const rawMerged: OrganismEntry[] = [
   ...PROTISTS_SPECIES,
 ];
 
+// Bazı canlı adları GBIF veya NCBI'da farklı bir bilimsel adla kayıtlıdır (eş anlamlı adlar veya cins kaydı).
+// Bu canlılar için doğrulama sorgusunda kullanılacak adları burada tanımla.
+const VERIFICATION_QUERY_OVERRIDES: Record<string, { gbifQuery?: string; ncbiQuery?: string }> = {
+  'Methanobacterium thermoautotrophicum': { ncbiQuery: 'Methanothermobacter thermautotrophicus' },
+  'Prometheoarchaeum syntrophicum': { ncbiQuery: 'Candidatus Lokiarchaeum ossiferum' },
+  'Borrelia burgdorferi': { ncbiQuery: 'Borreliella burgdorferi' },
+  'Rhodobacter sphaeroides': { ncbiQuery: 'Cereibacter sphaeroides' },
+  'Mycoplasma pneumoniae': { ncbiQuery: 'Mycoplasmoides pneumoniae' },
+  'Prevotella copri': { ncbiQuery: 'Segatella copri' },
+  'Pelagibacter ubique': { gbifQuery: 'Candidatus Pelagibacter ubique', ncbiQuery: 'Pelagibacter' },
+  'Ashbya gossypii': { ncbiQuery: 'Eremothecium gossypii' },
+  'Nummulites gizehensis': { ncbiQuery: 'Nummulites' },
+  'Spirogyra porticalis': { ncbiQuery: 'Spirogyra' },
+  'Aspidoscelis neomexicana': { ncbiQuery: 'Aspidoscelis neomexicanus' },
+  'Anammox Candidatus Brocadia': { gbifQuery: 'Candidatus Brocadia', ncbiQuery: 'Candidatus Brocadia' },
+  'Coxiella-like Symbiont Rickettsiella': { gbifQuery: 'Rickettsiella', ncbiQuery: 'Rickettsiella' },
+  'Acantharea Acanthometra': { gbifQuery: 'Acanthometra', ncbiQuery: 'Acanthometra' },
+  'Magnetospirillum magneticum': { gbifQuery: 'Paramagnetospirillum magneticum' },
+};
+
 const seenIds = new Set<string>();
 const seenBinomials = new Set<string>();
 
-export const ORGANISMS: OrganismEntry[] = rawMerged.filter((entry) => {
-  const normId = entry.id.trim().toLowerCase();
-  const normName = entry.scientificName.trim().toLowerCase();
-  if (seenIds.has(normId) || seenBinomials.has(normName)) {
-    return false;
-  }
-  seenIds.add(normId);
-  seenBinomials.add(normName);
-  return true;
-});
+export const ORGANISMS: OrganismEntry[] = rawMerged
+  .filter((entry) => {
+    const normId = entry.id.trim().toLowerCase();
+    const normName = entry.scientificName.trim().toLowerCase();
+    if (seenIds.has(normId) || seenBinomials.has(normName)) {
+      return false;
+    }
+    seenIds.add(normId);
+    seenBinomials.add(normName);
+    return true;
+  })
+  .map((entry) => {
+    const override = VERIFICATION_QUERY_OVERRIDES[entry.scientificName];
+    return override ? { ...entry, ...override } : entry;
+  });
 
 function collectNodeOrganismIds(nodes: TaxonomyNode[], target = new Set<string>()): Set<string> {
   for (const node of nodes) {

@@ -21,6 +21,7 @@ import {
   setupStudioLighting,
   softenSceneMaterials,
 } from '../../utils/threeRealism';
+import { attachTapPicker } from '../../utils/labInteraction';
 import { LabViewportFrame } from './LabViewportFrame';
 
 interface Dna3DLabProps {
@@ -286,24 +287,15 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let downX = 0;
-    let downY = 0;
-    const handlePointerDown = (event: PointerEvent) => {
-      downX = event.clientX;
-      downY = event.clientY;
-    };
-    const handlePointerUp = (event: PointerEvent) => {
-      if (Math.hypot(event.clientX - downX, event.clientY - downY) > 6) return;
+    const detachTapPicker = attachTapPicker(renderer.domElement, (clientX, clientY) => {
       const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(pairMeshesRef.current, false);
       const info = hits[0]?.object.userData as { index: number; left: Base; right: Base } | undefined;
       if (info) setSelected({ index: info.index, left: info.left, right: info.right });
-    };
-    renderer.domElement.addEventListener('pointerdown', handlePointerDown);
-    renderer.domElement.addEventListener('pointerup', handlePointerUp);
+    });
 
     let frameId = 0;
     const clock = new THREE.Clock();
@@ -360,8 +352,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
       observer.disconnect();
       window.removeEventListener('resize', handleResize);
       detachContextHandlers();
-      renderer.domElement.removeEventListener('pointerdown', handlePointerDown);
-      renderer.domElement.removeEventListener('pointerup', handlePointerUp);
+      detachTapPicker();
       controls.dispose();
       disposeMaterialPass();
       contactShadow.dispose();
@@ -463,7 +454,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className={isFullscreen ? 'h-[calc(100vh-11rem)] min-h-[460px]' : 'h-[420px] sm:h-[520px]'}
+              className={isFullscreen ? 'h-[calc(100dvh-11rem)] min-h-[460px]' : 'h-[clamp(260px,48vh,420px)] sm:h-[520px]'}
               topLeft={
                 <span className="inline-flex items-center rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-2.5 py-1 text-[11px] font-medium text-slate-800 dark:text-slate-100 shadow-sm backdrop-blur-sm">
                   {selected
@@ -488,6 +479,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
                 </span>
               }
               hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom')}
+              touchHint={L(lang, 'Sürükle: Döndür · İki parmak: Yakınlaştır · Dokun: Seç', 'Drag: Orbit · Pinch: Zoom · Tap: Select')}
             >
               <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
             </LabViewportFrame>

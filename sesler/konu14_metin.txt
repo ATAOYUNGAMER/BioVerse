@@ -1,0 +1,17 @@
+KONU 14 — Üç Üst Âlem: Bacteria, Archaea, Eukarya
+
+Merhaba arkadaşlar. Bugün canlıların en üst sınıflandırması olan üç üst âlemi, yani Bakteria, Arkea ve Ökarya'yı ayrıntılı biçimde karşılaştıracağız.
+
+Canlılar hücre planlarına ve moleküler özelliklerine göre üç üst âleme ayrılır. Üst âlem, sınıflandırmanın en geniş kapsamlı basamağıdır.
+
+Önce Bakteria. Bunlar gerçek bakterilerdir. Hücre duvarlarında peptidoglikan bulunur; bu, Bakteria âleminin ayırt edici özelliğidir. Zar lipitleri ester bağlıdır. Ribozomları yetmiş es tipindedir. Çekirdek zarı ve zarlı organelleri yoktur. Yoğurt ve turşudaki mikroorganizmaların çoğu bu âleme aittir. Bazı bakteriler hastalık yapar, bazıları ekosistemlerin madde döngülerinde görev alır.
+
+Şimdi Arkea. Arkea da prokaryot hücre planına sahiptir; yani çekirdek zarı ve zarlı organelleri yoktur. Ama önemli farkları vardır. Hücre duvarlarında peptidoglikan bulunmaz; bunun yerine genellikle protein bir tabaka bulunur. Zar lipitleri eter bağlıdır ve izoprenoit adı verilen dallı zincirlerden oluşur. Bu yapı, zarlarını sıcaklığa ve tuz gibi ekstrem koşullara dayanıklı kılar. Bu yüzden Arkea üyeleri tuz göllerinde, kaplıcalarda, sıcak su kaynaklarında ve oksijensiz ortamlarda yaşayabilir. Bu canlılara ekstremofil denir; tuz sevenlere halofil, sıcak sevenlere termofil, oksijensiz ortamda metan üretenlere metanojen denir. İlginç bir nokta şudur: Arkea, genetik olarak ökaryotlara bakterilerden daha yakındır. Bu akrabalık, ribozomal r n a dizileri karşılaştırılarak bulunmuştur.
+
+Gelelim Ökarya'ya. Bitkiler, hayvanlar, mantarlar ve protistler bu âlemde yer alır. Hücrelerinde çekirdek ve zarlı organeller vardır. Ribozomları seksen es tipindedir. Bu âlemin üyeleri hem mitoz hem mayoz bölünme yapabilir.
+
+Karşılaştırma tablosunu şöyle özetleyelim: Bakteria ve Arkea prokaryottur; ikisinde de çekirdek zarı yoktur. Peptidoglikan Bakteria'da vardır, Arkea'da yoktur. Zar lipitleri Bakteria'da ve Ökarya'da ester bağlı, Arkea'da eter bağlıdır. Zarlı organeller yalnızca Ökarya'da bulunur.
+
+Sık yapılan iki hataya dikkat et: Bütün prokaryotlar bakteri değildir; Arkea da prokaryottur. Ve virüsler hücresel olmadığı için üç üst âlemin hiçbirine ait değildir; virüsler ayrı bir sınıflandırma sistemiyle sınıflandırılır.
+
+Sınavda şu üçlüyü ezberle: peptidoglikan Bakteria, eter lipit Arkea, zarlı organel Ökarya. Ayrıca yetmiş es prokaryotta, seksen es ökaryotun sitoplazmasında bulunur. Sıradaki son konuda hücre inceleme laboratuvarına çıkacağız. Hoşça kalın.

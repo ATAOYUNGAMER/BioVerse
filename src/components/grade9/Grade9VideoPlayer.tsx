@@ -1,7 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  Download,
   Loader2,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
@@ -14,7 +17,7 @@ import {
 import { useBioverse } from '../../context/BioverseContext';
 import { LESSON_AUDIO_MANIFEST } from '../../data/grade9/lessonAudioManifest';
 import { getLessonVideoScript } from '../../data/grade9/lessonVideoScripts';
-import type { LessonVoiceId } from '../../types/grade9';
+import type { LessonVideoSceneKind, LessonVoiceId } from '../../types/grade9';
 import { LessonVideoSceneStage, accentFor } from './LessonVideoScene';
 
 interface Grade9VideoPlayerProps {
@@ -27,6 +30,16 @@ interface Grade9VideoPlayerProps {
 
 const SPEEDS = [1, 1.25, 1.5] as const;
 
+const SCENE_KIND_LABEL: Record<LessonVideoSceneKind, string> = {
+  hook: 'Giriş',
+  daily: 'Günlük yaşam',
+  core: 'Çekirdek bilgi',
+  visual: 'Görsel anlatım',
+  quiz: 'Mini soru',
+  fact: 'Biliyor muydun?',
+  summary: 'Özet',
+};
+
 const VOICE_OPTIONS: Array<{ id: LessonVoiceId; label: string; hint: string }> = [
   { id: 'erkek', label: 'Ses 1 · Erkek', hint: 'Sakin anlatım' },
   { id: 'kadin', label: 'Ses 2 · Kadın', hint: 'Akıcı anlatım' },
@@ -37,6 +50,31 @@ function formatTime(value: number): string {
   const minutes = Math.floor(value / 60);
   const seconds = Math.floor(value % 60);
   return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+}
+
+/** Metni cümlelere (uzun cümleleri noktalı virgüle) böler ve sahne ilerlemesine (0..1) göre aktif kısmı döndürür. */
+function pickSyncedSentence(caption: string, progress: number): string {
+  const clean = caption.trim();
+  if (!clean) return '';
+  const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const chunks: string[] = [];
+  for (const s of sentences) {
+    if (s.length > 155 && s.includes(';')) {
+      chunks.push(...s.split(/(?<=;)\s+/).filter(Boolean));
+    } else {
+      chunks.push(s);
+    }
+  }
+  if (chunks.length <= 1) return clean;
+  const weights = chunks.map((s) => Math.max(12, s.length));
+  const total = weights.reduce((sum, w) => sum + w, 0);
+  const target = Math.min(0.999, Math.max(0, progress)) * total;
+  let acc = 0;
+  for (let i = 0; i < chunks.length; i += 1) {
+    acc += weights[i];
+    if (target <= acc) return chunks[i];
+  }
+  return chunks[chunks.length - 1];
 }
 
 export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
@@ -62,13 +100,18 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
   const [duration, setDuration] = useState(track?.duration ?? fallbackDuration);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
-  const [showSubtitles, setShowSubtitles] = useState(true);
+  const [showSubtitles, setShowSubtitles] = useState(false);
   const [speed, setSpeed] = useState<number>(1);
   const [buffering, setBuffering] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const pendingRef = useRef<{ time: number; play: boolean } | null>(null);
   const startedRef = useRef(false);
+  const seekingRef = useRef(false);
+  const playerRef = useRef<HTMLDivElement | null>(null);
+  const fsTimerRef = useRef<number | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fsHudVisible, setFsHudVisible] = useState(true);
 
   const cues = useMemo(() => {
     if (track?.scenes?.length) return track.scenes;
@@ -87,10 +130,34 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
 
   const activeScene = scenes[activeSceneIndex] ?? scenes[0];
   const activeCue = cues[activeSceneIndex];
+  const nextCue = cues[activeSceneIndex + 1];
+  const activeCueSpan = activeCue
+    ? nextCue
+      ? Math.max(0.5, nextCue.start - activeCue.start)
+      : Math.max(0.5, activeCue.duration)
+    : 0.5;
   const sceneProgress = activeCue
-    ? Math.min(1, Math.max(0, (time - activeCue.start) / Math.max(0.5, activeCue.duration)))
+    ? Math.min(1, Math.max(0, (time - activeCue.start) / activeCueSpan))
     : 0;
+  const syncedSubtitle = useMemo(
+    () => (activeScene?.caption ? pickSyncedSentence(activeScene.caption, sceneProgress) : ''),
+    [activeScene?.caption, sceneProgress],
+  );
   const palette = accentFor(script?.accent ?? 'aqua');
+
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    const syncFrame = () => {
+      const audio = audioRef.current;
+      if (audio && !audio.paused && !audio.seeking && !seekingRef.current) {
+        setTime(audio.currentTime);
+      }
+      raf = requestAnimationFrame(syncFrame);
+    };
+    raf = requestAnimationFrame(syncFrame);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
 
   useEffect(() => {
     onSceneChange?.(activeSceneIndex);
@@ -137,11 +204,22 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
   const seekTo = useCallback(
     (seconds: number) => {
       const audio = audioRef.current;
-      const clamped = Math.min(Math.max(0, seconds), Math.max(0, duration));
+      const maxDur =
+        audio && Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : duration;
+      const clamped = Math.min(Math.max(0, seconds), Math.max(0, maxDur));
       setTime(clamped);
-      if (audio && hasAudio) audio.currentTime = clamped;
+      if (!audio || !hasAudio) return;
+      if (audio.readyState < 1) {
+        pendingRef.current = { time: clamped, play: playing };
+        return;
+      }
+      try {
+        audio.currentTime = clamped;
+      } catch {
+        pendingRef.current = { time: clamped, play: playing };
+      }
     },
-    [duration, hasAudio],
+    [duration, hasAudio, playing],
   );
 
   const restart = useCallback(() => {
@@ -177,6 +255,66 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
     onCompleted?.();
   }, [duration, onCompleted]);
 
+  const toggleFullscreen = useCallback(() => {
+    const node = playerRef.current;
+    if (!node) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => undefined);
+    } else if (typeof node.requestFullscreen === 'function') {
+      void node.requestFullscreen().catch(() => undefined);
+    }
+  }, []);
+
+  useEffect(() => {
+    const handleChange = () => {
+      const active = document.fullscreenElement === playerRef.current;
+      setIsFullscreen(active);
+      setFsHudVisible(true);
+    };
+    document.addEventListener('fullscreenchange', handleChange);
+    return () => document.removeEventListener('fullscreenchange', handleChange);
+  }, []);
+
+  const revealFsHud = useCallback(() => {
+    setFsHudVisible(true);
+    if (fsTimerRef.current) window.clearTimeout(fsTimerRef.current);
+    fsTimerRef.current = window.setTimeout(() => {
+      setFsHudVisible(false);
+    }, 3000);
+  }, []);
+
+  useEffect(() => {
+    if (!isFullscreen) {
+      if (fsTimerRef.current) window.clearTimeout(fsTimerRef.current);
+      setFsHudVisible(true);
+      return;
+    }
+    revealFsHud();
+    return () => {
+      if (fsTimerRef.current) window.clearTimeout(fsTimerRef.current);
+    };
+  }, [isFullscreen, revealFsHud]);
+
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLDivElement>) => {
+      if (isFullscreen) revealFsHud();
+      if (event.target instanceof HTMLInputElement) return;
+      if (event.code === 'Space') {
+        event.preventDefault();
+        togglePlay();
+      } else if (event.code === 'ArrowLeft') {
+        seekTo(time - 5);
+      } else if (event.code === 'ArrowRight') {
+        seekTo(time + 5);
+      } else if (event.key.toLowerCase() === 'm') {
+        setMuted((value) => !value);
+      } else if (event.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    },
+    [togglePlay, seekTo, time, toggleFullscreen],
+  );
+
   if (!script || !activeScene) {
     return (
       <div className="rounded-lg border border-slate-200 dark:border-white/10 p-4 text-xs text-slate-600 dark:text-slate-300">
@@ -185,23 +323,56 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
     );
   }
 
+  const showChrome = !isFullscreen || fsHudVisible;
+
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0d1517]">
+    <div
+      ref={playerRef}
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      onMouseMove={isFullscreen ? revealFsHud : undefined}
+      onMouseDown={isFullscreen ? revealFsHud : undefined}
+      onTouchStart={isFullscreen ? revealFsHud : undefined}
+      className={`overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+        isFullscreen
+          ? `relative h-screen w-screen bg-[#020617] ${!fsHudVisible ? 'cursor-none' : ''}`
+          : 'rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0d1517]'
+      }`}
+    >
       {/* Üst bilgi */}
-      <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 px-3 py-2">
+      <div
+        className={
+          isFullscreen
+            ? `absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 bg-gradient-to-b from-black/80 via-black/40 to-transparent px-4 py-3 text-white transition-opacity duration-300 ${
+                showChrome ? 'opacity-100' : 'pointer-events-none opacity-0'
+              }`
+            : 'flex items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 px-3 py-2'
+        }
+      >
         <div className="flex min-w-0 items-center gap-2">
           <span className="rounded-md bg-teal-700/10 dark:bg-teal-500/15 px-2 py-0.5 text-[10px] font-semibold text-teal-800 dark:text-teal-300">
             Animasyonlu konu anlatımı
           </span>
-          <span className="truncate text-[11px] text-slate-500 dark:text-slate-400">{title}</span>
+          <span className={`truncate text-[11px] ${isFullscreen ? 'text-slate-200' : 'text-slate-500 dark:text-slate-400'}`}>
+            {title}
+          </span>
         </div>
-        <span className="shrink-0 text-[10px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+        <span className={`shrink-0 text-[10px] font-mono tabular-nums ${isFullscreen ? 'text-slate-200' : 'text-slate-500 dark:text-slate-400'}`}>
           {activeSceneIndex + 1} / {sceneCount}
         </span>
       </div>
 
       {/* Sahne */}
-      <div className="relative aspect-video w-full bg-[#020617]">
+      <div
+        className={
+          isFullscreen
+            ? 'relative h-full w-full bg-[#020617]'
+            : 'relative aspect-video w-full bg-[#020617]'
+        }
+        onClick={() => {
+          if (playing) togglePlay();
+        }}
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeScene.id}
@@ -216,14 +387,47 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
               accent={script.accent}
               playing={playing}
               progress={sceneProgress}
+              index={activeSceneIndex}
+              total={sceneCount}
             />
           </motion.div>
         </AnimatePresence>
 
-        {showSubtitles && activeScene.caption && (
-          <div className="absolute inset-x-3 bottom-3 sm:inset-x-6">
-            <p className="rounded-md bg-black/70 px-3 py-1.5 text-center text-[11px] leading-snug text-slate-100 sm:text-xs">
-              {activeScene.caption}
+        {/* Sahne türü rozeti */}
+        <span className="pointer-events-none absolute left-3 top-3 hidden rounded-md bg-black/55 px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-white/80 backdrop-blur sm:inline-block">
+          {SCENE_KIND_LABEL[activeScene.kind] ?? 'Ders'}
+          {!playing && hasAudio ? ` · ${loc({ tr: 'oynatmak için tıkla', en: 'click to play' })}` : ''}
+        </span>
+
+        {/* Tam ekran */}
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            toggleFullscreen();
+          }}
+          aria-label={isFullscreen ? loc({ tr: 'Tam ekrandan çık', en: 'Exit fullscreen' }) : loc({ tr: 'Tam ekran', en: 'Fullscreen' })}
+          className={`absolute right-3 top-3 z-30 rounded-lg bg-black/50 p-1.5 text-white/85 backdrop-blur transition-opacity duration-300 hover:bg-black/70 ${
+            showChrome ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
+        >
+          {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+        </button>
+
+        {showSubtitles && syncedSubtitle && (
+          <div
+            className={`pointer-events-none absolute inset-x-3 z-20 transition-all duration-300 sm:inset-x-6 ${
+              isFullscreen && fsHudVisible ? 'bottom-32 sm:bottom-36' : 'bottom-5'
+            }`}
+          >
+            <p
+              className={`mx-auto rounded-xl bg-black/80 text-center font-medium leading-relaxed text-slate-50 shadow-xl backdrop-blur-sm ${
+                isFullscreen
+                  ? 'max-w-4xl px-5 py-2.5 text-base sm:text-xl'
+                  : 'max-w-3xl px-4 py-2 text-sm sm:text-base'
+              }`}
+            >
+              {syncedSubtitle}
             </p>
           </div>
         )}
@@ -246,6 +450,16 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
         )}
       </div>
 
+      {/* Alt Panel (Tam ekranda yüzen overlay; 3 sn hareketsizlikte gizlenir) */}
+      <div
+        className={
+          isFullscreen
+            ? `dark absolute inset-x-0 bottom-0 z-30 border-t border-white/10 bg-slate-950/85 text-white backdrop-blur-md transition-all duration-300 ${
+                fsHudVisible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
+              }`
+            : ''
+        }
+      >
       {/* Kontroller */}
       <div className="px-3 pt-2.5 pb-2 sm:px-4">
         <div className="relative">
@@ -253,8 +467,17 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
             type="range"
             min={0}
             max={Math.max(1, duration)}
-            step={0.1}
+            step="any"
             value={Math.min(time, duration)}
+            onPointerDown={() => {
+              seekingRef.current = true;
+            }}
+            onPointerUp={() => {
+              seekingRef.current = false;
+            }}
+            onPointerCancel={() => {
+              seekingRef.current = false;
+            }}
             onChange={(event) => seekTo(Number(event.target.value))}
             disabled={!hasAudio}
             aria-label={loc({ tr: 'Video zaman çizelgesi', en: 'Video timeline' })}
@@ -271,7 +494,7 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
                 key={cue.id}
                 className="absolute h-2 w-0.5 -translate-y-1/2 rounded-full bg-slate-500/70"
                 style={{ left: `${(cue.start / Math.max(1, duration)) * 100}%` }}
-                title={`Sahne ${index + 1}`}
+                title={`Sahne ${index + 1}: ${scenes[index]?.title ?? ''}`}
               />
             ))}
           </div>
@@ -361,19 +584,48 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
                 </button>
               ))}
             </div>
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-label={
+                isFullscreen
+                  ? loc({ tr: 'Tam ekrandan çık', en: 'Exit fullscreen' })
+                  : loc({ tr: 'Tam ekran', en: 'Fullscreen' })
+              }
+              className={`ms-1 inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+                isFullscreen
+                  ? 'border-rose-400/60 bg-rose-500/15 text-rose-600 dark:text-rose-300 hover:bg-rose-500/25'
+                  : 'border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
+              }`}
+            >
+              {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+              {isFullscreen && <span>{loc({ tr: 'Tam ekrandan çık', en: 'Exit fullscreen' })}</span>}
+            </button>
           </div>
         </div>
       </div>
 
+      {!isFullscreen && (
+      <>
       {/* Ses seçimi */}
       <div className="border-t border-slate-200 dark:border-white/5 px-3 py-2.5 sm:px-4">
         <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
           <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">
             {loc({ tr: 'Seslendirme', en: 'Narration' })}
           </span>
-          <span className="text-[10px] text-slate-400 dark:text-slate-500">
-            {loc({ tr: 'Ses değiştirince kaldığın yerden devam eder.', en: 'Switching keeps your position.' })}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] text-slate-400 dark:text-slate-500">
+              {loc({ tr: 'Ses değiştirince kaldığın yerden devam eder.', en: 'Switching keeps your position.' })}
+            </span>
+            <a
+              href={`/videos/grade9/${lessonId}-${voice}.mp4`}
+              download={`${lessonId}-${voice}.mp4`}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/10 px-2 py-1 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-white/5"
+            >
+              <Download className="h-3 w-3" />
+              {loc({ tr: 'Videoyu indir (MP4)', en: 'Download video (MP4)' })}
+            </a>
+          </div>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {VOICE_OPTIONS.map((option) => {
@@ -413,12 +665,14 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
             {loc({ tr: 'Konu akışı', en: 'Lesson flow' })}
           </span>
           <span className="text-[10px] text-slate-400 dark:text-slate-500">
-            {loc({ tr: 'Sahneye tıkla ve atla', en: 'Click a scene to jump' })}
+            {loc({ tr: 'Sahneye tıkla ve atla · Boşluk: oynat · ← →: 5 sn', en: 'Click a scene to jump · Space: play · ← →: 5 s' })}
           </span>
         </div>
         <div className="flex gap-1.5 overflow-x-auto pb-1">
           {scenes.map((scene, index) => {
             const active = index === activeSceneIndex;
+            const done = index < activeSceneIndex;
+            const fill = active ? sceneProgress * 100 : done ? 100 : 0;
             return (
               <button
                 key={scene.id}
@@ -430,22 +684,38 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
                     : 'border-slate-200 hover:bg-slate-50 dark:border-white/10 dark:hover:bg-white/5'
                 }`}
               >
-                <span className="block font-mono text-[9px] uppercase tracking-wide text-slate-400">
-                  Sahne {index + 1}
+                <span className="flex items-center justify-between gap-1">
+                  <span className="font-mono text-[9px] uppercase tracking-wide text-slate-400">
+                    Sahne {index + 1}
+                  </span>
+                  <span className="text-[9px] font-medium text-slate-400">
+                    {done ? '✓ ' : ''}
+                    {SCENE_KIND_LABEL[scene.kind] ?? 'Ders'}
+                  </span>
                 </span>
                 <span className="block truncate text-[11px] font-medium text-slate-800 dark:text-slate-100">
                   {scene.title}
+                </span>
+                <span className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+                  <span
+                    className="block h-full w-full origin-left rounded-full bg-teal-500 will-change-transform"
+                    style={{ transform: `scaleX(${fill / 100})` }}
+                  />
                 </span>
               </button>
             );
           })}
         </div>
       </div>
+      </>
+      )}
+
+      </div>
 
       <audio
         ref={audioRef}
         src={hasAudio ? track.src : undefined}
-        preload="metadata"
+        preload="auto"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onWaiting={() => setBuffering(true)}
@@ -453,9 +723,28 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
         onCanPlay={() => setBuffering(false)}
         onLoadedMetadata={(event) => {
           const audio = event.currentTarget;
-          setDuration(Number.isFinite(audio.duration) ? audio.duration : track?.duration ?? fallbackDuration);
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            setDuration(audio.duration);
+          } else if (track?.duration) {
+            setDuration(track.duration);
+          }
         }}
-        onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+        onDurationChange={(event) => {
+          const audio = event.currentTarget;
+          if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            setDuration(audio.duration);
+          }
+        }}
+        onTimeUpdate={(event) => {
+          const audio = event.currentTarget;
+          if (!audio.seeking && !seekingRef.current) {
+            setTime(audio.currentTime);
+          }
+        }}
+        onSeeked={(event) => {
+          seekingRef.current = false;
+          setTime(event.currentTarget.currentTime);
+        }}
         onEnded={handleEnded}
         onError={() => setBuffering(false)}
         className="hidden"

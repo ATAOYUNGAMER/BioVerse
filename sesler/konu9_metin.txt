@@ -1,0 +1,15 @@
+KONU 9 — Hücre Zarı ve Madde Taşınımı
+
+Merhaba arkadaşlar. Bugün hücre zarının yapısını ve maddelerin zardan nasıl geçtiğini öğreneceğiz.
+
+Hücre zarı, seçici geçirgen bir yapıdır. Yani neyin girip çıkacağını seçer. Bu seçicilik, hücrenin iç dengesini, yani homeostazisini koruması için gereklidir. Zarların yapısı akıcı mozaik modeliyle açıklanır. Zarın temeli fosfolipit çift tabakadır. Fosfolipitin başı suyu sever ve dışarı bakar; kuyrukları ise sudan kaçar ve iç tarafa yönelir. Bu tabakanın içinde proteinler bulunur; bazıları kanal, bazıları taşıyıcı görevi yapar. Kolesterol de zarın akışkanlığını dengeler.
+
+Madde geçişleri iki büyük gruba ayrılır: pasif taşıma ve aktif taşıma. Pasif taşımada a te pe harcanmaz. Maddeler çok yoğun ortamdan az yoğun ortama, yani yoğunluk gradyanı yönünde kendiliğinden hareket eder. Pasif taşımanın üç çeşidi vardır. Birincisi basit difüzyon: oksijen ve karbondioksit gibi küçük moleküller zardan doğrudan geçer. İkincisi kolaylaştırılmış difüzyon: glikoz gibi bazı moleküller taşıyıcı protein yardımıyla geçer. Burada taşıyıcı protein kullanılsa da a te pe harcanmaz, çünkü geçiş yine yoğunluk farkı yönündedir. Üçüncüsü ozmoz: suyun, çözünen maddenin yoğun olduğu taraftan az olduğu tarafa doğru geçmesidir. Yani ozmozda geçen şey sudur.
+
+Aktif taşıma ise a te pe harcar ve maddeyi az yoğun ortamdan çok yoğun ortama, yani gradyanın tersine taşıyabilir. Bunun için taşıyıcı proteinler gerekir.
+
+Ortamları üç başlıkta tanıyalım. İzotonik ortamda çözünen derişimi hücre içiyle eşittir; hücreye giren su ile çıkan su dengelidir. Hipotonik ortamda çözünen derişimi düşüktür, yani ortamda bol su vardır; hücre su alır. Bitki hücresi hipotonik ortamda şişer ve turgor durumuna geçer. Hipertonik ortamda çözünen derişimi yüksektir; hücre su kaybeder. Hayvan hücresi büzülür; bitki hücresinde protoplast çeperden ayrılır ve buna plazmoliz denir.
+
+Günlük hayattan örnekler: Salatalık tuzlu suda büzülür, saf suda şişer. Tuzlu su içen birinin susamasının nedeni de budur; kan ortamı hipertonik olur, hücreler su kaybeder ve beyin susuzluk sinyali üretir. Böbreklerin idrarı yoğunlaştırması da ozmozla ilişkilidir.
+
+Sınav sorularında şunlara dikkat et: kolaylaştırılmış difüzyonda a te pe harcanmaz. Ozmozda geçen madde sudur. Hipotonikte hücre su alır, hipertonikte su kaybeder. Sıradaki konu, sınıflandırma ve üç üst âlem. Görüşmek üzere.

@@ -1,0 +1,15 @@
+KONU 15 — Hücre İnceleme Laboratuvarı: Organel-Görev Haritası
+
+Merhaba arkadaşlar. Bugün son konumuzda bir hücre laboratuvarına giriyoruz ve organelleri görevleriyle eşleştireceğiz.
+
+Laboratuvar merakla başlar. Bir damla su, bir soğan zarı ve biraz yoğurt; aynı gün üç farklı hücre planını inceleyebiliriz. Mikroskopta soğan zarı bize bitki hücresini gösterir: hücre duvarı belirgindir, büyük bir kofulu vardır. Yoğurttaki bakteriler prokaryottur; çekirdekleri ve zarlı organelleri yoktur. Kan yaymasında ise alyuvarları görürüz; olgun alyuvarlarda çekirdek bulunmaz. Hücrenin şekli, işlevini ele verir.
+
+Şimdi organel-görev haritasını çıkaralım. Çekirdek: d n a'yı taşır ve hücreyi yönetir; zarı porludur. Ribozom: protein sentezi yapar; zarsızdır ve prokaryot ile ökaryot hücrelerin ortak yapısıdır. Endoplazmik retikulum: granüllü olanı proteinleri taşır, granülsüz olanı yağ ve karbonhidrat sentezler. Golgi aygıtı: proteinleri paketler ve salgılanacakları yere gönderir. Mitokondri: oksijenli solunumla a te pe üretir. Kloroplast: yalnızca bitki ve alg hücrelerinde bulunur ve fotosentez yapar. Lizozom: hücre içi sindirimi yapar; hayvan hücrelerinde yaygındır. Koful: madde depolar. Sentrozom ise hayvan hücrelerinde bulunur.
+
+Organel bolluğundan hücrenin ne iş yaptığını çıkarabiliriz. Bol miktarda granüllü endoplazmik retikulum ve Golgi içeren bir hücre, protein salgılıyor demektir. Örneğin pankreas hücresi ya da plazma hücresi. Kas hücresinde ise enerji ihtiyacı yüksek olduğu için mitokondri sayısı fazladır. Yapı ile işlev arasındaki bu uyum, biyolojinin en önemli ilkelerinden biridir.
+
+Şimdi sık yapılan hataları düzeltelim. Birincisi, hücre duvarı ile hücre zarını karıştırmak. Hücre duvarı bitkide selüloz, mantarda kitindendir; hücre zarı ise seçici geçirgen fosfolipit çift tabakadır. İkincisi, bitki hücresinde sentrozom olduğunu sanmak. Üçüncüsü, lizozomu prokaryotta aramak. Dördüncüsü, prokaryotta mitokondri beklemek. Prokaryotta zarlı organel yoktur.
+
+Sınavda ortak ve özgü yapıları ayır: Ribozom, hücre zarı ve d n a tüm hücrelerde ortaktır. Kloroplast, büyük koful ve selüloz çeper yalnızca bitki hücresinde bulunur. Mitokondri ise hem bitki hem hayvan hücresinde vardır; bunu unutmayalım.
+
+Böylece hücreye dair tüm bilgilerimizi bir haritada topladık. Şimdiye kadar öğrendiğin her kavram, bu haritanın bir parçası. Biyoloji, böyle birbirine bağlanan fikirlerden doğar. Bir sonraki derste görüşmek üzere, hoşça kalın.

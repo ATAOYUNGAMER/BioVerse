@@ -28,6 +28,7 @@ import {
   setupStudioLighting,
   softenSceneMaterials,
 } from '../../utils/threeRealism';
+import { attachTapPicker } from '../../utils/labInteraction';
 import { LabViewportFrame } from './LabViewportFrame';
 
 interface Cell3DLabProps {
@@ -139,6 +140,8 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererInfo);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 2));
+    renderer.domElement.style.touchAction = 'none';
+    renderer.domElement.style.display = 'block';
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1423,20 +1426,13 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     const onControlChange = () => requestRender();
     controls.addEventListener('change', onControlChange);
 
-    // Click picking via Raycaster
+    // Click/tap picking via Raycaster (mouse, touch and pen/stylus)
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let downX = 0;
-    let downY = 0;
-    const onPointerDown = (e: PointerEvent) => {
-      downX = e.clientX;
-      downY = e.clientY;
-    };
-    const onPointerUp = (e: PointerEvent) => {
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+    const detachTapPicker = attachTapPicker(renderer.domElement, (clientX, clientY) => {
       const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(clickableMeshes, false).filter((h) => {
         const orgId = h.object.userData?.orgId as string | undefined;
@@ -1445,9 +1441,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       if (hits.length > 0 && hits[0].object.userData?.orgId) {
         setSelectedOrgId(hits[0].object.userData.orgId as string);
       }
-    };
-    renderer.domElement.addEventListener('pointerdown', onPointerDown);
-    renderer.domElement.addEventListener('pointerup', onPointerUp);
+    });
 
     // Optional auto-rotate loop ONLY when enabled AND not SwiftShader
     let rafLoop = 0;
@@ -1498,8 +1492,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       ro.disconnect();
       detachContextHandlers();
       controls.removeEventListener('change', onControlChange);
-      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-      renderer.domElement.removeEventListener('pointerup', onPointerUp);
+      detachTapPicker();
       controls.dispose();
       disposeMaterialPass();
       contactShadow.dispose();
@@ -1757,7 +1750,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className={isFullscreen ? 'h-[calc(100vh-19rem)] min-h-[480px]' : 'h-[430px]'}
+              className={isFullscreen ? 'h-[calc(100dvh-19rem)] min-h-[480px]' : 'h-[clamp(260px,48vh,430px)] sm:h-[430px]'}
               topLeft={
                 labelMode === 'selected' && activeOrganelle ? (
                   <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm backdrop-blur-sm">
@@ -1772,6 +1765,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                 ) : undefined
               }
               hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom')}
+              touchHint={L(lang, 'Sürükle: Döndür · İki parmak: Yakınlaştır · Dokun: Seç', 'Drag: Orbit · Pinch: Zoom · Tap: Select')}
             >
               <div
                 ref={mountRef}

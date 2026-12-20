@@ -6,6 +6,9 @@ import type {
   LearningPath,
   LocalizedString,
 } from '../types/bioverse';
+import { GLOSSARY_MORE_A } from './glossaryMoreA';
+import { GLOSSARY_MORE_B } from './glossaryMoreB';
+import { GLOSSARY_MORE_C } from './glossaryMoreC';
 
 const CELL_SOURCE = {
   name: 'Molecular Biology of the Cell (Alberts et al., 7th ed.)',
@@ -373,7 +376,7 @@ export const BIOLOGY_FACTS_OF_DAY: LocalizedString[] = [
   },
 ];
 
-export const GLOSSARY_TERMS: GlossaryTerm[] = [
+const GLOSSARY_CORE: GlossaryTerm[] = [
   {
     id: 'homeostasis',
     term: { tr: 'Homeostazi', en: 'Homeostasis'},
@@ -634,6 +637,13 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       en: 'Lysosome-mediated cellular recycling pathway engulfing damaged organelles inside double-membrane autophagosomes.',
     },
   },
+];
+
+export const GLOSSARY_TERMS: GlossaryTerm[] = [
+  ...GLOSSARY_CORE,
+  ...GLOSSARY_MORE_A,
+  ...GLOSSARY_MORE_B,
+  ...GLOSSARY_MORE_C,
 ];
 
 export const FLASHCARDS: FlashcardItem[] = [

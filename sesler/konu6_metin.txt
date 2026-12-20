@@ -1,0 +1,13 @@
+KONU 6 — Proteinler, Nükleik Asitler, Vitaminler ve ATP
+
+Merhaba arkadaşlar. Bugün hücrenin üç önemli molekülünü konuşacağız: proteinler, nükleik asitler ve a te pe. Bir de vitaminler.
+
+Proteinler, hücrenin işlerini yapan moleküllerdir. Yapı taşları amino asitlerdir. Amino asitler ribozomda peptit bağlarıyla birleşir ve polipeptit zinciri oluşur. Proteinin çeşitliliğini amino asitlerin sayısı, sırası ve çeşidi belirler. Proteinler kendi kendine katlanarak üç boyutlu yapı kazanır. Yüksek sıcaklık veya aşırı pe ha bu yapıyı bozabilir; buna denatürasyon denir. Denatürasyonda peptit bağları kopmaz, yalnızca proteinin şekli ve işlevi bozulur.
+
+Gelelim nükleik asitlere. Nükleik asitler, kalıtım bilgisini taşıyan moleküllerdir. Yapı taşları nükleotitlerdir. Bir nükleotit üç parçadan oluşur: bir şeker, bir azotlu baz ve bir fosfat grubu. İki çeşit nükleik asit vardır: d n a ve r n a. D n a çift zincirlidir ve şekeri deoksiribozdur; azotlu bazları adenin, timin, guanin ve sitozindir. R n a ise tek zincirlidir ve şekeri ribozdur; timin yerine urasil bulundurur. D n a'daki bilgi r n a'ya aktarılır ve r n a'dan protein sentezlenir. Bu akışa merkezi dogma denir.
+
+Vitaminler, çoğunlukla enzimlerin çalışmasına yardım eden koenzimlerdir. Yağda çözünen vitaminler a, de, e ve ke vitaminleridir; fazlası karaciğerde ve yağ dokusunda depolanabilir. Suda çözünen vitaminler ise ce ve be grubu vitaminleridir; fazlası idrarla atılır. C vitamini eksikliğinde kolajen üretimi bozulur ve yaralar geç iyileşir. D vitamini eksikliğinde kemikler zayıflar.
+
+Ve a te pe. A te pe, hücrenin doğrudan kullanabildiği enerji molekülüdür. Açılımı adenozin trifosfattır. Yüksek enerjili fosfat bağları taşır. Bu bağlardan birinin hidroliziyle a de pe ve inorganik fosfat açığa çıkar ve enerji serbest kalır. A te pe hücre içinde üretilir ve yine o hücre içinde tüketilir; depolanamaz, hücreler arasında taşınmaz.
+
+Sınavda şu eşleştirmeleri iyi bil: yalnızca r n a'da bulunan baz urasildir; yüksek enerjili bağ denince a te pe'deki fosfat bağları akla gelir; yağda çözünen vitaminler a, de, e, ke'dir. Sıradaki konuda enzimleri ve enzim kinetiğini öğreneceğiz. Hoşça kalın.

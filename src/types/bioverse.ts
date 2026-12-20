@@ -128,6 +128,10 @@ export interface OrganismEntry {
   id: string;
   category: OrganismCategory;
   scientificName: string;
+  /** GBIF'te eşleşen ad bilimsel adla aynı değilse kullanılacak sorgu. */
+  gbifQuery?: string;
+  /** NCBI Taxonomy'de eşleşen ad bilimsel adla aynı değilse kullanılacak sorgu. */
+  ncbiQuery?: string;
   commonName: LocalizedString;
   synonyms?: string[];
   taxonomy: TaxonomicRankLine;
@@ -164,6 +168,8 @@ export interface OrganismEntry {
 export interface VirusEntry {
   id: string;
   scientificName: string;
+  /** NCBI Taxonomy'de eşleşen ad bilimsel adla aynı değilse kullanılacak sorgu. */
+  ncbiQuery?: string;
   commonName: LocalizedString;
   baltimoreGroup: string;
   genomeType: 'dsDNA' | 'ssDNA' | 'dsRNA' | '+ssRNA' | '-ssRNA' | 'ssRNA-RT' | 'dsDNA-RT';

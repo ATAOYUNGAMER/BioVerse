@@ -1,0 +1,15 @@
+KONU 8 — Prokaryot ve Ökaryot Hücreler
+
+Merhaba arkadaşlar. Bugün canlılığın temel birimi olan hücreyi inceleyeceğiz. İki temel hücre planı var: prokaryot ve ökaryot.
+
+Prokaryot hücrelerde çekirdek zarı yoktur; kalıtsal madde sitoplazmada nükleoid adı verilen bölgede bulunur. Zarlı organelleri yoktur. Ribozomları, hücre zarı ve hücre duvarı vardır. Bakteriler ve arkeler prokaryottur. Ökaryot hücrelerde ise çekirdek ve zarlı organeller bulunur. Bitkiler, hayvanlar, mantarlar ve protistler ökaryottur. Çekirdek zarının varlığı iki hücre planını ayıran temel farktır.
+
+Şimdi organelleri ve görevlerini hatırlayalım. Çekirdek, hücrenin kalıtım bilgisini d n a olarak taşır ve yönetir. Çekirdek zarı porludur. Ribozom, protein sentezinin yapıldığı yerdir; hem prokaryot hem ökaryot hücrelerde bulunur ve zarsızdır. Endoplazmik retikulum: granüllü olanı proteinlerin taşınmasında, granülsüz olanı yağ ve karbonhidrat sentezinde görev alır. Golgi aygıtı, proteinleri paketler ve salgılar. Mitokondri, oksijenli solunumla a te pe üretir; çift zarlıdır ve iç zarı kıvrımları olan kristalara sahiptir. Kloroplast, bitki ve alg hücrelerinde fotosentez yapar; çift zarlıdır ve içinde tilakoitler bulunur. Lizozom, hücre içi sindirimi yapar. Koful, madde depolar; bitki hücrelerinde büyük bir koful vardır.
+
+Hücreler arası iş birliğine bir örnek: ribozomda sentezlenen proteinler endoplazmik retikulumla taşınır ve Golgi'de paketlenerek salgılanır. Bu yüzden bol miktarda granüllü endoplazmik retikulum ve Golgi taşıyan bir hücre, büyük olasılıkla protein salgılayan bir hücredir; örneğin pankreas hücresi.
+
+Bitki ve hayvan hücresini karşılaştıralım. Bitki hücresinde selülozdan yapılmış hücre duvarı, kloroplast ve büyük koful vardır. Hayvan hücresinde sentrozom ve lizozom bulunur. Ancak bitki hücresinde mitokondri vardır; bu sık karıştırılan bir noktadır. Mantar hücrelerinin duvarı ise kitindendir.
+
+Tüm hücrelerde ortak olan yapılar: hücre zarı, sitoplazma, ribozom ve nükleik asitlerdir. Prokaryotlarda zarlı organel bulunmaz; bu yüzden mitokondri veya kloroplast gibi organelleri prokaryotta aramak yanlıştır. Hücre zarı seçici geçirgendir; yani bazı maddelerin geçmesine izin verir, bazılarını engeller.
+
+Hücreler doku, organ, sistem ve organizma düzeyinde hiyerarşi oluşturur. Sıradaki konuda hücre zarını ve maddelerin zardan nasıl geçtiğini inceleyeceğiz. Hoşça kalın.

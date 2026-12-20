@@ -1,0 +1,17 @@
+KONU 13 — Aktif Taşıma, Endositoz ve Ekzositoz
+
+Merhaba arkadaşlar. Bugün hücrenin enerji harcayarak yaptığı taşıma olaylarını öğreneceğiz.
+
+Pasif taşımada maddeler kendiliğinden, yoğunluk farkı yönünde hareket eder ve a te pe harcanmaz. Ama bazı durumlarda hücre, maddeyi az yoğun ortamdan çok yoğun ortama taşımak zorunda kalır. İşte bu iş için enerji gerekir.
+
+Aktif taşıma, a te pe ve taşıyıcı protein kullanarak maddelerin yoğunluk gradyanının tersine taşınmasıdır. Taşıyıcı protein, a te pe'den gelen fosfat grubuyla şekil değiştirir ve maddeyi gradyanın tersine taşır. En bilinen örnek sodyum-potasyum pompasıdır. Bu pompa a te pe harcayarak üç sodyum iyonunu hücre dışına, iki potasyum iyonunu hücre içine taşır. Bu sayede hücre içi ve dışı arasında bir yük farkı oluşur; sinir iletimi için gerekli olan bu duruma elektrokimyasal gradyan denir. Böbreklerin glikozu geri emmesi de aktif taşımayla gerçekleşir.
+
+Büyük moleküller ise zardan doğrudan geçemez. Onlar vezikül adı verilen küçük keseciklerle taşınır. Bu taşımanın iki yönü vardır.
+
+Endositoz, maddelerin hücre içine alınmasıdır. Hücre zarı parçayı sarar, kesecik kopar ve madde hücrenin içine girer. Endositoz üç türlüdür. Fagositoz, katı partiküllerin yalancı ayaklarla içe alınmasıdır; örneğin bir bağışıklık hücresinin bakteriyi yutması. Pinositoz, sıvı damlacıklarının içe alınmasıdır. Reseptör aracılı endositoz ise belirli bir molekülün, reseptörüne bağlanarak seçici biçimde alınmasıdır. Endositozda hücre zarının yüzey alanı küçülür ve a te pe harcanır.
+
+Ekzositoz ise tam tersidir: Hücre içinde paketlenen bir vezikül zar ile kaynaşır ve içeriği hücre dışına verilir. Örneğin hormonların kana salınması, sindirim enzimlerinin salgılanması ekzositoz ile olur. Ekzositozda hücre zarının yüzey alanı büyür ve a te pe harcanır.
+
+Buradan çok önemli bir sonuç çıkar: endositoz, ekzositoz ve aktif taşımanın ortak özelliği a te pe harcamalarıdır. a te pe üretimini engelleyen bir madde verilen deneyde, basit difüzyon devam eder; aktif taşıma, endositoz ve ekzositoz durur.
+
+Sınav sorularında şunlara dikkat et: aktif taşıma yalnızca büyük moleküller için değildir; sodyum ve potasyum gibi iyonlar da pompalarla taşınır. Endositoz yalnızca besin alımı değildir; bağışıklık hücreleri patojenleri de bu yolla alır. Endo içeri, ekzo dışarı demektir. Sıradaki konuda üç üst âlemi ayrıntılı karşılaştıracağız. Görüşmek üzere.

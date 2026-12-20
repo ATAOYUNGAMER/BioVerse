@@ -1,0 +1,17 @@
+KONU 12 — Bilimsel Etik, Veri Güvenilirliği ve Biyoetik
+
+Merhaba arkadaşlar. Bugün bilimin güvenilirliğini koruyan etik ilkelerden ve biyoetikten söz edeceğiz.
+
+Bir sonuç doğru olsa bile, eğer sahtecilikle üretilmişse o bilimsel bilgi olamaz. Bilimde güven, en az kanıt kadar temeldir. Çünkü bilgi, araştırmacıların birbirine ve topluma karşı dürüstlüğüne dayanır.
+
+Temel etik ilkeleri sıralayalım: dürüstlük, kaynak gösterme, veri bütünlüğü, katılımcıların bilgilendirilmiş onamı, hayvan refahı ve çıkar çatışması beyanı. Bilgilendirilmiş onam, bir deneye katılan kişinin amacı, riskleri ve verilerinin nasıl kullanılacağını bilerek gönüllü rıza vermesidir. Çıkar çatışması ise araştırmacının mali veya kişisel çıkarının çalışmanın sonucunu etkileyebilecek durumda olmasıdır; böyle bir durum mutlaka açıklanmalıdır.
+
+Şimdi etik ihlallere bakalım. Başkasının fikir, veri veya metnini kaynak göstermeden kendi üretimi gibi sunmak intihaldir. Kaynakçada yalnızca internet sitesi adı vermek de yeterli değildir; yazar, erişim tarihi ve bağlantı bilgisi de verilmelidir. Metni birkaç kelime değiştirip kaynak göstermemek hâlâ intihaldir. Veriyi uydurmak veya veriyi değiştirmek ise bilimsel kaydı bozar; bu, küçük bir düzeltme değil, ciddi bir ihlaldir ve geri çekilme yaptırımına kadar gidebilir.
+
+Bir de veriyi yanıltıcı sunmak var. Bir grafiğin eksenini kesip farkı olduğundan büyük göstermek, veri aynı olsa bile yanıltıcı bir sunumdur ve etik ihlaldir. Bu yüzden bilim insanı yalnızca sonucu değil, sonuca giden yolu da şeffaf biçimde paylaşır.
+
+Etik ihlal ile bilimsel hata birbirinden farklıdır. Bilimsel hata, dürüstçe yapılan bir yanlıştır ve düzeltilebilir. Etik ihlal ise kasıtlıdır. Bilim, kendini iki yolla denetler: hakem değerlendirmesi ve açık veri.
+
+Biyoetik, biyolojideki etik sorunlarla ilgilenir. İnsan katılımcılarla yapılan araştırmalarda gönüllülük ve zarar vermeme esastır. Hayvan deneylerinde üç er kuralı uygulanır: yerine koy, yani mümkünse hayvan yerine başka yöntem kullan; azalt, yani kullanılan hayvan sayısını en aza indir; iyileştir, yani hayvanların yaşam koşullarını ve refahını artır. Gen düzenleme, klonlama ve yeni ilaç denemeleri de biyoetiğin tartışma alanına girer.
+
+Sınav sorularında şu anahtar kelimeleri ara: şeffaflık, gönüllülük, atıf ve hayvan refahı. Sıradaki konuda a te pe harcayan zar geçişlerini öğreneceğiz. Hoşça kalın.

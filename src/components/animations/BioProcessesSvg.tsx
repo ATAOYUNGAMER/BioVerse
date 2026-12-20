@@ -348,11 +348,12 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
     }
 
     case 'cellular-respiration': {
-      // Build exact sinusoidal/helical cristae curve from x=274 to x=414 so the carrier follows it smoothly
+      // Build exact sinusoidal/helical cristae curve from x=266 to x=414 so the carrier follows it smoothly.
+      // The curve starts at the right edge of the Krebs ring (266, 148); the part inside the ring is not drawn.
       const cristaPoints: string[] = [];
-      for (let i = 0; i <= 36; i += 1) {
-        const u = i / 36;
-        const px = 274 + u * 140;
+      for (let i = 0; i <= 30; i += 1) {
+        const u = i / 30;
+        const px = 266 + u * 148;
         const py = 148 - Math.sin(u * Math.PI * 4) * 26;
         cristaPoints.push(`${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${py.toFixed(1)}`);
       }
@@ -369,16 +370,21 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
         carrierColor = '#38bdf8';
       } else if (phase < 0.52) {
         const u = (phase - 0.24) / 0.28;
-        const ang = -Math.PI + u * Math.PI * 2;
+        // 1.5 tur: halkaya sol kenarından girer, sağ kenarında çıkar ve krista çizgisine kesintisiz geçer.
+        const ang = -Math.PI + u * Math.PI * 3;
         carrierX = 242 + Math.cos(ang) * 24;
         carrierY = 148 + Math.sin(ang) * 24;
         carrierColor = '#fbbf24';
       } else {
         const u = (phase - 0.52) / 0.48;
-        carrierX = 274 + u * 140;
+        carrierX = 266 + u * 148;
         carrierY = 148 - Math.sin(u * Math.PI * 4) * 26;
         carrierColor = '#34d399';
       }
+      // Döngü başında ve sonunda topçuk yumuşakça belirip kaybolur; böylece sağdan sola ışınlanma olmaz.
+      const carrierOpacity =
+        phase < 0.04 ? phase / 0.04 : phase > 0.96 ? Math.max(0, (1 - phase) / 0.04) : 1;
+      const carrierRadius = 7 * (0.6 + 0.4 * carrierOpacity);
 
       return (
         <svg viewBox="0 0 520 300" className="w-full h-full select-none">
@@ -395,7 +401,7 @@ export const BioProcessesSvg: React.FC<BioSvgProps> = ({ type, phase, showAnnota
           {/* Sinusoidal Cristae / ETC path */}
           <path d={cristaPath} fill="none" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round" />
           {/* Carrier particle following exact path */}
-          <circle cx={carrierX} cy={carrierY} r="7" fill={carrierColor} stroke="#0f172a" strokeWidth="1.5" />
+          <circle cx={carrierX} cy={carrierY} r={carrierRadius} fill={carrierColor} stroke="#0f172a" strokeWidth="1.5" opacity={carrierOpacity} />
           {/* ATP Synthase rotor */}
           <circle cx="434" cy="148" r={16 + wave * 2.5} fill="#ef4444" stroke="#fde047" strokeWidth="2.5" />
           <circle cx="434" cy="148" r="6" fill="#fde047" />

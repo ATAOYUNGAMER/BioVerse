@@ -1,6 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import type { LessonVideoScene as LessonVideoSceneData } from '../../types/grade9';
+import { LESSON_SCENES_PART1 } from './lessonScenesPart1';
+import { LESSON_SCENES_PART2 } from './lessonScenesPart2';
+import { LESSON_SCENES_PART3 } from './lessonScenesPart3';
 
 interface LessonVideoSceneProps {
   scene: LessonVideoSceneData;
@@ -8,6 +11,9 @@ interface LessonVideoSceneProps {
   playing: boolean;
   /** 0 → 1 arası sahne içi ilerleme; animasyonları sahneyle senkronize eder. */
   progress: number;
+  /** Destedeki sahne sırası (0 tabanlı) ve toplam sahne sayısı. */
+  index?: number;
+  total?: number;
 }
 
 const accentPalette: Record<string, { from: string; to: string; soft: string }> = {
@@ -714,7 +720,15 @@ const ComparisonModel: React.FC<{ progress: number }> = ({ progress }) => (
   </svg>
 );
 
-const SceneGraphic: React.FC<{ scene: LessonVideoSceneData; progress: number }> = ({ scene, progress }) => {
+const SceneGraphic: React.FC<{ scene: LessonVideoSceneData; progress: number; playing: boolean }> = ({
+  scene,
+  progress,
+  playing,
+}) => {
+  const CustomRenderer = LESSON_SCENES_PART1[scene.id] ?? LESSON_SCENES_PART2[scene.id] ?? LESSON_SCENES_PART3[scene.id];
+  if (CustomRenderer) {
+    return <CustomRenderer progress={progress} playing={playing} />;
+  }
   switch (scene.visual) {
     case 'timeline':
       return <Timelines progress={progress} />;
@@ -762,9 +776,11 @@ export const LessonVideoSceneStage: React.FC<LessonVideoSceneProps> = ({
   accent,
   playing,
   progress,
+  index = 0,
+  total = 0,
 }) => {
   const palette = accentFor(accent);
-  const particles = Array.from({ length: 14 }, (_, i) => ({
+  const particles = Array.from({ length: 22 }, (_, i) => ({
     left: 5 + ((i * 41) % 90),
     top: 8 + ((i * 57) % 78),
     size: 2 + (i % 3) * 2,
@@ -806,6 +822,21 @@ export const LessonVideoSceneStage: React.FC<LessonVideoSceneProps> = ({
         }}
       />
 
+      {/* Yukarıdan aşağıya gezinen ışık taraması */}
+      {playing && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 h-24"
+          style={{ background: `linear-gradient(180deg, transparent, ${palette.to}18, transparent)` }}
+          animate={{ top: ['-15%', '115%'] }}
+          transition={{ duration: 4.6, repeat: Infinity, ease: 'linear' }}
+        />
+      )}
+
+      {/* Köşe çerçeve vurguları */}
+      <div aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-5 w-5 rounded-tl-md border-l-2 border-t-2" style={{ borderColor: `${palette.to}88` }} />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-5 w-5 rounded-br-md border-b-2 border-r-2" style={{ borderColor: `${palette.to}88` }} />
+
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {particles.map((particle, index) => (
           <motion.span
@@ -836,7 +867,25 @@ export const LessonVideoSceneStage: React.FC<LessonVideoSceneProps> = ({
           >
             {KIND_LABEL[scene.kind] ?? 'DERS'}
           </motion.span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">TYMM · 9. Sınıf Biyoloji</span>
+          <div className="flex items-center gap-2">
+            {total > 0 && (
+              <div className="hidden items-center gap-1 sm:flex" aria-hidden="true">
+                {Array.from({ length: total }, (_, dotIndex) => (
+                  <motion.span
+                    key={dotIndex}
+                    className="h-1.5 rounded-full"
+                    animate={{
+                      width: dotIndex === index ? 16 : 6,
+                      opacity: dotIndex === index ? 1 : dotIndex < index ? 0.7 : 0.3,
+                    }}
+                    transition={{ duration: 0.3 }}
+                    style={{ backgroundColor: palette.to }}
+                  />
+                ))}
+              </div>
+            )}
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">TYMM · 9. Sınıf Biyoloji</span>
+          </div>
         </div>
 
         <motion.h3
@@ -866,7 +915,7 @@ export const LessonVideoSceneStage: React.FC<LessonVideoSceneProps> = ({
         />
 
         <div className="relative mt-1 min-h-0 flex-1">
-          <SceneGraphic scene={scene} progress={clamped} />
+          <SceneGraphic scene={scene} progress={clamped} playing={playing} />
         </div>
 
         {!scene.quiz && (
@@ -887,11 +936,10 @@ export const LessonVideoSceneStage: React.FC<LessonVideoSceneProps> = ({
 
         <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/10">
           <div
-            className="h-full rounded-full"
+            className="h-full w-full origin-left rounded-full will-change-transform"
             style={{
-              width: `${clamped * 100}%`,
+              transform: `scaleX(${clamped})`,
               background: `linear-gradient(90deg, ${palette.from}, ${palette.to})`,
-              transition: 'width 240ms linear',
             }}
           />
         </div>
@@ -909,22 +957,39 @@ export const LessonVideoSceneStage: React.FC<LessonVideoSceneProps> = ({
           </div>
           <p className="mt-1 text-xs font-semibold text-white sm:text-sm">{scene.quiz.question}</p>
           <div className="mt-2 grid grid-cols-2 gap-1.5">
-            {scene.quiz.options.map((option, index) => {
-              const revealed = progress > 0.62;
-              const correct = revealed && index === scene.quiz?.correctIndex;
+            {scene.quiz.options.map((option, optionIndex) => {
+              const revealed = clamped > 0.62;
+              const correct = revealed && optionIndex === scene.quiz?.correctIndex;
               return (
-                <div
+                <motion.div
                   key={option}
                   className={`rounded-md border px-2 py-1 text-[10.5px] sm:text-[11px] ${
                     correct
                       ? 'border-emerald-400 bg-emerald-500/20 font-semibold text-emerald-200'
                       : 'border-white/10 bg-white/5 text-slate-200'
                   }`}
+                  animate={correct ? { scale: [1, 1.05, 1] } : { scale: 1 }}
+                  transition={correct ? { duration: 0.6, repeat: Infinity, repeatDelay: 1.2 } : { duration: 0.2 }}
                 >
-                  {String.fromCharCode(65 + index)}) {option}
-                </div>
+                  {String.fromCharCode(65 + optionIndex)}) {option}
+                </motion.div>
               );
             })}
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-3">
+            <span className="text-[10px] font-medium text-slate-300">
+              {clamped > 0.62
+                ? `Doğru cevap: ${String.fromCharCode(65 + (scene.quiz.correctIndex ?? 0))}) ${scene.quiz.options[scene.quiz.correctIndex ?? 0] ?? ''}`
+                : 'Cevabı düşün…'}
+            </span>
+            <div className="h-1.5 w-24 shrink-0 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full w-full origin-left rounded-full bg-amber-400 will-change-transform"
+                style={{
+                  transform: `scaleX(${Math.min(1, clamped / 0.62)})`,
+                }}
+              />
+            </div>
           </div>
         </motion.div>
       )}

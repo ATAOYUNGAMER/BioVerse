@@ -30,6 +30,7 @@ import {
   setupStudioLighting,
   softenSceneMaterials,
 } from '../../utils/threeRealism';
+import { attachTapPicker } from '../../utils/labInteraction';
 import { LabViewportFrame } from './LabViewportFrame';
 
 interface ChloroplastPhotosynthesisLabProps {
@@ -426,8 +427,6 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let downX = 0;
-    let downY = 0;
 
     // Sleek, crisp target ring (amber halo + white center dot) on the exact chloroplast part
     const markerGroup = new THREE.Group();
@@ -595,23 +594,16 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
     requestRenderRef.current = syncGroupMaterialsAndRender;
     syncGroupMaterialsAndRender();
 
-    const onPointerDown = (e: PointerEvent) => {
-      downX = e.clientX;
-      downY = e.clientY;
-    };
-    const onPointerUp = (e: PointerEvent) => {
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+    const detachTapPicker = attachTapPicker(renderer.domElement, (clientX, clientY) => {
       const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(clickable, false);
       if (hits.length > 0 && hits[0].object.userData?.partId) {
         setSelectedPartId(String(hits[0].object.userData.partId));
       }
-    };
-    renderer.domElement.addEventListener('pointerdown', onPointerDown);
-    renderer.domElement.addEventListener('pointerup', onPointerUp);
+    });
 
     let rafId = 0;
     let alive = true;
@@ -666,8 +658,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       ro.disconnect();
       detachContextHandlers();
       controls.removeEventListener('change', onControlsChange);
-      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-      renderer.domElement.removeEventListener('pointerup', onPointerUp);
+      detachTapPicker();
       controls.dispose();
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());
@@ -833,7 +824,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className={isFullscreen ? 'h-[calc(100vh-16rem)] min-h-[440px]' : 'h-[360px] sm:h-[400px]'}
+              className={isFullscreen ? 'h-[calc(100dvh-16rem)] min-h-[440px]' : 'h-[clamp(240px,45vh,360px)] sm:h-[400px]'}
               topLeft={
                 labelMode === 'selected' && activePart ? (
                   <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm backdrop-blur-sm">
@@ -848,6 +839,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
                 ) : undefined
               }
               hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom')}
+              touchHint={L(lang, 'Sürükle: Döndür · İki parmak: Yakınlaştır · Dokun: Seç', 'Drag: Orbit · Pinch: Zoom · Tap: Select')}
             >
               <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 

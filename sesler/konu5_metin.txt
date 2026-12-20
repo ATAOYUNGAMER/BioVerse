@@ -1,0 +1,17 @@
+KONU 5 — Karbonhidratlar ve Lipitler
+
+Merhaba arkadaşlar. Bugün hücrenin iki temel organik molekül grubunu, karbonhidratları ve lipitleri öğreneceğiz. İkisi de karbon iskeleti taşır; ama görevleri farklıdır.
+
+Karbonhidratlar, hızlı enerji kaynağı ve yapı maddesidir. Yapı taşlarına göre üç başlıkta incelenir. Monosakkaritler tek şeker birimidir; glikoz en bilinen örnektir. Disakkaritler iki şeker biriminden oluşur; sükroz, yani çay şekeri bunlardan biridir. Polisakkaritler ise çok sayıda şeker biriminin birleşmesiyle oluşur: nişasta, glikojen, selüloz ve kitin gibi.
+
+İki şeker birleşirken aralarında glikozidik bağ kurulur ve bir su molekülü açığa çıkar. Bu tür birleşmeye dehidrasyon sentezi denir. Polimerler tekrar monomerlerine ayrılırken su harcanır; buna hidroliz denir.
+
+Polisakkaritlerin görevlerini ayıralım: nişasta bitkilerde depo maddedir; glikojen hayvanlarda ve mantarlarda depo maddedir; selüloz bitki hücre duvarının yapısal maddesidir; kitin ise mantarların hücre duvarında ve eklembacaklıların dış iskeletinde bulunur. Kitin, azot içeren bir polisakkarittir; bu yönüyle diğerlerinden ayrılır.
+
+Şimdi lipitlere geçelim. Lipitler polimer değildir. En önemli lipit grubu trigliseritlerdir; bir gliserol molekülü ile üç yağ asidinin ester bağlarıyla birleşmesiyle oluşur. Yağ asitleri doymuş ve doymamış olabilir. Doymuş yağ asidinin zinciri düzdür, doymamış yağ asidinde çift bağ vardır ve zincir kıvrımlıdır. Eşit miktarda lipit, karbonhidrata göre yaklaşık iki kat daha fazla enerji verir; çünkü yağ asidindeki karbonlar daha indirgenmiştir ve oksitlendiğinde daha fazla a te pe üretilir. Yağlar, uzun vadeli enerji deposudur. Enerji kullanım sırası önce karbonhidrat, sonra yağ, en son proteindir.
+
+Bir de fosfolipitler var. Fosfolipitlerin bir başı suyu seven, yani hidrofilik; iki kuyruğu ise sudan kaçan, yani hidrofobik yapıdadır. Bu amfipatik yapı sayesinde hücre zarının çift tabakasını oluştururlar. Bazı lipitler hormon ve vitamin yapısına da katılır.
+
+Ayıraç testleri sınavda çıkabilir: Benedikt ayıracı indirgen şekeri, iyot çözeltisi nişastayı, Sudan üç ayıracı lipitleri, biüret ayıracı proteinleri gösterir.
+
+Sıradaki konuda proteinlere, nükleik asitlere, vitaminlere ve a te pe'ye geçeceğiz. Görüşmek üzere.

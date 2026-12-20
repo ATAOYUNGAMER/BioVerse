@@ -34,7 +34,16 @@ const SCRIPTS_FILE = path.join(PROJECT_ROOT, 'src', 'data', 'grade9', 'lessonVid
 const MANIFEST_FILE = path.join(PROJECT_ROOT, 'src', 'data', 'grade9', 'lessonAudioManifest.json');
 const OUT_DIR = path.join(PROJECT_ROOT, 'public', 'audio');
 const CACHE_DIR = path.join(PIPELINE_ROOT, '.cache', 'audio-grade9');
-const SILENCE_FILE = path.join(CACHE_DIR, '_gap.mp3');
+
+const SAMPLE_RATE = 44100;
+/** Sahne başı/sonundaki sessizliği kırparken korunacak pay (sn). */
+const SCENE_EDGE_PAD = Math.round(0.02 * SAMPLE_RATE);
+/** Sahne kenarlarına uygulanan yumuşak geçiş (sn) — tık/pop seslerini engeller. */
+const SCENE_FADE = Math.round(0.01 * SAMPLE_RATE);
+/** Bu genlik altındaki örnekler sessizlik sayılır (~ -42 dBFS). */
+const TRIM_THRESHOLD = 260;
+/** Kırpılmayı önlemek için tepe sınırı (~ -1 dBFS). */
+const PEAK_CEILING = Math.floor(32767 * 0.89);
 
 const FFMPEG = path.join(
   PIPELINE_ROOT,
@@ -92,19 +101,6 @@ function ensureDirs() {
   for (const dir of [OUT_DIR, CACHE_DIR, path.dirname(MANIFEST_FILE)]) {
     fs.mkdirSync(dir, { recursive: true });
   }
-  if (!fs.existsSync(SILENCE_FILE)) {
-    const result = spawnSync(FFMPEG, [
-      '-y',
-      '-f', 'lavfi',
-      '-i', 'anullsrc=r=44100:cl=mono',
-      '-t', String(GAP_SECONDS),
-      '-q:a', '9',
-      SILENCE_FILE,
-    ]);
-    if (result.status !== 0) {
-      throw new Error(`Sessizlik dosyası oluşturulamadı: ${result.stderr?.toString().slice(0, 300)}`);
-    }
-  }
 }
 
 function probeDuration(file) {
@@ -126,6 +122,78 @@ function runFfmpeg(args, label) {
   if (result.status !== 0) {
     throw new Error(`${label} başarısız: ${result.stderr?.toString().slice(0, 400)}`);
   }
+}
+
+/** Sahne MP3'ünü 44.1 kHz mono PCM örneklerine çözer. */
+function decodeToSamples(file) {
+  const result = spawnSync(
+    FFMPEG,
+    ['-v', 'error', '-i', file, '-f', 's16le', '-ac', '1', '-ar', String(SAMPLE_RATE), '-'],
+    { maxBuffer: 1024 * 1024 * 512 },
+  );
+  if (result.status !== 0 || !result.stdout?.length) {
+    throw new Error(`Ses çözülemedi: ${path.basename(file)}`);
+  }
+  const raw = result.stdout;
+  const length = Math.floor(raw.length / 2);
+  const samples = new Int16Array(length);
+  for (let i = 0; i < length; i += 1) {
+    samples[i] = raw.readInt16LE(i * 2);
+  }
+  return samples;
+}
+
+/**
+ * Sahnenin başındaki/sonundaki sessizliği kırpar, küçük pay bırakır ve
+ * kenarlara yumuşak geçiş uygular. Böylece birleştirme sınırında tık sesi
+ * ve gereksiz uzun sessizlik oluşmaz.
+ */
+function prepareSceneSamples(samples) {
+  let first = 0;
+  let last = samples.length - 1;
+  while (first < samples.length && Math.abs(samples[first]) < TRIM_THRESHOLD) first += 1;
+  while (last > first && Math.abs(samples[last]) < TRIM_THRESHOLD) last -= 1;
+  if (first >= last) return samples.slice();
+
+  const start = Math.max(0, first - SCENE_EDGE_PAD);
+  const end = Math.min(samples.length, last + 1 + SCENE_EDGE_PAD);
+  const out = samples.slice(start, end);
+  const fade = Math.min(SCENE_FADE, Math.floor(out.length / 4));
+  for (let i = 0; i < fade; i += 1) {
+    const gain = i / fade;
+    out[i] = Math.round(out[i] * gain);
+    out[out.length - 1 - i] = Math.round(out[out.length - 1 - i] * gain);
+  }
+  return out;
+}
+
+/** PCM parçalarını tek bir WAV (16-bit mono) dosyasına yazar. */
+function writeWavFile(file, chunks) {
+  let totalSamples = 0;
+  for (const chunk of chunks) totalSamples += chunk.length;
+  const dataBytes = totalSamples * 2;
+  const buffer = Buffer.alloc(44 + dataBytes);
+  buffer.write('RIFF', 0, 'ascii');
+  buffer.writeUInt32LE(36 + dataBytes, 4);
+  buffer.write('WAVE', 8, 'ascii');
+  buffer.write('fmt ', 12, 'ascii');
+  buffer.writeUInt32LE(16, 16);
+  buffer.writeUInt16LE(1, 20);
+  buffer.writeUInt16LE(1, 22);
+  buffer.writeUInt32LE(SAMPLE_RATE, 24);
+  buffer.writeUInt32LE(SAMPLE_RATE * 2, 28);
+  buffer.writeUInt16LE(2, 32);
+  buffer.writeUInt16LE(16, 34);
+  buffer.write('data', 36, 'ascii');
+  buffer.writeUInt32LE(dataBytes, 40);
+  let offset = 44;
+  for (const chunk of chunks) {
+    for (let i = 0; i < chunk.length; i += 1) {
+      buffer.writeInt16LE(chunk[i], offset);
+      offset += 2;
+    }
+  }
+  fs.writeFileSync(file, buffer);
 }
 
 /* ------------------------------------------------------------------ */
@@ -258,12 +326,12 @@ async function ensureSceneAudio({ lessonId, voiceKey, scene, force }) {
 
 async function buildLessonVoice({ lesson, voiceKey, force }) {
   const finalFile = path.join(OUT_DIR, `${lesson.lessonId}-${voiceKey}.mp3`);
-  const sceneFiles = [];
-  const cues = [];
+  const workDir = path.join(CACHE_DIR, lesson.lessonId, voiceKey);
+  fs.mkdirSync(workDir, { recursive: true });
 
-  let cursor = 0;
   let usedEleven = false;
   let usedEdge = false;
+  const prepared = [];
 
   for (const scene of lesson.scenes) {
     const { file, provider } = await ensureSceneAudio({
@@ -272,32 +340,68 @@ async function buildLessonVoice({ lesson, voiceKey, force }) {
       scene,
       force,
     });
-    const duration = probeDuration(file);
-    sceneFiles.push(file);
-    cues.push({ id: scene.id, start: Number(cursor.toFixed(3)), duration: Number(duration.toFixed(3)) });
-
+    prepared.push({ scene, samples: prepareSceneSamples(decodeToSamples(file)), provider });
     if (provider === 'elevenlabs') usedEleven = true;
     else usedEdge = true;
-
-    cursor += duration + GAP_SECONDS;
   }
 
-  // concat listesi: sahne, sessizlik, sahne, sessizlik ...
-  const listFile = path.join(CACHE_DIR, lesson.lessonId, voiceKey, 'concat.txt');
-  fs.mkdirSync(path.dirname(listFile), { recursive: true });
-  const lines = [];
-  for (const file of sceneFiles) {
-    lines.push(`file '${file.replace(/'/g, "'\\''").replace(/\\/g, '/')}'`);
-    lines.push(`file '${SILENCE_FILE.replace(/'/g, "'\\''").replace(/\\/g, '/')}'`);
+  // Tüm sesin tepe değerini ölç; kırpılma olacaksa eşit oranda düşür.
+  let peak = 0;
+  for (const item of prepared) {
+    for (let i = 0; i < item.samples.length; i += 1) {
+      const amplitude = Math.abs(item.samples[i]);
+      if (amplitude > peak) peak = amplitude;
+    }
   }
-  fs.writeFileSync(listFile, `${lines.join('\n')}\n`, 'utf8');
+  const gain = peak > PEAK_CEILING ? PEAK_CEILING / peak : 1;
+  if (gain < 1) {
+    for (const item of prepared) {
+      for (let i = 0; i < item.samples.length; i += 1) {
+        item.samples[i] = Math.round(item.samples[i] * gain);
+      }
+    }
+  }
+
+  // Sahne + sabit sessizlik zinciri: MP3 yerine PCM üzerinden birleştir.
+  const gapLength = Math.round(GAP_SECONDS * SAMPLE_RATE);
+  const gap = new Int16Array(gapLength);
+  const chunks = [];
+  const cues = [];
+  let cursorSamples = 0;
+
+  for (const { scene, samples } of prepared) {
+    const duration = samples.length / SAMPLE_RATE;
+    cues.push({
+      id: scene.id,
+      start: Number((cursorSamples / SAMPLE_RATE).toFixed(3)),
+      duration: Number(duration.toFixed(3)),
+    });
+    chunks.push(samples, gap);
+    cursorSamples += samples.length + gapLength;
+  }
+
+  const mixFile = path.join(workDir, 'mix.wav');
+  writeWavFile(mixFile, chunks);
 
   runFfmpeg(
-    ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c:a', 'libmp3lame', '-b:a', '96k', finalFile],
+    [
+      '-y',
+      '-i',
+      mixFile,
+      '-c:a',
+      'libmp3lame',
+      '-b:a',
+      '96k',
+      '-ar',
+      String(SAMPLE_RATE),
+      '-ac',
+      '1',
+      finalFile,
+    ],
     `${lesson.lessonId}-${voiceKey} birleştirme`,
   );
 
-  const totalDuration = Number(cursor.toFixed(3));
+  const totalDuration = Number((cursorSamples / SAMPLE_RATE).toFixed(3));
   const provider = usedEleven && usedEdge ? 'mixed' : usedEdge ? 'edge' : 'elevenlabs';
   const voiceName =
     provider === 'edge' ? VOICES[voiceKey].edgeName : VOICES[voiceKey].elevenName;

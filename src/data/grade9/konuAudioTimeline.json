@@ -1,0 +1,1623 @@
+{
+  "generatedAt": "2026-12-20T12:36:12.179Z",
+  "provider": "elevenlabs",
+  "voices": {
+    "erkek": {
+      "id": "cjVigY5qzO86Huf0OWal",
+      "name": "Eric - Smooth, Trustworthy",
+      "model": "eleven_multilingual_v2"
+    },
+    "kadin": {
+      "id": "EXAVITQu4vr4xnSDxMaL",
+      "name": "Sarah - Mature, Reassuring, Confident",
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "topics": {
+    "1": {
+      "lessonId": "lesson-milestones",
+      "title": "Biyoloji Biliminin Dönüm Noktaları",
+      "paragraphCount": 5,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu1_erkek.mp3",
+          "duration": 151.383,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 22.147,
+              "text": "Merhaba arkadaşlar. Bugün biyolojinin dönüm noktalarına, yani bilimin en büyük kırılma anlarına birlikte yolculuk yapacağız. Biyoloji, merakla başlar. İnsanlar binlerce yıl canlıları yalnızca çıplak gözle tanıdı. Sonra mercek icat edildi ve görünmeyen dünya bir anda açıldı. Mikroskop olmadan hücreyi göremezdik; yeni bir araç, yeni bir bilim doğurdu."
+            },
+            {
+              "id": "p2",
+              "start": 22.397,
+              "duration": 34.441,
+              "text": "Bu yolculuğun önemli duraklarından biri Akşemseddin'dir. On beşinci yüzyılda, hastalıkların gözle görülmeyen canlı tohumlarla bulaştığını öne sürdü. Yani mikrop fikri, sanıldığı gibi yalnızca on dokuzuncu yüzyılda değil, çok daha önce doğmuştu. Ardından Robert Hooke gelir. Bin altı yüz altmış beşte mantar kesitini inceledi ve gördüğü küçük boşluklara hücre adını verdi. Aslında gördüğü şey canlı hücreler değil, ölü mantar hücrelerinin duvar boşluklarıydı; ama bu adlandırma hücre biyolojisinin başlangıcı oldu."
+            },
+            {
+              "id": "p3",
+              "start": 57.088,
+              "duration": 46.099,
+              "text": "Antonie van Leeuwenhoek, kendi yaptığı merceklerle suda yaşayan küçük canlıları gözlemledi. Louis Pasteur, kuğu boyunlu balon deneyiyle kendiliğinden türeme görüşünü çürüttü. Kaynatılan et suyu, kuğu boyun sayesinde havadaki mikroplardan korunuyordu; hava geçiyor ama mikroorganizma geçmiyordu. Pastörizasyon da onun adıyla anılır. Gregor Mendel, bezelyelerle yaptığı çalışmalarda kalıtımın kurallarını buldu; oranları matematikle okudu. Rosalind Franklin'in çektiği elli bir numaralı fotoğraf, d n a'nın çift sarmal yapısını aydınlattı. Ve bugün, Jennifer Doudna ile Emmanuelle Charpentier'nin geliştirdiği krispir kaz dokuz teknolojisiyle d n a'yı hedefli olarak kesip düzenleyebiliyoruz."
+            },
+            {
+              "id": "p4",
+              "start": 103.438,
+              "duration": 15.818,
+              "text": "Hücre teorisi de bu yolculuğun en önemli duraklarından biridir. Üç ilkesi vardır: bütün canlılar hücreden oluşur, hücre yaşamın temel birimidir ve yeni hücreler var olan hücrelerin bölünmesiyle oluşur. Üçüncü ilkeyi Rudolf Virchow eklemiştir."
+            },
+            {
+              "id": "p5",
+              "start": 119.505,
+              "duration": 31.877,
+              "text": "Burada şunu unutma: biyoloji tek bir bilimin işi değildir. Fizik merceklerin optiğini, matematik kalıtım oranlarının analizini, kimya ise molekülleri anlamamızı sağladı. Ve bugün hastanede alınan kan örneği, gıdaların tazelik testi, adli d n a analizi, hepsi aynı bilimsel mirasa dayanıyor. Tarihteki her bulgu, bugünün teknolojisine dönüştü. Sıradaki konuda, bir bilimsel buluşun hangi basamaklardan geçtiğini öğreneceğiz. Bir sonraki derste görüşmek üzere, hoşça kalın."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu1_kadin.mp3",
+          "duration": 158.514,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 23.746,
+              "text": "Merhaba arkadaşlar. Bugün biyolojinin dönüm noktalarına, yani bilimin en büyük kırılma anlarına birlikte yolculuk yapacağız. Biyoloji, merakla başlar. İnsanlar binlerce yıl canlıları yalnızca çıplak gözle tanıdı. Sonra mercek icat edildi ve görünmeyen dünya bir anda açıldı. Mikroskop olmadan hücreyi göremezdik; yeni bir araç, yeni bir bilim doğurdu."
+            },
+            {
+              "id": "p2",
+              "start": 23.996,
+              "duration": 35.923,
+              "text": "Bu yolculuğun önemli duraklarından biri Akşemseddin'dir. On beşinci yüzyılda, hastalıkların gözle görülmeyen canlı tohumlarla bulaştığını öne sürdü. Yani mikrop fikri, sanıldığı gibi yalnızca on dokuzuncu yüzyılda değil, çok daha önce doğmuştu. Ardından Robert Hooke gelir. Bin altı yüz altmış beşte mantar kesitini inceledi ve gördüğü küçük boşluklara hücre adını verdi. Aslında gördüğü şey canlı hücreler değil, ölü mantar hücrelerinin duvar boşluklarıydı; ama bu adlandırma hücre biyolojisinin başlangıcı oldu."
+            },
+            {
+              "id": "p3",
+              "start": 60.17,
+              "duration": 47.266,
+              "text": "Antonie van Leeuwenhoek, kendi yaptığı merceklerle suda yaşayan küçük canlıları gözlemledi. Louis Pasteur, kuğu boyunlu balon deneyiyle kendiliğinden türeme görüşünü çürüttü. Kaynatılan et suyu, kuğu boyun sayesinde havadaki mikroplardan korunuyordu; hava geçiyor ama mikroorganizma geçmiyordu. Pastörizasyon da onun adıyla anılır. Gregor Mendel, bezelyelerle yaptığı çalışmalarda kalıtımın kurallarını buldu; oranları matematikle okudu. Rosalind Franklin'in çektiği elli bir numaralı fotoğraf, d n a'nın çift sarmal yapısını aydınlattı. Ve bugün, Jennifer Doudna ile Emmanuelle Charpentier'nin geliştirdiği krispir kaz dokuz teknolojisiyle d n a'yı hedefli olarak kesip düzenleyebiliyoruz."
+            },
+            {
+              "id": "p4",
+              "start": 107.686,
+              "duration": 15.898,
+              "text": "Hücre teorisi de bu yolculuğun en önemli duraklarından biridir. Üç ilkesi vardır: bütün canlılar hücreden oluşur, hücre yaşamın temel birimidir ve yeni hücreler var olan hücrelerin bölünmesiyle oluşur. Üçüncü ilkeyi Rudolf Virchow eklemiştir."
+            },
+            {
+              "id": "p5",
+              "start": 123.834,
+              "duration": 34.68,
+              "text": "Burada şunu unutma: biyoloji tek bir bilimin işi değildir. Fizik merceklerin optiğini, matematik kalıtım oranlarının analizini, kimya ise molekülleri anlamamızı sağladı. Ve bugün hastanede alınan kan örneği, gıdaların tazelik testi, adli d n a analizi, hepsi aynı bilimsel mirasa dayanıyor. Tarihteki her bulgu, bugünün teknolojisine dönüştü. Sıradaki konuda, bir bilimsel buluşun hangi basamaklardan geçtiğini öğreneceğiz. Bir sonraki derste görüşmek üzere, hoşça kalın."
+            }
+          ]
+        }
+      }
+    },
+    "2": {
+      "lessonId": "lesson-scientific-method",
+      "title": "Bilimsel Araştırma Süreci ve Etik",
+      "paragraphCount": 7,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu2_erkek.mp3",
+          "duration": 152.086,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 7.384,
+              "text": "Merhaba arkadaşlar. Bugün bilimsel araştırmanın nasıl yürüdüğünü ve bu sürecin neden etik kurallara ihtiyaç duyduğunu öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 7.634,
+              "duration": 36.355,
+              "text": "Her şey gözlemle başlar. Örneğin, bu bitki neden diğerinden yavaş büyüyor, sorusu bir araştırmanın kapısını açar. Gözlem, ölçülebilir bir probleme dönüşür. Sonra bilim insanı bir hipotez kurar; hipotez, test edilebilir bir öneridir. Hipotezden yola çıkarak tahmin yapılır. Tahmin, hipotezin özel bir durum için beklediği sonuçtur. Ardından kontrollü deney gelir. Deneyden elde edilen kayıtlara veri denir. Veriler analiz edilir, sonuçlar çıkarılır ve bulgular paylaşılır. Bu basamaklar her zaman düz bir çizgi değildir; sonuçlar yeni sorular doğurduğunda süreç yeniden başlar."
+            },
+            {
+              "id": "p3",
+              "start": 44.239,
+              "duration": 25.906,
+              "text": "Şimdi değişkenlere bakalım. Bağımsız değişken, araştırmacının bilerek değiştirdiği değişkendir; yani nedendir. Bağımlı değişken ise bu değişime bağlı olarak ölçülen sonuçtur. Kontrol değişkenleri ise sabit tutulur. Bir örnek: iki saksıdan birini güneşte, diğerini karanlıkta tutuyoruz. Işık bağımsız değişken, bitkinin boyu bağımlı değişken, su ve toprak miktarı kontrol değişkenleridir."
+            },
+            {
+              "id": "p4",
+              "start": 70.395,
+              "duration": 21.2,
+              "text": "Kontrol grubu da çok önemlidir. Kontrol grubu, deney grubunun etkisini kıyaslamak için kullanılır. Kontrol grubu olmadan, gördüğümüz etkinin gerçekten bizim uygulamamızdan mı, yoksa başka etkenlerden mi kaynaklandığını bilemeyiz. Tek bir deneme de yeterli değildir; sonucun güvenilir olması için deney tekrarlanmalıdır."
+            },
+            {
+              "id": "p5",
+              "start": 91.845,
+              "duration": 35.561,
+              "text": "Gelelim etiğe. Bilimde dürüstlük, kanıt kadar temeldir. Başkasının fikir, veri veya metnini kaynak göstermeden kendi üretimi gibi sunmak intihaldir. Bir kaynağı internette bulmuş olmak yetmez; yazar, tarih ve bağlantı bilgisi de verilmelidir. Veri uydurmak veya veriyi değiştirmek ise bilimsel kaydı bozar; bu, küçük bir düzeltme değil, ciddi bir etik ihlaldir ve geri çekilme yaptırımına kadar gidebilir. Etik ihlal ile bilimsel hata farklıdır: hata dürüstçe düzeltilebilir, ihlal ise kasıtlıdır."
+            },
+            {
+              "id": "p6",
+              "start": 127.656,
+              "duration": 10.174,
+              "text": "Kitap ve makale yayınlanmadan önce hakem değerlendirmesinden geçer. Hakem değerlendirmesi ve açık veri, bilimin kendi kendini denetlemesinin iki ayağıdır."
+            },
+            {
+              "id": "p7",
+              "start": 138.079,
+              "duration": 14.007,
+              "text": "Sınav sorularında şu anahtar kelimeleri ara: kanıtlanabilirlik, gönüllülük, atıf ve şeffaflık. Bir sonraki konuda canlıların ortak özelliklerini ve virüslerin neden canlılık sınırında durduğunu inceleyeceğiz. Hoşça kalın."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu2_kadin.mp3",
+          "duration": 150.331,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.799,
+              "text": "Merhaba arkadaşlar. Bugün bilimsel araştırmanın nasıl yürüdüğünü ve bu sürecin neden etik kurallara ihtiyaç duyduğunu öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 7.049,
+              "duration": 38.349,
+              "text": "Her şey gözlemle başlar. Örneğin, bu bitki neden diğerinden yavaş büyüyor, sorusu bir araştırmanın kapısını açar. Gözlem, ölçülebilir bir probleme dönüşür. Sonra bilim insanı bir hipotez kurar; hipotez, test edilebilir bir öneridir. Hipotezden yola çıkarak tahmin yapılır. Tahmin, hipotezin özel bir durum için beklediği sonuçtur. Ardından kontrollü deney gelir. Deneyden elde edilen kayıtlara veri denir. Veriler analiz edilir, sonuçlar çıkarılır ve bulgular paylaşılır. Bu basamaklar her zaman düz bir çizgi değildir; sonuçlar yeni sorular doğurduğunda süreç yeniden başlar."
+            },
+            {
+              "id": "p3",
+              "start": 45.648,
+              "duration": 25.908,
+              "text": "Şimdi değişkenlere bakalım. Bağımsız değişken, araştırmacının bilerek değiştirdiği değişkendir; yani nedendir. Bağımlı değişken ise bu değişime bağlı olarak ölçülen sonuçtur. Kontrol değişkenleri ise sabit tutulur. Bir örnek: iki saksıdan birini güneşte, diğerini karanlıkta tutuyoruz. Işık bağımsız değişken, bitkinin boyu bağımlı değişken, su ve toprak miktarı kontrol değişkenleridir."
+            },
+            {
+              "id": "p4",
+              "start": 71.805,
+              "duration": 20.52,
+              "text": "Kontrol grubu da çok önemlidir. Kontrol grubu, deney grubunun etkisini kıyaslamak için kullanılır. Kontrol grubu olmadan, gördüğümüz etkinin gerçekten bizim uygulamamızdan mı, yoksa başka etkenlerden mi kaynaklandığını bilemeyiz. Tek bir deneme de yeterli değildir; sonucun güvenilir olması için deney tekrarlanmalıdır."
+            },
+            {
+              "id": "p5",
+              "start": 92.575,
+              "duration": 32.924,
+              "text": "Gelelim etiğe. Bilimde dürüstlük, kanıt kadar temeldir. Başkasının fikir, veri veya metnini kaynak göstermeden kendi üretimi gibi sunmak intihaldir. Bir kaynağı internette bulmuş olmak yetmez; yazar, tarih ve bağlantı bilgisi de verilmelidir. Veri uydurmak veya veriyi değiştirmek ise bilimsel kaydı bozar; bu, küçük bir düzeltme değil, ciddi bir etik ihlaldir ve geri çekilme yaptırımına kadar gidebilir. Etik ihlal ile bilimsel hata farklıdır: hata dürüstçe düzeltilebilir, ihlal ise kasıtlıdır."
+            },
+            {
+              "id": "p6",
+              "start": 125.749,
+              "duration": 10.188,
+              "text": "Kitap ve makale yayınlanmadan önce hakem değerlendirmesinden geçer. Hakem değerlendirmesi ve açık veri, bilimin kendi kendini denetlemesinin iki ayağıdır."
+            },
+            {
+              "id": "p7",
+              "start": 136.187,
+              "duration": 14.144,
+              "text": "Sınav sorularında şu anahtar kelimeleri ara: kanıtlanabilirlik, gönüllülük, atıf ve şeffaflık. Bir sonraki konuda canlıların ortak özelliklerini ve virüslerin neden canlılık sınırında durduğunu inceleyeceğiz. Hoşça kalın."
+            }
+          ]
+        }
+      }
+    },
+    "3": {
+      "lessonId": "lesson-living-traits",
+      "title": "Canlıların Ortak Özellikleri ve Virüsler",
+      "paragraphCount": 6,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu3_erkek.mp3",
+          "duration": 130.038,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.316,
+              "text": "Merhaba arkadaşlar. Bugün canlıları canlı yapan özellikleri ve virüslerin neden canlılık sınırında durduğunu konuşacağız."
+            },
+            {
+              "id": "p2",
+              "start": 6.566,
+              "duration": 22.243,
+              "text": "Canlıların ortak özellikleri vardır: hücresel yapı, beslenme, solunum, boşaltım, hareket, uyarılara tepki, metabolizma, homeostazi, uyum, üreme ve büyüme. Bu özellikler tek tek değil, birlikte anlam kazanır. Tek bir ölçüt canlılığı tanımlamak için yetmez. Homeostazi, organizmanın iç dengesini kararlı tutma yeteneğidir."
+            },
+            {
+              "id": "p3",
+              "start": 29.059,
+              "duration": 38.579,
+              "text": "Şimdi virüslere bakalım. Virüs, hücresel olmayan bir parçacıktır. En temel yapısı protein bir kılıf, yani kapsit ve içinde bir genetik materyalden oluşur. Genetik materyal ya d n a ya da r n a'dır; ikisi aynı anda bulunmaz. Virüslerin hücre zarı, sitoplazması ve ribozomu yoktur. Bu yüzden protein sentezi yapamaz, kendi a te pe'sini üretemez ve konak dışında kristal gibi durur. Ama bir canlı hücreye girince çoğalmaya başlar. Bu ikili davranış, canlılık tanımını zorlar. Virüsler bu yüzden zorunlu hücre içi parazit olarak adlandırılır."
+            },
+            {
+              "id": "p4",
+              "start": 67.888,
+              "duration": 38.161,
+              "text": "Bakterilerle karşılaştırınca resim netleşir: bakteri tam bir hücredir; ribozomu, sitoplazması ve hücre duvarı vardır. Bitki ve hayvan hücreleri ise ökaryottur; çekirdekleri ve zarlı organelleri vardır. Virüs ise kapsit ve genetik materyalden oluşan hücresel olmayan bir yapıdır. Bu nedenle virüsler antibiyotiklerden etkilenmez. Çünkü antibiyotikler bakterilerin hücre duvarını veya ribozomunu hedefler; virüslerde bunların ikisi de yoktur. Grip ve soğuk algınlığı virüs kaynaklıdır; antibiyotik işe yaramaz, dinlenme ve destek tedavisi uygulanır."
+            },
+            {
+              "id": "p5",
+              "start": 106.299,
+              "duration": 8.027,
+              "text": "Virüslerin de mutasyon geçirebildiğini unutmayalım ve aşı çalışmaları sayesinde bağışıklık sistemimizi virüslere karşı hazırlayabiliriz."
+            },
+            {
+              "id": "p6",
+              "start": 114.575,
+              "duration": 15.463,
+              "text": "Sınavda virüs sorularında üç anahtar ifadeyi ara: yalnızca konak içinde çoğalma, tek tip nükleik asit ve ribozom yokluğu. Bir sonraki konuda yaşamın temel maddesi olan suyu, mineralleri ve pe ha dengesini inceleyeceğiz. Görüşmek üzere."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu3_kadin.mp3",
+          "duration": 132.453,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.756,
+              "text": "Merhaba arkadaşlar. Bugün canlıları canlı yapan özellikleri ve virüslerin neden canlılık sınırında durduğunu konuşacağız."
+            },
+            {
+              "id": "p2",
+              "start": 7.006,
+              "duration": 25.092,
+              "text": "Canlıların ortak özellikleri vardır: hücresel yapı, beslenme, solunum, boşaltım, hareket, uyarılara tepki, metabolizma, homeostazi, uyum, üreme ve büyüme. Bu özellikler tek tek değil, birlikte anlam kazanır. Tek bir ölçüt canlılığı tanımlamak için yetmez. Homeostazi, organizmanın iç dengesini kararlı tutma yeteneğidir."
+            },
+            {
+              "id": "p3",
+              "start": 32.347,
+              "duration": 38.357,
+              "text": "Şimdi virüslere bakalım. Virüs, hücresel olmayan bir parçacıktır. En temel yapısı protein bir kılıf, yani kapsit ve içinde bir genetik materyalden oluşur. Genetik materyal ya d n a ya da r n a'dır; ikisi aynı anda bulunmaz. Virüslerin hücre zarı, sitoplazması ve ribozomu yoktur. Bu yüzden protein sentezi yapamaz, kendi a te pe'sini üretemez ve konak dışında kristal gibi durur. Ama bir canlı hücreye girince çoğalmaya başlar. Bu ikili davranış, canlılık tanımını zorlar. Virüsler bu yüzden zorunlu hücre içi parazit olarak adlandırılır."
+            },
+            {
+              "id": "p4",
+              "start": 70.954,
+              "duration": 36.698,
+              "text": "Bakterilerle karşılaştırınca resim netleşir: bakteri tam bir hücredir; ribozomu, sitoplazması ve hücre duvarı vardır. Bitki ve hayvan hücreleri ise ökaryottur; çekirdekleri ve zarlı organelleri vardır. Virüs ise kapsit ve genetik materyalden oluşan hücresel olmayan bir yapıdır. Bu nedenle virüsler antibiyotiklerden etkilenmez. Çünkü antibiyotikler bakterilerin hücre duvarını veya ribozomunu hedefler; virüslerde bunların ikisi de yoktur. Grip ve soğuk algınlığı virüs kaynaklıdır; antibiyotik işe yaramaz, dinlenme ve destek tedavisi uygulanır."
+            },
+            {
+              "id": "p5",
+              "start": 107.902,
+              "duration": 8.694,
+              "text": "Virüslerin de mutasyon geçirebildiğini unutmayalım ve aşı çalışmaları sayesinde bağışıklık sistemimizi virüslere karşı hazırlayabiliriz."
+            },
+            {
+              "id": "p6",
+              "start": 116.846,
+              "duration": 15.606,
+              "text": "Sınavda virüs sorularında üç anahtar ifadeyi ara: yalnızca konak içinde çoğalma, tek tip nükleik asit ve ribozom yokluğu. Bir sonraki konuda yaşamın temel maddesi olan suyu, mineralleri ve pe ha dengesini inceleyeceğiz. Görüşmek üzere."
+            }
+          ]
+        }
+      }
+    },
+    "4": {
+      "lessonId": "lesson-inorganic",
+      "title": "İnorganik Bileşikler: Su, Mineraller ve pH",
+      "paragraphCount": 5,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu4_erkek.mp3",
+          "duration": 151.394,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 15.751,
+              "text": "Merhaba arkadaşlar. Bugün cansız görünen ama yaşamın temelini oluşturan inorganik bileşiklere bakacağız: su, mineraller, asitler, bazlar ve tuzlar. İnorganik bileşikler enerji vermez; düzenleyici ve yapıcı-onarıcı görev yapar."
+            },
+            {
+              "id": "p2",
+              "start": 16.001,
+              "duration": 55.894,
+              "text": "Önce su. Hücre kütlesinin büyük kısmı sudur. Su molekülü polar bir moleküldür: oksijen atomu kısmi negatif, hidrojen atomları kısmi pozitif yük taşır. Bu yüzden su molekülleri birbirlerine hidrojen bağlarıyla bağlanır. Bu bağlardan suyun üç önemli özelliği doğar. Birincisi kohezyon: su moleküllerinin birbirini çekmesi. Kohezyon ve adezyon sayesinde su, bitkilerin ksilem borusunda yukarı taşınabilir. İkincisi yüksek öz ısı: su, sıcaklık değişimlerine karşı dirençlidir. Bu sayede vücut sıcaklığımız dengede kalır ve iklimler ılıman olur. Üçüncüsü iyi bir çözücü olması: su, polar ve iyonik maddeleri çözer. Ayrıca su, hidroliz tepkimelerinde bizzat tepkimeye girer. Buzun su üzerinde yüzmesi de suyun özel bir özelliğidir ve göllerde yaşamın sürmesini sağlar. Enzimler, su oranı yüzde on beşin altına düştüğünde genellikle çalışamaz."
+            },
+            {
+              "id": "p3",
+              "start": 72.145,
+              "duration": 33.608,
+              "text": "Gelelim minerallere. Mineraller, canlıların kendileri üretemediği, dışarıdan hazır aldığı düzenleyici inorganik maddelerdir. Bazıları yapıya katılır, bazıları enzimlerin çalışmasına yardım eder. Demir, hemoglobinin yapısına girer; eksikliğinde kansızlık görülür. Magnezyum, klorofilin merkezindeki atomdur; eksikliğinde yapraklar sararır. İyot, tiroksin hormonunun yapısına katılır. Kalsiyum kemiklerin ve dişlerin yapısına girer ve kas kasılmasında görev alır."
+            },
+            {
+              "id": "p4",
+              "start": 106.003,
+              "duration": 29.517,
+              "text": "Üçüncü başlığımız asit, baz ve tuz dengesi. Bir çözeltinin asitlik derecesi pe ha değeriyle ölçülür. Pe ha değeri yediden küçükse çözelti asittir, yediden büyükse baziktir, yedi ise nötrdür. Canlıların iç ortamı dar bir pe ha aralığında kalmalıdır. Kanımızın pe ha değeri yaklaşık yedi virgül kırk civarındadır. Bu dengeyi vücut sıvılarındaki tampon sistemler korur. Asit ile baz tepkimeye girince tuz ve su oluşur."
+            },
+            {
+              "id": "p5",
+              "start": 135.769,
+              "duration": 15.624,
+              "text": "Sınav sorularında yüksek öz ısı denince sıcaklık dengesi, kohezyon denince ksilemde taşınma, evrensel çözücü denince maddelerin çözünmesi aklına gelsin. Sıradaki konuda karbonhidratları ve lipitleri karşılaştıracağız. Hoşça kalın."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu4_kadin.mp3",
+          "duration": 150.99,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 16.146,
+              "text": "Merhaba arkadaşlar. Bugün cansız görünen ama yaşamın temelini oluşturan inorganik bileşiklere bakacağız: su, mineraller, asitler, bazlar ve tuzlar. İnorganik bileşikler enerji vermez; düzenleyici ve yapıcı-onarıcı görev yapar."
+            },
+            {
+              "id": "p2",
+              "start": 16.396,
+              "duration": 59.089,
+              "text": "Önce su. Hücre kütlesinin büyük kısmı sudur. Su molekülü polar bir moleküldür: oksijen atomu kısmi negatif, hidrojen atomları kısmi pozitif yük taşır. Bu yüzden su molekülleri birbirlerine hidrojen bağlarıyla bağlanır. Bu bağlardan suyun üç önemli özelliği doğar. Birincisi kohezyon: su moleküllerinin birbirini çekmesi. Kohezyon ve adezyon sayesinde su, bitkilerin ksilem borusunda yukarı taşınabilir. İkincisi yüksek öz ısı: su, sıcaklık değişimlerine karşı dirençlidir. Bu sayede vücut sıcaklığımız dengede kalır ve iklimler ılıman olur. Üçüncüsü iyi bir çözücü olması: su, polar ve iyonik maddeleri çözer. Ayrıca su, hidroliz tepkimelerinde bizzat tepkimeye girer. Buzun su üzerinde yüzmesi de suyun özel bir özelliğidir ve göllerde yaşamın sürmesini sağlar. Enzimler, su oranı yüzde on beşin altına düştüğünde genellikle çalışamaz."
+            },
+            {
+              "id": "p3",
+              "start": 75.735,
+              "duration": 30.804,
+              "text": "Gelelim minerallere. Mineraller, canlıların kendileri üretemediği, dışarıdan hazır aldığı düzenleyici inorganik maddelerdir. Bazıları yapıya katılır, bazıları enzimlerin çalışmasına yardım eder. Demir, hemoglobinin yapısına girer; eksikliğinde kansızlık görülür. Magnezyum, klorofilin merkezindeki atomdur; eksikliğinde yapraklar sararır. İyot, tiroksin hormonunun yapısına katılır. Kalsiyum kemiklerin ve dişlerin yapısına girer ve kas kasılmasında görev alır."
+            },
+            {
+              "id": "p4",
+              "start": 106.789,
+              "duration": 29.134,
+              "text": "Üçüncü başlığımız asit, baz ve tuz dengesi. Bir çözeltinin asitlik derecesi pe ha değeriyle ölçülür. Pe ha değeri yediden küçükse çözelti asittir, yediden büyükse baziktir, yedi ise nötrdür. Canlıların iç ortamı dar bir pe ha aralığında kalmalıdır. Kanımızın pe ha değeri yaklaşık yedi virgül kırk civarındadır. Bu dengeyi vücut sıvılarındaki tampon sistemler korur. Asit ile baz tepkimeye girince tuz ve su oluşur."
+            },
+            {
+              "id": "p5",
+              "start": 136.173,
+              "duration": 14.816,
+              "text": "Sınav sorularında yüksek öz ısı denince sıcaklık dengesi, kohezyon denince ksilemde taşınma, evrensel çözücü denince maddelerin çözünmesi aklına gelsin. Sıradaki konuda karbonhidratları ve lipitleri karşılaştıracağız. Hoşça kalın."
+            }
+          ]
+        }
+      }
+    },
+    "5": {
+      "lessonId": "lesson-carbs-lipids",
+      "title": "Karbonhidratlar ve Lipitler",
+      "paragraphCount": 8,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu5_erkek.mp3",
+          "duration": 152.997,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 10.569,
+              "text": "Merhaba arkadaşlar. Bugün hücrenin iki temel organik molekül grubunu, karbonhidratları ve lipitleri öğreneceğiz. İkisi de karbon iskeleti taşır; ama görevleri farklıdır."
+            },
+            {
+              "id": "p2",
+              "start": 10.819,
+              "duration": 27.181,
+              "text": "Karbonhidratlar, hızlı enerji kaynağı ve yapı maddesidir. Yapı taşlarına göre üç başlıkta incelenir. Monosakkaritler tek şeker birimidir; glikoz en bilinen örnektir. Disakkaritler iki şeker biriminden oluşur; sükroz, yani çay şekeri bunlardan biridir. Polisakkaritler ise çok sayıda şeker biriminin birleşmesiyle oluşur: nişasta, glikojen, selüloz ve kitin gibi."
+            },
+            {
+              "id": "p3",
+              "start": 38.25,
+              "duration": 12.606,
+              "text": "İki şeker birleşirken aralarında glikozidik bağ kurulur ve bir su molekülü açığa çıkar. Bu tür birleşmeye dehidrasyon sentezi denir. Polimerler tekrar monomerlerine ayrılırken su harcanır; buna hidroliz denir."
+            },
+            {
+              "id": "p4",
+              "start": 51.107,
+              "duration": 23.034,
+              "text": "Polisakkaritlerin görevlerini ayıralım: nişasta bitkilerde depo maddedir; glikojen hayvanlarda ve mantarlarda depo maddedir; selüloz bitki hücre duvarının yapısal maddesidir; kitin ise mantarların hücre duvarında ve eklembacaklıların dış iskeletinde bulunur. Kitin, azot içeren bir polisakkarittir; bu yönüyle diğerlerinden ayrılır."
+            },
+            {
+              "id": "p5",
+              "start": 74.391,
+              "duration": 43.293,
+              "text": "Şimdi lipitlere geçelim. Lipitler polimer değildir. En önemli lipit grubu trigliseritlerdir; bir gliserol molekülü ile üç yağ asidinin ester bağlarıyla birleşmesiyle oluşur. Yağ asitleri doymuş ve doymamış olabilir. Doymuş yağ asidinin zinciri düzdür, doymamış yağ asidinde çift bağ vardır ve zincir kıvrımlıdır. Eşit miktarda lipit, karbonhidrata göre yaklaşık iki kat daha fazla enerji verir; çünkü yağ asidindeki karbonlar daha indirgenmiştir ve oksitlendiğinde daha fazla a te pe üretilir. Yağlar, uzun vadeli enerji deposudur. Enerji kullanım sırası önce karbonhidrat, sonra yağ, en son proteindir."
+            },
+            {
+              "id": "p6",
+              "start": 117.934,
+              "duration": 17.954,
+              "text": "Bir de fosfolipitler var. Fosfolipitlerin bir başı suyu seven, yani hidrofilik; iki kuyruğu ise sudan kaçan, yani hidrofobik yapıdadır. Bu amfipatik yapı sayesinde hücre zarının çift tabakasını oluştururlar. Bazı lipitler hormon ve vitamin yapısına da katılır."
+            },
+            {
+              "id": "p7",
+              "start": 136.138,
+              "duration": 10.531,
+              "text": "Ayıraç testleri sınavda çıkabilir: Benedikt ayıracı indirgen şekeri, iyot çözeltisi nişastayı, Sudan üç ayıracı lipitleri, biüret ayıracı proteinleri gösterir."
+            },
+            {
+              "id": "p8",
+              "start": 146.919,
+              "duration": 6.078,
+              "text": "Sıradaki konuda proteinlere, nükleik asitlere, vitaminlere ve a te pe'ye geçeceğiz. Görüşmek üzere."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu5_kadin.mp3",
+          "duration": 150.66,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 10.637,
+              "text": "Merhaba arkadaşlar. Bugün hücrenin iki temel organik molekül grubunu, karbonhidratları ve lipitleri öğreneceğiz. İkisi de karbon iskeleti taşır; ama görevleri farklıdır."
+            },
+            {
+              "id": "p2",
+              "start": 10.887,
+              "duration": 26.604,
+              "text": "Karbonhidratlar, hızlı enerji kaynağı ve yapı maddesidir. Yapı taşlarına göre üç başlıkta incelenir. Monosakkaritler tek şeker birimidir; glikoz en bilinen örnektir. Disakkaritler iki şeker biriminden oluşur; sükroz, yani çay şekeri bunlardan biridir. Polisakkaritler ise çok sayıda şeker biriminin birleşmesiyle oluşur: nişasta, glikojen, selüloz ve kitin gibi."
+            },
+            {
+              "id": "p3",
+              "start": 37.741,
+              "duration": 14.051,
+              "text": "İki şeker birleşirken aralarında glikozidik bağ kurulur ve bir su molekülü açığa çıkar. Bu tür birleşmeye dehidrasyon sentezi denir. Polimerler tekrar monomerlerine ayrılırken su harcanır; buna hidroliz denir."
+            },
+            {
+              "id": "p4",
+              "start": 52.042,
+              "duration": 21.309,
+              "text": "Polisakkaritlerin görevlerini ayıralım: nişasta bitkilerde depo maddedir; glikojen hayvanlarda ve mantarlarda depo maddedir; selüloz bitki hücre duvarının yapısal maddesidir; kitin ise mantarların hücre duvarında ve eklembacaklıların dış iskeletinde bulunur. Kitin, azot içeren bir polisakkarittir; bu yönüyle diğerlerinden ayrılır."
+            },
+            {
+              "id": "p5",
+              "start": 73.601,
+              "duration": 41.235,
+              "text": "Şimdi lipitlere geçelim. Lipitler polimer değildir. En önemli lipit grubu trigliseritlerdir; bir gliserol molekülü ile üç yağ asidinin ester bağlarıyla birleşmesiyle oluşur. Yağ asitleri doymuş ve doymamış olabilir. Doymuş yağ asidinin zinciri düzdür, doymamış yağ asidinde çift bağ vardır ve zincir kıvrımlıdır. Eşit miktarda lipit, karbonhidrata göre yaklaşık iki kat daha fazla enerji verir; çünkü yağ asidindeki karbonlar daha indirgenmiştir ve oksitlendiğinde daha fazla a te pe üretilir. Yağlar, uzun vadeli enerji deposudur. Enerji kullanım sırası önce karbonhidrat, sonra yağ, en son proteindir."
+            },
+            {
+              "id": "p6",
+              "start": 115.086,
+              "duration": 17.829,
+              "text": "Bir de fosfolipitler var. Fosfolipitlerin bir başı suyu seven, yani hidrofilik; iki kuyruğu ise sudan kaçan, yani hidrofobik yapıdadır. Bu amfipatik yapı sayesinde hücre zarının çift tabakasını oluştururlar. Bazı lipitler hormon ve vitamin yapısına da katılır."
+            },
+            {
+              "id": "p7",
+              "start": 133.165,
+              "duration": 10.582,
+              "text": "Ayıraç testleri sınavda çıkabilir: Benedikt ayıracı indirgen şekeri, iyot çözeltisi nişastayı, Sudan üç ayıracı lipitleri, biüret ayıracı proteinleri gösterir."
+            },
+            {
+              "id": "p8",
+              "start": 143.997,
+              "duration": 6.663,
+              "text": "Sıradaki konuda proteinlere, nükleik asitlere, vitaminlere ve a te pe'ye geçeceğiz. Görüşmek üzere."
+            }
+          ]
+        }
+      }
+    },
+    "6": {
+      "lessonId": "lesson-proteins-nucleic",
+      "title": "Proteinler, Nükleik Asitler, Vitaminler ve ATP",
+      "paragraphCount": 6,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu6_erkek.mp3",
+          "duration": 150.165,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 7.304,
+              "text": "Merhaba arkadaşlar. Bugün hücrenin üç önemli molekülünü konuşacağız: proteinler, nükleik asitler ve a te pe. Bir de vitaminler."
+            },
+            {
+              "id": "p2",
+              "start": 7.554,
+              "duration": 32.541,
+              "text": "Proteinler, hücrenin işlerini yapan moleküllerdir. Yapı taşları amino asitlerdir. Amino asitler ribozomda peptit bağlarıyla birleşir ve polipeptit zinciri oluşur. Proteinin çeşitliliğini amino asitlerin sayısı, sırası ve çeşidi belirler. Proteinler kendi kendine katlanarak üç boyutlu yapı kazanır. Yüksek sıcaklık veya aşırı pe ha bu yapıyı bozabilir; buna denatürasyon denir. Denatürasyonda peptit bağları kopmaz, yalnızca proteinin şekli ve işlevi bozulur."
+            },
+            {
+              "id": "p3",
+              "start": 40.344,
+              "duration": 40.259,
+              "text": "Gelelim nükleik asitlere. Nükleik asitler, kalıtım bilgisini taşıyan moleküllerdir. Yapı taşları nükleotitlerdir. Bir nükleotit üç parçadan oluşur: bir şeker, bir azotlu baz ve bir fosfat grubu. İki çeşit nükleik asit vardır: d n a ve r n a. D n a çift zincirlidir ve şekeri deoksiribozdur; azotlu bazları adenin, timin, guanin ve sitozindir. R n a ise tek zincirlidir ve şekeri ribozdur; timin yerine urasil bulundurur. D n a'daki bilgi r n a'ya aktarılır ve r n a'dan protein sentezlenir. Bu akışa merkezi dogma denir."
+            },
+            {
+              "id": "p4",
+              "start": 80.854,
+              "duration": 27.229,
+              "text": "Vitaminler, çoğunlukla enzimlerin çalışmasına yardım eden koenzimlerdir. Yağda çözünen vitaminler a, de, e ve ke vitaminleridir; fazlası karaciğerde ve yağ dokusunda depolanabilir. Suda çözünen vitaminler ise ce ve be grubu vitaminleridir; fazlası idrarla atılır. C vitamini eksikliğinde kolajen üretimi bozulur ve yaralar geç iyileşir. D vitamini eksikliğinde kemikler zayıflar."
+            },
+            {
+              "id": "p5",
+              "start": 108.332,
+              "duration": 24.16,
+              "text": "Ve a te pe. A te pe, hücrenin doğrudan kullanabildiği enerji molekülüdür. Açılımı adenozin trifosfattır. Yüksek enerjili fosfat bağları taşır. Bu bağlardan birinin hidroliziyle a de pe ve inorganik fosfat açığa çıkar ve enerji serbest kalır. A te pe hücre içinde üretilir ve yine o hücre içinde tüketilir; depolanamaz, hücreler arasında taşınmaz."
+            },
+            {
+              "id": "p6",
+              "start": 132.742,
+              "duration": 17.423,
+              "text": "Sınavda şu eşleştirmeleri iyi bil: yalnızca r n a'da bulunan baz urasildir; yüksek enerjili bağ denince a te pe'deki fosfat bağları akla gelir; yağda çözünen vitaminler a, de, e, ke'dir. Sıradaki konuda enzimleri ve enzim kinetiğini öğreneceğiz. Hoşça kalın."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu6_kadin.mp3",
+          "duration": 151.675,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 7.969,
+              "text": "Merhaba arkadaşlar. Bugün hücrenin üç önemli molekülünü konuşacağız: proteinler, nükleik asitler ve a te pe. Bir de vitaminler."
+            },
+            {
+              "id": "p2",
+              "start": 8.219,
+              "duration": 33.43,
+              "text": "Proteinler, hücrenin işlerini yapan moleküllerdir. Yapı taşları amino asitlerdir. Amino asitler ribozomda peptit bağlarıyla birleşir ve polipeptit zinciri oluşur. Proteinin çeşitliliğini amino asitlerin sayısı, sırası ve çeşidi belirler. Proteinler kendi kendine katlanarak üç boyutlu yapı kazanır. Yüksek sıcaklık veya aşırı pe ha bu yapıyı bozabilir; buna denatürasyon denir. Denatürasyonda peptit bağları kopmaz, yalnızca proteinin şekli ve işlevi bozulur."
+            },
+            {
+              "id": "p3",
+              "start": 41.899,
+              "duration": 40.256,
+              "text": "Gelelim nükleik asitlere. Nükleik asitler, kalıtım bilgisini taşıyan moleküllerdir. Yapı taşları nükleotitlerdir. Bir nükleotit üç parçadan oluşur: bir şeker, bir azotlu baz ve bir fosfat grubu. İki çeşit nükleik asit vardır: d n a ve r n a. D n a çift zincirlidir ve şekeri deoksiribozdur; azotlu bazları adenin, timin, guanin ve sitozindir. R n a ise tek zincirlidir ve şekeri ribozdur; timin yerine urasil bulundurur. D n a'daki bilgi r n a'ya aktarılır ve r n a'dan protein sentezlenir. Bu akışa merkezi dogma denir."
+            },
+            {
+              "id": "p4",
+              "start": 82.404,
+              "duration": 25.29,
+              "text": "Vitaminler, çoğunlukla enzimlerin çalışmasına yardım eden koenzimlerdir. Yağda çözünen vitaminler a, de, e ve ke vitaminleridir; fazlası karaciğerde ve yağ dokusunda depolanabilir. Suda çözünen vitaminler ise ce ve be grubu vitaminleridir; fazlası idrarla atılır. C vitamini eksikliğinde kolajen üretimi bozulur ve yaralar geç iyileşir. D vitamini eksikliğinde kemikler zayıflar."
+            },
+            {
+              "id": "p5",
+              "start": 107.944,
+              "duration": 24.81,
+              "text": "Ve a te pe. A te pe, hücrenin doğrudan kullanabildiği enerji molekülüdür. Açılımı adenozin trifosfattır. Yüksek enerjili fosfat bağları taşır. Bu bağlardan birinin hidroliziyle a de pe ve inorganik fosfat açığa çıkar ve enerji serbest kalır. A te pe hücre içinde üretilir ve yine o hücre içinde tüketilir; depolanamaz, hücreler arasında taşınmaz."
+            },
+            {
+              "id": "p6",
+              "start": 133.005,
+              "duration": 18.67,
+              "text": "Sınavda şu eşleştirmeleri iyi bil: yalnızca r n a'da bulunan baz urasildir; yüksek enerjili bağ denince a te pe'deki fosfat bağları akla gelir; yağda çözünen vitaminler a, de, e, ke'dir. Sıradaki konuda enzimleri ve enzim kinetiğini öğreneceğiz. Hoşça kalın."
+            }
+          ]
+        }
+      }
+    },
+    "7": {
+      "lessonId": "lesson-enzymes",
+      "title": "Enzimlerin Yapısı ve Kinetiği",
+      "paragraphCount": 7,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu7_erkek.mp3",
+          "duration": 162.727,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 4.954,
+              "text": "Merhaba arkadaşlar. Bugün enzimleri, yani hücrenin işini hızlandıran proteinleri öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 5.204,
+              "duration": 26.486,
+              "text": "Enzimler, biyolojik katalizörlerdir. Tepkimenin başlaması için gereken enerji engelini, yani aktivasyon enerjisini düşürürler. Böylece tepkime daha hızlı gerçekleşir. Ama enzimler tepkimenin toplam enerji verimini değiştirmez; yalnızca hızlandırır. Tepkime sonunda enzim değişmeden çıkar, yani tükenmez. Bu yüzden az miktarda enzim çok sayıda tepkimeyi katalizleyebilir."
+            },
+            {
+              "id": "p3",
+              "start": 31.94,
+              "duration": 30.088,
+              "text": "Enzimler özgüldür; her enzim yalnızca belirli bir substrata uyar. Enzimin substratın bağlandığı bölgesine aktif bölge denir. Substrat aktif bölgeye bağlanınca enzim-substrat kompleksi oluşur. Substrat ürüne dönüşür ve enzim serbest kalır. Bu etkileşim için iki model anlatılır: anahtar-kilit modeli ve indüklenmiş uyum modeli. İndüklenmiş uyumda, substrat yanaştıkça aktif bölge substrata uyacak şekilde hafifçe şekil değiştirir."
+            },
+            {
+              "id": "p4",
+              "start": 62.279,
+              "duration": 34.24,
+              "text": "Enzimlerin çalışmasını etkileyen faktörlere bakalım. Birincisi sıcaklık. Sıcaklık arttıkça tepkime hızı artar; çünkü moleküllerin çarpışma sıklığı artar. Ancak bir optimum nokta vardır. İnsan enzimlerinin çoğu otuz altı, otuz yedi derece santigratta en iyi çalışır. Sıcaklık elli beş derecenin üzerine çıktığında enzim denatüre olur; aktif bölge bozulur ve hız hızla düşer. Bu yüzden kaynatılmış patates hidrojen peroksiti parçalayamaz; çünkü katalaz enzimi denatüre olmuştur."
+            },
+            {
+              "id": "p5",
+              "start": 96.769,
+              "duration": 31.073,
+              "text": "İkincisi pe ha. Her enzimin belirli bir pe ha aralığı vardır; pe ha grafiği de çan eğrisi şeklindedir. Optimumdan uzaklaşınca hız düşer. Üçüncüsü substrat yoğunluğu. Substrat miktarı arttıkça hız artar; ancak bütün enzimlerin aktif bölgeleri dolduğunda hız sabitlenir. Dördüncüsü enzim miktarı: enzim arttıkça hız artar. Beşincisi substratın yüzey alanı: kıyılmış et parça ete göre daha hızlı tepkimeye girer, çünkü temas yüzeyi daha büyüktür."
+            },
+            {
+              "id": "p6",
+              "start": 128.093,
+              "duration": 18.29,
+              "text": "Bazı enzimler protein kısmının yanında yardımcı bir kısma ihtiyaç duyar. Protein kısmına apoenzim, yardımcı kısma kofaktör denir; mineral iyonları kofaktör olabilir. Koenzimler ise genellikle vitaminlerden türeyen organik yardımcılardır. Apoenzim ile kofaktör birleşince holoenzim adını alır."
+            },
+            {
+              "id": "p7",
+              "start": 146.633,
+              "duration": 16.094,
+              "text": "Sınav sorularında grafikte tepe noktası optimumu, tepe sonrası düşüş denatürasyonu gösterir. Enzimin tepkime sonrası durumu değişmeden kalmasıdır. Sıradaki konuda hücrenin yapısına, prokaryot ve ökaryot hücrelere geçiyoruz. Görüşmek üzere."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu7_kadin.mp3",
+          "duration": 161.874,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 5.471,
+              "text": "Merhaba arkadaşlar. Bugün enzimleri, yani hücrenin işini hızlandıran proteinleri öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 5.721,
+              "duration": 25.628,
+              "text": "Enzimler, biyolojik katalizörlerdir. Tepkimenin başlaması için gereken enerji engelini, yani aktivasyon enerjisini düşürürler. Böylece tepkime daha hızlı gerçekleşir. Ama enzimler tepkimenin toplam enerji verimini değiştirmez; yalnızca hızlandırır. Tepkime sonunda enzim değişmeden çıkar, yani tükenmez. Bu yüzden az miktarda enzim çok sayıda tepkimeyi katalizleyebilir."
+            },
+            {
+              "id": "p3",
+              "start": 31.599,
+              "duration": 29.833,
+              "text": "Enzimler özgüldür; her enzim yalnızca belirli bir substrata uyar. Enzimin substratın bağlandığı bölgesine aktif bölge denir. Substrat aktif bölgeye bağlanınca enzim-substrat kompleksi oluşur. Substrat ürüne dönüşür ve enzim serbest kalır. Bu etkileşim için iki model anlatılır: anahtar-kilit modeli ve indüklenmiş uyum modeli. İndüklenmiş uyumda, substrat yanaştıkça aktif bölge substrata uyacak şekilde hafifçe şekil değiştirir."
+            },
+            {
+              "id": "p4",
+              "start": 61.682,
+              "duration": 32.985,
+              "text": "Enzimlerin çalışmasını etkileyen faktörlere bakalım. Birincisi sıcaklık. Sıcaklık arttıkça tepkime hızı artar; çünkü moleküllerin çarpışma sıklığı artar. Ancak bir optimum nokta vardır. İnsan enzimlerinin çoğu otuz altı, otuz yedi derece santigratta en iyi çalışır. Sıcaklık elli beş derecenin üzerine çıktığında enzim denatüre olur; aktif bölge bozulur ve hız hızla düşer. Bu yüzden kaynatılmış patates hidrojen peroksiti parçalayamaz; çünkü katalaz enzimi denatüre olmuştur."
+            },
+            {
+              "id": "p5",
+              "start": 94.917,
+              "duration": 31.278,
+              "text": "İkincisi pe ha. Her enzimin belirli bir pe ha aralığı vardır; pe ha grafiği de çan eğrisi şeklindedir. Optimumdan uzaklaşınca hız düşer. Üçüncüsü substrat yoğunluğu. Substrat miktarı arttıkça hız artar; ancak bütün enzimlerin aktif bölgeleri dolduğunda hız sabitlenir. Dördüncüsü enzim miktarı: enzim arttıkça hız artar. Beşincisi substratın yüzey alanı: kıyılmış et parça ete göre daha hızlı tepkimeye girer, çünkü temas yüzeyi daha büyüktür."
+            },
+            {
+              "id": "p6",
+              "start": 126.445,
+              "duration": 20.099,
+              "text": "Bazı enzimler protein kısmının yanında yardımcı bir kısma ihtiyaç duyar. Protein kısmına apoenzim, yardımcı kısma kofaktör denir; mineral iyonları kofaktör olabilir. Koenzimler ise genellikle vitaminlerden türeyen organik yardımcılardır. Apoenzim ile kofaktör birleşince holoenzim adını alır."
+            },
+            {
+              "id": "p7",
+              "start": 146.793,
+              "duration": 15.081,
+              "text": "Sınav sorularında grafikte tepe noktası optimumu, tepe sonrası düşüş denatürasyonu gösterir. Enzimin tepkime sonrası durumu değişmeden kalmasıdır. Sıradaki konuda hücrenin yapısına, prokaryot ve ökaryot hücrelere geçiyoruz. Görüşmek üzere."
+            }
+          ]
+        }
+      }
+    },
+    "8": {
+      "lessonId": "lesson-cells",
+      "title": "Prokaryot ve Ökaryot Hücreler",
+      "paragraphCount": 7,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu8_erkek.mp3",
+          "duration": 163.347,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 7.473,
+              "text": "Merhaba arkadaşlar. Bugün canlılığın temel birimi olan hücreyi inceleyeceğiz. İki temel hücre planı var: prokaryot ve ökaryot."
+            },
+            {
+              "id": "p2",
+              "start": 7.723,
+              "duration": 29.183,
+              "text": "Prokaryot hücrelerde çekirdek zarı yoktur; kalıtsal madde sitoplazmada nükleoid adı verilen bölgede bulunur. Zarlı organelleri yoktur. Ribozomları, hücre zarı ve hücre duvarı vardır. Bakteriler ve arkeler prokaryottur. Ökaryot hücrelerde ise çekirdek ve zarlı organeller bulunur. Bitkiler, hayvanlar, mantarlar ve protistler ökaryottur. Çekirdek zarının varlığı iki hücre planını ayıran temel farktır."
+            },
+            {
+              "id": "p3",
+              "start": 37.157,
+              "duration": 50.886,
+              "text": "Şimdi organelleri ve görevlerini hatırlayalım. Çekirdek, hücrenin kalıtım bilgisini d n a olarak taşır ve yönetir. Çekirdek zarı porludur. Ribozom, protein sentezinin yapıldığı yerdir; hem prokaryot hem ökaryot hücrelerde bulunur ve zarsızdır. Endoplazmik retikulum: granüllü olanı proteinlerin taşınmasında, granülsüz olanı yağ ve karbonhidrat sentezinde görev alır. Golgi aygıtı, proteinleri paketler ve salgılar. Mitokondri, oksijenli solunumla a te pe üretir; çift zarlıdır ve iç zarı kıvrımları olan kristalara sahiptir. Kloroplast, bitki ve alg hücrelerinde fotosentez yapar; çift zarlıdır ve içinde tilakoitler bulunur. Lizozom, hücre içi sindirimi yapar. Koful, madde depolar; bitki hücrelerinde büyük bir koful vardır."
+            },
+            {
+              "id": "p4",
+              "start": 88.293,
+              "duration": 19.442,
+              "text": "Hücreler arası iş birliğine bir örnek: ribozomda sentezlenen proteinler endoplazmik retikulumla taşınır ve Golgi'de paketlenerek salgılanır. Bu yüzden bol miktarda granüllü endoplazmik retikulum ve Golgi taşıyan bir hücre, büyük olasılıkla protein salgılayan bir hücredir; örneğin pankreas hücresi."
+            },
+            {
+              "id": "p5",
+              "start": 107.985,
+              "duration": 21.495,
+              "text": "Bitki ve hayvan hücresini karşılaştıralım. Bitki hücresinde selülozdan yapılmış hücre duvarı, kloroplast ve büyük koful vardır. Hayvan hücresinde sentrozom ve lizozom bulunur. Ancak bitki hücresinde mitokondri vardır; bu sık karıştırılan bir noktadır. Mantar hücrelerinin duvarı ise kitindendir."
+            },
+            {
+              "id": "p6",
+              "start": 129.731,
+              "duration": 22.189,
+              "text": "Tüm hücrelerde ortak olan yapılar: hücre zarı, sitoplazma, ribozom ve nükleik asitlerdir. Prokaryotlarda zarlı organel bulunmaz; bu yüzden mitokondri veya kloroplast gibi organelleri prokaryotta aramak yanlıştır. Hücre zarı seçici geçirgendir; yani bazı maddelerin geçmesine izin verir, bazılarını engeller."
+            },
+            {
+              "id": "p7",
+              "start": 152.17,
+              "duration": 11.177,
+              "text": "Hücreler doku, organ, sistem ve organizma düzeyinde hiyerarşi oluşturur. Sıradaki konuda hücre zarını ve maddelerin zardan nasıl geçtiğini inceleyeceğiz. Hoşça kalın."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu8_kadin.mp3",
+          "duration": 161.732,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 8.209,
+              "text": "Merhaba arkadaşlar. Bugün canlılığın temel birimi olan hücreyi inceleyeceğiz. İki temel hücre planı var: prokaryot ve ökaryot."
+            },
+            {
+              "id": "p2",
+              "start": 8.459,
+              "duration": 27.529,
+              "text": "Prokaryot hücrelerde çekirdek zarı yoktur; kalıtsal madde sitoplazmada nükleoid adı verilen bölgede bulunur. Zarlı organelleri yoktur. Ribozomları, hücre zarı ve hücre duvarı vardır. Bakteriler ve arkeler prokaryottur. Ökaryot hücrelerde ise çekirdek ve zarlı organeller bulunur. Bitkiler, hayvanlar, mantarlar ve protistler ökaryottur. Çekirdek zarının varlığı iki hücre planını ayıran temel farktır."
+            },
+            {
+              "id": "p3",
+              "start": 36.238,
+              "duration": 52.216,
+              "text": "Şimdi organelleri ve görevlerini hatırlayalım. Çekirdek, hücrenin kalıtım bilgisini d n a olarak taşır ve yönetir. Çekirdek zarı porludur. Ribozom, protein sentezinin yapıldığı yerdir; hem prokaryot hem ökaryot hücrelerde bulunur ve zarsızdır. Endoplazmik retikulum: granüllü olanı proteinlerin taşınmasında, granülsüz olanı yağ ve karbonhidrat sentezinde görev alır. Golgi aygıtı, proteinleri paketler ve salgılar. Mitokondri, oksijenli solunumla a te pe üretir; çift zarlıdır ve iç zarı kıvrımları olan kristalara sahiptir. Kloroplast, bitki ve alg hücrelerinde fotosentez yapar; çift zarlıdır ve içinde tilakoitler bulunur. Lizozom, hücre içi sindirimi yapar. Koful, madde depolar; bitki hücrelerinde büyük bir koful vardır."
+            },
+            {
+              "id": "p4",
+              "start": 88.703,
+              "duration": 20.557,
+              "text": "Hücreler arası iş birliğine bir örnek: ribozomda sentezlenen proteinler endoplazmik retikulumla taşınır ve Golgi'de paketlenerek salgılanır. Bu yüzden bol miktarda granüllü endoplazmik retikulum ve Golgi taşıyan bir hücre, büyük olasılıkla protein salgılayan bir hücredir; örneğin pankreas hücresi."
+            },
+            {
+              "id": "p5",
+              "start": 109.51,
+              "duration": 19.732,
+              "text": "Bitki ve hayvan hücresini karşılaştıralım. Bitki hücresinde selülozdan yapılmış hücre duvarı, kloroplast ve büyük koful vardır. Hayvan hücresinde sentrozom ve lizozom bulunur. Ancak bitki hücresinde mitokondri vardır; bu sık karıştırılan bir noktadır. Mantar hücrelerinin duvarı ise kitindendir."
+            },
+            {
+              "id": "p6",
+              "start": 129.492,
+              "duration": 21.678,
+              "text": "Tüm hücrelerde ortak olan yapılar: hücre zarı, sitoplazma, ribozom ve nükleik asitlerdir. Prokaryotlarda zarlı organel bulunmaz; bu yüzden mitokondri veya kloroplast gibi organelleri prokaryotta aramak yanlıştır. Hücre zarı seçici geçirgendir; yani bazı maddelerin geçmesine izin verir, bazılarını engeller."
+            },
+            {
+              "id": "p7",
+              "start": 151.42,
+              "duration": 10.312,
+              "text": "Hücreler doku, organ, sistem ve organizma düzeyinde hiyerarşi oluşturur. Sıradaki konuda hücre zarını ve maddelerin zardan nasıl geçtiğini inceleyeceğiz. Hoşça kalın."
+            }
+          ]
+        }
+      }
+    },
+    "9": {
+      "lessonId": "lesson-membrane",
+      "title": "Hücre Zarı ve Madde Taşınımı",
+      "paragraphCount": 7,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu9_erkek.mp3",
+          "duration": 164.992,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 4.816,
+              "text": "Merhaba arkadaşlar. Bugün hücre zarının yapısını ve maddelerin zardan nasıl geçtiğini öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 5.066,
+              "duration": 34.299,
+              "text": "Hücre zarı, seçici geçirgen bir yapıdır. Yani neyin girip çıkacağını seçer. Bu seçicilik, hücrenin iç dengesini, yani homeostazisini koruması için gereklidir. Zarların yapısı akıcı mozaik modeliyle açıklanır. Zarın temeli fosfolipit çift tabakadır. Fosfolipitin başı suyu sever ve dışarı bakar; kuyrukları ise sudan kaçar ve iç tarafa yönelir. Bu tabakanın içinde proteinler bulunur; bazıları kanal, bazıları taşıyıcı görevi yapar. Kolesterol de zarın akışkanlığını dengeler."
+            },
+            {
+              "id": "p3",
+              "start": 39.614,
+              "duration": 48.824,
+              "text": "Madde geçişleri iki büyük gruba ayrılır: pasif taşıma ve aktif taşıma. Pasif taşımada a te pe harcanmaz. Maddeler çok yoğun ortamdan az yoğun ortama, yani yoğunluk gradyanı yönünde kendiliğinden hareket eder. Pasif taşımanın üç çeşidi vardır. Birincisi basit difüzyon: oksijen ve karbondioksit gibi küçük moleküller zardan doğrudan geçer. İkincisi kolaylaştırılmış difüzyon: glikoz gibi bazı moleküller taşıyıcı protein yardımıyla geçer. Burada taşıyıcı protein kullanılsa da a te pe harcanmaz, çünkü geçiş yine yoğunluk farkı yönündedir. Üçüncüsü ozmoz: suyun, çözünen maddenin yoğun olduğu taraftan az olduğu tarafa doğru geçmesidir. Yani ozmozda geçen şey sudur."
+            },
+            {
+              "id": "p4",
+              "start": 88.689,
+              "duration": 9.851,
+              "text": "Aktif taşıma ise a te pe harcar ve maddeyi az yoğun ortamdan çok yoğun ortama, yani gradyanın tersine taşıyabilir. Bunun için taşıyıcı proteinler gerekir."
+            },
+            {
+              "id": "p5",
+              "start": 98.79,
+              "duration": 32.023,
+              "text": "Ortamları üç başlıkta tanıyalım. İzotonik ortamda çözünen derişimi hücre içiyle eşittir; hücreye giren su ile çıkan su dengelidir. Hipotonik ortamda çözünen derişimi düşüktür, yani ortamda bol su vardır; hücre su alır. Bitki hücresi hipotonik ortamda şişer ve turgor durumuna geçer. Hipertonik ortamda çözünen derişimi yüksektir; hücre su kaybeder. Hayvan hücresi büzülür; bitki hücresinde protoplast çeperden ayrılır ve buna plazmoliz denir."
+            },
+            {
+              "id": "p6",
+              "start": 131.063,
+              "duration": 18.046,
+              "text": "Günlük hayattan örnekler: Salatalık tuzlu suda büzülür, saf suda şişer. Tuzlu su içen birinin susamasının nedeni de budur; kan ortamı hipertonik olur, hücreler su kaybeder ve beyin susuzluk sinyali üretir. Böbreklerin idrarı yoğunlaştırması da ozmozla ilişkilidir."
+            },
+            {
+              "id": "p7",
+              "start": 149.359,
+              "duration": 15.633,
+              "text": "Sınav sorularında şunlara dikkat et: kolaylaştırılmış difüzyonda a te pe harcanmaz. Ozmozda geçen madde sudur. Hipotonikte hücre su alır, hipertonikte su kaybeder. Sıradaki konu, sınıflandırma ve üç üst âlem. Görüşmek üzere."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu9_kadin.mp3",
+          "duration": 162.054,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 5.574,
+              "text": "Merhaba arkadaşlar. Bugün hücre zarının yapısını ve maddelerin zardan nasıl geçtiğini öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 5.824,
+              "duration": 33.121,
+              "text": "Hücre zarı, seçici geçirgen bir yapıdır. Yani neyin girip çıkacağını seçer. Bu seçicilik, hücrenin iç dengesini, yani homeostazisini koruması için gereklidir. Zarların yapısı akıcı mozaik modeliyle açıklanır. Zarın temeli fosfolipit çift tabakadır. Fosfolipitin başı suyu sever ve dışarı bakar; kuyrukları ise sudan kaçar ve iç tarafa yönelir. Bu tabakanın içinde proteinler bulunur; bazıları kanal, bazıları taşıyıcı görevi yapar. Kolesterol de zarın akışkanlığını dengeler."
+            },
+            {
+              "id": "p3",
+              "start": 39.195,
+              "duration": 46.913,
+              "text": "Madde geçişleri iki büyük gruba ayrılır: pasif taşıma ve aktif taşıma. Pasif taşımada a te pe harcanmaz. Maddeler çok yoğun ortamdan az yoğun ortama, yani yoğunluk gradyanı yönünde kendiliğinden hareket eder. Pasif taşımanın üç çeşidi vardır. Birincisi basit difüzyon: oksijen ve karbondioksit gibi küçük moleküller zardan doğrudan geçer. İkincisi kolaylaştırılmış difüzyon: glikoz gibi bazı moleküller taşıyıcı protein yardımıyla geçer. Burada taşıyıcı protein kullanılsa da a te pe harcanmaz, çünkü geçiş yine yoğunluk farkı yönündedir. Üçüncüsü ozmoz: suyun, çözünen maddenin yoğun olduğu taraftan az olduğu tarafa doğru geçmesidir. Yani ozmozda geçen şey sudur."
+            },
+            {
+              "id": "p4",
+              "start": 86.358,
+              "duration": 10.158,
+              "text": "Aktif taşıma ise a te pe harcar ve maddeyi az yoğun ortamdan çok yoğun ortama, yani gradyanın tersine taşıyabilir. Bunun için taşıyıcı proteinler gerekir."
+            },
+            {
+              "id": "p5",
+              "start": 96.766,
+              "duration": 29.531,
+              "text": "Ortamları üç başlıkta tanıyalım. İzotonik ortamda çözünen derişimi hücre içiyle eşittir; hücreye giren su ile çıkan su dengelidir. Hipotonik ortamda çözünen derişimi düşüktür, yani ortamda bol su vardır; hücre su alır. Bitki hücresi hipotonik ortamda şişer ve turgor durumuna geçer. Hipertonik ortamda çözünen derişimi yüksektir; hücre su kaybeder. Hayvan hücresi büzülür; bitki hücresinde protoplast çeperden ayrılır ve buna plazmoliz denir."
+            },
+            {
+              "id": "p6",
+              "start": 126.547,
+              "duration": 19.959,
+              "text": "Günlük hayattan örnekler: Salatalık tuzlu suda büzülür, saf suda şişer. Tuzlu su içen birinin susamasının nedeni de budur; kan ortamı hipertonik olur, hücreler su kaybeder ve beyin susuzluk sinyali üretir. Böbreklerin idrarı yoğunlaştırması da ozmozla ilişkilidir."
+            },
+            {
+              "id": "p7",
+              "start": 146.756,
+              "duration": 15.298,
+              "text": "Sınav sorularında şunlara dikkat et: kolaylaştırılmış difüzyonda a te pe harcanmaz. Ozmozda geçen madde sudur. Hipotonikte hücre su alır, hipertonikte su kaybeder. Sıradaki konu, sınıflandırma ve üç üst âlem. Görüşmek üzere."
+            }
+          ]
+        }
+      }
+    },
+    "10": {
+      "lessonId": "lesson-taxonomy",
+      "title": "Sınıflandırma ve Üç Üst Âlem",
+      "paragraphCount": 8,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu10_erkek.mp3",
+          "duration": 167.251,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.825,
+              "text": "Merhaba arkadaşlar. Bugün milyonlarca canlıyı düzene sokmamızı sağlayan sınıflandırmayı ve üç üst âlemi öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 7.075,
+              "duration": 16.148,
+              "text": "Sınıflandırmaya neden ihtiyaç duyarız? Çünkü her canlının tek bir ortak adı olması gerekir; böylece farklı dillerde yaşayan bilim insanları aynı canlıdan söz ettiklerini bilir. Bilimsel sınıflandırma, ortak ataya, yani evrimsel akrabalığa dayanır."
+            },
+            {
+              "id": "p3",
+              "start": 23.473,
+              "duration": 16.169,
+              "text": "Sınıflandırma basamaklarını küçükten büyüğe sıralayalım: tür, cins, familya, takım, sınıf, şube, âlem ve üst âlem. Bu sekiz basamakta yukarı çıktıkça canlı sayısı ve çeşitlilik artar, ortak özellik ise azalır. Aşağı indikçe ortak özellik artar."
+            },
+            {
+              "id": "p4",
+              "start": 39.892,
+              "duration": 31.563,
+              "text": "Bin yedi yüz elli sekizde Carl Linnaeus, ikili adlandırma sistemini getirdi. Bilimsel ad iki kelimeden oluşur: birinci kelime cins adıdır ve büyük harfle başlar; ikinci kelime tanımlayıcı addır ve küçük harfle yazılır. Ad italik yazılır. Örneğin Canis lupus, yani kurt. İkinci kelime aynı olsa bile akrabalık ilk kelimeye, yani cins adına bakılarak belirlenir. Canis lupus ile Canis familiaris aynı cinstir ve yakın akrabadır."
+            },
+            {
+              "id": "p5",
+              "start": 71.705,
+              "duration": 29.159,
+              "text": "Doğal sınıflandırmada homolog organlar, embriyolojik gelişim ve d n a benzerlikleri esas alınır. Homolog organ, ortak kökenden gelen, yapıları benzer organlardır. Analog organ ise görevleri benzeyen ama kökenleri farklı olan organlardır; örneğin yarasa kanadı ile kuş kanadı. Analog organlar akrabalık kanıtı değildir. Tür ise ortak atadan gelen ve kendi aralarında verimli döller verebilen bireyler topluluğudur."
+            },
+            {
+              "id": "p6",
+              "start": 101.115,
+              "duration": 41.16,
+              "text": "Ve şimdi üç üst âlem. Canlılar üç üst âlemde incelenir: Bakteria, Arkea ve Ökarya. Bakteria âleminin üyeleri gerçek bakterilerdir. Hücre duvarlarında peptidoglikan vardır ve zar lipitleri ester bağlıdır. Arkea âleminin üyeleri de prokaryottur; ancak hücre duvarlarında peptidoglikan yoktur, zar lipitleri eter bağlıdır ve dallı zincirler taşır. Bu sayede tuz gölü, kaplıca gibi ekstrem ortamlarda yaşayabilirler. Ökarya âleminin üyeleri ise bitkiler, hayvanlar, mantarlar ve protistlerdir. Çekirdekleri ve zarlı organelleri vardır."
+            },
+            {
+              "id": "p7",
+              "start": 142.524,
+              "duration": 11.254,
+              "text": "Bir önemli nokta: bütün prokaryotlar bakteri değildir; Arkea da prokaryot hücre planına sahiptir. Ayrıca virüsler hücresel olmadığı için üç üst âlemin hiçbirine ait değildir."
+            },
+            {
+              "id": "p8",
+              "start": 154.028,
+              "duration": 13.223,
+              "text": "Sınavda şu kısa eşleştirmeleri hatırla: peptidoglikan Bakteria, eter lipit Arkea, zarlı organel Ökarya. Sıradaki konuda Türkiye'nin biyoçeşitliliğine ve endemik türlerine bakacağız. Hoşça kalın."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu10_kadin.mp3",
+          "duration": 164.36,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.62,
+              "text": "Merhaba arkadaşlar. Bugün milyonlarca canlıyı düzene sokmamızı sağlayan sınıflandırmayı ve üç üst âlemi öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 6.87,
+              "duration": 15.812,
+              "text": "Sınıflandırmaya neden ihtiyaç duyarız? Çünkü her canlının tek bir ortak adı olması gerekir; böylece farklı dillerde yaşayan bilim insanları aynı canlıdan söz ettiklerini bilir. Bilimsel sınıflandırma, ortak ataya, yani evrimsel akrabalığa dayanır."
+            },
+            {
+              "id": "p3",
+              "start": 22.932,
+              "duration": 17.037,
+              "text": "Sınıflandırma basamaklarını küçükten büyüğe sıralayalım: tür, cins, familya, takım, sınıf, şube, âlem ve üst âlem. Bu sekiz basamakta yukarı çıktıkça canlı sayısı ve çeşitlilik artar, ortak özellik ise azalır. Aşağı indikçe ortak özellik artar."
+            },
+            {
+              "id": "p4",
+              "start": 40.22,
+              "duration": 28.149,
+              "text": "Bin yedi yüz elli sekizde Carl Linnaeus, ikili adlandırma sistemini getirdi. Bilimsel ad iki kelimeden oluşur: birinci kelime cins adıdır ve büyük harfle başlar; ikinci kelime tanımlayıcı addır ve küçük harfle yazılır. Ad italik yazılır. Örneğin Canis lupus, yani kurt. İkinci kelime aynı olsa bile akrabalık ilk kelimeye, yani cins adına bakılarak belirlenir. Canis lupus ile Canis familiaris aynı cinstir ve yakın akrabadır."
+            },
+            {
+              "id": "p5",
+              "start": 68.619,
+              "duration": 28.13,
+              "text": "Doğal sınıflandırmada homolog organlar, embriyolojik gelişim ve d n a benzerlikleri esas alınır. Homolog organ, ortak kökenden gelen, yapıları benzer organlardır. Analog organ ise görevleri benzeyen ama kökenleri farklı olan organlardır; örneğin yarasa kanadı ile kuş kanadı. Analog organlar akrabalık kanıtı değildir. Tür ise ortak atadan gelen ve kendi aralarında verimli döller verebilen bireyler topluluğudur."
+            },
+            {
+              "id": "p6",
+              "start": 96.999,
+              "duration": 41.495,
+              "text": "Ve şimdi üç üst âlem. Canlılar üç üst âlemde incelenir: Bakteria, Arkea ve Ökarya. Bakteria âleminin üyeleri gerçek bakterilerdir. Hücre duvarlarında peptidoglikan vardır ve zar lipitleri ester bağlıdır. Arkea âleminin üyeleri de prokaryottur; ancak hücre duvarlarında peptidoglikan yoktur, zar lipitleri eter bağlıdır ve dallı zincirler taşır. Bu sayede tuz gölü, kaplıca gibi ekstrem ortamlarda yaşayabilirler. Ökarya âleminin üyeleri ise bitkiler, hayvanlar, mantarlar ve protistlerdir. Çekirdekleri ve zarlı organelleri vardır."
+            },
+            {
+              "id": "p7",
+              "start": 138.744,
+              "duration": 12.062,
+              "text": "Bir önemli nokta: bütün prokaryotlar bakteri değildir; Arkea da prokaryot hücre planına sahiptir. Ayrıca virüsler hücresel olmadığı için üç üst âlemin hiçbirine ait değildir."
+            },
+            {
+              "id": "p8",
+              "start": 151.056,
+              "duration": 13.305,
+              "text": "Sınavda şu kısa eşleştirmeleri hatırla: peptidoglikan Bakteria, eter lipit Arkea, zarlı organel Ökarya. Sıradaki konuda Türkiye'nin biyoçeşitliliğine ve endemik türlerine bakacağız. Hoşça kalın."
+            }
+          ]
+        }
+      }
+    },
+    "11": {
+      "lessonId": "lesson-biodiversity",
+      "title": "Türkiye Biyoçeşitliliği ve Endemik Türler",
+      "paragraphCount": 8,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu11_erkek.mp3",
+          "duration": 149.521,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.037,
+              "text": "Merhaba arkadaşlar. Bugün Türkiye'nin doğa zenginliğini, endemik türleri ve bu türlerin nasıl korunduğunu öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 6.287,
+              "duration": 14.012,
+              "text": "Biyoçeşitlilik, bir bölgedeki canlıların çeşitliliğidir ve üç düzeyde incelenir: tür çeşitliliği, genetik çeşitlilik ve ekosistem çeşitliliği. Koruma planlanırken bu üç düzey birlikte düşünülmelidir."
+            },
+            {
+              "id": "p3",
+              "start": 20.549,
+              "duration": 38.962,
+              "text": "Türkiye neden bu kadar zengindir? Çünkü üç farklı bitki coğrafyasının kesiştiği bir köprü konumundadır: Akdeniz, İran-Turan ve Avrupa-Sibirya bölgeleri. Ayrıca iklim çeşitliliği, yükselti farklılıkları ve üç tarafının denizlerle çevrili olması da bu zenginliği artırır. Ülkemizdeki bitki türlerinin yaklaşık üçte biri endemiktir. Endemik tür, yalnızca belirli bir coğrafi bölgede doğal olarak yaşayan ve dünyanın başka hiçbir yerinde bulunmayan türdür. Endemik türler dar yayılışlıdır; bu yüzden habitat kaybına ve çevresel değişimlere karşı çok duyarlıdır."
+            },
+            {
+              "id": "p4",
+              "start": 59.761,
+              "duration": 12.637,
+              "text": "Ülkemizden bazı endemik örnekler: Kazdağı göknarı, Anadolu sığla ağacı, Ankara çiğdemi ve Van kedisi. Kelaynak da ülkemizde yaşayan ve sayısı kritik düzeyde azalmış önemli bir türdür."
+            },
+            {
+              "id": "p5",
+              "start": 72.648,
+              "duration": 31.959,
+              "text": "Peki türler nasıl korunur? İki temel yaklaşım vardır. Birincisi in situ koruma: türlerin kendi doğal yaşam alanlarında, yerinde korunmasıdır. Milli parklar, tabiat parkları ve doğal sit alanları buna örnektir. İkincisi eks situ koruma: türlerin doğal yaşam alanı dışında korunmasıdır. Tohum gen bankaları, hayvanat bahçeleri ve üreme merkezleri eks situ korumaya örnektir. Kelaynak için kurulan üreme merkezi de böyle bir çalışmadır; ancak uzun vadede başarı için doğal yaşam alanının korunması şarttır."
+            },
+            {
+              "id": "p6",
+              "start": 104.857,
+              "duration": 14.886,
+              "text": "Biyoçeşitliliğin kaybının başlıca nedenleri arasında habitat kaybı, kirlilik, iklim değişikliği, aşırı avlanma ve biyokaçakçılık vardır. Biyokaçakçılık, endemik türlerin yurt dışına kaçırılmasıdır ve ülkemizde önemli bir tehdittir."
+            },
+            {
+              "id": "p7",
+              "start": 119.993,
+              "duration": 13.453,
+              "text": "Biyoçeşitlilik neden önemlidir? Çünkü tozlaşma, suyun filtrelenmesi, karbon tutulması gibi ekosistem hizmetlerini sağlar; ekosistemlerin dayanıklılığını artırır; tıp, tarım ve ekonomi için gen kaynağı oluşturur."
+            },
+            {
+              "id": "p8",
+              "start": 133.696,
+              "duration": 15.824,
+              "text": "Sınavda milli park denince in situ, tohum bankası denince eks situ düşün; uluslararası doğa koruma birliğinin kırmızı liste sıralamasını ise risk artışına göre hatırla. Sıradaki konuda bilimsel etiği ve veri güvenilirliğini konuşacağız. Görüşmek üzere."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu11_kadin.mp3",
+          "duration": 150.593,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.527,
+              "text": "Merhaba arkadaşlar. Bugün Türkiye'nin doğa zenginliğini, endemik türleri ve bu türlerin nasıl korunduğunu öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 6.777,
+              "duration": 13.217,
+              "text": "Biyoçeşitlilik, bir bölgedeki canlıların çeşitliliğidir ve üç düzeyde incelenir: tür çeşitliliği, genetik çeşitlilik ve ekosistem çeşitliliği. Koruma planlanırken bu üç düzey birlikte düşünülmelidir."
+            },
+            {
+              "id": "p3",
+              "start": 20.244,
+              "duration": 35.813,
+              "text": "Türkiye neden bu kadar zengindir? Çünkü üç farklı bitki coğrafyasının kesiştiği bir köprü konumundadır: Akdeniz, İran-Turan ve Avrupa-Sibirya bölgeleri. Ayrıca iklim çeşitliliği, yükselti farklılıkları ve üç tarafının denizlerle çevrili olması da bu zenginliği artırır. Ülkemizdeki bitki türlerinin yaklaşık üçte biri endemiktir. Endemik tür, yalnızca belirli bir coğrafi bölgede doğal olarak yaşayan ve dünyanın başka hiçbir yerinde bulunmayan türdür. Endemik türler dar yayılışlıdır; bu yüzden habitat kaybına ve çevresel değişimlere karşı çok duyarlıdır."
+            },
+            {
+              "id": "p4",
+              "start": 56.307,
+              "duration": 12.756,
+              "text": "Ülkemizden bazı endemik örnekler: Kazdağı göknarı, Anadolu sığla ağacı, Ankara çiğdemi ve Van kedisi. Kelaynak da ülkemizde yaşayan ve sayısı kritik düzeyde azalmış önemli bir türdür."
+            },
+            {
+              "id": "p5",
+              "start": 69.313,
+              "duration": 35.495,
+              "text": "Peki türler nasıl korunur? İki temel yaklaşım vardır. Birincisi in situ koruma: türlerin kendi doğal yaşam alanlarında, yerinde korunmasıdır. Milli parklar, tabiat parkları ve doğal sit alanları buna örnektir. İkincisi eks situ koruma: türlerin doğal yaşam alanı dışında korunmasıdır. Tohum gen bankaları, hayvanat bahçeleri ve üreme merkezleri eks situ korumaya örnektir. Kelaynak için kurulan üreme merkezi de böyle bir çalışmadır; ancak uzun vadede başarı için doğal yaşam alanının korunması şarttır."
+            },
+            {
+              "id": "p6",
+              "start": 105.058,
+              "duration": 14.993,
+              "text": "Biyoçeşitliliğin kaybının başlıca nedenleri arasında habitat kaybı, kirlilik, iklim değişikliği, aşırı avlanma ve biyokaçakçılık vardır. Biyokaçakçılık, endemik türlerin yurt dışına kaçırılmasıdır ve ülkemizde önemli bir tehdittir."
+            },
+            {
+              "id": "p7",
+              "start": 120.301,
+              "duration": 13.879,
+              "text": "Biyoçeşitlilik neden önemlidir? Çünkü tozlaşma, suyun filtrelenmesi, karbon tutulması gibi ekosistem hizmetlerini sağlar; ekosistemlerin dayanıklılığını artırır; tıp, tarım ve ekonomi için gen kaynağı oluşturur."
+            },
+            {
+              "id": "p8",
+              "start": 134.429,
+              "duration": 16.164,
+              "text": "Sınavda milli park denince in situ, tohum bankası denince eks situ düşün; uluslararası doğa koruma birliğinin kırmızı liste sıralamasını ise risk artışına göre hatırla. Sıradaki konuda bilimsel etiği ve veri güvenilirliğini konuşacağız. Görüşmek üzere."
+            }
+          ]
+        }
+      }
+    },
+    "12": {
+      "lessonId": "lesson-scientific-ethics",
+      "title": "Bilimsel Etik, Veri Güvenilirliği ve Biyoetik",
+      "paragraphCount": 8,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu12_erkek.mp3",
+          "duration": 153.822,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.008,
+              "text": "Merhaba arkadaşlar. Bugün bilimin güvenilirliğini koruyan etik ilkelerden ve biyoetikten söz edeceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 6.258,
+              "duration": 13.96,
+              "text": "Bir sonuç doğru olsa bile, eğer sahtecilikle üretilmişse o bilimsel bilgi olamaz. Bilimde güven, en az kanıt kadar temeldir. Çünkü bilgi, araştırmacıların birbirine ve topluma karşı dürüstlüğüne dayanır."
+            },
+            {
+              "id": "p3",
+              "start": 20.468,
+              "duration": 29.136,
+              "text": "Temel etik ilkeleri sıralayalım: dürüstlük, kaynak gösterme, veri bütünlüğü, katılımcıların bilgilendirilmiş onamı, hayvan refahı ve çıkar çatışması beyanı. Bilgilendirilmiş onam, bir deneye katılan kişinin amacı, riskleri ve verilerinin nasıl kullanılacağını bilerek gönüllü rıza vermesidir. Çıkar çatışması ise araştırmacının mali veya kişisel çıkarının çalışmanın sonucunu etkileyebilecek durumda olmasıdır; böyle bir durum mutlaka açıklanmalıdır."
+            },
+            {
+              "id": "p4",
+              "start": 49.854,
+              "duration": 31.248,
+              "text": "Şimdi etik ihlallere bakalım. Başkasının fikir, veri veya metnini kaynak göstermeden kendi üretimi gibi sunmak intihaldir. Kaynakçada yalnızca internet sitesi adı vermek de yeterli değildir; yazar, erişim tarihi ve bağlantı bilgisi de verilmelidir. Metni birkaç kelime değiştirip kaynak göstermemek hâlâ intihaldir. Veriyi uydurmak veya veriyi değiştirmek ise bilimsel kaydı bozar; bu, küçük bir düzeltme değil, ciddi bir ihlaldir ve geri çekilme yaptırımına kadar gidebilir."
+            },
+            {
+              "id": "p5",
+              "start": 81.352,
+              "duration": 16.414,
+              "text": "Bir de veriyi yanıltıcı sunmak var. Bir grafiğin eksenini kesip farkı olduğundan büyük göstermek, veri aynı olsa bile yanıltıcı bir sunumdur ve etik ihlaldir. Bu yüzden bilim insanı yalnızca sonucu değil, sonuca giden yolu da şeffaf biçimde paylaşır."
+            },
+            {
+              "id": "p6",
+              "start": 98.016,
+              "duration": 14.402,
+              "text": "Etik ihlal ile bilimsel hata birbirinden farklıdır. Bilimsel hata, dürüstçe yapılan bir yanlıştır ve düzeltilebilir. Etik ihlal ise kasıtlıdır. Bilim, kendini iki yolla denetler: hakem değerlendirmesi ve açık veri."
+            },
+            {
+              "id": "p7",
+              "start": 112.668,
+              "duration": 30.646,
+              "text": "Biyoetik, biyolojideki etik sorunlarla ilgilenir. İnsan katılımcılarla yapılan araştırmalarda gönüllülük ve zarar vermeme esastır. Hayvan deneylerinde üç er kuralı uygulanır: yerine koy, yani mümkünse hayvan yerine başka yöntem kullan; azalt, yani kullanılan hayvan sayısını en aza indir; iyileştir, yani hayvanların yaşam koşullarını ve refahını artır. Gen düzenleme, klonlama ve yeni ilaç denemeleri de biyoetiğin tartışma alanına girer."
+            },
+            {
+              "id": "p8",
+              "start": 143.565,
+              "duration": 10.257,
+              "text": "Sınav sorularında şu anahtar kelimeleri ara: şeffaflık, gönüllülük, atıf ve hayvan refahı. Sıradaki konuda a te pe harcayan zar geçişlerini öğreneceğiz. Hoşça kalın."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu12_kadin.mp3",
+          "duration": 156.665,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.265,
+              "text": "Merhaba arkadaşlar. Bugün bilimin güvenilirliğini koruyan etik ilkelerden ve biyoetikten söz edeceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 6.515,
+              "duration": 14.085,
+              "text": "Bir sonuç doğru olsa bile, eğer sahtecilikle üretilmişse o bilimsel bilgi olamaz. Bilimde güven, en az kanıt kadar temeldir. Çünkü bilgi, araştırmacıların birbirine ve topluma karşı dürüstlüğüne dayanır."
+            },
+            {
+              "id": "p3",
+              "start": 20.85,
+              "duration": 30.025,
+              "text": "Temel etik ilkeleri sıralayalım: dürüstlük, kaynak gösterme, veri bütünlüğü, katılımcıların bilgilendirilmiş onamı, hayvan refahı ve çıkar çatışması beyanı. Bilgilendirilmiş onam, bir deneye katılan kişinin amacı, riskleri ve verilerinin nasıl kullanılacağını bilerek gönüllü rıza vermesidir. Çıkar çatışması ise araştırmacının mali veya kişisel çıkarının çalışmanın sonucunu etkileyebilecek durumda olmasıdır; böyle bir durum mutlaka açıklanmalıdır."
+            },
+            {
+              "id": "p4",
+              "start": 51.125,
+              "duration": 32.211,
+              "text": "Şimdi etik ihlallere bakalım. Başkasının fikir, veri veya metnini kaynak göstermeden kendi üretimi gibi sunmak intihaldir. Kaynakçada yalnızca internet sitesi adı vermek de yeterli değildir; yazar, erişim tarihi ve bağlantı bilgisi de verilmelidir. Metni birkaç kelime değiştirip kaynak göstermemek hâlâ intihaldir. Veriyi uydurmak veya veriyi değiştirmek ise bilimsel kaydı bozar; bu, küçük bir düzeltme değil, ciddi bir ihlaldir ve geri çekilme yaptırımına kadar gidebilir."
+            },
+            {
+              "id": "p5",
+              "start": 83.586,
+              "duration": 15.518,
+              "text": "Bir de veriyi yanıltıcı sunmak var. Bir grafiğin eksenini kesip farkı olduğundan büyük göstermek, veri aynı olsa bile yanıltıcı bir sunumdur ve etik ihlaldir. Bu yüzden bilim insanı yalnızca sonucu değil, sonuca giden yolu da şeffaf biçimde paylaşır."
+            },
+            {
+              "id": "p6",
+              "start": 99.354,
+              "duration": 15.377,
+              "text": "Etik ihlal ile bilimsel hata birbirinden farklıdır. Bilimsel hata, dürüstçe yapılan bir yanlıştır ve düzeltilebilir. Etik ihlal ise kasıtlıdır. Bilim, kendini iki yolla denetler: hakem değerlendirmesi ve açık veri."
+            },
+            {
+              "id": "p7",
+              "start": 114.981,
+              "duration": 30.637,
+              "text": "Biyoetik, biyolojideki etik sorunlarla ilgilenir. İnsan katılımcılarla yapılan araştırmalarda gönüllülük ve zarar vermeme esastır. Hayvan deneylerinde üç er kuralı uygulanır: yerine koy, yani mümkünse hayvan yerine başka yöntem kullan; azalt, yani kullanılan hayvan sayısını en aza indir; iyileştir, yani hayvanların yaşam koşullarını ve refahını artır. Gen düzenleme, klonlama ve yeni ilaç denemeleri de biyoetiğin tartışma alanına girer."
+            },
+            {
+              "id": "p8",
+              "start": 145.868,
+              "duration": 10.798,
+              "text": "Sınav sorularında şu anahtar kelimeleri ara: şeffaflık, gönüllülük, atıf ve hayvan refahı. Sıradaki konuda a te pe harcayan zar geçişlerini öğreneceğiz. Hoşça kalın."
+            }
+          ]
+        }
+      }
+    },
+    "13": {
+      "lessonId": "lesson-active-transport",
+      "title": "Aktif Taşıma, Endositoz ve Ekzositoz",
+      "paragraphCount": 8,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu13_erkek.mp3",
+          "duration": 162.833,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 5.11,
+              "text": "Merhaba arkadaşlar. Bugün hücrenin enerji harcayarak yaptığı taşıma olaylarını öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 5.36,
+              "duration": 14.138,
+              "text": "Pasif taşımada maddeler kendiliğinden, yoğunluk farkı yönünde hareket eder ve a te pe harcanmaz. Ama bazı durumlarda hücre, maddeyi az yoğun ortamdan çok yoğun ortama taşımak zorunda kalır. İşte bu iş için enerji gerekir."
+            },
+            {
+              "id": "p3",
+              "start": 19.749,
+              "duration": 40.054,
+              "text": "Aktif taşıma, a te pe ve taşıyıcı protein kullanarak maddelerin yoğunluk gradyanının tersine taşınmasıdır. Taşıyıcı protein, a te pe'den gelen fosfat grubuyla şekil değiştirir ve maddeyi gradyanın tersine taşır. En bilinen örnek sodyum-potasyum pompasıdır. Bu pompa a te pe harcayarak üç sodyum iyonunu hücre dışına, iki potasyum iyonunu hücre içine taşır. Bu sayede hücre içi ve dışı arasında bir yük farkı oluşur; sinir iletimi için gerekli olan bu duruma elektrokimyasal gradyan denir. Böbreklerin glikozu geri emmesi de aktif taşımayla gerçekleşir."
+            },
+            {
+              "id": "p4",
+              "start": 60.052,
+              "duration": 8.851,
+              "text": "Büyük moleküller ise zardan doğrudan geçemez. Onlar vezikül adı verilen küçük keseciklerle taşınır. Bu taşımanın iki yönü vardır."
+            },
+            {
+              "id": "p5",
+              "start": 69.153,
+              "duration": 34.454,
+              "text": "Endositoz, maddelerin hücre içine alınmasıdır. Hücre zarı parçayı sarar, kesecik kopar ve madde hücrenin içine girer. Endositoz üç türlüdür. Fagositoz, katı partiküllerin yalancı ayaklarla içe alınmasıdır; örneğin bir bağışıklık hücresinin bakteriyi yutması. Pinositoz, sıvı damlacıklarının içe alınmasıdır. Reseptör aracılı endositoz ise belirli bir molekülün, reseptörüne bağlanarak seçici biçimde alınmasıdır. Endositozda hücre zarının yüzey alanı küçülür ve a te pe harcanır."
+            },
+            {
+              "id": "p6",
+              "start": 103.858,
+              "duration": 17.652,
+              "text": "Ekzositoz ise tam tersidir: Hücre içinde paketlenen bir vezikül zar ile kaynaşır ve içeriği hücre dışına verilir. Örneğin hormonların kana salınması, sindirim enzimlerinin salgılanması ekzositoz ile olur. Ekzositozda hücre zarının yüzey alanı büyür ve a te pe harcanır."
+            },
+            {
+              "id": "p7",
+              "start": 121.759,
+              "duration": 17.564,
+              "text": "Buradan çok önemli bir sonuç çıkar: endositoz, ekzositoz ve aktif taşımanın ortak özelliği a te pe harcamalarıdır. a te pe üretimini engelleyen bir madde verilen deneyde, basit difüzyon devam eder; aktif taşıma, endositoz ve ekzositoz durur."
+            },
+            {
+              "id": "p8",
+              "start": 139.573,
+              "duration": 23.259,
+              "text": "Sınav sorularında şunlara dikkat et: aktif taşıma yalnızca büyük moleküller için değildir; sodyum ve potasyum gibi iyonlar da pompalarla taşınır. Endositoz yalnızca besin alımı değildir; bağışıklık hücreleri patojenleri de bu yolla alır. Endo içeri, ekzo dışarı demektir. Sıradaki konuda üç üst âlemi ayrıntılı karşılaştıracağız. Görüşmek üzere."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu13_kadin.mp3",
+          "duration": 161.606,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 4.977,
+              "text": "Merhaba arkadaşlar. Bugün hücrenin enerji harcayarak yaptığı taşıma olaylarını öğreneceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 5.227,
+              "duration": 15.498,
+              "text": "Pasif taşımada maddeler kendiliğinden, yoğunluk farkı yönünde hareket eder ve a te pe harcanmaz. Ama bazı durumlarda hücre, maddeyi az yoğun ortamdan çok yoğun ortama taşımak zorunda kalır. İşte bu iş için enerji gerekir."
+            },
+            {
+              "id": "p3",
+              "start": 20.975,
+              "duration": 39.095,
+              "text": "Aktif taşıma, a te pe ve taşıyıcı protein kullanarak maddelerin yoğunluk gradyanının tersine taşınmasıdır. Taşıyıcı protein, a te pe'den gelen fosfat grubuyla şekil değiştirir ve maddeyi gradyanın tersine taşır. En bilinen örnek sodyum-potasyum pompasıdır. Bu pompa a te pe harcayarak üç sodyum iyonunu hücre dışına, iki potasyum iyonunu hücre içine taşır. Bu sayede hücre içi ve dışı arasında bir yük farkı oluşur; sinir iletimi için gerekli olan bu duruma elektrokimyasal gradyan denir. Böbreklerin glikozu geri emmesi de aktif taşımayla gerçekleşir."
+            },
+            {
+              "id": "p4",
+              "start": 60.32,
+              "duration": 8.512,
+              "text": "Büyük moleküller ise zardan doğrudan geçemez. Onlar vezikül adı verilen küçük keseciklerle taşınır. Bu taşımanın iki yönü vardır."
+            },
+            {
+              "id": "p5",
+              "start": 69.081,
+              "duration": 33.83,
+              "text": "Endositoz, maddelerin hücre içine alınmasıdır. Hücre zarı parçayı sarar, kesecik kopar ve madde hücrenin içine girer. Endositoz üç türlüdür. Fagositoz, katı partiküllerin yalancı ayaklarla içe alınmasıdır; örneğin bir bağışıklık hücresinin bakteriyi yutması. Pinositoz, sıvı damlacıklarının içe alınmasıdır. Reseptör aracılı endositoz ise belirli bir molekülün, reseptörüne bağlanarak seçici biçimde alınmasıdır. Endositozda hücre zarının yüzey alanı küçülür ve a te pe harcanır."
+            },
+            {
+              "id": "p6",
+              "start": 103.161,
+              "duration": 18.202,
+              "text": "Ekzositoz ise tam tersidir: Hücre içinde paketlenen bir vezikül zar ile kaynaşır ve içeriği hücre dışına verilir. Örneğin hormonların kana salınması, sindirim enzimlerinin salgılanması ekzositoz ile olur. Ekzositozda hücre zarının yüzey alanı büyür ve a te pe harcanır."
+            },
+            {
+              "id": "p7",
+              "start": 121.614,
+              "duration": 17.719,
+              "text": "Buradan çok önemli bir sonuç çıkar: endositoz, ekzositoz ve aktif taşımanın ortak özelliği a te pe harcamalarıdır. a te pe üretimini engelleyen bir madde verilen deneyde, basit difüzyon devam eder; aktif taşıma, endositoz ve ekzositoz durur."
+            },
+            {
+              "id": "p8",
+              "start": 139.582,
+              "duration": 22.024,
+              "text": "Sınav sorularında şunlara dikkat et: aktif taşıma yalnızca büyük moleküller için değildir; sodyum ve potasyum gibi iyonlar da pompalarla taşınır. Endositoz yalnızca besin alımı değildir; bağışıklık hücreleri patojenleri de bu yolla alır. Endo içeri, ekzo dışarı demektir. Sıradaki konuda üç üst âlemi ayrıntılı karşılaştıracağız. Görüşmek üzere."
+            }
+          ]
+        }
+      }
+    },
+    "14": {
+      "lessonId": "lesson-three-domains",
+      "title": "Üç Üst Âlem: Bacteria, Archaea, Eukarya",
+      "paragraphCount": 8,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu14_erkek.mp3",
+          "duration": 172.967,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 9.859,
+              "text": "Merhaba arkadaşlar. Bugün canlıların en üst sınıflandırması olan üç üst âlemi, yani Bakteria, Arkea ve Ökarya'yı ayrıntılı biçimde karşılaştıracağız."
+            },
+            {
+              "id": "p2",
+              "start": 10.109,
+              "duration": 9.76,
+              "text": "Canlılar hücre planlarına ve moleküler özelliklerine göre üç üst âleme ayrılır. Üst âlem, sınıflandırmanın en geniş kapsamlı basamağıdır."
+            },
+            {
+              "id": "p3",
+              "start": 20.119,
+              "duration": 27.748,
+              "text": "Önce Bakteria. Bunlar gerçek bakterilerdir. Hücre duvarlarında peptidoglikan bulunur; bu, Bakteria âleminin ayırt edici özelliğidir. Zar lipitleri ester bağlıdır. Ribozomları yetmiş es tipindedir. Çekirdek zarı ve zarlı organelleri yoktur. Yoğurt ve turşudaki mikroorganizmaların çoğu bu âleme aittir. Bazı bakteriler hastalık yapar, bazıları ekosistemlerin madde döngülerinde görev alır."
+            },
+            {
+              "id": "p4",
+              "start": 48.117,
+              "duration": 56.028,
+              "text": "Şimdi Arkea. Arkea da prokaryot hücre planına sahiptir; yani çekirdek zarı ve zarlı organelleri yoktur. Ama önemli farkları vardır. Hücre duvarlarında peptidoglikan bulunmaz; bunun yerine genellikle protein bir tabaka bulunur. Zar lipitleri eter bağlıdır ve izoprenoit adı verilen dallı zincirlerden oluşur. Bu yapı, zarlarını sıcaklığa ve tuz gibi ekstrem koşullara dayanıklı kılar. Bu yüzden Arkea üyeleri tuz göllerinde, kaplıcalarda, sıcak su kaynaklarında ve oksijensiz ortamlarda yaşayabilir. Bu canlılara ekstremofil denir; tuz sevenlere halofil, sıcak sevenlere termofil, oksijensiz ortamda metan üretenlere metanojen denir. İlginç bir nokta şudur: Arkea, genetik olarak ökaryotlara bakterilerden daha yakındır. Bu akrabalık, ribozomal r n a dizileri karşılaştırılarak bulunmuştur."
+            },
+            {
+              "id": "p5",
+              "start": 104.394,
+              "duration": 15.591,
+              "text": "Gelelim Ökarya'ya. Bitkiler, hayvanlar, mantarlar ve protistler bu âlemde yer alır. Hücrelerinde çekirdek ve zarlı organeller vardır. Ribozomları seksen es tipindedir. Bu âlemin üyeleri hem mitoz hem mayoz bölünme yapabilir."
+            },
+            {
+              "id": "p6",
+              "start": 120.235,
+              "duration": 20.493,
+              "text": "Karşılaştırma tablosunu şöyle özetleyelim: Bakteria ve Arkea prokaryottur; ikisinde de çekirdek zarı yoktur. Peptidoglikan Bakteria'da vardır, Arkea'da yoktur. Zar lipitleri Bakteria'da ve Ökarya'da ester bağlı, Arkea'da eter bağlıdır. Zarlı organeller yalnızca Ökarya'da bulunur."
+            },
+            {
+              "id": "p7",
+              "start": 140.978,
+              "duration": 15.166,
+              "text": "Sık yapılan iki hataya dikkat et: Bütün prokaryotlar bakteri değildir; Arkea da prokaryottur. Ve virüsler hücresel olmadığı için üç üst âlemin hiçbirine ait değildir; virüsler ayrı bir sınıflandırma sistemiyle sınıflandırılır."
+            },
+            {
+              "id": "p8",
+              "start": 156.394,
+              "duration": 16.572,
+              "text": "Sınavda şu üçlüyü ezberle: peptidoglikan Bakteria, eter lipit Arkea, zarlı organel Ökarya. Ayrıca yetmiş es prokaryotta, seksen es ökaryotun sitoplazmasında bulunur. Sıradaki son konuda hücre inceleme laboratuvarına çıkacağız. Hoşça kalın."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu14_kadin.mp3",
+          "duration": 173.245,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 9.498,
+              "text": "Merhaba arkadaşlar. Bugün canlıların en üst sınıflandırması olan üç üst âlemi, yani Bakteria, Arkea ve Ökarya'yı ayrıntılı biçimde karşılaştıracağız."
+            },
+            {
+              "id": "p2",
+              "start": 9.748,
+              "duration": 9.65,
+              "text": "Canlılar hücre planlarına ve moleküler özelliklerine göre üç üst âleme ayrılır. Üst âlem, sınıflandırmanın en geniş kapsamlı basamağıdır."
+            },
+            {
+              "id": "p3",
+              "start": 19.648,
+              "duration": 26.928,
+              "text": "Önce Bakteria. Bunlar gerçek bakterilerdir. Hücre duvarlarında peptidoglikan bulunur; bu, Bakteria âleminin ayırt edici özelliğidir. Zar lipitleri ester bağlıdır. Ribozomları yetmiş es tipindedir. Çekirdek zarı ve zarlı organelleri yoktur. Yoğurt ve turşudaki mikroorganizmaların çoğu bu âleme aittir. Bazı bakteriler hastalık yapar, bazıları ekosistemlerin madde döngülerinde görev alır."
+            },
+            {
+              "id": "p4",
+              "start": 46.826,
+              "duration": 56.769,
+              "text": "Şimdi Arkea. Arkea da prokaryot hücre planına sahiptir; yani çekirdek zarı ve zarlı organelleri yoktur. Ama önemli farkları vardır. Hücre duvarlarında peptidoglikan bulunmaz; bunun yerine genellikle protein bir tabaka bulunur. Zar lipitleri eter bağlıdır ve izoprenoit adı verilen dallı zincirlerden oluşur. Bu yapı, zarlarını sıcaklığa ve tuz gibi ekstrem koşullara dayanıklı kılar. Bu yüzden Arkea üyeleri tuz göllerinde, kaplıcalarda, sıcak su kaynaklarında ve oksijensiz ortamlarda yaşayabilir. Bu canlılara ekstremofil denir; tuz sevenlere halofil, sıcak sevenlere termofil, oksijensiz ortamda metan üretenlere metanojen denir. İlginç bir nokta şudur: Arkea, genetik olarak ökaryotlara bakterilerden daha yakındır. Bu akrabalık, ribozomal r n a dizileri karşılaştırılarak bulunmuştur."
+            },
+            {
+              "id": "p5",
+              "start": 103.844,
+              "duration": 16.251,
+              "text": "Gelelim Ökarya'ya. Bitkiler, hayvanlar, mantarlar ve protistler bu âlemde yer alır. Hücrelerinde çekirdek ve zarlı organeller vardır. Ribozomları seksen es tipindedir. Bu âlemin üyeleri hem mitoz hem mayoz bölünme yapabilir."
+            },
+            {
+              "id": "p6",
+              "start": 120.346,
+              "duration": 19.678,
+              "text": "Karşılaştırma tablosunu şöyle özetleyelim: Bakteria ve Arkea prokaryottur; ikisinde de çekirdek zarı yoktur. Peptidoglikan Bakteria'da vardır, Arkea'da yoktur. Zar lipitleri Bakteria'da ve Ökarya'da ester bağlı, Arkea'da eter bağlıdır. Zarlı organeller yalnızca Ökarya'da bulunur."
+            },
+            {
+              "id": "p7",
+              "start": 140.274,
+              "duration": 15.274,
+              "text": "Sık yapılan iki hataya dikkat et: Bütün prokaryotlar bakteri değildir; Arkea da prokaryottur. Ve virüsler hücresel olmadığı için üç üst âlemin hiçbirine ait değildir; virüsler ayrı bir sınıflandırma sistemiyle sınıflandırılır."
+            },
+            {
+              "id": "p8",
+              "start": 155.798,
+              "duration": 17.447,
+              "text": "Sınavda şu üçlüyü ezberle: peptidoglikan Bakteria, eter lipit Arkea, zarlı organel Ökarya. Ayrıca yetmiş es prokaryotta, seksen es ökaryotun sitoplazmasında bulunur. Sıradaki son konuda hücre inceleme laboratuvarına çıkacağız. Hoşça kalın."
+            }
+          ]
+        }
+      }
+    },
+    "15": {
+      "lessonId": "lesson-cell-lab",
+      "title": "Hücre İnceleme Laboratuvarı: Organel-Görev Haritası",
+      "paragraphCount": 7,
+      "voices": {
+        "erkek": {
+          "src": "sesler/konu15_erkek.mp3",
+          "duration": 172.704,
+          "provider": "elevenlabs",
+          "voiceName": "Eric - Smooth, Trustworthy",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.088,
+              "text": "Merhaba arkadaşlar. Bugün son konumuzda bir hücre laboratuvarına giriyoruz ve organelleri görevleriyle eşleştireceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 6.338,
+              "duration": 29.851,
+              "text": "Laboratuvar merakla başlar. Bir damla su, bir soğan zarı ve biraz yoğurt; aynı gün üç farklı hücre planını inceleyebiliriz. Mikroskopta soğan zarı bize bitki hücresini gösterir: hücre duvarı belirgindir, büyük bir kofulu vardır. Yoğurttaki bakteriler prokaryottur; çekirdekleri ve zarlı organelleri yoktur. Kan yaymasında ise alyuvarları görürüz; olgun alyuvarlarda çekirdek bulunmaz. Hücrenin şekli, işlevini ele verir."
+            },
+            {
+              "id": "p3",
+              "start": 36.439,
+              "duration": 49.855,
+              "text": "Şimdi organel-görev haritasını çıkaralım. Çekirdek: d n a'yı taşır ve hücreyi yönetir; zarı porludur. Ribozom: protein sentezi yapar; zarsızdır ve prokaryot ile ökaryot hücrelerin ortak yapısıdır. Endoplazmik retikulum: granüllü olanı proteinleri taşır, granülsüz olanı yağ ve karbonhidrat sentezler. Golgi aygıtı: proteinleri paketler ve salgılanacakları yere gönderir. Mitokondri: oksijenli solunumla a te pe üretir. Kloroplast: yalnızca bitki ve alg hücrelerinde bulunur ve fotosentez yapar. Lizozom: hücre içi sindirimi yapar; hayvan hücrelerinde yaygındır. Koful: madde depolar. Sentrozom ise hayvan hücrelerinde bulunur."
+            },
+            {
+              "id": "p4",
+              "start": 86.544,
+              "duration": 25.729,
+              "text": "Organel bolluğundan hücrenin ne iş yaptığını çıkarabiliriz. Bol miktarda granüllü endoplazmik retikulum ve Golgi içeren bir hücre, protein salgılıyor demektir. Örneğin pankreas hücresi ya da plazma hücresi. Kas hücresinde ise enerji ihtiyacı yüksek olduğu için mitokondri sayısı fazladır. Yapı ile işlev arasındaki bu uyum, biyolojinin en önemli ilkelerinden biridir."
+            },
+            {
+              "id": "p5",
+              "start": 112.523,
+              "duration": 28.323,
+              "text": "Şimdi sık yapılan hataları düzeltelim. Birincisi, hücre duvarı ile hücre zarını karıştırmak. Hücre duvarı bitkide selüloz, mantarda kitindendir; hücre zarı ise seçici geçirgen fosfolipit çift tabakadır. İkincisi, bitki hücresinde sentrozom olduğunu sanmak. Üçüncüsü, lizozomu prokaryotta aramak. Dördüncüsü, prokaryotta mitokondri beklemek. Prokaryotta zarlı organel yoktur."
+            },
+            {
+              "id": "p6",
+              "start": 141.095,
+              "duration": 16.817,
+              "text": "Sınavda ortak ve özgü yapıları ayır: Ribozom, hücre zarı ve d n a tüm hücrelerde ortaktır. Kloroplast, büyük koful ve selüloz çeper yalnızca bitki hücresinde bulunur. Mitokondri ise hem bitki hem hayvan hücresinde vardır; bunu unutmayalım."
+            },
+            {
+              "id": "p7",
+              "start": 158.162,
+              "duration": 14.542,
+              "text": "Böylece hücreye dair tüm bilgilerimizi bir haritada topladık. Şimdiye kadar öğrendiğin her kavram, bu haritanın bir parçası. Biyoloji, böyle birbirine bağlanan fikirlerden doğar. Bir sonraki derste görüşmek üzere, hoşça kalın."
+            }
+          ]
+        },
+        "kadin": {
+          "src": "sesler/konu15_kadin.mp3",
+          "duration": 165.195,
+          "provider": "elevenlabs",
+          "voiceName": "Sarah - Mature, Reassuring, Confident",
+          "scenes": [
+            {
+              "id": "p1",
+              "start": 0,
+              "duration": 6.557,
+              "text": "Merhaba arkadaşlar. Bugün son konumuzda bir hücre laboratuvarına giriyoruz ve organelleri görevleriyle eşleştireceğiz."
+            },
+            {
+              "id": "p2",
+              "start": 6.807,
+              "duration": 27.777,
+              "text": "Laboratuvar merakla başlar. Bir damla su, bir soğan zarı ve biraz yoğurt; aynı gün üç farklı hücre planını inceleyebiliriz. Mikroskopta soğan zarı bize bitki hücresini gösterir: hücre duvarı belirgindir, büyük bir kofulu vardır. Yoğurttaki bakteriler prokaryottur; çekirdekleri ve zarlı organelleri yoktur. Kan yaymasında ise alyuvarları görürüz; olgun alyuvarlarda çekirdek bulunmaz. Hücrenin şekli, işlevini ele verir."
+            },
+            {
+              "id": "p3",
+              "start": 34.834,
+              "duration": 46.933,
+              "text": "Şimdi organel-görev haritasını çıkaralım. Çekirdek: d n a'yı taşır ve hücreyi yönetir; zarı porludur. Ribozom: protein sentezi yapar; zarsızdır ve prokaryot ile ökaryot hücrelerin ortak yapısıdır. Endoplazmik retikulum: granüllü olanı proteinleri taşır, granülsüz olanı yağ ve karbonhidrat sentezler. Golgi aygıtı: proteinleri paketler ve salgılanacakları yere gönderir. Mitokondri: oksijenli solunumla a te pe üretir. Kloroplast: yalnızca bitki ve alg hücrelerinde bulunur ve fotosentez yapar. Lizozom: hücre içi sindirimi yapar; hayvan hücrelerinde yaygındır. Koful: madde depolar. Sentrozom ise hayvan hücrelerinde bulunur."
+            },
+            {
+              "id": "p4",
+              "start": 82.018,
+              "duration": 24.749,
+              "text": "Organel bolluğundan hücrenin ne iş yaptığını çıkarabiliriz. Bol miktarda granüllü endoplazmik retikulum ve Golgi içeren bir hücre, protein salgılıyor demektir. Örneğin pankreas hücresi ya da plazma hücresi. Kas hücresinde ise enerji ihtiyacı yüksek olduğu için mitokondri sayısı fazladır. Yapı ile işlev arasındaki bu uyum, biyolojinin en önemli ilkelerinden biridir."
+            },
+            {
+              "id": "p5",
+              "start": 107.016,
+              "duration": 26.135,
+              "text": "Şimdi sık yapılan hataları düzeltelim. Birincisi, hücre duvarı ile hücre zarını karıştırmak. Hücre duvarı bitkide selüloz, mantarda kitindendir; hücre zarı ise seçici geçirgen fosfolipit çift tabakadır. İkincisi, bitki hücresinde sentrozom olduğunu sanmak. Üçüncüsü, lizozomu prokaryotta aramak. Dördüncüsü, prokaryotta mitokondri beklemek. Prokaryotta zarlı organel yoktur."
+            },
+            {
+              "id": "p6",
+              "start": 133.401,
+              "duration": 17.637,
+              "text": "Sınavda ortak ve özgü yapıları ayır: Ribozom, hücre zarı ve d n a tüm hücrelerde ortaktır. Kloroplast, büyük koful ve selüloz çeper yalnızca bitki hücresinde bulunur. Mitokondri ise hem bitki hem hayvan hücresinde vardır; bunu unutmayalım."
+            },
+            {
+              "id": "p7",
+              "start": 151.288,
+              "duration": 13.907,
+              "text": "Böylece hücreye dair tüm bilgilerimizi bir haritada topladık. Şimdiye kadar öğrendiğin her kavram, bu haritanın bir parçası. Biyoloji, böyle birbirine bağlanan fikirlerden doğar. Bir sonraki derste görüşmek üzere, hoşça kalın."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

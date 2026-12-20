@@ -1,0 +1,15 @@
+KONU 7 — Enzimlerin Yapısı ve Kinetiği
+
+Merhaba arkadaşlar. Bugün enzimleri, yani hücrenin işini hızlandıran proteinleri öğreneceğiz.
+
+Enzimler, biyolojik katalizörlerdir. Tepkimenin başlaması için gereken enerji engelini, yani aktivasyon enerjisini düşürürler. Böylece tepkime daha hızlı gerçekleşir. Ama enzimler tepkimenin toplam enerji verimini değiştirmez; yalnızca hızlandırır. Tepkime sonunda enzim değişmeden çıkar, yani tükenmez. Bu yüzden az miktarda enzim çok sayıda tepkimeyi katalizleyebilir.
+
+Enzimler özgüldür; her enzim yalnızca belirli bir substrata uyar. Enzimin substratın bağlandığı bölgesine aktif bölge denir. Substrat aktif bölgeye bağlanınca enzim-substrat kompleksi oluşur. Substrat ürüne dönüşür ve enzim serbest kalır. Bu etkileşim için iki model anlatılır: anahtar-kilit modeli ve indüklenmiş uyum modeli. İndüklenmiş uyumda, substrat yanaştıkça aktif bölge substrata uyacak şekilde hafifçe şekil değiştirir.
+
+Enzimlerin çalışmasını etkileyen faktörlere bakalım. Birincisi sıcaklık. Sıcaklık arttıkça tepkime hızı artar; çünkü moleküllerin çarpışma sıklığı artar. Ancak bir optimum nokta vardır. İnsan enzimlerinin çoğu otuz altı, otuz yedi derece santigratta en iyi çalışır. Sıcaklık elli beş derecenin üzerine çıktığında enzim denatüre olur; aktif bölge bozulur ve hız hızla düşer. Bu yüzden kaynatılmış patates hidrojen peroksiti parçalayamaz; çünkü katalaz enzimi denatüre olmuştur.
+
+İkincisi pe ha. Her enzimin belirli bir pe ha aralığı vardır; pe ha grafiği de çan eğrisi şeklindedir. Optimumdan uzaklaşınca hız düşer. Üçüncüsü substrat yoğunluğu. Substrat miktarı arttıkça hız artar; ancak bütün enzimlerin aktif bölgeleri dolduğunda hız sabitlenir. Dördüncüsü enzim miktarı: enzim arttıkça hız artar. Beşincisi substratın yüzey alanı: kıyılmış et parça ete göre daha hızlı tepkimeye girer, çünkü temas yüzeyi daha büyüktür.
+
+Bazı enzimler protein kısmının yanında yardımcı bir kısma ihtiyaç duyar. Protein kısmına apoenzim, yardımcı kısma kofaktör denir; mineral iyonları kofaktör olabilir. Koenzimler ise genellikle vitaminlerden türeyen organik yardımcılardır. Apoenzim ile kofaktör birleşince holoenzim adını alır.
+
+Sınav sorularında grafikte tepe noktası optimumu, tepe sonrası düşüş denatürasyonu gösterir. Enzimin tepkime sonrası durumu değişmeden kalmasıdır. Sıradaki konuda hücrenin yapısına, prokaryot ve ökaryot hücrelere geçiyoruz. Görüşmek üzere.

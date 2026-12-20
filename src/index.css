@@ -37,18 +37,32 @@
 
 @layer base {
   :root {
-    --bio-accent: #1d4ed8;
-    --bio-accent-soft: rgba(29, 78, 216, 0.08);
-    --bio-surface: #ffffff;
-    --bio-surface-strong: #ffffff;
-    --bio-surface-muted: #f4f5f7;
-    --bio-page: #f8f9fb;
-    --bio-line: #e4e7ec;
-    --bio-line-strong: #cfd5df;
-    --bio-ink: #111827;
-    --bio-ink-soft: #4b5563;
-    --bio-glow: rgba(15, 23, 42, 0.06);
+    /* Açık tema: parlak beyaz yerine göz yormayan sıcak kâğıt tonları */
+    --bio-accent: #2352a8;
+    --bio-accent-soft: rgba(35, 82, 168, 0.08);
+    --bio-surface: #fbf9f5;
+    --bio-surface-strong: #fdfcf9;
+    --bio-surface-muted: #f0ece4;
+    --bio-page: #f3f0ea;
+    --bio-line: #e3ded4;
+    --bio-line-strong: #cbc4b6;
+    --bio-ink: #2b313a;
+    --bio-ink-soft: #5c6572;
+    --bio-glow: rgba(60, 50, 35, 0.06);
     color-scheme: light;
+
+    /* Açık temada saf siyah/beyaz yerine yumuşak nötr tonlar */
+    --color-slate-950: #1c2128;
+    --color-slate-900: #262c35;
+    --color-slate-800: #333a45;
+    --color-slate-700: #434b58;
+    --color-slate-600: #5a6371;
+    --color-slate-500: #737c8a;
+    --color-slate-400: #949ca8;
+    --color-slate-300: #c2c7cf;
+    --color-slate-200: #e2ddd4;
+    --color-slate-100: #efebe3;
+    --color-slate-50: #f6f3ed;
   }
 
   html.dark {
@@ -145,7 +159,12 @@ html.dark body {
   background-color: var(--bio-page);
 }
 
-::selection { background: rgba(29, 78, 216, 0.18); }
+::selection { background: rgba(35, 82, 168, 0.18); }
+
+/* Açık temada saf beyaz kart zeminlerini sıcak yüzeye çevir */
+html:not(.dark) .bg-white {
+  background-color: var(--bio-surface);
+}
 
 /* ---------- Yüzeyler ---------- */
 .bio-glass {

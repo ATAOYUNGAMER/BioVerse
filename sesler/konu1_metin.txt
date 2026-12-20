@@ -1,0 +1,11 @@
+KONU 1 — Biyoloji Biliminin Dönüm Noktaları
+
+Merhaba arkadaşlar. Bugün biyolojinin dönüm noktalarına, yani bilimin en büyük kırılma anlarına birlikte yolculuk yapacağız. Biyoloji, merakla başlar. İnsanlar binlerce yıl canlıları yalnızca çıplak gözle tanıdı. Sonra mercek icat edildi ve görünmeyen dünya bir anda açıldı. Mikroskop olmadan hücreyi göremezdik; yeni bir araç, yeni bir bilim doğurdu.
+
+Bu yolculuğun önemli duraklarından biri Akşemseddin'dir. On beşinci yüzyılda, hastalıkların gözle görülmeyen canlı tohumlarla bulaştığını öne sürdü. Yani mikrop fikri, sanıldığı gibi yalnızca on dokuzuncu yüzyılda değil, çok daha önce doğmuştu. Ardından Robert Hooke gelir. Bin altı yüz altmış beşte mantar kesitini inceledi ve gördüğü küçük boşluklara hücre adını verdi. Aslında gördüğü şey canlı hücreler değil, ölü mantar hücrelerinin duvar boşluklarıydı; ama bu adlandırma hücre biyolojisinin başlangıcı oldu.
+
+Antonie van Leeuwenhoek, kendi yaptığı merceklerle suda yaşayan küçük canlıları gözlemledi. Louis Pasteur, kuğu boyunlu balon deneyiyle kendiliğinden türeme görüşünü çürüttü. Kaynatılan et suyu, kuğu boyun sayesinde havadaki mikroplardan korunuyordu; hava geçiyor ama mikroorganizma geçmiyordu. Pastörizasyon da onun adıyla anılır. Gregor Mendel, bezelyelerle yaptığı çalışmalarda kalıtımın kurallarını buldu; oranları matematikle okudu. Rosalind Franklin'in çektiği elli bir numaralı fotoğraf, d n a'nın çift sarmal yapısını aydınlattı. Ve bugün, Jennifer Doudna ile Emmanuelle Charpentier'nin geliştirdiği krispir kaz dokuz teknolojisiyle d n a'yı hedefli olarak kesip düzenleyebiliyoruz.
+
+Hücre teorisi de bu yolculuğun en önemli duraklarından biridir. Üç ilkesi vardır: bütün canlılar hücreden oluşur, hücre yaşamın temel birimidir ve yeni hücreler var olan hücrelerin bölünmesiyle oluşur. Üçüncü ilkeyi Rudolf Virchow eklemiştir.
+
+Burada şunu unutma: biyoloji tek bir bilimin işi değildir. Fizik merceklerin optiğini, matematik kalıtım oranlarının analizini, kimya ise molekülleri anlamamızı sağladı. Ve bugün hastanede alınan kan örneği, gıdaların tazelik testi, adli d n a analizi, hepsi aynı bilimsel mirasa dayanıyor. Tarihteki her bulgu, bugünün teknolojisine dönüştü. Sıradaki konuda, bir bilimsel buluşun hangi basamaklardan geçtiğini öğreneceğiz. Bir sonraki derste görüşmek üzere, hoşça kalın.

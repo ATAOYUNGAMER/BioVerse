@@ -1,0 +1,11 @@
+KONU 4 — İnorganik Bileşikler: Su, Mineraller ve pH
+
+Merhaba arkadaşlar. Bugün cansız görünen ama yaşamın temelini oluşturan inorganik bileşiklere bakacağız: su, mineraller, asitler, bazlar ve tuzlar. İnorganik bileşikler enerji vermez; düzenleyici ve yapıcı-onarıcı görev yapar.
+
+Önce su. Hücre kütlesinin büyük kısmı sudur. Su molekülü polar bir moleküldür: oksijen atomu kısmi negatif, hidrojen atomları kısmi pozitif yük taşır. Bu yüzden su molekülleri birbirlerine hidrojen bağlarıyla bağlanır. Bu bağlardan suyun üç önemli özelliği doğar. Birincisi kohezyon: su moleküllerinin birbirini çekmesi. Kohezyon ve adezyon sayesinde su, bitkilerin ksilem borusunda yukarı taşınabilir. İkincisi yüksek öz ısı: su, sıcaklık değişimlerine karşı dirençlidir. Bu sayede vücut sıcaklığımız dengede kalır ve iklimler ılıman olur. Üçüncüsü iyi bir çözücü olması: su, polar ve iyonik maddeleri çözer. Ayrıca su, hidroliz tepkimelerinde bizzat tepkimeye girer. Buzun su üzerinde yüzmesi de suyun özel bir özelliğidir ve göllerde yaşamın sürmesini sağlar. Enzimler, su oranı yüzde on beşin altına düştüğünde genellikle çalışamaz.
+
+Gelelim minerallere. Mineraller, canlıların kendileri üretemediği, dışarıdan hazır aldığı düzenleyici inorganik maddelerdir. Bazıları yapıya katılır, bazıları enzimlerin çalışmasına yardım eder. Demir, hemoglobinin yapısına girer; eksikliğinde kansızlık görülür. Magnezyum, klorofilin merkezindeki atomdur; eksikliğinde yapraklar sararır. İyot, tiroksin hormonunun yapısına katılır. Kalsiyum kemiklerin ve dişlerin yapısına girer ve kas kasılmasında görev alır.
+
+Üçüncü başlığımız asit, baz ve tuz dengesi. Bir çözeltinin asitlik derecesi pe ha değeriyle ölçülür. Pe ha değeri yediden küçükse çözelti asittir, yediden büyükse baziktir, yedi ise nötrdür. Canlıların iç ortamı dar bir pe ha aralığında kalmalıdır. Kanımızın pe ha değeri yaklaşık yedi virgül kırk civarındadır. Bu dengeyi vücut sıvılarındaki tampon sistemler korur. Asit ile baz tepkimeye girince tuz ve su oluşur.
+
+Sınav sorularında yüksek öz ısı denince sıcaklık dengesi, kohezyon denince ksilemde taşınma, evrensel çözücü denince maddelerin çözünmesi aklına gelsin. Sıradaki konuda karbonhidratları ve lipitleri karşılaştıracağız. Hoşça kalın.

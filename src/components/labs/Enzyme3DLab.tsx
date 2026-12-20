@@ -602,7 +602,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className={isFullscreen ? 'h-[calc(100vh-14rem)] min-h-[460px]' : 'h-[420px] sm:h-[520px]'}
+              className={isFullscreen ? 'h-[calc(100dvh-14rem)] min-h-[460px]' : 'h-[clamp(260px,48vh,420px)] sm:h-[520px]'}
               topLeft={
                 <span
                   className={`inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-medium shadow-sm backdrop-blur-sm ${
@@ -627,6 +627,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
                 </div>
               }
               hint={L(lang, 'Sürükle: Döndür · Kaydır: Yakınlaştır', 'Drag: Orbit · Scroll: Zoom')}
+              touchHint={L(lang, 'Sürükle: Döndür · İki parmak: Yakınlaştır', 'Drag: Orbit · Pinch: Zoom')}
             >
               <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
             </LabViewportFrame>

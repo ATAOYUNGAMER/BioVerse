@@ -1,0 +1,15 @@
+KONU 2 — Bilimsel Araştırma Süreci ve Etik
+
+Merhaba arkadaşlar. Bugün bilimsel araştırmanın nasıl yürüdüğünü ve bu sürecin neden etik kurallara ihtiyaç duyduğunu öğreneceğiz.
+
+Her şey gözlemle başlar. Örneğin, bu bitki neden diğerinden yavaş büyüyor, sorusu bir araştırmanın kapısını açar. Gözlem, ölçülebilir bir probleme dönüşür. Sonra bilim insanı bir hipotez kurar; hipotez, test edilebilir bir öneridir. Hipotezden yola çıkarak tahmin yapılır. Tahmin, hipotezin özel bir durum için beklediği sonuçtur. Ardından kontrollü deney gelir. Deneyden elde edilen kayıtlara veri denir. Veriler analiz edilir, sonuçlar çıkarılır ve bulgular paylaşılır. Bu basamaklar her zaman düz bir çizgi değildir; sonuçlar yeni sorular doğurduğunda süreç yeniden başlar.
+
+Şimdi değişkenlere bakalım. Bağımsız değişken, araştırmacının bilerek değiştirdiği değişkendir; yani nedendir. Bağımlı değişken ise bu değişime bağlı olarak ölçülen sonuçtur. Kontrol değişkenleri ise sabit tutulur. Bir örnek: iki saksıdan birini güneşte, diğerini karanlıkta tutuyoruz. Işık bağımsız değişken, bitkinin boyu bağımlı değişken, su ve toprak miktarı kontrol değişkenleridir.
+
+Kontrol grubu da çok önemlidir. Kontrol grubu, deney grubunun etkisini kıyaslamak için kullanılır. Kontrol grubu olmadan, gördüğümüz etkinin gerçekten bizim uygulamamızdan mı, yoksa başka etkenlerden mi kaynaklandığını bilemeyiz. Tek bir deneme de yeterli değildir; sonucun güvenilir olması için deney tekrarlanmalıdır.
+
+Gelelim etiğe. Bilimde dürüstlük, kanıt kadar temeldir. Başkasının fikir, veri veya metnini kaynak göstermeden kendi üretimi gibi sunmak intihaldir. Bir kaynağı internette bulmuş olmak yetmez; yazar, tarih ve bağlantı bilgisi de verilmelidir. Veri uydurmak veya veriyi değiştirmek ise bilimsel kaydı bozar; bu, küçük bir düzeltme değil, ciddi bir etik ihlaldir ve geri çekilme yaptırımına kadar gidebilir. Etik ihlal ile bilimsel hata farklıdır: hata dürüstçe düzeltilebilir, ihlal ise kasıtlıdır.
+
+Kitap ve makale yayınlanmadan önce hakem değerlendirmesinden geçer. Hakem değerlendirmesi ve açık veri, bilimin kendi kendini denetlemesinin iki ayağıdır.
+
+Sınav sorularında şu anahtar kelimeleri ara: kanıtlanabilirlik, gönüllülük, atıf ve şeffaflık. Bir sonraki konuda canlıların ortak özelliklerini ve virüslerin neden canlılık sınırında durduğunu inceleyeceğiz. Hoşça kalın.

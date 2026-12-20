@@ -1,0 +1,17 @@
+KONU 10 — Sınıflandırma ve Üç Üst Âlem
+
+Merhaba arkadaşlar. Bugün milyonlarca canlıyı düzene sokmamızı sağlayan sınıflandırmayı ve üç üst âlemi öğreneceğiz.
+
+Sınıflandırmaya neden ihtiyaç duyarız? Çünkü her canlının tek bir ortak adı olması gerekir; böylece farklı dillerde yaşayan bilim insanları aynı canlıdan söz ettiklerini bilir. Bilimsel sınıflandırma, ortak ataya, yani evrimsel akrabalığa dayanır.
+
+Sınıflandırma basamaklarını küçükten büyüğe sıralayalım: tür, cins, familya, takım, sınıf, şube, âlem ve üst âlem. Bu sekiz basamakta yukarı çıktıkça canlı sayısı ve çeşitlilik artar, ortak özellik ise azalır. Aşağı indikçe ortak özellik artar.
+
+Bin yedi yüz elli sekizde Carl Linnaeus, ikili adlandırma sistemini getirdi. Bilimsel ad iki kelimeden oluşur: birinci kelime cins adıdır ve büyük harfle başlar; ikinci kelime tanımlayıcı addır ve küçük harfle yazılır. Ad italik yazılır. Örneğin Canis lupus, yani kurt. İkinci kelime aynı olsa bile akrabalık ilk kelimeye, yani cins adına bakılarak belirlenir. Canis lupus ile Canis familiaris aynı cinstir ve yakın akrabadır.
+
+Doğal sınıflandırmada homolog organlar, embriyolojik gelişim ve d n a benzerlikleri esas alınır. Homolog organ, ortak kökenden gelen, yapıları benzer organlardır. Analog organ ise görevleri benzeyen ama kökenleri farklı olan organlardır; örneğin yarasa kanadı ile kuş kanadı. Analog organlar akrabalık kanıtı değildir. Tür ise ortak atadan gelen ve kendi aralarında verimli döller verebilen bireyler topluluğudur.
+
+Ve şimdi üç üst âlem. Canlılar üç üst âlemde incelenir: Bakteria, Arkea ve Ökarya. Bakteria âleminin üyeleri gerçek bakterilerdir. Hücre duvarlarında peptidoglikan vardır ve zar lipitleri ester bağlıdır. Arkea âleminin üyeleri de prokaryottur; ancak hücre duvarlarında peptidoglikan yoktur, zar lipitleri eter bağlıdır ve dallı zincirler taşır. Bu sayede tuz gölü, kaplıca gibi ekstrem ortamlarda yaşayabilirler. Ökarya âleminin üyeleri ise bitkiler, hayvanlar, mantarlar ve protistlerdir. Çekirdekleri ve zarlı organelleri vardır.
+
+Bir önemli nokta: bütün prokaryotlar bakteri değildir; Arkea da prokaryot hücre planına sahiptir. Ayrıca virüsler hücresel olmadığı için üç üst âlemin hiçbirine ait değildir.
+
+Sınavda şu kısa eşleştirmeleri hatırla: peptidoglikan Bakteria, eter lipit Arkea, zarlı organel Ökarya. Sıradaki konuda Türkiye'nin biyoçeşitliliğine ve endemik türlerine bakacağız. Hoşça kalın.

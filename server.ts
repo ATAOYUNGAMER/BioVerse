@@ -421,24 +421,81 @@ app.get('/api/taxonomy/gbif', async (req, res) => {
       return res.status(502).json({ error: `GBIF upstream returned HTTP ${resp.status}`, query: rawQuery });
     }
     const json = (await resp.json()) as Record<string, unknown>;
-    const payload = {
-      source: 'GBIF Backbone Taxonomy',
-      query: rawQuery,
-      usageKey: json.usageKey ?? null,
-      scientificName: json.scientificName ?? rawQuery,
-      canonicalName: json.canonicalName ?? null,
-      rank: json.rank ?? null,
-      status: json.status ?? null,
-      matchType: json.matchType ?? null,
-      confidence: json.confidence ?? null,
-      kingdom: json.kingdom ?? null,
-      phylum: json.phylum ?? null,
-      class: json.class ?? null,
-      order: json.order ?? null,
-      family: json.family ?? null,
-      genus: json.genus ?? null,
-      gbifUrl: json.usageKey ? `https://www.gbif.org/species/${json.usageKey}` : 'https://www.gbif.org/species/search',
+
+    const buildPayload = (data: Record<string, unknown>, fallbackName: string) => {
+      const usageKey = data.usageKey ?? data.key ?? null;
+      return {
+        source: 'GBIF Backbone Taxonomy',
+        query: rawQuery,
+        usageKey,
+        scientificName: data.scientificName ?? fallbackName,
+        canonicalName: data.canonicalName ?? null,
+        rank: data.rank ?? null,
+        status: data.status ?? data.taxonomicStatus ?? null,
+        matchType: data.matchType ?? null,
+        confidence: data.confidence ?? null,
+        kingdom: data.kingdom ?? null,
+        phylum: data.phylum ?? null,
+        class: data.class ?? null,
+        order: data.order ?? null,
+        family: data.family ?? null,
+        genus: data.genus ?? null,
+        gbifUrl: usageKey
+          ? `https://www.gbif.org/species/${usageKey}`
+          : `https://www.gbif.org/species/search?q=${encodeURIComponent(rawQuery)}`,
+      };
     };
+
+    const matchType = typeof json.matchType === 'string' ? json.matchType : null;
+    const confidence = typeof json.confidence === 'number' ? json.confidence : null;
+    const matchedName = String(json.scientificName ?? '');
+    // Strain/izolat kayıtları (ör. "Helicobacter pylori_A A") tür kaydı değildir; bu durumda tür kaydını ara.
+    const isStrainLabel = /_[A-Z]\b/.test(matchedName);
+    const matchIsReliable =
+      Boolean(json.usageKey) &&
+      (matchType === 'EXACT' || matchType === 'FUZZY') &&
+      (confidence ?? 0) >= 95 &&
+      !isStrainLabel;
+
+    let payload = matchIsReliable ? buildPayload(json, rawQuery) : null;
+
+    if (!payload) {
+      // GBIF eşleyicisi tür adını bazen NONE, HIGHERRANK veya strain olarak döner.
+      // Bu durumda species/search içinde adı birebir eşleşen kabul edilmiş kaydı ara.
+      const searchExact = async (rank: 'SPECIES' | 'GENUS'): Promise<Record<string, unknown> | null> => {
+        const url = `https://api.gbif.org/v1/species/search?q=${encodeURIComponent(`"${rawQuery}"`)}&rank=${rank}&limit=20`;
+        const searchResp = await fetchWithTimeout(url, 5000);
+        if (!searchResp.ok) return null;
+        const data = (await searchResp.json()) as { results?: Array<Record<string, unknown>> };
+        const results = data.results ?? [];
+        const target = rawQuery.trim().toLowerCase();
+        const norm = (v: unknown) => String(v ?? '').trim().toLowerCase();
+        const exactAccepted = results.find(
+          (item) => norm(item.canonicalName) === target && norm(item.taxonomicStatus) === 'accepted',
+        );
+        if (exactAccepted) return { ...exactAccepted, matchType: 'SEARCH', confidence: null };
+        const exactAny = results.find((item) => norm(item.canonicalName) === target);
+        return exactAny ? { ...exactAny, matchType: 'SEARCH', confidence: null } : null;
+      };
+
+      const found = (await searchExact('SPECIES')) ?? (await searchExact('GENUS'));
+      if (found) {
+        payload = buildPayload(found, rawQuery);
+      } else if (matchType === 'FUZZY' && json.usageKey) {
+        // Ad GBIF'te küçük bir yazım farkıyla kayıtlıdır (ör. cinsiyet sonu farkı); bu eşlemeyi koru.
+        payload = buildPayload(json, rawQuery);
+      } else {
+        // HIGHERRANK yalnızca cins düzeyinde bir eşlemedir; tür doğrulaması olarak gösterme.
+        payload = {
+          ...buildPayload(json, rawQuery),
+          usageKey: null,
+          matchType: matchType ?? 'NONE',
+          confidence: null,
+          gbifUrl: `https://www.gbif.org/species/search?q=${encodeURIComponent(rawQuery)}`,
+        };
+      }
+    }
+
     taxonomyCache.set(cacheKey, { ts: Date.now(), data: payload });
     return res.json(payload);
   } catch (err: unknown) {
@@ -459,15 +516,20 @@ app.get('/api/taxonomy/ncbi', async (req, res) => {
   }
 
   try {
-    const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=taxonomy&term=${encodeURIComponent(
-      `${rawQuery}[Scientific Name]`,
-    )}&retmode=json`;
-    const searchResp = await fetchWithTimeout(searchUrl, 5000);
-    if (!searchResp.ok) {
-      return res.status(502).json({ error: `NCBI esearch returned HTTP ${searchResp.status}`, query: rawQuery });
+    const runEsearch = async (term: string): Promise<string | null> => {
+      const url = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=taxonomy&term=${encodeURIComponent(term)}&retmode=json`;
+      const resp = await fetchWithTimeout(url, 5000);
+      if (!resp.ok) {
+        throw new Error(`NCBI esearch returned HTTP ${resp.status}`);
+      }
+      const json = (await resp.json()) as { esearchresult?: { idlist?: string[] } };
+      return json.esearchresult?.idlist?.[0] ?? null;
+    };
+    // Önce bilimsel ad alanında ara; sonuç yoksa tüm adlarda (eş anlamlılar dâhil) ara.
+    let taxId = await runEsearch(`${rawQuery}[Scientific Name]`);
+    if (!taxId) {
+      taxId = await runEsearch(rawQuery);
     }
-    const searchJson = (await searchResp.json()) as { esearchresult?: { idlist?: string[] } };
-    const taxId = searchJson.esearchresult?.idlist?.[0] ?? null;
 
     if (!taxId) {
       const payload = {
