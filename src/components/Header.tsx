@@ -29,6 +29,7 @@ import { useBioverse } from '../context/BioverseContext';
 import { getLanguageMeta } from '../i18n/languages';
 import type { UIKey } from '../i18n/translations';
 import type { BiologySectionId } from '../types/bioverse';
+import bioverseLogo from '../assets/images/bioverse-logo.jpg';
 
 type NavLabel = { tr: string; en: string; fa?: string; ar?: string };
 
@@ -169,17 +170,19 @@ export const Header: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-white/10 bg-[#f7f8fa]/95 dark:bg-[#0e1317]/95 bio-glass">
-        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center gap-2 lg:gap-3">
+        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center gap-2 lg:gap-3">
           <button
             type="button"
             onClick={() => go('home')}
-            className="flex items-center gap-2 shrink-0"
+            className="flex items-center gap-2.5 shrink-0"
             aria-label="BIOVERSE"
           >
-            <span className="w-8 h-8 rounded-lg bg-teal-700 dark:bg-teal-500 grid place-items-center text-white dark:text-slate-950">
-              <Dna className="w-4 h-4" />
-            </span>
-            <span className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-[15px]">
+            <img
+              src={bioverseLogo}
+              alt="Bioverse"
+              className="w-11 h-11 rounded-full object-cover ring-1 ring-slate-300/80 dark:ring-white/20 shrink-0 shadow-sm"
+            />
+            <span className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-base">
               BIOVERSE
             </span>
           </button>
