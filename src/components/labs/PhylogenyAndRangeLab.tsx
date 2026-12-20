@@ -175,8 +175,8 @@ export const PhylogenyAndRangeLab: React.FC<PhylogenyAndRangeLabProps> = ({
       </div>
 
       {subTab === 'tree' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-          <div className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center min-w-0">
+          <div className="lg:col-span-7 min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-3">
             <svg viewBox="0 0 600 260" className="w-full h-60" role="img" aria-label="Three-domain phylogenetic tree from LUCA">
               {/* Root LUCA */}
               <path d="M55 130 L175 130" stroke="#64748b" strokeWidth="4" />
@@ -209,7 +209,7 @@ export const PhylogenyAndRangeLab: React.FC<PhylogenyAndRangeLabProps> = ({
               ))}
             </svg>
           </div>
-          <div className="lg:col-span-5 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="lg:col-span-5 min-w-0 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
             <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400">{activeClade.era}</span>
             <h4 className="font-bold text-base text-slate-900 dark:text-white">
               {pickLocalized(activeClade.title, lang)}

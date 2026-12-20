@@ -126,7 +126,7 @@ export const LabsHubPage: React.FC = () => {
   const activeMeta = tabs.find((tab) => tab.id === activeTab) ?? tabs[0];
 
   return (
-    <div className="space-y-5 pb-16">
+    <div className="space-y-4 sm:space-y-5 pb-16 min-w-0 w-full max-w-full">
       <section className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           {L(lang, '3D Laboratuvarlar', '3D Laboratories')}
@@ -235,7 +235,7 @@ export const LabsHubPage: React.FC = () => {
                 <span className="truncate">{activeMeta.label}</span>
               </div>
             </div>
-            <div className="p-0">
+            <div className="p-0 min-w-0 w-full overflow-x-hidden">
               {activeTab === 'cell-3d' && <Cell3DLab lang={lang} isDark={isDark} />}
               {activeTab === 'interactive-bio' && <InteractiveBiologyLab lang={lang} isDark={isDark} />}
               {activeTab === 'dna-3d' && <Dna3DLab lang={lang} isDark={isDark} />}

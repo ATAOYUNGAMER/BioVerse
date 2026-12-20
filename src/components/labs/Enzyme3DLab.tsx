@@ -592,8 +592,8 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
         })}
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div className="xl:col-span-8">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start min-w-0">
+        <div className="xl:col-span-8 min-w-0">
           <div ref={containerRef}>
             <LabViewportFrame
               isDark={isDark}
@@ -634,7 +634,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
           </div>
         </div>
 
-        <aside className="xl:col-span-4 space-y-3">
+        <aside className="xl:col-span-4 min-w-0 space-y-3">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-600 dark:text-slate-300 inline-flex items-center gap-1.5">

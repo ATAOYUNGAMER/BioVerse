@@ -813,9 +813,9 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       </div>
 
       {/* Main Split Workspace: 3D Chloroplast (Left) + Photosynthesis Reaction Simulation (Right) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12">
+      <div className="grid grid-cols-1 xl:grid-cols-12 min-w-0">
         {/* Left: Interactive 3D Chloroplast Stage + Part Picker */}
-        <div className="xl:col-span-6 border-b xl:border-b-0 xl:border-e border-slate-200 dark:border-slate-800 flex flex-col">
+        <div className="xl:col-span-6 min-w-0 border-b xl:border-b-0 xl:border-e border-slate-200 dark:border-slate-800 flex flex-col">
           <div className="p-2.5 bg-slate-50/40 dark:bg-[#0e1317]/40">
             <LabViewportFrame
               isDark={isDark}
@@ -921,7 +921,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
         </div>
 
         {/* Right: Coupled 2-Stage Photosynthesis Reaction Simulator */}
-        <div className="xl:col-span-6 p-4 flex flex-col justify-between gap-4 bg-white dark:bg-slate-950">
+        <div className="xl:col-span-6 min-w-0 p-4 flex flex-col justify-between gap-4 bg-white dark:bg-slate-950">
           {/* Reaction Stage Tabs & Playback Controls */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5">

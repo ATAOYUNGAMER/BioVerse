@@ -120,7 +120,7 @@ const BioverseShell: React.FC = () => {
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
       lang={lang}
-      className="relative min-h-screen flex flex-col text-slate-900 dark:text-slate-100 transition-colors"
+      className="relative min-h-screen flex flex-col overflow-x-clip text-slate-900 dark:text-slate-100 transition-colors"
     >
       <div className="relative z-10 flex min-h-screen flex-col">
         <Header />

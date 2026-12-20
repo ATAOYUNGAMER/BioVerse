@@ -204,7 +204,7 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
           aria-label="Biological Log Scale Slider"
           className="w-full accent-teal-600"
         />
-        <div className="flex justify-between text-[11px] font-mono text-slate-500">
+        <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-[10px] sm:text-[11px] font-mono text-slate-500">
           <span>0.2 nm · Electron Scope</span>
           <span>200 nm · Light Scope Limit</span>
           <span>100 µm · Naked Eye</span>
@@ -213,13 +213,13 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
       </div>
 
       {/* Specimen Presets */}
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
         {SCALE_SPECIMENS.map((sp) => (
           <button
             key={sp.id}
             type="button"
             onClick={() => setLogScale(sp.logMeters)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+            className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
               closest.id === sp.id
                 ? 'bg-teal-600 border-teal-600 text-white'
                 : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-400'

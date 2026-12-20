@@ -586,8 +586,8 @@ export const InteractiveBiologyLab: React.FC<InteractiveBiologyLabProps> = ({
       </div>
 
       {/* Main Stage + Process Guide */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        <div className="xl:col-span-8">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start min-w-0">
+        <div className="xl:col-span-8 min-w-0">
           <BiologicalAnimationStage
             animationType={activePreset.type}
             title={lang === 'en' ? activePreset.title.en : activePreset.title.tr}
@@ -598,7 +598,7 @@ export const InteractiveBiologyLab: React.FC<InteractiveBiologyLabProps> = ({
           />
         </div>
 
-        <aside className="xl:col-span-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.03] p-4 space-y-4">
+        <aside className="xl:col-span-4 min-w-0 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.03] p-4 space-y-4">
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {L(lang, 'Süreç Özeti', 'Process Overview')}

@@ -1587,7 +1587,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         isFullscreen
           ? 'fixed inset-3 z-50 overflow-y-auto shadow-2xl'
           : 'relative'
-      } rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm`}
+      } min-w-0 w-full max-w-full rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm`}
     >
       {/* Top Header & Core 4 + Specialized Cell Selector */}
       <div className="px-3.5 sm:px-5 py-3 sm:py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-2.5 sm:space-y-3">
@@ -1797,8 +1797,8 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       </div>
 
       {/* Main Split Workspace: Left 3D Stage, Right 6-Field Inspector + Organelle Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-e border-slate-200 dark:border-slate-800">
+      <div className="grid grid-cols-1 lg:grid-cols-12 min-w-0">
+        <div className="lg:col-span-7 min-w-0 flex flex-col border-b lg:border-b-0 lg:border-e border-slate-200 dark:border-slate-800">
           {/* Layer Tabs + Cutaway Control */}
           <div className="px-3 sm:px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-nowrap sm:flex-wrap gap-1 overflow-x-auto max-w-full pb-0.5 sm:pb-0">
@@ -1903,7 +1903,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
         </div>
 
         {/* Right Panel: Organelle List w/ Hide/Isolate + 6-Field Inspector */}
-        <div className="lg:col-span-5 p-4 sm:p-5 space-y-4 bg-white dark:bg-slate-950">
+        <div className="lg:col-span-5 min-w-0 p-3.5 sm:p-5 space-y-4 bg-white dark:bg-slate-950">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
               {L(lang, 'Hücredeki Yapılar', 'Structures in Cell')} ({filteredOrganelles.length})

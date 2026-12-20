@@ -444,8 +444,8 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div className="xl:col-span-8">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start min-w-0">
+        <div className="xl:col-span-8 min-w-0">
           <div ref={containerRef}>
             <LabViewportFrame
               isDark={isDark}
@@ -486,7 +486,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
           </div>
         </div>
 
-        <aside className="xl:col-span-4 space-y-3">
+        <aside className="xl:col-span-4 min-w-0 space-y-3">
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
             <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {L(lang, 'Baz eşleşme kuralı', 'Base-pairing rule')}
