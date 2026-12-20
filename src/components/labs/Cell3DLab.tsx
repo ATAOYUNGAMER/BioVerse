@@ -1,7 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { AnimatePresence, motion } from 'motion/react';
 import {
+  Check,
+  ChevronDown,
   Crosshair,
   Eye,
   EyeOff,
@@ -70,6 +73,26 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
   const [webglError, setWebglError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
   const [projectedLabels, setProjectedLabels] = useState<ProjectedLabel[]>([]);
+  const [specializedOpen, setSpecializedOpen] = useState(false);
+  const specializedMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!specializedOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (specializedMenuRef.current && !specializedMenuRef.current.contains(event.target as Node)) {
+        setSpecializedOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSpecializedOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [specializedOpen]);
 
   const activeCell = useMemo(
     () => CELL_ARCHITECTURES.find((c) => c.id === cellId) ?? CELL_ARCHITECTURES[0],
@@ -1672,23 +1695,91 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
             })}
           </div>
 
-          <select
-            aria-label={L(lang, 'Özelleşmiş Hücre Türleri', 'Specialized Cell Types')}
-            value={specializedCells.some((c) => c.id === cellId) ? cellId : ''}
-            onChange={(e) => {
-              if (e.target.value) setCellId(e.target.value as CellModelId);
-            }}
-            className="w-full sm:w-auto max-w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200"
-          >
-            <option value="">
-              {L(lang, '+ Özelleşmiş Hücreler (Mantar, Nöron, Kas, Alyuvar...)', '+ Specialized Cells (Fungi, Neuron, Muscle, RBC...)')}
-            </option>
-            {specializedCells.map((c) => (
-              <option key={c.id} value={c.id}>
-                {pickLocalized(c.title, lang)} ({c.sizeRange})
-              </option>
-            ))}
-          </select>
+          <div ref={specializedMenuRef} className="relative w-full sm:w-auto">
+            {(() => {
+              const selectedSpec = specializedCells.find((c) => c.id === cellId) ?? null;
+              return (
+                <>
+                  <button
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={specializedOpen}
+                    onClick={() => setSpecializedOpen((prev) => !prev)}
+                    className={`w-full sm:w-auto inline-flex items-center justify-between gap-2.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
+                      selectedSpec
+                        ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
+                        : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-emerald-500/60'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <Sparkles className={`w-3.5 h-3.5 shrink-0 ${selectedSpec ? 'text-emerald-100' : 'text-emerald-600 dark:text-emerald-400'}`} />
+                      <span className="truncate">
+                        {selectedSpec
+                          ? pickLocalized(selectedSpec.title, lang)
+                          : L(lang, 'Özelleşmiş Hücreler', 'Specialized Cells')}
+                      </span>
+                      {!selectedSpec && (
+                        <span className="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-0.5 text-[10px] font-bold text-slate-500 dark:text-slate-300">
+                          +{specializedCells.length}
+                        </span>
+                      )}
+                    </span>
+                    <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform ${specializedOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  <AnimatePresence>
+                    {specializedOpen && (
+                      <motion.div
+                        role="listbox"
+                        aria-label={L(lang, 'Özelleşmiş Hücre Türleri', 'Specialized Cell Types')}
+                        initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                        transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                        className="absolute start-0 sm:end-0 sm:start-auto top-full mt-2 w-full sm:w-80 rounded-2xl border border-slate-200 dark:border-white/15 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl p-1.5 z-40 max-h-72 overflow-y-auto"
+                      >
+                        <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                          {L(lang, 'Özelleşmiş Hücre Modelleri', 'Specialized Cell Models')}
+                        </div>
+                        <div className="space-y-1">
+                          {specializedCells.map((c) => {
+                            const active = c.id === cellId;
+                            return (
+                              <button
+                                key={c.id}
+                                type="button"
+                                role="option"
+                                aria-selected={active}
+                                onClick={() => {
+                                  setCellId(c.id);
+                                  setSpecializedOpen(false);
+                                }}
+                                className={`w-full flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-start transition ${
+                                  active
+                                    ? 'bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40'
+                                    : 'hover:bg-slate-100 dark:hover:bg-white/8 text-slate-700 dark:text-slate-200 border border-transparent'
+                                }`}
+                              >
+                                <span className="min-w-0">
+                                  <span className="block text-xs font-semibold truncate">
+                                    {pickLocalized(c.title, lang)}
+                                  </span>
+                                  <span className="block text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                                    {c.domainLabel} · {c.sizeRange}
+                                  </span>
+                                </span>
+                                {active && <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </>
+              );
+            })()}
+          </div>
         </div>
 
         {/* Prokaryote Biological Fact Callout */}
