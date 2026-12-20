@@ -31,7 +31,11 @@ import type { BiologySectionId } from '../types/bioverse';
  * Masaüstü (md+) için MacBook Ultra konseptinden esinlenen uzun Dinamik Ada gezinme çubuğu.
  * Beğenilmezse Header.tsx içindeki `ENABLE_DESKTOP_MAC_ISLAND` bayrağı `false` yapılarak
  * veya bu dosya silinerek klasik masaüstü menüye anında dönülebilir.
+ *
+ * `ENABLE_EXPANDING_ISLAND_SUBMENU = true` iken kategoriye basınca küçük dropdown yerine
+ * adanın kendisi aşağı doğru modern bir panel olarak büyür; `false` yapılırsa eski dropdown'a döner.
  */
+const ENABLE_EXPANDING_ISLAND_SUBMENU = true;
 
 interface NavItem {
   id: BiologySectionId;
@@ -141,11 +145,18 @@ export const DesktopMacIslandNav: React.FC = () => {
       active ? 'text-slate-950 font-semibold' : 'text-slate-300 hover:text-white'
     }`;
 
+  const activeGroupObj = openGroup ? GROUPS.find((g) => g.id === openGroup) ?? null : null;
+
   return (
-    <div
-      ref={barRef}
-      className="hidden md:flex flex-1 items-center justify-between gap-1.5 lg:gap-2 rounded-full bg-slate-950/95 text-white border border-white/15 shadow-[0_10px_32px_rgba(2,6,23,0.35)] px-2 lg:px-2.5 py-1.5 backdrop-blur-xl min-w-0 overflow-visible"
-    >
+    <div ref={barRef} className="hidden md:block relative flex-1 min-w-0 h-10">
+      <div
+        className={`absolute inset-x-0 top-0 z-50 w-full bg-slate-950/95 text-white border border-white/15 shadow-[0_14px_38px_rgba(2,6,23,0.45)] backdrop-blur-xl transition-all duration-200 ${
+          ENABLE_EXPANDING_ISLAND_SUBMENU && activeGroupObj
+            ? 'rounded-[26px]'
+            : 'rounded-full'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-1.5 lg:gap-2 px-2 lg:px-2.5 py-1.5 min-w-0">
       {/* Sol: Canlı Ada Durum Noktası + Ana Sayfa */}
       <div className="flex items-center gap-1 shrink-0">
         <span className="hidden lg:flex relative h-2 w-2 mx-1.5 shrink-0" title="Bioverse Live">
@@ -196,6 +207,7 @@ export const DesktopMacIslandNav: React.FC = () => {
                 <ChevronDown className={`w-3 h-3 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
               </button>
 
+              {!ENABLE_EXPANDING_ISLAND_SUBMENU && (
               <AnimatePresence>
                 {isOpen && (
                   <motion.div
@@ -232,6 +244,7 @@ export const DesktopMacIslandNav: React.FC = () => {
                   </motion.div>
                 )}
               </AnimatePresence>
+              )}
             </div>
           );
         })}
@@ -303,6 +316,58 @@ export const DesktopMacIslandNav: React.FC = () => {
         >
           <Settings className="w-3.5 h-3.5" />
         </button>
+      </div>
+        </div>
+
+        {/* Genişleyen Ada Alt Seçenek Paneli (Sadece Masaüstü · Silinebilir) */}
+        <AnimatePresence initial={false}>
+          {ENABLE_EXPANDING_ISLAND_SUBMENU && activeGroupObj && (
+            <motion.div
+              key={activeGroupObj.id}
+              role="menu"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+              className="overflow-hidden"
+            >
+              <div className="px-4 pt-2.5 pb-4 border-t border-white/10">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300/90">
+                    {loc({ tr: activeGroupObj.labelTr, en: activeGroupObj.labelEn })}
+                  </span>
+                  <span className="text-[10px] text-slate-400">
+                    {loc({ tr: 'Kapatmak için Esc veya dışarı tıkla', en: 'Press Esc or click outside to close' })}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
+                  {activeGroupObj.items.map((item) => {
+                    const active = activeSection === item.id;
+                    const label = item.key ? t(item.key) : loc({ tr: item.labelTr, en: item.labelEn });
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="menuitem"
+                        onClick={() => go(item.id)}
+                        className={`flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-start border transition ${
+                          active
+                            ? 'bg-emerald-500/20 border-emerald-400/60 text-white font-semibold'
+                            : 'bg-white/[0.06] border-white/10 text-slate-200 hover:bg-white/12 hover:border-white/25'
+                        }`}
+                      >
+                        <span className="w-8 h-8 rounded-xl bg-white/10 grid place-items-center shrink-0 text-emerald-300">
+                          {item.icon}
+                        </span>
+                        <span className="text-xs font-semibold truncate">{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
