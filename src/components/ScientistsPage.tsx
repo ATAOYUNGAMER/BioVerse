@@ -111,6 +111,15 @@ export const ScientistsPage: React.FC = () => {
     if (routeSelectedId) setSelectedId(routeSelectedId);
   }, [routeSelectedId]);
 
+  useEffect(() => {
+    if (!selectedId) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedId(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedId]);
+
   const grouped = useMemo(() => {
     const q = query.trim().toLowerCase();
     const matches = SCIENTISTS.filter((s) => {
@@ -252,69 +261,80 @@ export const ScientistsPage: React.FC = () => {
           )}
 
           {active && (
-            <section className="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${avatarGradient(active.id)} text-white font-black grid place-items-center`}>
-                    {initials(active.name)}
-                  </span>
-                  <div>
-                    <h2 className="text-xl font-black text-slate-900 dark:text-white">{active.name}</h2>
-                    <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                      {active.years} · {loc(active.country)}
-                    </div>
-                    <div className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
-                      {loc(SCIENTIST_FIELDS.find((f) => f.id === active.fieldGroup)?.label)} · {loc(active.field)}
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={active.name}
+              onClick={() => setSelectedId(null)}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4"
+            >
+              <section
+                onClick={(event) => event.stopPropagation()}
+                className="w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5 shadow-2xl"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${avatarGradient(active.id)} text-white font-black grid place-items-center shrink-0`}>
+                      {initials(active.name)}
+                    </span>
+                    <div>
+                      <h2 className="text-xl font-black text-slate-900 dark:text-white">{active.name}</h2>
+                      <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                        {active.years} · {loc(active.country)}
+                      </div>
+                      <div className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
+                        {loc(SCIENTIST_FIELDS.find((f) => f.id === active.fieldGroup)?.label)} · {loc(active.field)}
+                      </div>
                     </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(null)}
+                    aria-label={loc({ tr: 'Kapat', en: 'Close' })}
+                    className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(null)}
-                  aria-label={loc({ tr: 'Kapat', en: 'Close' })}
-                  className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm">
-                <article className="lg:col-span-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
-                  <h3 className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
-                    <UserRound className="w-3.5 h-3.5" /> {loc({ tr: 'Hayatı', en: 'Life' })}
-                  </h3>
-                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{loc(active.bio)}</p>
-                </article>
-                <article className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
-                  <h3 className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
-                    <FlaskConical className="w-3.5 h-3.5" /> {loc({ tr: 'Önemli Keşifleri', en: 'Key Discoveries' })}
-                  </h3>
-                  <ul className="space-y-1.5">
-                    {active.discoveries.map((d) => (
-                      <li key={d.en} className="flex items-start gap-1.5 text-xs text-slate-700 dark:text-slate-300 leading-snug">
-                        <span className="text-emerald-500 mt-0.5">✦</span>
-                        <span>{loc(d)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </div>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm">
+                  <article className="lg:col-span-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+                      <UserRound className="w-3.5 h-3.5" /> {loc({ tr: 'Hayatı', en: 'Life' })}
+                    </h3>
+                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{loc(active.bio)}</p>
+                  </article>
+                  <article className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+                      <FlaskConical className="w-3.5 h-3.5" /> {loc({ tr: 'Önemli Keşifleri', en: 'Key Discoveries' })}
+                    </h3>
+                    <ul className="space-y-1.5">
+                      {active.discoveries.map((d) => (
+                        <li key={d.en} className="flex items-start gap-1.5 text-xs text-slate-700 dark:text-slate-300 leading-snug">
+                          <span className="text-emerald-500 mt-0.5">✦</span>
+                          <span>{loc(d)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                <article className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
-                  <h3 className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">
-                    {loc({ tr: 'Biyolojiye Katkısı', en: 'Contribution to Biology' })}
-                  </h3>
-                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{loc(active.contribution)}</p>
-                </article>
-                <article className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
-                  <h3 className="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1.5">
-                    {loc({ tr: 'Bilim Tarihindeki Etkisi', en: 'Legacy' })}
-                  </h3>
-                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{loc(active.legacy)}</p>
-                </article>
-              </div>
-            </section>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <article className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1.5">
+                      {loc({ tr: 'Biyolojiye Katkısı', en: 'Contribution to Biology' })}
+                    </h3>
+                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{loc(active.contribution)}</p>
+                  </article>
+                  <article className="rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+                    <h3 className="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1.5">
+                      {loc({ tr: 'Bilim Tarihindeki Etkisi', en: 'Legacy' })}
+                    </h3>
+                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{loc(active.legacy)}</p>
+                  </article>
+                </div>
+              </section>
+            </div>
           )}
 
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
