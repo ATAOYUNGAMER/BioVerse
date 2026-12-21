@@ -61,20 +61,33 @@ export const BiyoAiChat: React.FC<BiyoAiChatProps> = ({ variant = 'page', onClos
       });
 
       let reply = '';
+      let errorCode = '';
       if (res.ok) {
         const data = (await res.json()) as { reply?: string };
         reply = data.reply?.trim() ?? '';
+      } else {
+        try {
+          const data = (await res.json()) as { error?: string };
+          errorCode = data.error ?? '';
+        } catch {
+          errorCode = '';
+        }
       }
 
       if (!reply) {
-        // Sunucu anahtarı yoksa veya yanıt veremezse: site içi yol tarifi sorularına yerel yanıt.
+        // Sunucu yanıt veremezse: site içi yol tarifi sorularına yerel yanıt.
         const guide = findSiteGuideAnswer(text, lang);
         if (guide) {
           reply = guide;
+        } else if (res.status === 503 && errorCode === 'quota') {
+          reply = t(
+            'Şu anda çok yoğunum. Lütfen birkaç saniye sonra tekrar dene.',
+            'I am very busy right now. Please try again in a few seconds.',
+          );
         } else if (res.status === 503) {
           reply = t(
-            'Biyo AI şu anda yapay zekâ anahtarı olmadan çalışıyor. Bu yüzden sadece "nerede bulurum?" gibi site sorularına yanıt verebiliyorum. Ders soruları için sunucuya GEMINI_API_KEY eklenmeli.',
-            'Biyo AI is running without an AI key right now, so it can only answer site questions like "where do I find this?". Add GEMINI_API_KEY to the server to enable subject answers.',
+            'Biyo AI şu anda yanıt veremiyor. Lütfen biraz sonra tekrar dene.',
+            'Biyo AI cannot answer right now. Please try again shortly.',
           );
         } else {
           reply = t(
