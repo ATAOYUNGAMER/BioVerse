@@ -61,7 +61,7 @@ export const LanguagePickerModal: React.FC = () => {
                   <div className="text-sm font-semibold">{item.nativeName}</div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
                     {item.code.toUpperCase()}
-                    {item.rtl ? ' · RTL' : ''} · 100%
+                    {item.rtl ? ' · RTL' : ''}
                   </div>
                 </div>
                 {active && <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />}

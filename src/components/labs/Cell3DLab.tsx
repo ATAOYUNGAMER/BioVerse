@@ -32,6 +32,7 @@ import {
   softenSceneMaterials,
 } from '../../utils/threeRealism';
 import { attachTapPicker } from '../../utils/labInteraction';
+import { CellLabMobileIsland } from './CellLabMobileIsland';
 import { LabViewportFrame } from './LabViewportFrame';
 
 interface Cell3DLabProps {
@@ -48,6 +49,17 @@ interface ProjectedLabel {
   y: number;
   visible: boolean;
 }
+
+/**
+ * Hücre modelini ekrana sığdıran kamera konumu.
+ * Telefon gibi dar/portre ekranlarda (en-boy oranı < 1) kamera otomatik uzaklaşır,
+ * böylece hayvan/bitki hücresi ve uzantılı hücreler yatayda kesilmez.
+ */
+const cameraHomePosition = (cellId: CellModelId, aspect: number): [number, number, number] => {
+  const baseZ = cellId === 'neuron' || cellId === 'sperm' ? 8.2 : 6.6;
+  const fitBoost = aspect < 1.05 ? Math.min(1.8, 1.05 / Math.max(0.55, aspect)) : 1;
+  return [0.4 * fitBoost, 3.8 * fitBoost, baseZ * fitBoost];
+};
 
 export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellId = 'animal' }) => {
   const translationSnap = useTranslationStoreSnapshot();
@@ -191,7 +203,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     scene.add(contactShadow.mesh);
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
-    camera.position.set(0.4, 3.8, cellId === 'neuron' || cellId === 'sperm' ? 8.2 : 6.6);
+    camera.position.set(...cameraHomePosition(cellId, width / height));
     cameraRef.current = camera;
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -1501,8 +1513,14 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       if (!container) return;
       const w = container.clientWidth || 680;
       const h = container.clientHeight || 440;
+      const wasPortrait = camera.aspect < 1.05;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      // Yön değişimi (portre ↔ yatay) gibi büyük oran farklarında kadrajı yeniden sığdır.
+      if (wasPortrait !== (camera.aspect < 1.05)) {
+        camera.position.set(...cameraHomePosition(cellId, camera.aspect));
+        controls.update();
+      }
       renderer.setSize(w, h);
       requestRender();
     });
@@ -1561,8 +1579,10 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
 
   const resetCamera = () => {
     if (cameraRef.current && controlsRef.current) {
+      const el = mountRef.current;
+      const aspect = el && el.clientHeight > 0 ? el.clientWidth / el.clientHeight : 1;
       controlsRef.current.target.set(0, 0, 0);
-      cameraRef.current.position.set(0.4, 3.8, cellId === 'neuron' || cellId === 'sperm' ? 8.2 : 6.6);
+      cameraRef.current.position.set(...cameraHomePosition(cellId, aspect));
       controlsRef.current.update();
       requestRenderRef.current?.();
     }
@@ -1591,7 +1611,27 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     >
       {/* Top Header & Core 4 + Specialized Cell Selector */}
       <div className="px-3.5 sm:px-5 py-3 sm:py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-2.5 sm:space-y-3">
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+        {/* Telefona özel Dinamik Ada: hücreler, katmanlar, etiket ve görünüm kontrolleri */}
+        <CellLabMobileIsland
+          lang={lang}
+          cellId={cellId}
+          onSelectCell={setCellId}
+          labelMode={labelMode}
+          onCycleLabelMode={() =>
+            setLabelMode((prev) => (prev === 'selected' ? 'all' : prev === 'all' ? 'off' : 'selected'))
+          }
+          exploded={exploded}
+          onToggleExploded={() => setExploded((v) => !v)}
+          autoRotate={autoRotate}
+          onToggleAutoRotate={() => setAutoRotate((v) => !v)}
+          cutawayPct={cutawayPct}
+          onCutawayChange={setCutawayPct}
+          onResetCamera={resetCamera}
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={() => setIsFullscreen((f) => !f)}
+        />
+
+        <div className="hidden sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-semibold">
               <span className="truncate">{L(lang, '3D HÜCRE MİMARİSİ LABORATUVARI', '3D CELL ARCHITECTURE LABORATORY')}</span>
@@ -1673,26 +1713,33 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
           </div>
         </div>
 
-        {/* Core 4 Domains + Specialized Cell Types */}
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
-          <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
-            {coreCells.map((c) => {
-              const active = c.id === cellId;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => setCellId(c.id)}
-                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                    active
-                      ? 'border-slate-900 dark:border-emerald-600 bg-slate-900 dark:bg-emerald-600 text-white shadow-xs'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-emerald-500/60'
-                  }`}
-                >
-                  {pickLocalized(c.title, lang)}
-                </button>
-              );
-            })}
+        {/* Core 4 Domains + Specialized Cell Types (masaüstü) */}
+        <div className="hidden sm:flex sm:flex-wrap sm:items-center gap-2">
+          {/* Telefonda Dinamik Ada tarzı, yatay kaydırılabilir hücre seçici */}
+          <div className="relative min-w-0 w-full sm:w-auto">
+            <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 sm:gap-1.5 overflow-x-auto sm:overflow-visible rounded-full sm:rounded-none bg-gradient-to-b from-slate-900/95 to-slate-950/95 sm:bg-none border border-white/15 sm:border-0 p-1 sm:p-0 shadow-[0_10px_28px_rgba(2,6,23,0.35)] sm:shadow-none backdrop-blur-xl sm:backdrop-blur-none snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {coreCells.map((c) => {
+                const active = c.id === cellId;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setCellId(c.id)}
+                    className={`snap-start shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full sm:rounded-xl text-[11px] sm:text-xs font-semibold border transition ${
+                      active
+                        ? 'border-white bg-white text-slate-950 shadow-xs sm:border-slate-900 sm:bg-slate-900 sm:text-white dark:sm:border-emerald-600 dark:sm:bg-emerald-600'
+                        : 'border-transparent text-slate-300 hover:bg-white/10 sm:border-slate-200 sm:bg-white sm:text-slate-700 dark:sm:border-slate-800 dark:sm:bg-slate-900 dark:sm:text-slate-200 sm:hover:border-emerald-500/60 sm:hover:bg-white dark:sm:hover:bg-slate-900'
+                    }`}
+                  >
+                    {pickLocalized(c.title, lang)}
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 end-0 w-8 rounded-e-full bg-gradient-to-l from-slate-950/95 to-transparent sm:hidden"
+            />
           </div>
 
           <div ref={specializedMenuRef} className="relative w-full sm:w-auto">
@@ -1705,7 +1752,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                     aria-haspopup="listbox"
                     aria-expanded={specializedOpen}
                     onClick={() => setSpecializedOpen((prev) => !prev)}
-                    className={`w-full sm:w-auto inline-flex items-center justify-between gap-2.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
+                    className={`w-full sm:w-auto inline-flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-[11px] sm:text-xs font-semibold transition ${
                       selectedSpec
                         ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
                         : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-emerald-500/60'
@@ -1800,7 +1847,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       <div className="grid grid-cols-1 lg:grid-cols-12 min-w-0">
         <div className="lg:col-span-7 min-w-0 flex flex-col border-b lg:border-b-0 lg:border-e border-slate-200 dark:border-slate-800">
           {/* Layer Tabs + Cutaway Control */}
-          <div className="px-3 sm:px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-wrap items-center justify-between gap-2">
+          <div className="hidden sm:flex px-3 sm:px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex-wrap items-center justify-between gap-2">
             <div className="flex flex-nowrap sm:flex-wrap gap-1 overflow-x-auto max-w-full pb-0.5 sm:pb-0">
               {layerTabs.map((lt) => (
                 <button

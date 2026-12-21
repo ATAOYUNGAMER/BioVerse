@@ -25,6 +25,7 @@ import { locDynamic } from '../i18n/translationStore';
 import type { ConservationStatusCode, OrganismEntry, TaxonomyNode } from '../types/bioverse';
 import { findTaxonomyPath } from '../utils/searchEngine';
 import { buildSpecimenPlate } from '../utils/speciesImage';
+import { fetchGbifTaxonomy, fetchNcbiTaxonomy } from '../utils/taxonomyClient';
 import {
   collectSpeciesUnderNode,
   countDirectSubgroups,
@@ -264,26 +265,33 @@ export const OrganismsPage: React.FC = () => {
       [org.id]: { ...prev[org.id], loading: true, error: undefined },
     }));
     try {
-      const gbifQuery = encodeURIComponent(org.gbifQuery ?? org.scientificName);
-      const ncbiQuery = encodeURIComponent(org.ncbiQuery ?? org.scientificName);
-      const [gbifRes, ncbiRes] = await Promise.all([
-        fetch(`/api/taxonomy/gbif?q=${gbifQuery}`).then((r) => (r.ok ? r.json() : null)),
-        fetch(`/api/taxonomy/ncbi?q=${ncbiQuery}`).then((r) => (r.ok ? r.json() : null)),
+      // Tek bir servis çökse bile diğeri gösterilsin; zaman aşımı "eşleşme yok" gibi görünmesin.
+      const [gbifRes, ncbiRes] = await Promise.allSettled([
+        fetchGbifTaxonomy(org.gbifQuery ?? org.scientificName),
+        fetchNcbiTaxonomy(org.ncbiQuery ?? org.scientificName),
       ]);
-      const gbifMatched = gbifRes && gbifRes.usageKey ? gbifRes : undefined;
-      const ncbiMatched = ncbiRes && ncbiRes.taxId ? ncbiRes : undefined;
+      const gbifData = gbifRes.status === 'fulfilled' ? gbifRes.value : null;
+      const ncbiData = ncbiRes.status === 'fulfilled' ? ncbiRes.value : null;
+      const gbifMatched = gbifData && gbifData.usageKey ? gbifData : undefined;
+      const ncbiMatched = ncbiData && ncbiData.taxId ? ncbiData : undefined;
+      const bothFailed = gbifRes.status === 'rejected' && ncbiRes.status === 'rejected';
       setVerifyState((prev) => ({
         ...prev,
         [org.id]: {
           loading: false,
           gbif: gbifMatched,
           ncbi: ncbiMatched,
-          error: !gbifMatched && !ncbiMatched
+          error: bothFailed
             ? loc({
-                tr: 'GBIF ve NCBI’da bu canlı için eşleşme bulunamadı.',
-                en: 'No matching record was found on GBIF or NCBI for this organism.',
+                tr: 'Taksonomi sunucusuna ulaşılamadı. Lütfen tekrar deneyin.',
+                en: 'Taxonomy service could not be reached. Please try again.',
               })
-            : undefined,
+            : !gbifMatched && !ncbiMatched
+              ? loc({
+                  tr: 'GBIF ve NCBI’da bu canlı için eşleşme bulunamadı.',
+                  en: 'No matching record was found on GBIF or NCBI for this organism.',
+                })
+              : undefined,
         },
       }));
     } catch {

@@ -16,6 +16,7 @@ import { VIRUSES } from '../data/viruses';
 import { pickLocalized } from '../i18n/translations';
 import type { VirusEntry } from '../types/bioverse';
 import { buildSpecimenPlate } from '../utils/speciesImage';
+import { fetchNcbiTaxonomy } from '../utils/taxonomyClient';
 import { BiologicalAnimationStage } from './BiologicalAnimationStage';
 import { DetailActionBar } from './DetailActionBar';
 import { SourcesPanel } from './SourcesPanel';
@@ -140,18 +141,11 @@ export const VirusesPage: React.FC = () => {
       cleanName(virus.commonName.tr),
     ].filter((q): q is string => Boolean(q && q.trim()));
     const queries = [...new Set(candidates)];
-    type NcbiResult = {
-      taxId?: string | null;
-      scientificName?: string | null;
-      division?: string | null;
-      ncbiUrl?: string;
-    };
     try {
-      let data: NcbiResult | null = null;
+      let data: { taxId?: string | null; scientificName?: string | null; division?: string | null; ncbiUrl?: string } | null = null;
       for (const query of queries) {
-        const res = await fetch(`/api/taxonomy/ncbi?q=${encodeURIComponent(query)}`);
-        const json = (res.ok ? await res.json() : null) as NcbiResult | null;
-        if (json?.taxId) {
+        const json = await fetchNcbiTaxonomy(query);
+        if (json.taxId) {
           data = json;
           break;
         }

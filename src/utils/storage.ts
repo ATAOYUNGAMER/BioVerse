@@ -1,4 +1,4 @@
-import type { FlashcardItem, UserNote, UserSettings } from '../types/bioverse';
+import type { BiyoAiChatMessage, FlashcardItem, UserNote, UserSettings } from '../types/bioverse';
 import type { Grade9ProgressState } from '../types/grade9';
 
 const KEYS = {
@@ -13,6 +13,7 @@ const KEYS = {
   aiTranslations: 'bioverse_ai_translations_v1',
   customFlashcards: 'bioverse_custom_flashcards_v1',
   masteredFlashcards: 'bioverse_mastered_cards_v1',
+  biyoAiChat: 'bioverse_biyo_ai_chat_v1',
 } as const;
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
@@ -120,4 +121,11 @@ export const storage = {
 
   getMasteredFlashcards: (): string[] => safeGet<string[]>(KEYS.masteredFlashcards, []),
   setMasteredFlashcards: (ids: string[]): void => safeSet(KEYS.masteredFlashcards, ids),
+
+  getBiyoAiChat: (): BiyoAiChatMessage[] => {
+    const saved = safeGet<BiyoAiChatMessage[]>(KEYS.biyoAiChat, []);
+    return Array.isArray(saved) ? saved.filter((m) => m && typeof m.content === 'string') : [];
+  },
+  setBiyoAiChat: (messages: BiyoAiChatMessage[]): void =>
+    safeSet(KEYS.biyoAiChat, messages.slice(-40)),
 };

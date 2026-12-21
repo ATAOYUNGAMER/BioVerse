@@ -16,6 +16,7 @@ export type UIKey =
   | 'nav.settings'
   | 'nav.language'
   | 'nav.labs'
+  | 'nav.biyoAi'
   | 'hero.title'
   | 'hero.subtitle'
   | 'hero.searchPlaceholder'
@@ -188,6 +189,7 @@ const TR: Dict = {
   'nav.settings': 'Ayarlar',
   'nav.language': 'Language',
   'nav.labs': '3D Lablar',
+  'nav.biyoAi': 'Biyo AI',
   'hero.title': 'BİYOSFERİN TÜM SIRLARINI KEŞFET.',
   'hero.subtitle': 'En küçük molekülden en karmaşık canlıya kadar biyolojinin her alanını keşfet.',
   'hero.searchPlaceholder': 'Canlı, virüs, organ veya molekül ara (ör. Halobacterium, ATP, Kalp)...',
@@ -359,6 +361,7 @@ const EN: Dict = {
   'nav.settings': 'Settings',
   'nav.language': 'Language',
   'nav.labs': '3D Labs',
+  'nav.biyoAi': 'Biyo AI',
   'hero.title': 'DISCOVER ALL SECRETS OF THE BIOSPHERE.',
   'hero.subtitle': 'Explore every domain of biology, from the smallest molecule to the most complex organism.',
   'hero.searchPlaceholder': 'Search organism, virus, organ, or molecule (e.g., Halobacterium, ATP, Heart)...',

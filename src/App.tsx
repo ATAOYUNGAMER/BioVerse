@@ -18,6 +18,8 @@ import { SettingsPage } from './components/SettingsPage';
 import { ToolsPage } from './components/ToolsPage';
 import { VirusesPage } from './components/VirusesPage';
 import { BioverseProvider, useBioverse } from './context/BioverseContext';
+import { BiyoAiPage } from './components/BiyoAiPage';
+import { BiyoAiFloating } from './components/BiyoAiFloating';
 
 const BioverseShell: React.FC = () => {
   const { activeSection, toast, lang, isRtl, aiTranslating, settings, t, loc, showToast } = useBioverse();
@@ -111,6 +113,8 @@ const BioverseShell: React.FC = () => {
         return <LabsHubPage />;
       case 'settings':
         return <SettingsPage />;
+      case 'biyo-ai':
+        return <BiyoAiPage />;
       default:
         return <HomePage />;
     }
@@ -180,6 +184,7 @@ const BioverseShell: React.FC = () => {
           </div>
         </footer>
       </div>
+      <BiyoAiFloating />
       <LanguagePickerModal />
       {toast && (
         <div

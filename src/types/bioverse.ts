@@ -40,7 +40,15 @@ export type BiologySectionId =
   | 'search'
   | 'tools'
   | 'settings'
-  | 'labs';
+  | 'labs'
+  | 'biyo-ai';
+
+export interface BiyoAiChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  at: number;
+}
 
 export type ConservationStatusCode = 'LC' | 'NT' | 'VU' | 'EN' | 'CR' | 'EW' | 'EX' | 'DD' | 'NE';
 

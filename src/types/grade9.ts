@@ -280,14 +280,17 @@ export interface WrittenExamPaper {
 
 export type Grade9Difficulty = 'easy' | 'medium' | 'hard';
 
+export type Grade9TestOptionIndex = 0 | 1 | 2 | 3 | 4;
+
 export interface Grade9TestQuestion {
   id: string;
   outcomeId: Grade9OutcomeId;
   topicTitle: string;
   difficulty: Grade9Difficulty;
   question: string;
-  options: [string, string, string, string];
-  correctIndex: 0 | 1 | 2 | 3;
+  /** Beş seçenekli çoktan seçmeli soru. */
+  options: [string, string, string, string, string];
+  correctIndex: Grade9TestOptionIndex;
   explanation: string;
   recommendedLessonId: string;
 }

@@ -176,26 +176,26 @@ export const Header: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-white/10 bg-[#f7f8fa]/95 dark:bg-[#0e1317]/95 bio-glass">
-        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center gap-2 lg:gap-3">
+        <div className="max-w-[1880px] mx-auto px-2 sm:px-4 lg:px-4 h-16 flex items-center gap-1.5 sm:gap-2 lg:gap-2">
           <button
             type="button"
             onClick={() => go('home')}
-            className="flex items-center gap-2.5 shrink-0"
+            className="flex items-center gap-1.5 sm:gap-2.5 shrink-0"
             aria-label="BIOVERSE"
           >
             <img
               src={bioverseLogo}
               alt="Bioverse"
-              className="w-11 h-11 rounded-full object-cover ring-1 ring-slate-300/80 dark:ring-white/20 shrink-0 shadow-sm"
+              className="w-8 h-8 sm:w-11 sm:h-11 rounded-full object-cover ring-1 ring-slate-300/80 dark:ring-white/20 shrink-0 shadow-sm"
             />
-            <span className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-base">
+            <span className="hidden xl:inline font-display font-bold tracking-tight text-slate-900 dark:text-white text-sm sm:text-base">
               BIOVERSE
             </span>
           </button>
 
           {/* Dinamik Ada Gezinmesi (sadece telefonlarda < 768px) */}
           {ENABLE_DYNAMIC_ISLAND_NAV && (
-            <div className="md:hidden mx-auto flex items-center justify-center">
+            <div className="md:hidden flex-1 min-w-0 flex items-center justify-center">
               <DynamicIslandNav />
             </div>
           )}
@@ -294,12 +294,12 @@ export const Header: React.FC = () => {
           )}
 
           {/* Sağ Araçlar (Masaüstü Mac Adası açıkken sadece mobilde görünür) */}
-          <div className={`${ENABLE_DESKTOP_MAC_ISLAND ? 'md:hidden ' : ''}ms-auto md:ms-0 flex items-center gap-1 shrink-0`}>
+          <div className={`${ENABLE_DESKTOP_MAC_ISLAND ? 'md:hidden ' : ''}ms-auto md:ms-0 flex items-center gap-0.5 sm:gap-1 shrink-0 pe-1.5 sm:pe-0`}>
             <button
               type="button"
               onClick={() => go('search')}
               aria-label={t('nav.search')}
-              className={`p-2 rounded-lg transition-colors ${
+              className={`p-1.5 sm:p-2 rounded-lg transition-colors ${
                 activeSection === 'search'
                   ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5'
@@ -312,7 +312,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setLanguageModalOpen(true)}
               aria-label="Language"
-              className="inline-flex items-center gap-1 px-2 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors"
+              className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors"
             >
               <Globe2 className="w-4 h-4" />
               <span className="hidden sm:inline">{langMeta.code.toUpperCase()}</span>
@@ -322,7 +322,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t('common.lightTheme') : t('common.darkTheme')}
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors"
+              className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>

@@ -73,6 +73,7 @@ const VALID_SECTIONS = new Set<BiologySectionId>([
   'tools',
   'settings',
   'labs',
+  'biyo-ai',
 ]);
 
 function parseHashRoute(): { section: BiologySectionId; id: string | null } {

@@ -43,25 +43,25 @@ const MAIN_TABS: Array<{
     id: 'lessons',
     label: 'Dersler',
     description: 'Video anlatım, özet ve mini kontrol',
-    icon: <BookOpen className="w-4 h-4" />,
+    icon: <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" />,
   },
   {
     id: 'activities',
     label: 'Etkinlikler',
     description: '3D lablar ve oyunlarla pekiştirme',
-    icon: <Box className="w-4 h-4" />,
+    icon: <Box className="w-3.5 h-3.5 sm:w-4 sm:h-4" />,
   },
   {
     id: 'exams',
     label: 'Sınav ve Test',
     description: 'Yazılılar, testler ve hata tekrarı',
-    icon: <FileSpreadsheet className="w-4 h-4" />,
+    icon: <FileSpreadsheet className="w-3.5 h-3.5 sm:w-4 sm:h-4" />,
   },
   {
     id: 'progress',
     label: 'İlerleme',
     description: 'XP, seviye ve kazanım durumu',
-    icon: <BarChart3 className="w-4 h-4" />,
+    icon: <BarChart3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />,
   },
 ];
 
@@ -189,7 +189,7 @@ export const Grade9HubPage: React.FC = () => {
       {/* Ana bölüm sekmeleri: telefonda tek satır kompakt, masaüstünde 4 geniş başlık */}
       <div className="bio-panel p-1 sm:p-1.5">
         <nav
-          className="grid grid-cols-4 gap-1 sm:gap-1.5"
+          className="grid grid-cols-4 gap-0.5 sm:gap-1.5"
           aria-label="9. sınıf ana bölümleri"
         >
           {MAIN_TABS.map((tab) => {
@@ -200,7 +200,7 @@ export const Grade9HubPage: React.FC = () => {
                 type="button"
                 onClick={() => handleMainTab(tab.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 rounded-lg px-1.5 py-1.5 sm:px-3 sm:py-2.5 text-center sm:text-start transition-colors ${
+                className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-0.5 sm:gap-2.5 rounded-lg px-1 py-1 sm:px-3 sm:py-2.5 text-center sm:text-start transition-colors ${
                   active
                     ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5'

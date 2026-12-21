@@ -6,6 +6,8 @@ import dotenv from 'dotenv';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { createServer as createViteServer } from 'vite';
 import { buildSourceZipBuffer } from './src/utils/sourceZip.ts';
+import { buildBiyoAiSystemInstruction } from './src/utils/biyoAi.ts';
+import { lookupGbif, lookupNcbi } from './src/utils/taxonomyLookup.ts';
 
 dotenv.config();
 
@@ -74,6 +76,7 @@ app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
     aiTranslationAvailable: Boolean(process.env.GEMINI_API_KEY),
+    biyoAiAvailable: Boolean(process.env.GEMINI_API_KEY),
   });
 });
 
@@ -389,187 +392,88 @@ app.post('/api/translate', async (req, res) => {
   });
 });
 
-// In-memory cache for external taxonomic verification lookups (GBIF & NCBI)
-const taxonomyCache = new Map<string, { ts: number; data: unknown }>();
-const CACHE_TTL_MS = 1000 * 60 * 30;
+// Biyo AI: biyoloji ve Bioverse site rehberi asistanı (yalnızca bu iki kapsamda yanıt verir)
+app.post('/api/biyo-ai', async (req, res) => {
+  const body = req.body as { messages?: unknown; lang?: unknown };
+  const rawMessages = Array.isArray(body.messages) ? body.messages : [];
+  const langCode = String(body.lang || 'tr').toLowerCase().startsWith('en') ? 'en' : 'tr';
 
-async function fetchWithTimeout(url: string, timeoutMs = 5000): Promise<Response> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const history: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
+  for (const item of rawMessages.slice(-8)) {
+    if (!item || typeof item !== 'object') continue;
+    const msg = item as { role?: unknown; content?: unknown };
+    if (typeof msg.content !== 'string') continue;
+    const text = msg.content.trim().slice(0, 2000);
+    if (!text) continue;
+    history.push({ role: msg.role === 'assistant' ? 'model' : 'user', parts: [{ text }] });
+  }
+  if (history.length === 0 || history[history.length - 1].role !== 'user') {
+    return res.status(400).json({ error: 'A user message is required.' });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(503).json({ error: 'not-configured' });
+  }
+
   try {
-    return await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-app.get('/api/taxonomy/gbif', async (req, res) => {
-  const rawQuery = typeof req.query.q === 'string' ? req.query.q.trim() : '';
-  if (!rawQuery || rawQuery.length > 140) {
-    return res.status(400).json({ error: 'Valid taxon query parameter "q" is required.' });
-  }
-  const cacheKey = `gbif:${rawQuery.toLowerCase()}`;
-  const cached = taxonomyCache.get(cacheKey);
-  if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
-    return res.json(cached.data);
-  }
-
-  try {
-    const matchUrl = `https://api.gbif.org/v1/species/match?verbose=false&name=${encodeURIComponent(rawQuery)}`;
-    const resp = await fetchWithTimeout(matchUrl, 5000);
-    if (!resp.ok) {
-      return res.status(502).json({ error: `GBIF upstream returned HTTP ${resp.status}`, query: rawQuery });
-    }
-    const json = (await resp.json()) as Record<string, unknown>;
-
-    const buildPayload = (data: Record<string, unknown>, fallbackName: string) => {
-      const usageKey = data.usageKey ?? data.key ?? null;
-      return {
-        source: 'GBIF Backbone Taxonomy',
-        query: rawQuery,
-        usageKey,
-        scientificName: data.scientificName ?? fallbackName,
-        canonicalName: data.canonicalName ?? null,
-        rank: data.rank ?? null,
-        status: data.status ?? data.taxonomicStatus ?? null,
-        matchType: data.matchType ?? null,
-        confidence: data.confidence ?? null,
-        kingdom: data.kingdom ?? null,
-        phylum: data.phylum ?? null,
-        class: data.class ?? null,
-        order: data.order ?? null,
-        family: data.family ?? null,
-        genus: data.genus ?? null,
-        gbifUrl: usageKey
-          ? `https://www.gbif.org/species/${usageKey}`
-          : `https://www.gbif.org/species/search?q=${encodeURIComponent(rawQuery)}`,
-      };
-    };
-
-    const matchType = typeof json.matchType === 'string' ? json.matchType : null;
-    const confidence = typeof json.confidence === 'number' ? json.confidence : null;
-    const matchedName = String(json.scientificName ?? '');
-    // Strain/izolat kayıtları (ör. "Helicobacter pylori_A A") tür kaydı değildir; bu durumda tür kaydını ara.
-    const isStrainLabel = /_[A-Z]\b/.test(matchedName);
-    const matchIsReliable =
-      Boolean(json.usageKey) &&
-      (matchType === 'EXACT' || matchType === 'FUZZY') &&
-      (confidence ?? 0) >= 95 &&
-      !isStrainLabel;
-
-    let payload = matchIsReliable ? buildPayload(json, rawQuery) : null;
-
-    if (!payload) {
-      // GBIF eşleyicisi tür adını bazen NONE, HIGHERRANK veya strain olarak döner.
-      // Bu durumda species/search içinde adı birebir eşleşen kabul edilmiş kaydı ara.
-      const searchExact = async (rank: 'SPECIES' | 'GENUS'): Promise<Record<string, unknown> | null> => {
-        const url = `https://api.gbif.org/v1/species/search?q=${encodeURIComponent(`"${rawQuery}"`)}&rank=${rank}&limit=20`;
-        const searchResp = await fetchWithTimeout(url, 5000);
-        if (!searchResp.ok) return null;
-        const data = (await searchResp.json()) as { results?: Array<Record<string, unknown>> };
-        const results = data.results ?? [];
-        const target = rawQuery.trim().toLowerCase();
-        const norm = (v: unknown) => String(v ?? '').trim().toLowerCase();
-        const exactAccepted = results.find(
-          (item) => norm(item.canonicalName) === target && norm(item.taxonomicStatus) === 'accepted',
-        );
-        if (exactAccepted) return { ...exactAccepted, matchType: 'SEARCH', confidence: null };
-        const exactAny = results.find((item) => norm(item.canonicalName) === target);
-        return exactAny ? { ...exactAny, matchType: 'SEARCH', confidence: null } : null;
-      };
-
-      const found = (await searchExact('SPECIES')) ?? (await searchExact('GENUS'));
-      if (found) {
-        payload = buildPayload(found, rawQuery);
-      } else if (matchType === 'FUZZY' && json.usageKey) {
-        // Ad GBIF'te küçük bir yazım farkıyla kayıtlıdır (ör. cinsiyet sonu farkı); bu eşlemeyi koru.
-        payload = buildPayload(json, rawQuery);
-      } else {
-        // HIGHERRANK yalnızca cins düzeyinde bir eşlemedir; tür doğrulaması olarak gösterme.
-        payload = {
-          ...buildPayload(json, rawQuery),
-          usageKey: null,
-          matchType: matchType ?? 'NONE',
-          confidence: null,
-          gbifUrl: `https://www.gbif.org/species/search?q=${encodeURIComponent(rawQuery)}`,
-        };
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    });
+    let reply = '';
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const response = await ai.models.generateContent({
+          model: 'gemini-3.5-flash-lite',
+          contents: history,
+          config: {
+            systemInstruction: buildBiyoAiSystemInstruction(langCode),
+            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+            maxOutputTokens: 1600,
+          },
+        });
+        reply = (response.text ?? '').trim();
+        if (reply) break;
+      } catch (err) {
+        const errMessage = err instanceof Error ? err.message : String(err);
+        const transient =
+          errMessage.includes('503') ||
+          errMessage.includes('UNAVAILABLE') ||
+          errMessage.includes('high demand') ||
+          errMessage.includes('overloaded');
+        if (!transient || attempt === 3) throw err;
+        await new Promise((resolve) => setTimeout(resolve, 600 * attempt));
       }
     }
-
-    taxonomyCache.set(cacheKey, { ts: Date.now(), data: payload });
-    return res.json(payload);
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'GBIF lookup timed out or failed';
-    return res.status(504).json({ error: message, query: rawQuery });
+    if (!reply) {
+      return res.status(502).json({ error: 'empty-reply' });
+    }
+    return res.json({ reply });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (message.includes('402') || message.includes('RESOURCE_EXHAUSTED') || message.includes('prepayment')) {
+      geminiDepletedUntil = Date.now() + 15 * 60_000;
+      return res.status(503).json({ error: 'quota' });
+    }
+    console.error('[biyo-ai] upstream error:', message.slice(0, 300));
+    return res.status(502).json({ error: 'upstream' });
   }
 });
 
+// Taksonomi doğrulama (GBIF & NCBI) ortak mantığı Vercel API fonksiyonlarıyla paylaşılır.
+app.get('/api/taxonomy/gbif', async (req, res) => {
+  const result = await lookupGbif(typeof req.query.q === 'string' ? req.query.q : '');
+  res.status(result.status).json(result.body);
+});
+
 app.get('/api/taxonomy/ncbi', async (req, res) => {
-  const rawQuery = typeof req.query.q === 'string' ? req.query.q.trim() : '';
-  if (!rawQuery || rawQuery.length > 140) {
-    return res.status(400).json({ error: 'Valid taxon query parameter "q" is required.' });
-  }
-  const cacheKey = `ncbi:${rawQuery.toLowerCase()}`;
-  const cached = taxonomyCache.get(cacheKey);
-  if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
-    return res.json(cached.data);
-  }
-
-  try {
-    const runEsearch = async (term: string): Promise<string | null> => {
-      const url = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=taxonomy&term=${encodeURIComponent(term)}&retmode=json`;
-      const resp = await fetchWithTimeout(url, 5000);
-      if (!resp.ok) {
-        throw new Error(`NCBI esearch returned HTTP ${resp.status}`);
-      }
-      const json = (await resp.json()) as { esearchresult?: { idlist?: string[] } };
-      return json.esearchresult?.idlist?.[0] ?? null;
-    };
-    // Önce bilimsel ad alanında ara; sonuç yoksa tüm adlarda (eş anlamlılar dâhil) ara.
-    let taxId = await runEsearch(`${rawQuery}[Scientific Name]`);
-    if (!taxId) {
-      taxId = await runEsearch(rawQuery);
-    }
-
-    if (!taxId) {
-      const payload = {
-        source: 'NCBI Taxonomy Database',
-        query: rawQuery,
-        taxId: null,
-        scientificName: null,
-        rank: null,
-        division: null,
-        ncbiUrl: `https://www.ncbi.nlm.nih.gov/taxonomy/?term=${encodeURIComponent(rawQuery)}`,
-      };
-      taxonomyCache.set(cacheKey, { ts: Date.now(), data: payload });
-      return res.json(payload);
-    }
-
-    const summaryUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=taxonomy&id=${encodeURIComponent(
-      taxId,
-    )}&retmode=json`;
-    const sumResp = await fetchWithTimeout(summaryUrl, 5000);
-    const sumJson = sumResp.ok
-      ? ((await sumResp.json()) as { result?: Record<string, { scientificname?: string; commonname?: string; rank?: string; division?: string }> })
-      : {};
-    const record = sumJson.result?.[taxId];
-
-    const payload = {
-      source: 'NCBI Taxonomy Database',
-      query: rawQuery,
-      taxId,
-      scientificName: record?.scientificname ?? rawQuery,
-      commonName: record?.commonname ?? null,
-      rank: record?.rank ?? null,
-      division: record?.division ?? null,
-      ncbiUrl: `https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${taxId}`,
-    };
-    taxonomyCache.set(cacheKey, { ts: Date.now(), data: payload });
-    return res.json(payload);
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'NCBI lookup timed out or failed';
-    return res.status(504).json({ error: message, query: rawQuery });
-  }
+  const result = await lookupNcbi(typeof req.query.q === 'string' ? req.query.q : '');
+  res.status(result.status).json(result.body);
 });
 
 async function startServer() {
