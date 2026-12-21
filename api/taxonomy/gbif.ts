@@ -1,4 +1,4 @@
-import { lookupGbif } from '../../src/utils/taxonomyLookup';
+import { lookupGbif } from '../../src/utils/taxonomyLookup.js';
 
 interface ApiRequest {
   method?: string;

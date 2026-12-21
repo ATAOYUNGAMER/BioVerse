@@ -1,4 +1,4 @@
-import { lookupNcbi } from '../../src/utils/taxonomyLookup';
+import { lookupNcbi } from '../../src/utils/taxonomyLookup.js';
 
 interface ApiRequest {
   method?: string;
