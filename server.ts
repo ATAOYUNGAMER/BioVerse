@@ -8,6 +8,7 @@ import { createServer as createViteServer } from 'vite';
 import { buildSourceZipBuffer } from './src/utils/sourceZip.ts';
 import { buildBiyoAiSystemInstruction } from './src/utils/biyoAi.ts';
 import { lookupGbif, lookupNcbi } from './src/utils/taxonomyLookup.ts';
+import { handleBiyoAiRequest } from './src/utils/biyoAiServer.ts';
 
 dotenv.config();
 
@@ -392,79 +393,14 @@ app.post('/api/translate', async (req, res) => {
   });
 });
 
-// Biyo AI: biyoloji ve Bioverse site rehberi asistanı (yalnızca bu iki kapsamda yanıt verir)
+// Biyo AI: biyoloji, fizik, kimya, temel matematik ve Bioverse site rehberi asistanı
 app.post('/api/biyo-ai', async (req, res) => {
-  const body = req.body as { messages?: unknown; lang?: unknown };
-  const rawMessages = Array.isArray(body.messages) ? body.messages : [];
-  const langCode = String(body.lang || 'tr').toLowerCase().startsWith('en') ? 'en' : 'tr';
-
-  const history: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
-  for (const item of rawMessages.slice(-8)) {
-    if (!item || typeof item !== 'object') continue;
-    const msg = item as { role?: unknown; content?: unknown };
-    if (typeof msg.content !== 'string') continue;
-    const text = msg.content.trim().slice(0, 2000);
-    if (!text) continue;
-    history.push({ role: msg.role === 'assistant' ? 'model' : 'user', parts: [{ text }] });
+  const result = await handleBiyoAiRequest(req.body, buildBiyoAiSystemInstruction);
+  if (result.status === 503 && (result.body as { error?: string }).error === 'quota') {
+    geminiDepletedUntil = Date.now() + 15 * 60_000;
   }
-  if (history.length === 0 || history[history.length - 1].role !== 'user') {
-    return res.status(400).json({ error: 'A user message is required.' });
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return res.status(503).json({ error: 'not-configured' });
-  }
-
-  try {
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    });
-    let reply = '';
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      try {
-        const response = await ai.models.generateContent({
-          model: 'gemini-3.5-flash-lite',
-          contents: history,
-          config: {
-            systemInstruction: buildBiyoAiSystemInstruction(langCode),
-            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
-            maxOutputTokens: 1600,
-          },
-        });
-        reply = (response.text ?? '').trim();
-        if (reply) break;
-      } catch (err) {
-        const errMessage = err instanceof Error ? err.message : String(err);
-        const transient =
-          errMessage.includes('503') ||
-          errMessage.includes('UNAVAILABLE') ||
-          errMessage.includes('high demand') ||
-          errMessage.includes('overloaded');
-        if (!transient || attempt === 3) throw err;
-        await new Promise((resolve) => setTimeout(resolve, 600 * attempt));
-      }
-    }
-    if (!reply) {
-      return res.status(502).json({ error: 'empty-reply' });
-    }
-    return res.json({ reply });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    if (message.includes('402') || message.includes('RESOURCE_EXHAUSTED') || message.includes('prepayment')) {
-      geminiDepletedUntil = Date.now() + 15 * 60_000;
-      return res.status(503).json({ error: 'quota' });
-    }
-    console.error('[biyo-ai] upstream error:', message.slice(0, 300));
-    return res.status(502).json({ error: 'upstream' });
-  }
+  res.status(result.status).json(result.body);
 });
-
 // Taksonomi doğrulama (GBIF & NCBI) ortak mantığı Vercel API fonksiyonlarıyla paylaşılır.
 app.get('/api/taxonomy/gbif', async (req, res) => {
   const result = await lookupGbif(typeof req.query.q === 'string' ? req.query.q : '');

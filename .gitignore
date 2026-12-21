@@ -7,3 +7,6 @@ video-pipeline/out/
 *.log
 .env*
 !.env.example
+
+.vercel
+.env*
