@@ -34,8 +34,8 @@ import { BiyoAiLogo } from './BiyoAiLogo';
 
 /**
  * Bağımsız ve tek noktadan kaldırılabilir Dinamik Ada (Dynamic Island) gezinme bileşeni.
- * Menü görsel olarak iki tarafa ayrılmıştır: sol taraf lise (9. sınıf) bağlantıları,
- * sağ taraf lise dışı konular. Etiketleme yoktur; ayrım çizgiyle yapılır.
+ * Lise (9. sınıf), etkinlikler/laboratuvar ve genel biyoloji konu grupları tek sütunda
+ * düzenli başlıklarla ayrılır.
  * Beğenilmezse Header.tsx içindeki `ENABLE_DYNAMIC_ISLAND_NAV` bayrağı `false` yapılarak
  * veya bu dosya silinerek klasik menüye anında dönülebilir.
  */
@@ -55,8 +55,7 @@ interface IslandGroup {
   id: string;
   titleTr: string;
   titleEn: string;
-  /** true ise grup sağ tarafta (lise dışı) gösterilir. */
-  other?: boolean;
+  section: 'school' | 'activities' | 'topics';
   items: IslandLink[];
 }
 
@@ -70,8 +69,9 @@ const QUICK_DESTINATIONS: IslandLink[] = [
 const TOPIC_GROUPS: IslandGroup[] = [
   {
     id: 'grade9',
-    titleTr: '9. Sınıf TYMM',
-    titleEn: 'Grade 9 TYMM',
+    titleTr: 'Lise · 9. Sınıf TYMM',
+    titleEn: 'High School · Grade 9 TYMM',
+    section: 'school',
     items: [
       { id: 'grade9', sub: 'lessons', labelTr: 'Dersler', labelEn: 'Lessons', icon: <BookOpen className="w-3.5 h-3.5" /> },
       { id: 'grade9', sub: 'test', labelTr: 'Sınav ve Test', labelEn: 'Exams & Tests', icon: <FileSpreadsheet className="w-3.5 h-3.5" /> },
@@ -79,10 +79,21 @@ const TOPIC_GROUPS: IslandGroup[] = [
     ],
   },
   {
+    id: 'activities',
+    titleTr: 'Etkinlikler ve Laboratuvar',
+    titleEn: 'Activities & Lab',
+    section: 'activities',
+    items: [
+      { id: 'grade9', sub: 'activities-3d', labelTr: '3D & Lab Etkinlikleri', labelEn: '3D & Lab Activities', icon: <Box className="w-3.5 h-3.5" /> },
+      { id: 'grade9', sub: 'fun-learning', labelTr: 'Oyunlarla Öğren', labelEn: 'Fun Learning', icon: <Sparkles className="w-3.5 h-3.5" /> },
+      { id: 'labs', labelTr: '3D Lab', labelEn: '3D Lab', icon: <Box className="w-3.5 h-3.5" /> },
+    ],
+  },
+  {
     id: 'life',
     titleTr: 'Canlılar ve Yaşam',
     titleEn: 'Life & Organisms',
-    other: true,
+    section: 'topics',
     items: [
       { id: 'organisms', key: 'nav.organisms', labelTr: 'Canlılar', labelEn: 'Organisms', icon: <Microscope className="w-3.5 h-3.5" /> },
       { id: 'human-biology', key: 'nav.humanBiology', labelTr: 'İnsan Biyolojisi', labelEn: 'Human Biology', icon: <Activity className="w-3.5 h-3.5" /> },
@@ -94,36 +105,18 @@ const TOPIC_GROUPS: IslandGroup[] = [
     id: 'molecular',
     titleTr: 'Hücre ve Moleküler',
     titleEn: 'Cell & Molecular',
-    other: true,
+    section: 'topics',
     items: [
       { id: 'biochemistry', key: 'nav.biochemistry', labelTr: 'Biyokimya', labelEn: 'Biochemistry', icon: <Atom className="w-3.5 h-3.5" /> },
       { id: 'genetics', key: 'nav.genetics', labelTr: 'Genetik', labelEn: 'Genetics', icon: <Dna className="w-3.5 h-3.5" /> },
-    ],
-  },
-  {
-    id: 'virology',
-    titleTr: 'Virüsler',
-    titleEn: 'Viruses',
-    items: [
       { id: 'viruses', labelTr: 'Virüsler', labelEn: 'Viruses', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
-    ],
-  },
-  {
-    id: 'activities',
-    titleTr: 'Etkinlikler ve Laboratuvar',
-    titleEn: 'Activities & Lab',
-    other: true,
-    items: [
-      { id: 'grade9', sub: 'activities-3d', labelTr: '3D & Lab Etkinlikleri', labelEn: '3D & Lab Activities', icon: <Box className="w-3.5 h-3.5" /> },
-      { id: 'grade9', sub: 'fun-learning', labelTr: 'Oyunlarla Öğren', labelEn: 'Fun Learning', icon: <Sparkles className="w-3.5 h-3.5" /> },
-      { id: 'labs', labelTr: '3D Lab', labelEn: '3D Lab', icon: <Box className="w-3.5 h-3.5" /> },
     ],
   },
   {
     id: 'culture',
     titleTr: 'Keşif ve Kültür',
     titleEn: 'Discovery & Culture',
-    other: true,
+    section: 'topics',
     items: [
       { id: 'scientists', labelTr: 'Bilim İnsanları', labelEn: 'Scientists', icon: <Users className="w-3.5 h-3.5" /> },
       { id: 'everyday-biology', labelTr: 'Günlük Biyoloji', labelEn: 'Everyday Biology', icon: <HeartPulse className="w-3.5 h-3.5" /> },
@@ -302,10 +295,10 @@ export const DynamicIslandNav: React.FC = () => {
                 })}
               </div>
 
-              {/* Konu Grupları: sol kolon lise, sağ kolon lise dışı */}
-              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
-                <div>
-                  {TOPIC_GROUPS.filter((group) => !group.other).map((group) => (
+              {/* Konu Grupları: tek sütunda Lise, Etkinlikler ve Genel Konular ayrılmış düzen */}
+              <div className="space-y-2.5 pt-2.5 border-t border-white/10">
+                {(['school', 'activities'] as const).map((section) =>
+                  TOPIC_GROUPS.filter((group) => group.section === section).map((group) => (
                     <div key={group.id}>
                       <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 px-1">
                         {loc({ tr: group.titleTr, en: group.titleEn })}
@@ -319,7 +312,7 @@ export const DynamicIslandNav: React.FC = () => {
                               key={itemKey(item)}
                               type="button"
                               onClick={() => go(item.id, item.sub)}
-                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium border transition ${
+                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium border transition ${
                                 active
                                   ? 'bg-white text-slate-950 border-white font-semibold'
                                   : 'bg-white/[0.06] border-white/10 text-slate-200 hover:bg-sky-400/15 hover:border-sky-300/30 transition-colors'
@@ -332,10 +325,11 @@ export const DynamicIslandNav: React.FC = () => {
                         })}
                       </div>
                     </div>
-                  ))}
-                </div>
-                <div className="space-y-2.5 ps-3 border-s border-white/10 min-w-0">
-                  {TOPIC_GROUPS.filter((group) => group.other).map((group) => (
+                  )),
+                )}
+
+                <div className="space-y-2.5 pt-2.5 border-t border-white/10">
+                  {TOPIC_GROUPS.filter((group) => group.section === 'topics').map((group) => (
                     <div key={group.id}>
                       <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 px-1">
                         {loc({ tr: group.titleTr, en: group.titleEn })}
@@ -349,7 +343,7 @@ export const DynamicIslandNav: React.FC = () => {
                               key={itemKey(item)}
                               type="button"
                               onClick={() => go(item.id, item.sub)}
-                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium border transition ${
+                              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium border transition ${
                                 active
                                   ? 'bg-white text-slate-950 border-white font-semibold'
                                   : 'bg-white/[0.06] border-white/10 text-slate-200 hover:bg-sky-400/15 hover:border-sky-300/30 transition-colors'
@@ -360,21 +354,23 @@ export const DynamicIslandNav: React.FC = () => {
                             </button>
                           );
                         })}
+                        {group.id === 'culture' && (
+                          <button
+                            type="button"
+                            onClick={() => go('biyo-ai')}
+                            className={`inline-flex items-center gap-1.5 rounded-full ps-1.5 pe-2.5 py-1 text-[11px] font-semibold border transition ${
+                              activeSection === 'biyo-ai'
+                                ? 'bg-white text-slate-950 border-white'
+                                : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/25'
+                            }`}
+                          >
+                            <BiyoAiLogo className="w-4 h-4" />
+                            <span>{t('nav.biyoAi')}</span>
+                          </button>
+                        )}
                       </div>
                     </div>
                   ))}
-                  <button
-                    type="button"
-                    onClick={() => go('biyo-ai')}
-                    className={`inline-flex items-center gap-1.5 rounded-full ps-1.5 pe-2.5 py-1 text-[10px] font-semibold border transition ${
-                      activeSection === 'biyo-ai'
-                        ? 'bg-white text-slate-950 border-white'
-                        : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/25'
-                    }`}
-                  >
-                    <BiyoAiLogo className="w-4 h-4" />
-                    <span>{t('nav.biyoAi')}</span>
-                  </button>
                 </div>
               </div>
             </motion.div>
