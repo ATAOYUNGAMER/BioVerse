@@ -6,11 +6,57 @@ export interface BiyoAiServerResult {
 }
 
 type SystemInstructionBuilder = (lang: string) => string;
+type ChatHistory = Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }>;
 
 interface KeyOutcome {
   reply?: string;
   error?: 'quota' | 'upstream' | 'empty';
 }
+
+interface KeylessProvider {
+  name: string;
+  url: string;
+  model: string;
+  timeoutMs: number;
+}
+
+/**
+ * Anahtar gerektirmeyen, OpenAI uyumlu ücretsiz sohbet uçları.
+ * Gemini anahtarları çalışmadığında (kota, geçersiz anahtar, kesinti) sırayla denenir.
+ * Her birinin kendi hız sınırı vardır; bu yüzden birden fazla uç ve model kullanılır.
+ */
+const KEYLESS_PROVIDERS: KeylessProvider[] = [
+  {
+    name: 'ovh-gpt-oss-120b',
+    url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
+    model: 'gpt-oss-120b',
+    timeoutMs: 15000,
+  },
+  {
+    name: 'kilo-auto-free',
+    url: 'https://ai-gateway.kilo.ai/api/v1/chat/completions',
+    model: 'kilo-auto/free',
+    timeoutMs: 15000,
+  },
+  {
+    name: 'apiaifree',
+    url: 'https://api.apiaifree.com/v1/chat/completions',
+    model: 'free-ai',
+    timeoutMs: 12000,
+  },
+  {
+    name: 'ovh-gpt-oss-20b',
+    url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
+    model: 'gpt-oss-20b',
+    timeoutMs: 10000,
+  },
+  {
+    name: 'ovh-qwen3.8-27b',
+    url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
+    model: 'Qwen3.8-27B',
+    timeoutMs: 10000,
+  },
+];
 
 /**
  * Virgül veya satır sonu ile ayrılmış anahtarları listeden çıkarır.
@@ -39,10 +85,10 @@ function isQuotaOrAuthError(message: string): boolean {
   );
 }
 
-/** Tek bir anahtarla istek atar; geçici hatalarda 3 kez dener. */
+/** Tek bir Gemini anahtarıyla istek atar; geçici hatalarda 3 kez dener. */
 async function generateWithKey(
   apiKey: string,
-  history: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }>,
+  history: ChatHistory,
   systemInstruction: string,
 ): Promise<KeyOutcome> {
   const ai = new GoogleGenAI({
@@ -89,10 +135,76 @@ async function generateWithKey(
   }
 }
 
+/** Tek bir anahtarsız uca OpenAI uyumlu sohbet isteği atar. */
+async function requestKeylessProvider(
+  provider: KeylessProvider,
+  history: ChatHistory,
+  systemInstruction: string,
+  timeoutMs: number,
+): Promise<string> {
+  const messages = [
+    { role: 'system', content: systemInstruction },
+    ...history.map((item) => ({
+      role: item.role === 'model' ? 'assistant' : 'user',
+      content: item.parts.map((part) => part.text).join('\n'),
+    })),
+  ];
+  const res = await fetch(provider.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: provider.model,
+      messages,
+      max_tokens: 1400,
+      temperature: 0.4,
+    }),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as {
+    choices?: Array<{ message?: { content?: unknown } }>;
+  };
+  const rawContent = data.choices?.[0]?.message?.content;
+  if (typeof rawContent !== 'string') return '';
+  return rawContent
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .trim();
+}
+
+/** Anahtarsız uçları sırayla dener; ilk başarılı yanıtı döndürür. */
+async function generateWithKeyless(
+  history: ChatHistory,
+  systemInstruction: string,
+  deadline: number,
+): Promise<string | null> {
+  for (const provider of KEYLESS_PROVIDERS) {
+    const remaining = deadline - Date.now();
+    if (remaining < 3000) break;
+    try {
+      const reply = await requestKeylessProvider(
+        provider,
+        history,
+        systemInstruction,
+        Math.min(provider.timeoutMs, remaining),
+      );
+      if (reply) {
+        console.info(`[biyo-ai] answered by keyless fallback: ${provider.name}`);
+        return reply;
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.warn(`[biyo-ai] fallback ${provider.name} failed:`, message.slice(0, 120));
+    }
+  }
+  return null;
+}
+
 /**
  * Biyo AI isteğini işler. Express sunucusu (`server.ts`) ve Vercel API fonksiyonu (`api/biyo-ai.ts`)
- * aynı mantığı kullanır. Anahtarlar sırayla denenir; biri kota/anahtar hatası verirse
- * otomatik olarak yedek anahtara geçilir.
+ * aynı mantığı kullanır. Sıra: Gemini anahtarları (varsa) → anahtarsız ücretsiz uçlar.
+ * Böylece anahtar olmasa veya kota dolsa bile Biyo AI yanıt vermeye devam eder.
  */
 export async function handleBiyoAiRequest(
   rawBody: unknown,
@@ -102,7 +214,7 @@ export async function handleBiyoAiRequest(
   const rawMessages = Array.isArray(body.messages) ? body.messages : [];
   const langCode = String(body.lang || 'tr').toLowerCase().startsWith('en') ? 'en' : 'tr';
 
-  const history: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
+  const history: ChatHistory = [];
   for (const item of rawMessages.slice(-8)) {
     if (!item || typeof item !== 'object') continue;
     const msg = item as { role?: unknown; content?: unknown };
@@ -115,12 +227,9 @@ export async function handleBiyoAiRequest(
     return { status: 400, body: { error: 'A user message is required.' } };
   }
 
-  const keys = getGeminiApiKeys();
-  if (keys.length === 0) {
-    return { status: 503, body: { error: 'not-configured' } };
-  }
-
   const systemInstruction = systemInstructionForLang(langCode);
+  const overallDeadline = Date.now() + 50_000;
+  const keys = getGeminiApiKeys();
   let sawQuota = false;
   let sawEmpty = false;
   for (const apiKey of keys) {
@@ -132,6 +241,12 @@ export async function handleBiyoAiRequest(
     if (outcome.error === 'empty') sawEmpty = true;
   }
 
+  const fallbackReply = await generateWithKeyless(history, systemInstruction, overallDeadline);
+  if (fallbackReply) {
+    return { status: 200, body: { reply: fallbackReply } };
+  }
+
+  if (keys.length === 0) return { status: 503, body: { error: 'not-configured' } };
   if (sawQuota) return { status: 503, body: { error: 'quota' } };
   if (sawEmpty) return { status: 502, body: { error: 'empty-reply' } };
   return { status: 502, body: { error: 'upstream' } };
