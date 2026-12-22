@@ -295,6 +295,16 @@ html.dark .bio-lift:hover {
   box-shadow: 0 28px 55px -26px rgba(2, 6, 23, 0.9), 0 0 0 1px rgba(96, 165, 250, 0.12);
 }
 
+/* 9. sınıf ve 3D laboratuvar iç kartlarını daha yuvarlak göster */
+.grade9-scope .rounded-md,
+.labs-scope .rounded-md { border-radius: 0.85rem; }
+.grade9-scope .rounded-lg,
+.labs-scope .rounded-lg { border-radius: 1.1rem; }
+.grade9-scope .rounded-xl,
+.labs-scope .rounded-xl { border-radius: 1.6rem; }
+.grade9-scope .rounded-2xl,
+.labs-scope .rounded-2xl { border-radius: 2rem; }
+
 /* ---------- Modern yardımcılar ---------- */
 .bio-text-gradient {
   background: linear-gradient(120deg, #1d4ed8 0%, #0284c7 50%, #4f46e5 100%);

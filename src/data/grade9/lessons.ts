@@ -59,7 +59,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-ms-1',
         question: 'Kuğu boyunlu balon deneyiyle kendiliğinden türeme görüşünü çürüten bilim insanı kimdir?',
-        options: ['Robert Hooke', 'Louis Pasteur', 'Gregor Mendel', 'Rosalind Franklin'],
+        options: ['Robert Hooke', 'Louis Pasteur', 'Gregor Mendel', 'Rosalind Franklin', 'Alexander Fleming'],
         correctIndex: 1,
         explanation: 'Louis Pasteur 1861’de mikroorganizmaların havadaki sporlardan geldiğini kanıtladı.',
       },
@@ -105,7 +105,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-sm-1',
         question: 'Bir deneyde sıcaklığın enzim hızına etkisi ölçülüyorsa bağımsız değişken nedir?',
-        options: ['Enzim hızı', 'Sıcaklık', 'pH değeri', 'Substrat miktarı'],
+        options: ['Enzim hızı', 'Sıcaklık', 'pH değeri', 'Substrat miktarı', 'Deney süresi'],
         correctIndex: 1,
         explanation: 'Araştırmacının değiştirdiği faktör sıcaklık olduğu için bağımsız değişkendir.',
       },
@@ -148,7 +148,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-lt-1',
         question: 'Aşağıdakilerden hangisi virüslerde bulunmaz?',
-        options: ['Protein kılıf', 'Ribozom', 'DNA veya RNA', 'Mutasyon geçirme'],
+        options: ['Protein kılıf', 'Ribozom', 'DNA veya RNA', 'Mutasyon geçirme', 'Konak hücresine tutunma'],
         correctIndex: 1,
         explanation: 'Virüslerin ribozomları, sitoplazmaları ve kendi enzim sistemleri yoktur.',
       },
@@ -191,7 +191,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-in-1',
         question: 'Klorofil molekülünün merkezinde yer alan mineral hangisidir?',
-        options: ['Demir', 'Magnezyum', 'Kalsiyum', 'İyot'],
+        options: ['Demir', 'Magnezyum', 'Kalsiyum', 'İyot', 'Sodyum'],
         correctIndex: 1,
         explanation: 'Klorofil merkez atomu Mg²⁺, hemoglobin ise Fe²⁺ içerir.',
       },
@@ -234,7 +234,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-cl-1',
         question: 'Aşağıdaki polisakkaritlerden hangisinin yapısında azot (N) bulunur?',
-        options: ['Nişasta', 'Selüloz', 'Glikojen', 'Kitin'],
+        options: ['Nişasta', 'Selüloz', 'Glikojen', 'Kitin', 'Dekstran'],
         correctIndex: 3,
         explanation: 'Kitin azot içeren yapısal bir polisakkarittir.',
       },
@@ -277,7 +277,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-pn-1',
         question: 'Hangisi yağda çözünen ve fazlası karaciğerde depolanabilen vitaminlerdendir?',
-        options: ['C vitamini', 'B12 vitamini', 'D vitamini', 'B1 vitamini'],
+        options: ['C vitamini', 'B12 vitamini', 'D vitamini', 'B1 vitamini', 'B2 vitamini'],
         correctIndex: 2,
         explanation: 'A, D, E, K vitaminleri yağda çözünür.',
       },
@@ -320,7 +320,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-ez-1',
         question: 'Enzimlerin tepkime üzerindeki temel etkisi nedir?',
-        options: ['Substrat miktarını artırır', 'Aktivasyon enerjisini düşürür', 'Tepkimeyi durdurur', 'ATP’ye dönüşür'],
+        options: ['Substrat miktarını artırır', 'Aktivasyon enerjisini düşürür', 'Tepkimeyi durdurur', 'ATP’ye dönüşür', 'Tepkimenin yönünü değiştirir'],
         correctIndex: 1,
         explanation: 'Enzimler biyolojik katalizör olarak aktivasyon enerjisini düşürür.',
       },
@@ -363,7 +363,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-ce-1',
         question: 'Hangi organel tüm prokaryot ve ökaryot hücrelerde ortak olarak bulunur?',
-        options: ['Mitokondri', 'Golgi', 'Ribozom', 'Lizozom'],
+        options: ['Mitokondri', 'Golgi', 'Ribozom', 'Lizozom', 'Endoplazmik retikulum'],
         correctIndex: 2,
         explanation: 'Protein sentezi için tüm canlı hücrelerde ribozom bulunmak zorundadır.',
       },
@@ -406,7 +406,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-mb-1',
         question: 'Aşağıdakilerden hangisinde ATP harcanmaz?',
-        options: ['Aktif taşıma', 'Fagositoz', 'Kolaylaştırılmış difüzyon', 'Ekzositoz'],
+        options: ['Aktif taşıma', 'Fagositoz', 'Kolaylaştırılmış difüzyon', 'Ekzositoz', 'Basit difüzyon'],
         correctIndex: 2,
         explanation: 'Kolaylaştırılmış difüzyon bir pasif taşıma çeşididir ve ATP gerektirmez.',
       },
@@ -449,7 +449,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-tx-1',
         question: 'Canis lupus ile en yakın akraba olan tür hangisidir?',
-        options: ['Felis catus', 'Canis familiaris', 'Vulpes vulpes', 'Ursus arctos'],
+        options: ['Felis catus', 'Canis familiaris', 'Vulpes vulpes', 'Ursus arctos', 'Panthera leo'],
         correctIndex: 1,
         explanation: 'Canis lupus ve Canis familiaris aynı cins (Canis) içindedir.',
       },
@@ -492,7 +492,7 @@ const BASE_LESSONS: Grade9Lesson[] = [
       {
         id: 'mc-bd-1',
         question: 'Tohum gen bankalarında türlerin korunması hangi koruma yöntemidir?',
-        options: ['In-situ', 'Ex-situ', 'Doğal seleksiyon', 'Biyolojik mücadele'],
+        options: ['In-situ', 'Ex-situ', 'Doğal seleksiyon', 'Biyolojik mücadele', 'Gen aktarımı'],
         correctIndex: 1,
         explanation: 'Doğal yaşam alanı dışındaki koruma Ex-situ korumadır.',
       },
@@ -876,35 +876,35 @@ Object.assign(SCENE_SCRIPT, {
 });
 
 const EXTRA_MINI_CHECKS: Record<string, LessonMiniCheck> = {
-  'lesson-milestones': { id: 'mc-milestones-2', question: 'Hücre teorisine “yeni hücreler var olan hücrelerden oluşur” ilkesini ekleyen kimdir?', options: ['Hooke', 'Schwann', 'Virchow', 'Pasteur'], correctIndex: 2, explanation: 'Rudolf Virchow bu ilkeyi ekleyerek hücre teorisini tamamladı.' },
-  'lesson-scientific-method': { id: 'mc-method-2', question: 'Bir deneyde kontrol grubu bulunmaması hangi sonucu zayıflatır?', options: ['Nedensellik çıkarımını', 'Ölçüm doğruluğunu', 'Hipotezin uzunluğunu', 'Grafik rengini'], correctIndex: 0, explanation: 'Kontrol grubu olmadan görülen etkinin işlemden mi yoksa diğer etkenlerden mi olduğu bilinemez.' },
-  'lesson-living-traits': { id: 'mc-living-2', question: 'Aşağıdakilerden hangisi tüm canlılarda ortak olmasına karşın virüslerde bulunmaz?', options: ['Genetik materyal', 'Mutasyon geçirme', 'Metabolizma ve hücresel yapı', 'Konak içinde çoğalma'], correctIndex: 2, explanation: 'Virüsler konak dışında metabolizma göstermez ve hücresel değildir.' },
-  'lesson-inorganic': { id: 'mc-inorganic-2', question: 'Klorofil pigmentinin merkezinde hangi mineral bulunur?', options: ['Demir', 'Magnezyum', 'İyot', 'Kalsiyum'], correctIndex: 1, explanation: 'Klorofil Mg²⁺ iyonu içerir; eksikliğinde yapraklar sararır.' },
-  'lesson-carbs-lipids': { id: 'mc-carbs-2', question: 'Trigliseritte gliserol ile yağ asitlerini bağlayan bağ hangisidir?', options: ['Peptit bağı', 'Ester bağı', 'Glikozidik bağ', 'Fosfodiester bağı'], correctIndex: 1, explanation: 'Yağ asidinin karboksil grubu ile gliserolün hidroksil grubu ester bağı kurar.' },
-  'lesson-proteins-nucleic': { id: 'mc-proteins-2', question: 'ATP’de hücrenin kullanabileceği enerji hangi bağların hidroliziyle açığa çıkar?', options: ['Peptit bağları', 'Fosfat grupları arasındaki bağlar', 'Glikozidik bağlar', 'Hidrojen bağları'], correctIndex: 1, explanation: 'ATP’deki yüksek enerjili fosfat bağlarının hidrolizi ADP + Pi açığa çıkarır.' },
-  'lesson-enzymes': { id: 'mc-enzymes-2', question: 'Enzim etkinliği sıcaklık grafiğinde tepe noktasından sonra hızlı düşüşün nedeni nedir?', options: ['Substratın tükenmesi', 'Enzimin denatüre olması', 'ATP’nin bitmesi', 'pH’nın sıfır olması'], correctIndex: 1, explanation: 'Optimum üstü sıcaklıkta protein yapısı bozulur ve aktif bölge işlevini yitirir.' },
-  'lesson-cells': { id: 'mc-cells-2', question: 'Aşağıdakilerden hangisi hem prokaryot hem ökaryot hücrede bulunur?', options: ['Mitokondri', 'Çekirdek zarı', 'Ribozom', 'Kloroplast'], correctIndex: 2, explanation: 'Protein sentezleyen ribozom tüm hücrelerde ortaktır.' },
-  'lesson-membrane': { id: 'mc-membrane-2', question: 'Hipertonik ortama bırakılan bitki hücresinde görülen olay hangisidir?', options: ['Turgor artışı', 'Plazmoliz', 'Hemoliz', 'Bölünme'], correctIndex: 1, explanation: 'Hipertonik ortamda su çıkar, protoplast çeperden ayrılır (plazmoliz).' },
-  'lesson-taxonomy': { id: 'mc-taxonomy-2', question: 'Sınıflandırmada türden üst âleme gidildikçe hangisi azalır?', options: ['Birey sayısı', 'Ortak özellik derecesi', 'Tür çeşitliliği', 'Kapsam'], correctIndex: 1, explanation: 'Basamak yükseldikçe canlı sayısı ve çeşitlilik artar, ortak özellik azalır.' },
-  'lesson-biodiversity': { id: 'mc-biodiversity-2', question: 'Tohum gen bankasında türlerin saklanması hangi koruma türüdür?', options: ['In-situ', 'Ex-situ', 'Habitat restorasyonu', 'Doğal rezerv'], correctIndex: 1, explanation: 'Yaşam alanı dışında saklama ex-situ korumadır.' },
+  'lesson-milestones': { id: 'mc-milestones-2', question: 'Hücre teorisine “yeni hücreler var olan hücrelerden oluşur” ilkesini ekleyen kimdir?', options: ['Hooke', 'Schwann', 'Virchow', 'Pasteur', 'Matthias Schleiden'], correctIndex: 2, explanation: 'Rudolf Virchow bu ilkeyi ekleyerek hücre teorisini tamamladı.' },
+  'lesson-scientific-method': { id: 'mc-method-2', question: 'Bir deneyde kontrol grubu bulunmaması hangi sonucu zayıflatır?', options: ['Nedensellik çıkarımını', 'Ölçüm doğruluğunu', 'Hipotezin uzunluğunu', 'Grafik rengini', 'Hipotezin yazım biçimini'], correctIndex: 0, explanation: 'Kontrol grubu olmadan görülen etkinin işlemden mi yoksa diğer etkenlerden mi olduğu bilinemez.' },
+  'lesson-living-traits': { id: 'mc-living-2', question: 'Aşağıdakilerden hangisi tüm canlılarda ortak olmasına karşın virüslerde bulunmaz?', options: ['Genetik materyal', 'Mutasyon geçirme', 'Metabolizma ve hücresel yapı', 'Konak içinde çoğalma', 'Konak dışında kristalleşme'], correctIndex: 2, explanation: 'Virüsler konak dışında metabolizma göstermez ve hücresel değildir.' },
+  'lesson-inorganic': { id: 'mc-inorganic-2', question: 'Klorofil pigmentinin merkezinde hangi mineral bulunur?', options: ['Demir', 'Magnezyum', 'İyot', 'Kalsiyum', 'Çinko'], correctIndex: 1, explanation: 'Klorofil Mg²⁺ iyonu içerir; eksikliğinde yapraklar sararır.' },
+  'lesson-carbs-lipids': { id: 'mc-carbs-2', question: 'Trigliseritte gliserol ile yağ asitlerini bağlayan bağ hangisidir?', options: ['Peptit bağı', 'Ester bağı', 'Glikozidik bağ', 'Fosfodiester bağı', 'İyonik bağ'], correctIndex: 1, explanation: 'Yağ asidinin karboksil grubu ile gliserolün hidroksil grubu ester bağı kurar.' },
+  'lesson-proteins-nucleic': { id: 'mc-proteins-2', question: 'ATP’de hücrenin kullanabileceği enerji hangi bağların hidroliziyle açığa çıkar?', options: ['Peptit bağları', 'Fosfat grupları arasındaki bağlar', 'Glikozidik bağlar', 'Hidrojen bağları', 'Ester bağları'], correctIndex: 1, explanation: 'ATP’deki yüksek enerjili fosfat bağlarının hidrolizi ADP + Pi açığa çıkarır.' },
+  'lesson-enzymes': { id: 'mc-enzymes-2', question: 'Enzim etkinliği sıcaklık grafiğinde tepe noktasından sonra hızlı düşüşün nedeni nedir?', options: ['Substratın tükenmesi', 'Enzimin denatüre olması', 'ATP’nin bitmesi', 'pH’nın sıfır olması', 'Ortamdaki suyun donması'], correctIndex: 1, explanation: 'Optimum üstü sıcaklıkta protein yapısı bozulur ve aktif bölge işlevini yitirir.' },
+  'lesson-cells': { id: 'mc-cells-2', question: 'Aşağıdakilerden hangisi hem prokaryot hem ökaryot hücrede bulunur?', options: ['Mitokondri', 'Çekirdek zarı', 'Ribozom', 'Kloroplast', 'Golgi aygıtı'], correctIndex: 2, explanation: 'Protein sentezleyen ribozom tüm hücrelerde ortaktır.' },
+  'lesson-membrane': { id: 'mc-membrane-2', question: 'Hipertonik ortama bırakılan bitki hücresinde görülen olay hangisidir?', options: ['Turgor artışı', 'Plazmoliz', 'Hemoliz', 'Bölünme', 'Deplazmoliz'], correctIndex: 1, explanation: 'Hipertonik ortamda su çıkar, protoplast çeperden ayrılır (plazmoliz).' },
+  'lesson-taxonomy': { id: 'mc-taxonomy-2', question: 'Sınıflandırmada türden üst âleme gidildikçe hangisi azalır?', options: ['Birey sayısı', 'Ortak özellik derecesi', 'Tür çeşitliliği', 'Kapsam', 'Gen havuzu çeşitliliği'], correctIndex: 1, explanation: 'Basamak yükseldikçe canlı sayısı ve çeşitlilik artar, ortak özellik azalır.' },
+  'lesson-biodiversity': { id: 'mc-biodiversity-2', question: 'Tohum gen bankasında türlerin saklanması hangi koruma türüdür?', options: ['In-situ', 'Ex-situ', 'Habitat restorasyonu', 'Doğal rezerv', 'Yapay seçilim'], correctIndex: 1, explanation: 'Yaşam alanı dışında saklama ex-situ korumadır.' },
 };
 
 const NEW_MINI_CHECKS: Record<string, LessonMiniCheck[]> = {
   'lesson-scientific-ethics': [
-    { id: 'mc-ethics-1', question: 'Başkasının metnini kaynak göstermeden kullanmak hangi etik ihlaldir?', options: ['Denatürasyon', 'İntihal', 'Ozmoz', 'Fagositoz'], correctIndex: 1, explanation: 'Kaynaksız kullanım intihaldir.' },
-    { id: 'mc-ethics-2', question: 'Hayvan deneylerinde “Reduce” ilkesi neyi hedefler?', options: ['Hayvan sayısını azaltmayı', 'Deney sayısını artırmayı', 'Acıyı artırmayı', 'Veriyi gizlemeyi'], correctIndex: 0, explanation: '3R’den Reduce, kullanılan hayvan sayısını en aza indirmektir.' },
+    { id: 'mc-ethics-1', question: 'Başkasının metnini kaynak göstermeden kullanmak hangi etik ihlaldir?', options: ['Denatürasyon', 'İntihal', 'Ozmoz', 'Fagositoz', 'Hakem değerlendirmesi'], correctIndex: 1, explanation: 'Kaynaksız kullanım intihaldir.' },
+    { id: 'mc-ethics-2', question: 'Hayvan deneylerinde “Reduce” ilkesi neyi hedefler?', options: ['Hayvan sayısını azaltmayı', 'Deney sayısını artırmayı', 'Acıyı artırmayı', 'Veriyi gizlemeyi', 'Hayvan başına acıyı azaltmayı'], correctIndex: 0, explanation: '3R’den Reduce, kullanılan hayvan sayısını en aza indirmektir.' },
   ],
   'lesson-active-transport': [
-    { id: 'mc-active-1', question: 'Aktif taşımayı pasif taşımadan ayıran temel özellik hangisidir?', options: ['ATP harcaması', 'Su kullanması', 'Yalnızca bitkilerde olması', 'Zar gerektirmemesi'], correctIndex: 0, explanation: 'Aktif taşıma ATP harcar ve gradyan tersine çalışabilir.' },
-    { id: 'mc-active-2', question: 'Makrofajın bakteriyi yutması hangi olaydır?', options: ['Ekzositoz', 'Fagositoz', 'Ozmoz', 'Basit difüzyon'], correctIndex: 1, explanation: 'Katı partikülün vezikülle alınması fagositozdur.' },
+    { id: 'mc-active-1', question: 'Aktif taşımayı pasif taşımadan ayıran temel özellik hangisidir?', options: ['ATP harcaması', 'Su kullanması', 'Yalnızca bitkilerde olması', 'Zar gerektirmemesi', 'Taşıyıcı protein kullanması'], correctIndex: 0, explanation: 'Aktif taşıma ATP harcar ve gradyan tersine çalışabilir.' },
+    { id: 'mc-active-2', question: 'Makrofajın bakteriyi yutması hangi olaydır?', options: ['Ekzositoz', 'Fagositoz', 'Ozmoz', 'Basit difüzyon', 'Pinositoz'], correctIndex: 1, explanation: 'Katı partikülün vezikülle alınması fagositozdur.' },
   ],
   'lesson-three-domains': [
-    { id: 'mc-domains-1', question: 'Eter bağlı dallı zar lipitleri hangi üst âlemin özelliğidir?', options: ['Bacteria', 'Archaea', 'Eukarya', 'Virüsler'], correctIndex: 1, explanation: 'Archaea zarları eter bağlı izoprenoit zincirleri taşır.' },
-    { id: 'mc-domains-2', question: 'Aşağıdakilerden hangisi üç üst âlemin hiçbirine ait değildir?', options: ['Escherichia coli', 'Bakteriyofaj T4', 'Saccharomyces cerevisiae', 'Homo sapiens'], correctIndex: 1, explanation: 'Virüsler hücresel olmadığından üç üst âlem dışında, ICTV ile sınıflandırılır.' },
+    { id: 'mc-domains-1', question: 'Eter bağlı dallı zar lipitleri hangi üst âlemin özelliğidir?', options: ['Bacteria', 'Archaea', 'Eukarya', 'Virüsler', 'Protista'], correctIndex: 1, explanation: 'Archaea zarları eter bağlı izoprenoit zincirleri taşır.' },
+    { id: 'mc-domains-2', question: 'Aşağıdakilerden hangisi üç üst âlemin hiçbirine ait değildir?', options: ['Escherichia coli', 'Bakteriyofaj T4', 'Saccharomyces cerevisiae', 'Homo sapiens', 'Methanococcus jannaschii'], correctIndex: 1, explanation: 'Virüsler hücresel olmadığından üç üst âlem dışında, ICTV ile sınıflandırılır.' },
   ],
   'lesson-cell-lab': [
-    { id: 'mc-celllab-1', question: 'Hem prokaryot hem ökaryot hücrede ortak bulunan yapı hangisidir?', options: ['Mitokondri', 'Ribozom', 'Kloroplast', 'Çekirdek zarı'], correctIndex: 1, explanation: 'Ribozom tüm hücrelerde protein sentezler.' },
-    { id: 'mc-celllab-2', question: 'Hücre zarının yalnızca bazı maddeleri geçirmesine ne denir?', options: ['Seçici geçirgenlik', 'Denatürasyon', 'Turgor', 'Plazmoliz'], correctIndex: 0, explanation: 'Seçici geçirgenlik zarlı yapının kontrollü geçiş özelliğidir.' },
+    { id: 'mc-celllab-1', question: 'Hem prokaryot hem ökaryot hücrede ortak bulunan yapı hangisidir?', options: ['Mitokondri', 'Ribozom', 'Kloroplast', 'Çekirdek zarı', 'Hücre duvarı'], correctIndex: 1, explanation: 'Ribozom tüm hücrelerde protein sentezler.' },
+    { id: 'mc-celllab-2', question: 'Hücre zarının yalnızca bazı maddeleri geçirmesine ne denir?', options: ['Seçici geçirgenlik', 'Denatürasyon', 'Turgor', 'Plazmoliz', 'Difüzyon'], correctIndex: 0, explanation: 'Seçici geçirgenlik zarlı yapının kontrollü geçiş özelliğidir.' },
   ],
 };
 

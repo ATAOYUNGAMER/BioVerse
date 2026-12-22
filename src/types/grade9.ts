@@ -174,8 +174,8 @@ export interface Grade9AudioManifest {
 export interface LessonMiniCheck {
   id: string;
   question: string;
-  options: [string, string, string, string];
-  correctIndex: 0 | 1 | 2 | 3;
+  options: [string, string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3 | 4;
   explanation: string;
 }
 
