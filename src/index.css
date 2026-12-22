@@ -343,6 +343,20 @@ html.dark .bio-text-gradient {
   pointer-events: none;
 }
 
+/* Mobil cihazlarda ağır GPU bulanıklığını azaltarak dokunma tepkisini hızlandır */
+@media (max-width: 767px) {
+  .bio-orb {
+    display: none;
+  }
+  .bio-glass,
+  .bio-panel,
+  .bio-panel-strong,
+  .bio-chip {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 /* ---------- Arka plan katmanları (kaldırıldı: sade düz zemin) ---------- */
 .bio-aurora { display: none; }
 

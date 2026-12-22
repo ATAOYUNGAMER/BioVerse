@@ -175,8 +175,8 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-900/[0.06] dark:border-white/[0.08] bg-white/75 dark:bg-[#050912]/70 bio-glass shadow-[0_18px_40px_-28px_rgba(15,23,42,0.35)] dark:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.9)]">
-        <div className="max-w-[1880px] mx-auto px-2 sm:px-4 lg:px-4 h-16 flex items-center gap-1.5 sm:gap-2 lg:gap-2">
+      <header className="sticky top-0 z-40 border-b border-slate-900/[0.06] dark:border-white/[0.08] bg-white/90 md:bg-white/75 dark:bg-[#050912]/90 md:dark:bg-[#050912]/70 bio-glass shadow-[0_18px_40px_-28px_rgba(15,23,42,0.35)] dark:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.9)]">
+        <div className="relative max-w-[1880px] mx-auto px-2 sm:px-4 lg:px-4 h-16 flex items-center gap-1.5 sm:gap-2 lg:gap-2">
           <button
             type="button"
             onClick={() => go('home')}
@@ -193,9 +193,9 @@ export const Header: React.FC = () => {
             </span>
           </button>
 
-          {/* Dinamik Ada Gezinmesi (sadece telefonlarda < 768px) */}
+          {/* Dinamik Ada Gezinmesi (sadece telefonlarda < 768px, tam ortalı) */}
           {ENABLE_DYNAMIC_ISLAND_NAV && (
-            <div className="md:hidden flex-1 min-w-0 flex items-center justify-center">
+            <div className="md:hidden absolute left-1/2 -translate-x-1/2 flex items-center justify-center">
               <DynamicIslandNav />
             </div>
           )}
