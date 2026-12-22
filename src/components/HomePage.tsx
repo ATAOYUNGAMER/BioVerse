@@ -125,7 +125,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-5 sm:space-y-9 pb-12">
       {/* ============ 1. GİRİŞ ============ */}
-      <section className="bio-card relative overflow-hidden rounded-[2.25rem] sm:rounded-[2.6rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-10">
+      <section className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-10">
         <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/25 dark:bg-blue-500/25" aria-hidden="true" />
         <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-violet-500/15 dark:bg-violet-600/20" aria-hidden="true" />
         <div className="relative grid lg:grid-cols-12 gap-7 lg:gap-10 items-center">
@@ -186,7 +186,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-5 flex items-center justify-center">
             <div className="relative w-full max-w-[290px] sm:max-w-[340px]">
               <div className="absolute -inset-4 rounded-[2.6rem] bg-gradient-to-br from-blue-500/35 via-cyan-400/20 to-violet-500/35 blur-2xl" aria-hidden="true" />
-              <div className="relative aspect-square rounded-[2rem] overflow-hidden bg-[#081320] border border-white/15 ring-1 ring-white/10 shadow-[0_30px_70px_-24px_rgba(2,6,23,0.85)]">
+              <div className="relative aspect-square rounded-[2.2rem] sm:rounded-[2.6rem] overflow-hidden bg-[#081320] border border-white/15 ring-1 ring-white/10 shadow-[0_30px_70px_-24px_rgba(2,6,23,0.85)]">
                 <img
                   src={bioverseLogo}
                   alt="Bioverse"
@@ -201,7 +201,7 @@ export const HomePage: React.FC = () => {
 
       {/* ============ 2. 9. SINIF & 3D LABORATUVAR ============ */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="bio-card relative overflow-hidden lg:col-span-7 rounded-[1.9rem] sm:rounded-[2.3rem] p-4 sm:p-6 flex flex-col justify-between">
+        <div className="bio-card relative overflow-hidden lg:col-span-7 rounded-[2.1rem] sm:rounded-[2.6rem] p-4 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -247,7 +247,7 @@ export const HomePage: React.FC = () => {
                   label: loc({ tr: 'Test', en: 'Tests' }),
                 },
               ].map((s) => (
-                <div key={s.label} className="rounded-2xl border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] px-3 py-2">
+                <div key={s.label} className="rounded-[1.15rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] px-3 py-2">
                   <div className="text-sm sm:text-lg font-bold text-slate-900 dark:text-white tabular-nums leading-none">
                     {s.value}
                   </div>
@@ -269,7 +269,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bio-card relative overflow-hidden lg:col-span-5 rounded-[1.9rem] sm:rounded-[2.3rem] p-4 sm:p-6 flex flex-col justify-between">
+        <div className="bio-card relative overflow-hidden lg:col-span-5 rounded-[2.1rem] sm:rounded-[2.6rem] p-4 sm:p-6 flex flex-col justify-between">
           <div>
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               {loc({ tr: '3D Laboratuvarlar', en: '3D Laboratories' })}
@@ -285,7 +285,7 @@ export const HomePage: React.FC = () => {
                   onClick={() => navigate('labs', lab.tabId)}
                   className="w-full flex items-center gap-2.5 sm:gap-3 py-2 sm:py-2.5 text-start group"
                 >
-                  <span className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-br from-blue-600/15 to-cyan-500/15 ring-1 ring-blue-500/15 grid place-items-center text-blue-700 dark:text-blue-300 group-hover:from-blue-600 group-hover:to-cyan-500 group-hover:text-white group-hover:ring-transparent transition-all">
+                  <span className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-gradient-to-br from-blue-600/15 to-cyan-500/15 ring-1 ring-blue-500/15 grid place-items-center text-blue-700 dark:text-blue-300 group-hover:from-blue-600 group-hover:to-cyan-500 group-hover:text-white group-hover:ring-transparent transition-all">
                     <Box className="w-4 h-4" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -322,7 +322,7 @@ export const HomePage: React.FC = () => {
             onClick={() => navigate(item.id)}
             className="group bio-card bio-lift rounded-full p-2.5 pe-4 sm:pe-5 text-start flex items-center gap-3.5"
           >
-            <span className={`w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br ${item.tone} text-white grid place-items-center shadow-[0_12px_26px_-12px_rgba(37,99,235,0.65)] ring-1 ring-white/20`}>
+            <span className={`w-11 h-11 shrink-0 rounded-full bg-gradient-to-br ${item.tone} text-white grid place-items-center shadow-[0_12px_26px_-12px_rgba(37,99,235,0.65)] ring-1 ring-white/20`}>
               {item.icon}
             </span>
             <span className="min-w-0 flex-1">
@@ -346,9 +346,9 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('scientists', scientistOfDay.id)}
-            className="group relative w-full h-full text-start bio-card bio-lift overflow-hidden flex flex-col rounded-[1.9rem] sm:rounded-[2.4rem] p-2.5 sm:p-3"
+            className="group relative w-full h-full text-start bio-card bio-lift overflow-hidden flex flex-col rounded-[2.1rem] sm:rounded-[2.6rem] p-2.5 sm:p-3"
           >
-            <div className="relative w-full h-48 sm:h-60 overflow-hidden rounded-[1.45rem] sm:rounded-[1.9rem] bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+            <div className="relative w-full h-48 sm:h-60 overflow-hidden rounded-[1.7rem] sm:rounded-[2.1rem] bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
               {scientistPhotoUrl ? (
                 <>
                   <img
@@ -403,9 +403,9 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('organisms', heroOrganism.id)}
-            className="group relative w-full h-full text-start bio-card bio-lift overflow-hidden flex flex-col rounded-[1.9rem] sm:rounded-[2.4rem] p-2.5 sm:p-3"
+            className="group relative w-full h-full text-start bio-card bio-lift overflow-hidden flex flex-col rounded-[2.1rem] sm:rounded-[2.6rem] p-2.5 sm:p-3"
           >
-            <div className="relative w-full h-48 sm:h-60 overflow-hidden rounded-[1.45rem] sm:rounded-[1.9rem] bg-slate-950">
+            <div className="relative w-full h-48 sm:h-60 overflow-hidden rounded-[1.7rem] sm:rounded-[2.1rem] bg-slate-950">
               <img
                 src={heroOrganism.image}
                 alt=""
@@ -444,10 +444,10 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ============ 5. GÜNÜN KISA BİLGİSİ ============ */}
-      <section className="bio-card relative overflow-hidden rounded-[1.9rem] sm:rounded-[2.3rem] px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4">
+      <section className="bio-card relative overflow-hidden rounded-[2.1rem] sm:rounded-full ps-5 sm:ps-7 pe-5 sm:pe-7 py-5 sm:py-6 flex items-center justify-between gap-4">
         <div className="bio-orb -start-12 -top-20 h-48 w-48 bg-cyan-400/25 dark:bg-cyan-500/20" aria-hidden="true" />
         <div className="relative min-w-0 flex items-start sm:items-center gap-3.5">
-          <span className="shrink-0 inline-flex w-11 h-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 text-white shadow-[0_14px_28px_-10px_rgba(37,99,235,0.75)] ring-1 ring-white/25">
+          <span className="shrink-0 inline-flex w-11 h-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 text-white shadow-[0_14px_28px_-10px_rgba(37,99,235,0.75)] ring-1 ring-white/25">
             <Sparkles className="w-5 h-5" />
           </span>
           <div className="min-w-0">
