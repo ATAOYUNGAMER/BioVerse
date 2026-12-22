@@ -165,31 +165,28 @@ export const DynamicIslandNav: React.FC = () => {
   return (
     <>
       {/* Kapalı Dinamik Ada Kapsülü */}
-      <motion.button
+      <button
         type="button"
-        layout
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
         aria-label={loc({ tr: 'Dinamik Ada Menüsü', en: 'Dynamic Island Menu' })}
-        whileTap={{ scale: 0.96 }}
-        transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-        className="relative inline-flex items-center gap-1.5 sm:gap-3 rounded-full bg-gradient-to-b from-slate-900/90 via-[#070d1c]/95 to-slate-950/95 text-white px-2.5 py-1.5 sm:px-4 sm:py-2 border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_14px_34px_-8px_rgba(2,6,23,0.6),0_0_0_1px_rgba(96,165,250,0.08),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl hover:border-sky-300/45 hover:shadow-[0_16px_38px_-8px_rgba(37,99,235,0.55)] transition-all max-w-[172px] sm:max-w-[280px]"
+        className="relative inline-flex items-center gap-1.5 sm:gap-3 rounded-full bg-gradient-to-b from-slate-900 via-[#070d1c] to-slate-950 text-white px-2.5 py-1.5 sm:px-4 sm:py-2 border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_8px_22px_-6px_rgba(2,6,23,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-sky-300/45 active:scale-95 touch-manipulation select-none cursor-pointer transition-[transform,border-color] duration-100 max-w-[172px] sm:max-w-[280px]"
       >
-        <span className="relative flex h-2 w-2 shrink-0">
+        <span className="relative flex h-2 w-2 shrink-0 pointer-events-none">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
         </span>
-        <span className={`shrink-0 ${currentItem.accent ?? 'text-emerald-300'}`}>{currentItem.icon}</span>
-        <span className="text-[11px] sm:text-xs font-semibold tracking-tight truncate">{currentLabel}</span>
-        <span className="hidden sm:inline-flex items-center rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-300">
+        <span className={`shrink-0 pointer-events-none ${currentItem.accent ?? 'text-emerald-300'}`}>{currentItem.icon}</span>
+        <span className="text-[11px] sm:text-xs font-semibold tracking-tight truncate pointer-events-none">{currentLabel}</span>
+        <span className="hidden sm:inline-flex items-center rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-300 pointer-events-none">
           {loc({ tr: 'Menü', en: 'Menu' })}
         </span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
+          className={`w-3.5 h-3.5 text-slate-400 shrink-0 pointer-events-none transition-transform duration-150 ${
             expanded ? 'rotate-180 text-emerald-300' : ''
           }`}
         />
-      </motion.button>
+      </button>
 
       {/* Genişlemiş Dinamik Ada Paneli */}
       <AnimatePresence>
@@ -202,18 +199,19 @@ export const DynamicIslandNav: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-slate-950/55 backdrop-blur-xs"
+              transition={{ duration: 0.14 }}
+              className="fixed inset-0 bg-slate-950/65 touch-manipulation"
             />
 
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-label="Bioverse Dynamic Island"
-              initial={{ opacity: 0, scale: 0.88, y: -16 }}
+              initial={{ opacity: 0, scale: 0.96, y: -8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: -12 }}
-              transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-              className="relative z-10 w-full max-w-md rounded-3xl bg-gradient-to-b from-[#0b1226] via-[#070d1c] to-slate-950 text-white border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_30px_80px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(96,165,250,0.08),inset_0_1px_0_rgba(255,255,255,0.1)] p-3.5 sm:p-5 space-y-3.5 max-h-[80vh] overflow-y-auto"
+              exit={{ opacity: 0, scale: 0.96, y: -6 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+              className="relative z-10 w-full max-w-md rounded-3xl bg-gradient-to-b from-[#0b1226] via-[#070d1c] to-slate-950 text-white border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)] p-3.5 sm:p-5 space-y-3.5 max-h-[80vh] overflow-y-auto overscroll-contain"
             >
               {/* Üst Bar: Ada Başlığı ve Araçlar */}
               <div className="flex items-center justify-between gap-2">
