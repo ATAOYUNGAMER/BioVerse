@@ -26,14 +26,14 @@ export const PlantCarePage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-16">
-      <header className="relative overflow-hidden rounded-[2rem] bio-panel-strong p-6 sm:p-8">
-        <div className="absolute -top-24 -end-16 w-72 h-72 rounded-full bg-emerald-400/15 blur-[90px]" aria-hidden="true" />
+      <header className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] p-6 sm:p-8">
+        <div className="bio-orb -top-24 -end-16 w-72 h-72 bg-emerald-400/15" aria-hidden="true" />
         <div className="relative">
           <span className="bio-chip">
             <Leaf className="w-3.5 h-3.5" />
             {loc({ tr: 'Pratik bitki bilimi', en: 'Practical plant science' })}
           </span>
-          <h1 className="mt-2.5 text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight bio-text-gradient">
             {loc({ tr: 'Bitki Bakımı', en: 'Plant Care' })}
           </h1>
           <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-300 leading-relaxed">

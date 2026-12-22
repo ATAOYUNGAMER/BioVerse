@@ -226,8 +226,8 @@ export const LabsHubPage: React.FC = () => {
       </nav>
 
       {/* ============ 3. ÇALIŞMA ALANI ============ */}
-      <section className="bio-card overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] min-w-0">
-        <div className="flex items-center gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-900/[0.06] dark:border-white/10">
+      <section className="bio-card rounded-[2.2rem] sm:rounded-[2.8rem] min-w-0">
+        <div className="flex items-center gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-900/[0.06] dark:border-white/10 rounded-t-[2.2rem] sm:rounded-t-[2.8rem]">
           <span className="w-9 h-9 shrink-0 rounded-full bg-gradient-to-br from-blue-600/15 to-cyan-500/15 ring-1 ring-blue-500/15 grid place-items-center text-blue-700 dark:text-blue-300">
             {activeMeta.icon}
           </span>
@@ -241,7 +241,7 @@ export const LabsHubPage: React.FC = () => {
             {L(lang, 'Etkileşimli', 'Interactive')}
           </span>
         </div>
-        <div className="labs-scope p-0 min-w-0 w-full overflow-x-hidden">
+        <div className="labs-scope p-2 sm:p-3.5 min-w-0 w-full">
           {activeTab === 'cell-3d' && <Cell3DLab lang={lang} isDark={isDark} />}
           {activeTab === 'interactive-bio' && <InteractiveBiologyLab lang={lang} isDark={isDark} />}
           {activeTab === 'dna-3d' && <Dna3DLab lang={lang} isDark={isDark} />}

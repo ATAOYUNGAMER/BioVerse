@@ -184,7 +184,7 @@ html:not(.dark) .bg-white {
 .bio-panel {
   background: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.74));
   border: 1px solid var(--bio-line);
-  border-radius: 1.25rem;
+  border-radius: 1.85rem;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.75) inset,
     0 20px 45px -28px rgba(15, 23, 42, 0.28);
@@ -208,7 +208,7 @@ html.dark .bio-panel {
 .bio-panel-strong {
   background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.8));
   border: 1px solid var(--bio-line);
-  border-radius: 1.25rem;
+  border-radius: 1.85rem;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.85) inset,
     0 22px 50px -26px rgba(15, 23, 42, 0.26);
@@ -351,6 +351,7 @@ html.dark .bio-text-gradient {
   .bio-glass,
   .bio-panel,
   .bio-panel-strong,
+  .bio-card,
   .bio-chip {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

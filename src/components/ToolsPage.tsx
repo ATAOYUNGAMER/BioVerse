@@ -239,12 +239,12 @@ export const ToolsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-16">
-      <div className="relative overflow-hidden rounded-[2rem] bio-panel-strong px-5 sm:px-6 py-5">
-        <div className="absolute -top-24 -end-16 w-64 h-64 rounded-full bg-emerald-400/15 blur-[80px]" aria-hidden="true" />
+      <div className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] px-5 sm:px-7 py-5 sm:py-6">
+        <div className="bio-orb -top-24 -end-16 w-64 h-64 bg-blue-400/15" aria-hidden="true" />
         <span className="bio-chip">
           {loc({ tr: 'Çalışma, karşılaştırma ve simülasyon merkezi', en: 'Study, comparison & simulation workbench'})}
         </span>
-        <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mt-2.5">
+        <h1 className="text-2xl sm:text-4xl font-extrabold bio-text-gradient tracking-tight mt-2.5">
           {t('nav.tools')}
         </h1>
       </div>

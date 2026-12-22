@@ -73,11 +73,11 @@ export const DomainsPage: React.FC<DomainsPageProps> = ({ section }) => {
 
   return (
     <div className="space-y-6 pb-16">
-      <div className="bio-panel px-5 py-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-slate-100 dark:bg-white/10 shrink-0">{sectionHeader.icon}</div>
+      <div className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] px-5 sm:px-7 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600/15 to-cyan-500/15 ring-1 ring-blue-500/20 grid place-items-center text-blue-700 dark:text-blue-300 shrink-0">{sectionHeader.icon}</div>
           <div>
-            <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold bio-text-gradient tracking-tight">
               {sectionHeader.title}
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">{sectionHeader.subtitle}</p>

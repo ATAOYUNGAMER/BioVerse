@@ -184,9 +184,9 @@ export const HumanBiologyPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-16">
-      <div className="bio-panel px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] px-5 sm:px-7 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold bio-text-gradient tracking-tight">
             {t('human.title')}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">{t('human.subtitle')}</p>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Check,
@@ -105,14 +106,12 @@ export const CellLabMobileIsland: React.FC<CellLabMobileIslandProps> = ({
     <div className="sm:hidden">
       {/* Kapalı Dinamik Ada Kapsülü */}
       <div className="flex justify-center">
-        <motion.button
+        <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-label={L(lang, '3D Hücre Menüsü', '3D Cell Menu')}
-          whileTap={{ scale: 0.96 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-          className="relative inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-slate-950 via-teal-950/90 to-slate-950 text-white px-2.5 py-1.5 border border-cyan-400/25 ring-1 ring-inset ring-white/10 shadow-[0_10px_28px_rgba(8,51,68,0.45)] backdrop-blur-xl max-w-[240px]"
+          className="relative inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-slate-950 via-teal-950/90 to-slate-950 text-white px-2.5 py-1.5 border border-cyan-400/25 ring-1 ring-inset ring-white/10 shadow-[0_10px_28px_rgba(8,51,68,0.45)] active:scale-95 touch-manipulation select-none transition-transform duration-100 max-w-[240px]"
         >
           <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
             <span className="absolute -inset-0.5 rounded-full bg-cyan-400/30" />
@@ -127,33 +126,36 @@ export const CellLabMobileIsland: React.FC<CellLabMobileIslandProps> = ({
               open ? 'rotate-180 text-cyan-300' : ''
             }`}
           />
-        </motion.button>
+        </button>
       </div>
 
       {/* Genişlemiş Ada Paneli */}
-      <AnimatePresence>
-        {open && (
-          <div className="fixed inset-0 z-50 flex items-start justify-center pt-2.5 px-4">
-            <motion.button
-              type="button"
-              aria-label={L(lang, 'Menüyü kapat', 'Close menu')}
-              onClick={() => setOpen(false)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-slate-950/55 backdrop-blur-xs"
-            />
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <div className="fixed inset-0 z-50 flex items-start justify-center pt-2.5 px-4">
+                <motion.button
+                  type="button"
+                  aria-label={L(lang, 'Menüyü kapat', 'Close menu')}
+                  onClick={() => setOpen(false)}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.14 }}
+                  className="fixed inset-0 bg-slate-950/65 touch-manipulation"
+                />
 
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={L(lang, '3D Hücre Kontrolleri', '3D Cell Controls')}
-              initial={{ opacity: 0, scale: 0.9, y: -14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: -10 }}
-              transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-              className="relative z-10 w-full max-w-sm rounded-3xl bg-slate-950 text-white border border-white/15 shadow-[0_24px_60px_rgba(2,6,23,0.7)] p-3.5 space-y-3 max-h-[78vh] overflow-y-auto"
-            >
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={L(lang, '3D Hücre Kontrolleri', '3D Cell Controls')}
+                  initial={{ opacity: 0, scale: 0.96, y: -8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -6 }}
+                  transition={{ duration: 0.16, ease: 'easeOut' }}
+                  className="relative z-10 w-full max-w-sm rounded-3xl bg-slate-950 text-white border border-white/15 shadow-[0_24px_60px_rgba(2,6,23,0.7)] p-3.5 space-y-3 max-h-[78vh] overflow-y-auto overscroll-contain"
+                >
               {/* Başlık */}
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -334,10 +336,12 @@ export const CellLabMobileIsland: React.FC<CellLabMobileIslandProps> = ({
                   />
                 </label>
               </div>
-            </motion.div>
-          </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </div>
   );
 };
