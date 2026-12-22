@@ -185,8 +185,10 @@ export const DesktopMacIslandNav: React.FC = () => {
           : null;
 
   const pillBtn = (active: boolean) =>
-    `relative z-10 shrink-0 inline-flex items-center gap-1 2xl:gap-1.5 rounded-full px-2 xl:px-2.5 2xl:px-3.5 py-2 text-sm xl:text-base font-medium whitespace-nowrap transition-colors ${
-      active ? 'text-slate-950 font-semibold' : 'text-slate-200 hover:text-white hover:bg-white/10'
+    `relative z-10 shrink-0 inline-flex items-center gap-1 2xl:gap-1.5 rounded-full px-2 xl:px-2.5 2xl:px-3.5 py-2 text-sm xl:text-base font-medium whitespace-nowrap transition-all duration-200 ${
+      active
+        ? 'text-slate-950 font-semibold'
+        : 'text-slate-200/90 hover:text-white hover:bg-white/10 hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]'
     }`;
 
   const activeGroupObj = openGroup ? ALL_GROUPS.find((g) => g.id === openGroup) ?? null : null;
@@ -212,7 +214,7 @@ export const DesktopMacIslandNav: React.FC = () => {
               // açık grubun kapsülü ayrı bir kimlikle (morph olmadan) çizilir.
               layoutId={isOpen ? 'desktop-mac-island-pill-open' : 'desktop-mac-island-pill'}
               transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-              className="absolute inset-0 -z-10 rounded-full bg-white"
+              className="absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-white via-white to-blue-100 shadow-[0_6px_18px_-4px_rgba(96,165,250,0.55),inset_0_1px_0_rgba(255,255,255,0.9)]"
             />
           )}
           {group.id === 'grade9' && <BookOpen className="w-4 h-4 xl:w-[18px] xl:h-[18px] shrink-0" />}
@@ -276,7 +278,7 @@ export const DesktopMacIslandNav: React.FC = () => {
           <motion.span
             layoutId="desktop-mac-island-pill"
             transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-            className="absolute inset-0 -z-10 rounded-full bg-white"
+            className="absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-white via-white to-blue-100 shadow-[0_6px_18px_-4px_rgba(96,165,250,0.55),inset_0_1px_0_rgba(255,255,255,0.9)]"
           />
         )}
         {item.icon}
@@ -292,7 +294,7 @@ export const DesktopMacIslandNav: React.FC = () => {
         // yarıya kırpar (tam yuvarlak görünür). Böylece açılırken köşe yarıçapı
         // animasyonu oluşmaz ve köşeler bozulmaz. Alt menü büyürken içerik taşmasın
         // diye kırpma yalnızca genişleyen ada modunda uygulanır.
-        className={`absolute start-1/2 -translate-x-1/2 rtl:translate-x-1/2 top-0 z-50 w-fit max-w-full bg-gradient-to-b from-slate-900/95 to-slate-950/95 text-white border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_14px_40px_rgba(2,6,23,0.48)] backdrop-blur-2xl rounded-[26px] ${
+        className={`absolute start-1/2 -translate-x-1/2 rtl:translate-x-1/2 top-0 z-50 w-fit max-w-full bg-gradient-to-b from-slate-900/90 via-[#070d1c]/95 to-slate-950/95 text-white border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_20px_50px_-8px_rgba(2,6,23,0.6),0_0_0_1px_rgba(96,165,250,0.07),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl rounded-[26px] ${
           ENABLE_EXPANDING_ISLAND_SUBMENU ? 'overflow-hidden' : ''
         }`}
       >
@@ -314,14 +316,14 @@ export const DesktopMacIslandNav: React.FC = () => {
                 <motion.span
                   layoutId="desktop-mac-island-pill"
                   transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-                  className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_2px_10px_rgba(255,255,255,0.25)]"
+                  className="absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-white via-white to-blue-100 shadow-[0_6px_18px_-4px_rgba(96,165,250,0.55),inset_0_1px_0_rgba(255,255,255,0.9)]"
                 />
               )}
               <Home className="w-4 h-4 shrink-0" />
               <span>{loc({ tr: 'Ana Sayfa', en: 'Home' })}</span>
             </button>
 
-            <span className="h-4 w-px bg-white/15 mx-0.5 shrink-0" aria-hidden="true" />
+            <span className="h-5 w-px bg-gradient-to-b from-transparent via-white/25 to-transparent mx-0.5 shrink-0" aria-hidden="true" />
 
             {/* Sol taraf: lise ile ilgili içerikler */}
             <nav aria-label="Lise içerikleri" className="flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 shrink-0">
@@ -332,7 +334,7 @@ export const DesktopMacIslandNav: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 shrink-0">
-              <span className="h-5 w-px bg-white/25 mx-1 shrink-0" aria-hidden="true" />
+              <span className="h-6 w-px bg-gradient-to-b from-transparent via-sky-200/35 to-transparent mx-1 shrink-0" aria-hidden="true" />
 
               {/* Sağ taraf: etkinlikler, laboratuvarlar, keşif ve araçlar */}
               <nav aria-label="Etkinlik ve laboratuvarlar" className="flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 shrink-0">
@@ -343,13 +345,13 @@ export const DesktopMacIslandNav: React.FC = () => {
           </div>
 
           {/* Sağ: Sistem Araçları Kapsülü */}
-          <div className="shrink-0 flex items-center gap-0.5 rounded-full bg-white/[0.07] border border-white/10 px-1 py-0.5">
+          <div className="shrink-0 flex items-center gap-0.5 rounded-full bg-gradient-to-b from-white/[0.1] to-white/[0.04] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] px-1 py-0.5">
             <button
               type="button"
               onClick={() => go('search')}
               aria-label={t('nav.search')}
               className={`p-1.5 rounded-full transition-colors ${
-                activeSection === 'search' ? 'bg-white text-slate-950' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                activeSection === 'search' ? 'bg-gradient-to-b from-white to-blue-100 text-slate-950 shadow-[0_4px_12px_-2px_rgba(96,165,250,0.5)]' : 'text-slate-300 hover:bg-white/15 hover:text-white'
               }`}
             >
               <Search className="w-3.5 h-3.5" />
@@ -359,7 +361,7 @@ export const DesktopMacIslandNav: React.FC = () => {
               type="button"
               onClick={() => setLanguageModalOpen(true)}
               aria-label="Language"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold text-slate-300 hover:bg-white/15 hover:text-white transition-colors"
             >
               <Globe2 className="w-3.5 h-3.5" />
               <span>{langMeta.code.toUpperCase()}</span>
@@ -369,7 +371,7 @@ export const DesktopMacIslandNav: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t('common.lightTheme') : t('common.darkTheme')}
-              className="p-1.5 rounded-full text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+              className="p-1.5 rounded-full text-slate-300 hover:bg-white/15 hover:text-white transition-colors"
             >
               {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
@@ -379,7 +381,7 @@ export const DesktopMacIslandNav: React.FC = () => {
               onClick={() => go('settings')}
               aria-label={t('nav.settings')}
               className={`p-1.5 rounded-full transition-colors ${
-                activeSection === 'settings' ? 'bg-white text-slate-950' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                activeSection === 'settings' ? 'bg-gradient-to-b from-white to-blue-100 text-slate-950 shadow-[0_4px_12px_-2px_rgba(96,165,250,0.5)]' : 'text-slate-300 hover:bg-white/15 hover:text-white'
               }`}
             >
               <Settings className="w-3.5 h-3.5" />
@@ -400,12 +402,14 @@ export const DesktopMacIslandNav: React.FC = () => {
               className="overflow-hidden"
             >
               <div className="px-4 pt-2.5 pb-4 border-t border-white/10">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300/90">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-sky-300/20 bg-sky-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-sky-200">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_8px_rgba(125,211,252,0.9)]" />
                     {loc({ tr: activeGroupObj.labelTr, en: activeGroupObj.labelEn })}
                   </span>
-                  <span className="text-[10px] text-slate-400">
-                    {loc({ tr: 'Kapatmak için Esc veya dışarı tıkla', en: 'Press Esc or click outside to close' })}
+                  <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] text-slate-400">
+                    <kbd className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">Esc</kbd>
+                    {loc({ tr: 'veya dışarı tıkla', en: 'or click outside' })}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
@@ -418,13 +422,13 @@ export const DesktopMacIslandNav: React.FC = () => {
                         type="button"
                         role="menuitem"
                         onClick={() => go(item.id, item.sub)}
-                        className={`flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-start border transition ${
+                        className={`group/item flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-start border transition-all duration-200 ${
                           active
-                            ? 'bg-emerald-500/20 border-emerald-400/60 text-white font-semibold'
-                            : 'bg-white/[0.06] border-white/10 text-slate-200 hover:bg-white/12 hover:border-white/25'
+                            ? 'bg-gradient-to-r from-sky-400/25 to-cyan-400/10 border-sky-300/50 text-white font-semibold shadow-[0_10px_24px_-14px_rgba(56,189,248,0.8)]'
+                            : 'bg-gradient-to-br from-white/[0.07] to-white/[0.03] border-white/10 text-slate-200 hover:border-sky-300/30 hover:from-white/[0.12] hover:to-white/[0.05] hover:-translate-y-0.5'
                         }`}
                       >
-                        <span className="w-8 h-8 rounded-xl bg-white/10 grid place-items-center shrink-0 text-emerald-300">
+                        <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400/25 to-cyan-400/10 ring-1 ring-white/10 grid place-items-center shrink-0 text-sky-200 group-hover/item:scale-105 transition-transform">
                           {item.icon}
                         </span>
                         <span className="text-xs font-semibold truncate">{label}</span>

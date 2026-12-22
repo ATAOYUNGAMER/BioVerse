@@ -180,7 +180,7 @@ export const DynamicIslandNav: React.FC = () => {
         aria-label={loc({ tr: 'Dinamik Ada Menüsü', en: 'Dynamic Island Menu' })}
         whileTap={{ scale: 0.96 }}
         transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-        className="relative inline-flex items-center gap-1.5 sm:gap-3 rounded-full bg-gradient-to-b from-slate-900/95 to-slate-950/95 text-white px-2.5 py-1.5 sm:px-4 sm:py-2 border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_10px_28px_rgba(2,6,23,0.45)] backdrop-blur-xl hover:border-emerald-400/45 transition-colors max-w-[172px] sm:max-w-[280px]"
+        className="relative inline-flex items-center gap-1.5 sm:gap-3 rounded-full bg-gradient-to-b from-slate-900/90 via-[#070d1c]/95 to-slate-950/95 text-white px-2.5 py-1.5 sm:px-4 sm:py-2 border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_14px_34px_-8px_rgba(2,6,23,0.6),0_0_0_1px_rgba(96,165,250,0.08),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl hover:border-sky-300/45 hover:shadow-[0_16px_38px_-8px_rgba(37,99,235,0.55)] transition-all max-w-[172px] sm:max-w-[280px]"
       >
         <span className="relative flex h-2 w-2 shrink-0">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -220,7 +220,7 @@ export const DynamicIslandNav: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: -12 }}
               transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-              className="relative z-10 w-full max-w-md rounded-3xl bg-slate-950 text-white border border-white/15 shadow-[0_24px_60px_rgba(2,6,23,0.7)] p-3.5 sm:p-5 space-y-3 max-h-[80vh] overflow-y-auto"
+              className="relative z-10 w-full max-w-md rounded-3xl bg-gradient-to-b from-[#0b1226] via-[#070d1c] to-slate-950 text-white border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_30px_80px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(96,165,250,0.08),inset_0_1px_0_rgba(255,255,255,0.1)] p-3.5 sm:p-5 space-y-3.5 max-h-[80vh] overflow-y-auto"
             >
               {/* Üst Bar: Ada Başlığı ve Araçlar */}
               <div className="flex items-center justify-between gap-2">
@@ -287,10 +287,10 @@ export const DynamicIslandNav: React.FC = () => {
                       key={item.id}
                       type="button"
                       onClick={() => go(item.id)}
-                      className={`flex items-center gap-2 rounded-2xl px-3 py-2 text-start border transition ${
+                      className={`flex items-center gap-2 rounded-2xl px-3 py-2 text-start border transition-all duration-200 ${
                         active
-                          ? 'bg-emerald-500/20 border-emerald-400/60 text-white'
-                          : 'bg-white/[0.06] border-white/10 text-slate-200 hover:bg-white/12'
+                          ? 'bg-gradient-to-r from-sky-400/25 to-cyan-400/10 border-sky-300/50 text-white shadow-[0_10px_24px_-14px_rgba(56,189,248,0.8)]'
+                          : 'bg-gradient-to-br from-white/[0.08] to-white/[0.03] border-white/10 text-slate-200 hover:border-sky-300/30 hover:from-white/[0.12] transition-colors'
                       }`}
                     >
                       <span className={`shrink-0 ${item.accent ?? 'text-emerald-300'}`}>{item.icon}</span>
@@ -303,7 +303,7 @@ export const DynamicIslandNav: React.FC = () => {
               </div>
 
               {/* Konu Grupları: sol kolon lise, sağ kolon lise dışı */}
-              <div className="grid grid-cols-2 gap-3 pt-1 border-t border-white/10">
+              <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
                 <div>
                   {TOPIC_GROUPS.filter((group) => !group.other).map((group) => (
                     <div key={group.id}>
@@ -322,7 +322,7 @@ export const DynamicIslandNav: React.FC = () => {
                               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium border transition ${
                                 active
                                   ? 'bg-white text-slate-950 border-white font-semibold'
-                                  : 'bg-white/[0.05] border-white/10 text-slate-200 hover:bg-white/12'
+                                  : 'bg-white/[0.06] border-white/10 text-slate-200 hover:bg-sky-400/15 hover:border-sky-300/30 transition-colors'
                               }`}
                             >
                               {item.icon}
@@ -352,7 +352,7 @@ export const DynamicIslandNav: React.FC = () => {
                               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-medium border transition ${
                                 active
                                   ? 'bg-white text-slate-950 border-white font-semibold'
-                                  : 'bg-white/[0.05] border-white/10 text-slate-200 hover:bg-white/12'
+                                  : 'bg-white/[0.06] border-white/10 text-slate-200 hover:bg-sky-400/15 hover:border-sky-300/30 transition-colors'
                               }`}
                             >
                               {item.icon}

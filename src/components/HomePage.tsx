@@ -333,7 +333,9 @@ export const HomePage: React.FC = () => {
                 {item.subtitle}
               </span>
             </span>
-            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-300 transition shrink-0 rtl:rotate-180" />
+            <span className="shrink-0 w-8 h-8 rounded-full grid place-items-center bg-slate-900/[0.04] dark:bg-white/[0.06] text-slate-400 group-hover:bg-blue-600 group-hover:text-white dark:group-hover:bg-blue-500 transition-colors">
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </span>
           </button>
         ))}
       </section>
@@ -344,51 +346,55 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('scientists', scientistOfDay.id)}
-            className="group w-full h-full text-start bio-panel bio-panel-round bio-lift overflow-hidden flex flex-col"
+            className="group relative w-full h-full text-start bio-panel bio-panel-round bio-lift overflow-hidden flex flex-col"
           >
-            <div className="relative w-full aspect-[16/10] max-h-[150px] sm:max-h-[240px] bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 overflow-hidden">
+            <div className="relative w-full h-48 sm:h-60 overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
               {scientistPhotoUrl ? (
                 <>
                   <img
                     src={scientistPhotoUrl}
                     alt=""
                     aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-35"
+                    className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-40 saturate-150"
                   />
                   <img
                     src={scientistPhotoUrl}
                     alt={scientistOfDay.name}
                     onError={() => setScientistPhotoUrl(null)}
-                    className="relative w-full h-full object-contain group-hover:scale-[1.02] transition duration-500"
+                    className="relative w-full h-full object-contain p-2 sm:p-3 drop-shadow-[0_18px_30px_rgba(2,6,23,0.55)] group-hover:scale-[1.04] transition-transform duration-500"
                   />
                 </>
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-emerald-900/80 via-slate-900 to-teal-950">
-                  <span className="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 text-white font-black text-xl grid place-items-center">
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-900/80 via-slate-900 to-cyan-950">
+                  <span className="w-20 h-20 rounded-3xl bg-white/10 border border-white/15 text-white font-black text-2xl grid place-items-center backdrop-blur-md shadow-[0_18px_40px_-16px_rgba(37,99,235,0.8)]">
                     {scientistInitials}
-                  </span>
-                  <span className="text-xs font-medium text-emerald-200/80">
-                    {loc(scientistFieldLabel)}
                   </span>
                 </div>
               )}
-              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md ring-1 ring-white/15 text-xs font-medium text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-transparent" aria-hidden="true" />
+              <span className="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-slate-950/55 backdrop-blur-md ring-1 ring-white/15 text-[11px] font-medium text-white">
                 {scientistOfDay.years}
               </span>
-            </div>
-            <div className="px-3 py-2.5 sm:px-4 sm:py-3.5 flex-1 flex items-start justify-between gap-2.5 sm:gap-3">
-              <div className="min-w-0">
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {loc({ tr: 'Günün Bilim İnsanı', en: 'Scientist of the Day' })}
-                </div>
-                <div className="text-[13px] sm:text-sm font-semibold text-slate-900 dark:text-white truncate">
+              <span className="absolute top-3 end-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/20 text-[10px] font-semibold uppercase tracking-wider text-sky-100">
+                <Sparkles className="w-3 h-3 text-sky-300" />
+                {loc({ tr: 'Günün Bilim İnsanı', en: 'Scientist of the Day' })}
+              </span>
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                <div className="text-base sm:text-xl font-bold text-white truncate drop-shadow-sm">
                   {scientistOfDay.name}
                 </div>
-                <p className="mt-1 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
-                  {loc(scientistOfDay.bio)}
-                </p>
+                <div className="mt-0.5 text-[11px] sm:text-xs font-medium text-sky-200/90 truncate">
+                  {loc(scientistFieldLabel)}
+                </div>
               </div>
-              <ArrowRight className="w-4 h-4 mt-1 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition rtl:rotate-180 shrink-0" />
+            </div>
+            <div className="p-4 sm:p-5 flex-1 flex items-center justify-between gap-4">
+              <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                {loc(scientistOfDay.bio)}
+              </p>
+              <span className="shrink-0 w-9 h-9 rounded-full grid place-items-center bg-slate-900/[0.04] dark:bg-white/[0.06] text-slate-500 dark:text-slate-300 ring-1 ring-slate-900/[0.06] dark:ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-500 transition-colors">
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </span>
             </div>
           </button>
         )}
@@ -397,58 +403,65 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('organisms', heroOrganism.id)}
-            className="group w-full h-full text-start bio-panel bio-panel-round bio-lift overflow-hidden flex flex-col"
+            className="group relative w-full h-full text-start bio-panel bio-panel-round bio-lift overflow-hidden flex flex-col"
           >
-            <div className="relative w-full aspect-[16/10] max-h-[150px] sm:max-h-[240px] bg-slate-950 overflow-hidden">
+            <div className="relative w-full h-48 sm:h-60 overflow-hidden bg-slate-950">
               <img
                 src={heroOrganism.image}
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-40"
+                className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-45 saturate-150"
               />
               <img
                 src={heroOrganism.image}
                 alt={heroOrganism.scientificName}
-                className="relative w-full h-full object-contain group-hover:scale-[1.02] transition duration-500"
+                className="relative w-full h-full object-contain p-1 group-hover:scale-[1.04] transition-transform duration-500"
               />
-              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md ring-1 ring-white/15 text-xs font-medium text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" aria-hidden="true" />
+              <span className="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-slate-950/55 backdrop-blur-md ring-1 ring-white/15 text-[11px] font-medium italic text-white">
                 {heroOrganism.scientificName}
               </span>
-            </div>
-            <div className="px-3 py-2.5 sm:px-4 sm:py-3.5 flex-1 flex items-start justify-between gap-2.5 sm:gap-3">
-              <div className="min-w-0">
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {loc({ tr: 'Günün Canlısı', en: 'Organism of the Day' })}
-                </div>
-                <div className="text-[13px] sm:text-sm font-semibold text-slate-900 dark:text-white truncate">
+              <span className="absolute top-3 end-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md ring-1 ring-white/20 text-[10px] font-semibold uppercase tracking-wider text-sky-100">
+                <Microscope className="w-3 h-3 text-sky-300" />
+                {loc({ tr: 'Günün Canlısı', en: 'Organism of the Day' })}
+              </span>
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                <div className="text-base sm:text-xl font-bold text-white truncate drop-shadow-sm">
                   {loc(heroOrganism.commonName)}
                 </div>
-                <p className="mt-1 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
-                  {loc(heroOrganism.summary)}
-                </p>
               </div>
-              <ArrowRight className="w-4 h-4 mt-1 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition rtl:rotate-180 shrink-0" />
+            </div>
+            <div className="p-4 sm:p-5 flex-1 flex items-center justify-between gap-4">
+              <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                {loc(heroOrganism.summary)}
+              </p>
+              <span className="shrink-0 w-9 h-9 rounded-full grid place-items-center bg-slate-900/[0.04] dark:bg-white/[0.06] text-slate-500 dark:text-slate-300 ring-1 ring-slate-900/[0.06] dark:ring-white/10 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-500 transition-colors">
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </span>
             </div>
           </button>
         )}
       </section>
 
-      {/* ============ 4. GÜNÜN KISA BİLGİSİ ============ */}
-      <section className="bio-panel bio-panel-round px-4 py-3.5 flex items-center justify-between gap-3">
-        <div className="min-w-0 flex items-start sm:items-center gap-3">
-          <span className="shrink-0 inline-flex w-9 h-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-[0_10px_22px_-10px_rgba(37,99,235,0.7)]">
-            <Sparkles className="w-4 h-4" />
+      {/* ============ 5. GÜNÜN KISA BİLGİSİ ============ */}
+      <section className="relative overflow-hidden bio-panel bio-panel-round px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4">
+        <div className="bio-orb -start-12 -top-20 h-48 w-48 bg-cyan-400/25 dark:bg-cyan-500/20" aria-hidden="true" />
+        <div className="relative min-w-0 flex items-start sm:items-center gap-3.5">
+          <span className="shrink-0 inline-flex w-11 h-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 text-white shadow-[0_14px_28px_-10px_rgba(37,99,235,0.75)] ring-1 ring-white/25">
+            <Sparkles className="w-5 h-5" />
           </span>
-          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-            <span className="font-semibold text-slate-900 dark:text-white me-1.5">{t('home.factOfDay')}:</span>
-            {loc(activeFact)}
-          </p>
+          <div className="min-w-0">
+            <span className="bio-chip mb-1.5">{t('home.factOfDay')}</span>
+            <p className="text-[13px] sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              {loc(activeFact)}
+            </p>
+          </div>
         </div>
         <button
           type="button"
           onClick={() => setFactOffset((n) => n + 1)}
           aria-label={t('home.newRandom')}
-          className="shrink-0 p-2 rounded-full border border-slate-900/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.06] text-slate-500 dark:text-slate-300 hover:border-blue-500/40 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
+          className="relative shrink-0 w-10 h-10 rounded-full grid place-items-center border border-slate-900/10 dark:border-white/12 bg-white/70 dark:bg-white/[0.06] text-slate-500 dark:text-slate-300 shadow-[0_10px_24px_-16px_rgba(37,99,235,0.6)] hover:border-blue-500/40 hover:text-blue-600 dark:hover:text-blue-300 hover:rotate-180 transition-all duration-300"
         >
           <RefreshCw className="w-4 h-4" />
         </button>
