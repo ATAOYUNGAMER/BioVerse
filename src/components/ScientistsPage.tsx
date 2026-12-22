@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Brain,
   Bug,
@@ -150,14 +151,12 @@ const FieldIsland: React.FC<{ active: FieldFilter; onSelect: (id: FieldFilter) =
   return (
     <div className="sm:hidden">
       <div className="flex justify-center">
-        <motion.button
+        <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-label={loc({ tr: 'Alan seçici', en: 'Field selector' })}
-          whileTap={{ scale: 0.96 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-          className="relative inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-950/95 via-slate-950/95 to-indigo-950/95 text-white px-3 py-1.5 border border-violet-400/25 ring-1 ring-inset ring-white/10 shadow-[0_10px_28px_rgba(76,29,149,0.4)] backdrop-blur-xl max-w-[250px]"
+          className="relative inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-950 via-slate-950 to-indigo-950 text-white px-3 py-1.5 border border-violet-400/25 ring-1 ring-inset ring-white/10 shadow-[0_10px_28px_rgba(76,29,149,0.4)] active:scale-95 touch-manipulation select-none transition-transform duration-100 max-w-[250px]"
         >
           <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
             <span className="absolute -inset-0.5 rounded-full bg-violet-400/35" />
@@ -173,31 +172,34 @@ const FieldIsland: React.FC<{ active: FieldFilter; onSelect: (id: FieldFilter) =
               open ? 'rotate-180 text-violet-300' : ''
             }`}
           />
-        </motion.button>
+        </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <div className="fixed inset-0 z-50 flex items-start justify-center pt-2.5 px-4">
-            <motion.button
-              type="button"
-              aria-label={loc({ tr: 'Menüyü kapat', en: 'Close menu' })}
-              onClick={() => setOpen(false)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-slate-950/55 backdrop-blur-xs"
-            />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={loc({ tr: 'Bilim insanı alanları', en: 'Scientist fields' })}
-              initial={{ opacity: 0, scale: 0.9, y: -14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: -10 }}
-              transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-              className="relative z-10 w-full max-w-sm rounded-[26px] bg-slate-950 text-white border border-white/15 shadow-[0_24px_60px_rgba(2,6,23,0.7)] p-3.5 space-y-3 max-h-[70vh] overflow-y-auto"
-            >
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <div className="fixed inset-0 z-50 flex items-start justify-center pt-2.5 px-4">
+                <motion.button
+                  type="button"
+                  aria-label={loc({ tr: 'Menüyü kapat', en: 'Close menu' })}
+                  onClick={() => setOpen(false)}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.12 }}
+                  className="fixed inset-0 bg-slate-950/65 touch-manipulation"
+                />
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={loc({ tr: 'Bilim insanı alanları', en: 'Scientist fields' })}
+                  initial={{ opacity: 0, scale: 0.96, y: -8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -6 }}
+                  transition={{ duration: 0.14, ease: 'easeOut' }}
+                  className="relative z-10 w-full max-w-sm rounded-[26px] bg-slate-950 text-white border border-white/15 shadow-[0_24px_60px_rgba(2,6,23,0.7)] p-3.5 space-y-3 max-h-[70vh] overflow-y-auto overscroll-contain"
+                >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="h-2.5 w-2.5 rounded-full bg-violet-400 shrink-0" />
@@ -252,10 +254,12 @@ const FieldIsland: React.FC<{ active: FieldFilter; onSelect: (id: FieldFilter) =
                   );
                 })}
               </div>
-            </motion.div>
-          </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </div>
   );
 };
