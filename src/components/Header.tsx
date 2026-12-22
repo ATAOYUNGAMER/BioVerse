@@ -195,8 +195,10 @@ export const Header: React.FC = () => {
 
           {/* Dinamik Ada Gezinmesi (sadece telefonlarda < 768px, tam ortalı) */}
           {ENABLE_DYNAMIC_ISLAND_NAV && (
-            <div className="md:hidden absolute left-1/2 -translate-x-1/2 flex items-center justify-center">
-              <DynamicIslandNav />
+            <div className="md:hidden absolute inset-x-0 top-0 h-full flex items-center justify-center pointer-events-none">
+              <div className="pointer-events-auto">
+                <DynamicIslandNav />
+              </div>
             </div>
           )}
 

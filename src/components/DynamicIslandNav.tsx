@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Activity,
@@ -188,31 +189,33 @@ export const DynamicIslandNav: React.FC = () => {
         />
       </button>
 
-      {/* Genişlemiş Dinamik Ada Paneli */}
-      <AnimatePresence>
-        {expanded && (
-          <div className="fixed inset-0 z-50 flex items-start justify-center pt-2.5 px-4 sm:px-3 sm:pt-4">
-            <motion.button
-              type="button"
-              aria-label={loc({ tr: 'Menüyü kapat', en: 'Close menu' })}
-              onClick={() => setExpanded(false)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.14 }}
-              className="fixed inset-0 bg-slate-950/65 touch-manipulation"
-            />
+      {/* Genişlemiş Dinamik Ada Paneli (body portalı ile transform/sticky çakışmasından bağımsız) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {expanded && (
+              <div className="fixed inset-0 z-50 flex items-start justify-center pt-2.5 px-4 sm:px-3 sm:pt-4">
+                <motion.button
+                  type="button"
+                  aria-label={loc({ tr: 'Menüyü kapat', en: 'Close menu' })}
+                  onClick={() => setExpanded(false)}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.14 }}
+                  className="fixed inset-0 bg-slate-950/65 touch-manipulation"
+                />
 
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Bioverse Dynamic Island"
-              initial={{ opacity: 0, scale: 0.96, y: -8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: -6 }}
-              transition={{ duration: 0.16, ease: 'easeOut' }}
-              className="relative z-10 w-full max-w-md rounded-3xl bg-gradient-to-b from-[#0b1226] via-[#070d1c] to-slate-950 text-white border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)] p-3.5 sm:p-5 space-y-3.5 max-h-[80vh] overflow-y-auto overscroll-contain"
-            >
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Bioverse Dynamic Island"
+                  initial={{ opacity: 0, scale: 0.96, y: -8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -6 }}
+                  transition={{ duration: 0.16, ease: 'easeOut' }}
+                  className="relative z-10 w-full max-w-md rounded-3xl bg-gradient-to-b from-[#0b1226] via-[#070d1c] to-slate-950 text-white border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)] p-3.5 sm:p-5 space-y-3.5 max-h-[80vh] overflow-y-auto overscroll-contain"
+                >
               {/* Üst Bar: Ada Başlığı ve Araçlar */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
@@ -371,10 +374,12 @@ export const DynamicIslandNav: React.FC = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
-          </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </>
   );
 };
