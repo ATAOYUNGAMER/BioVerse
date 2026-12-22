@@ -83,30 +83,35 @@ export const HomePage: React.FC = () => {
     title: string;
     subtitle: string;
     icon: React.ReactNode;
+    tone: string;
   }> = [
     {
       id: 'organisms',
       title: t('nav.organisms'),
       subtitle: loc({ tr: `${ORGANISMS.length} kayıtlı tür`, en: `${ORGANISMS.length} cataloged species` }),
-      icon: <Microscope className="w-4 h-4" />,
+      icon: <Microscope className="w-5 h-5" />,
+      tone: 'from-blue-600 to-cyan-500',
     },
     {
       id: 'human-biology',
       title: t('nav.humanBiology'),
       subtitle: loc({ tr: `${HUMAN_BODY_SYSTEMS.length} vücut sistemi`, en: `${HUMAN_BODY_SYSTEMS.length} body systems` }),
-      icon: <Activity className="w-4 h-4" />,
+      icon: <Activity className="w-5 h-5" />,
+      tone: 'from-rose-500 to-orange-400',
     },
     {
       id: 'biochemistry',
       title: t('nav.biochemistry'),
       subtitle: loc({ tr: `${MOLECULES.length} 3B molekül`, en: `${MOLECULES.length} 3D molecules` }),
-      icon: <Atom className="w-4 h-4" />,
+      icon: <Atom className="w-5 h-5" />,
+      tone: 'from-violet-600 to-fuchsia-500',
     },
     {
       id: 'everyday-biology',
       title: loc({ tr: 'Günlük Biyoloji', en: 'Everyday Biology' }),
       subtitle: loc({ tr: 'Gündelik süreçlerin bilimi', en: 'Science of daily physiology' }),
-      icon: <HeartPulse className="w-4 h-4" />,
+      icon: <HeartPulse className="w-5 h-5" />,
+      tone: 'from-sky-500 to-teal-500',
     },
   ];
 
@@ -120,69 +125,83 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-5 sm:space-y-9 pb-12">
       {/* ============ 1. GİRİŞ ============ */}
-      <section className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center pt-1">
-        <div className="lg:col-span-7">
-          <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.12] text-slate-900 dark:text-white">
-            {t('hero.title')}
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
-            {t('hero.subtitle')}
-          </p>
+      <section className="relative overflow-hidden bio-panel bio-panel-round px-5 sm:px-8 lg:px-10 py-7 sm:py-10">
+        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/25 dark:bg-blue-500/25" aria-hidden="true" />
+        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-violet-500/15 dark:bg-violet-600/20" aria-hidden="true" />
+        <div className="relative grid lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+          <div className="lg:col-span-7">
+            <span className="bio-chip mb-3.5">
+              <Sparkles className="w-3 h-3" />
+              {loc({ tr: 'Biyoloji, fizik, kimya ve matematik — tek atlasta', en: 'Biology, physics, chemistry & math in one atlas' })}
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-tight leading-[1.08] bio-text-gradient">
+              {t('hero.title')}
+            </h1>
+            <p className="mt-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+              {t('hero.subtitle')}
+            </p>
 
-          <form onSubmit={handleHeroSearch} className="mt-5 flex flex-col sm:flex-row gap-2 max-w-xl">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={heroSearch}
-                onChange={(e) => setHeroSearch(e.target.value)}
-                placeholder={t('hero.searchPlaceholder')}
-                className="w-full ps-10 pe-3 py-2.5 sm:py-3 rounded-full border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-500/15"
-              />
+            <form onSubmit={handleHeroSearch} className="mt-6 max-w-xl">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 p-1.5 rounded-[1.6rem] sm:rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.06] backdrop-blur-xl shadow-[0_18px_40px_-26px_rgba(37,99,235,0.55)] focus-within:border-blue-500/50 focus-within:ring-4 focus-within:ring-blue-500/10 transition">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-slate-400 absolute start-4 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={heroSearch}
+                    onChange={(e) => setHeroSearch(e.target.value)}
+                    placeholder={t('hero.searchPlaceholder')}
+                    className="w-full ps-11 pe-4 py-2.5 sm:py-3 rounded-full bg-transparent border-0 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="bio-cta px-5 py-2.5 sm:py-3 rounded-full text-white font-semibold text-sm shrink-0"
+                >
+                  {t('hero.searchButton')}
+                </button>
+              </div>
+            </form>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => navigate('grade9')}
+                className="bio-cta inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full text-white text-sm font-semibold"
+              >
+                <BookOpen className="w-4 h-4" />
+                {t('hero.grade9Cta')}
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('labs', 'cell-3d')}
+                className="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full border border-slate-900/10 dark:border-white/15 bg-white/70 dark:bg-white/[0.06] backdrop-blur-xl text-slate-800 dark:text-slate-100 text-sm font-semibold hover:border-blue-500/50 hover:shadow-[0_16px_34px_-22px_rgba(37,99,235,0.65)] transition-all"
+              >
+                <Box className="w-4 h-4" />
+                {loc({ tr: '3D Laboratuvar', en: '3D Laboratory' })}
+              </button>
             </div>
-            <button
-              type="submit"
-              className="px-5 py-2.5 sm:py-3 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-semibold text-sm hover:opacity-90 transition shrink-0"
-            >
-              {t('hero.searchButton')}
-            </button>
-          </form>
-
-          <div className="mt-4 flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => navigate('grade9')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-blue-700 dark:bg-blue-600 text-white text-sm font-semibold hover:opacity-90 transition"
-            >
-              <BookOpen className="w-4 h-4" />
-              {t('hero.grade9Cta')}
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('labs', 'cell-3d')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:border-slate-400 transition"
-            >
-              <Box className="w-4 h-4" />
-              {loc({ tr: '3D Laboratuvar', en: '3D Laboratory' })}
-            </button>
           </div>
-        </div>
 
-        <div className="lg:col-span-5 flex items-center justify-center">
-          <div className="w-full max-w-[320px] sm:max-w-[340px] aspect-square rounded-3xl overflow-hidden bg-[#081320] border border-slate-200/80 dark:border-white/10 shadow-sm">
-            <img
-              src={bioverseLogo}
-              alt="Bioverse"
-              className="w-full h-full object-cover"
-            />
+          <div className="lg:col-span-5 flex items-center justify-center">
+            <div className="relative w-full max-w-[290px] sm:max-w-[340px]">
+              <div className="absolute -inset-4 rounded-[2.6rem] bg-gradient-to-br from-blue-500/35 via-cyan-400/20 to-violet-500/35 blur-2xl" aria-hidden="true" />
+              <div className="relative aspect-square rounded-[2rem] overflow-hidden bg-[#081320] border border-white/15 ring-1 ring-white/10 shadow-[0_30px_70px_-24px_rgba(2,6,23,0.85)]">
+                <img
+                  src={bioverseLogo}
+                  alt="Bioverse"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" aria-hidden="true" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ============ 2. 9. SINIF & 3D LABORATUVAR ============ */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 bio-panel bio-panel-round p-3.5 sm:p-6 flex flex-col justify-between">
+        <div className="relative overflow-hidden lg:col-span-7 bio-panel bio-panel-round p-3.5 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -250,7 +269,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-5 bio-panel bio-panel-round p-3.5 sm:p-6 flex flex-col justify-between">
+        <div className="relative overflow-hidden lg:col-span-5 bio-panel bio-panel-round p-3.5 sm:p-6 flex flex-col justify-between">
           <div>
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               {loc({ tr: '3D Laboratuvarlar', en: '3D Laboratories' })}
@@ -266,7 +285,7 @@ export const HomePage: React.FC = () => {
                   onClick={() => navigate('labs', lab.tabId)}
                   className="w-full flex items-center gap-2.5 sm:gap-3 py-2 sm:py-2.5 text-start group"
                 >
-                  <span className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full bg-slate-100 dark:bg-white/10 grid place-items-center text-slate-700 dark:text-slate-200">
+                  <span className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-br from-blue-600/15 to-cyan-500/15 ring-1 ring-blue-500/15 grid place-items-center text-blue-700 dark:text-blue-300 group-hover:from-blue-600 group-hover:to-cyan-500 group-hover:text-white group-hover:ring-transparent transition-all">
                     <Box className="w-4 h-4" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -301,20 +320,20 @@ export const HomePage: React.FC = () => {
             key={item.id}
             type="button"
             onClick={() => navigate(item.id)}
-            className="group bio-panel bio-panel-round bio-lift p-4 text-start flex items-center gap-3"
+            className="group bio-panel bio-panel-round bio-lift p-4 text-start flex items-center gap-3.5"
           >
-            <span className="w-9 h-9 shrink-0 rounded-full bg-slate-100 dark:bg-white/10 grid place-items-center text-slate-700 dark:text-slate-200">
+            <span className={`w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br ${item.tone} text-white grid place-items-center shadow-[0_12px_26px_-12px_rgba(37,99,235,0.65)] ring-1 ring-white/20`}>
               {item.icon}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-slate-900 dark:text-white truncate">
+              <span className="block text-[15px] font-semibold text-slate-900 dark:text-white truncate">
                 {item.title}
               </span>
               <span className="block text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
                 {item.subtitle}
               </span>
             </span>
-            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition shrink-0 rtl:rotate-180" />
+            <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-300 transition shrink-0 rtl:rotate-180" />
           </button>
         ))}
       </section>
@@ -325,9 +344,9 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('scientists', scientistOfDay.id)}
-            className="group w-full h-full text-start bio-panel bio-panel-round overflow-hidden flex flex-col"
+            className="group w-full h-full text-start bio-panel bio-panel-round bio-lift overflow-hidden flex flex-col"
           >
-            <div className="relative w-full aspect-[16/10] max-h-[150px] sm:max-h-[240px] bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 overflow-hidden">
+            <div className="relative w-full aspect-[16/10] max-h-[150px] sm:max-h-[240px] bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 overflow-hidden">
               {scientistPhotoUrl ? (
                 <>
                   <img
@@ -353,7 +372,7 @@ export const HomePage: React.FC = () => {
                   </span>
                 </div>
               )}
-              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-slate-950/75 text-xs font-medium text-white">
+              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md ring-1 ring-white/15 text-xs font-medium text-white">
                 {scientistOfDay.years}
               </span>
             </div>
@@ -378,7 +397,7 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('organisms', heroOrganism.id)}
-            className="group w-full h-full text-start bio-panel bio-panel-round overflow-hidden flex flex-col"
+            className="group w-full h-full text-start bio-panel bio-panel-round bio-lift overflow-hidden flex flex-col"
           >
             <div className="relative w-full aspect-[16/10] max-h-[150px] sm:max-h-[240px] bg-slate-950 overflow-hidden">
               <img
@@ -392,7 +411,7 @@ export const HomePage: React.FC = () => {
                 alt={heroOrganism.scientificName}
                 className="relative w-full h-full object-contain group-hover:scale-[1.02] transition duration-500"
               />
-              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-slate-950/75 text-xs font-medium text-white">
+              <span className="absolute top-2.5 start-2.5 px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md ring-1 ring-white/15 text-xs font-medium text-white">
                 {heroOrganism.scientificName}
               </span>
             </div>
@@ -417,7 +436,7 @@ export const HomePage: React.FC = () => {
       {/* ============ 4. GÜNÜN KISA BİLGİSİ ============ */}
       <section className="bio-panel bio-panel-round px-4 py-3.5 flex items-center justify-between gap-3">
         <div className="min-w-0 flex items-start sm:items-center gap-3">
-          <span className="shrink-0 inline-flex w-8 h-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200">
+          <span className="shrink-0 inline-flex w-9 h-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-[0_10px_22px_-10px_rgba(37,99,235,0.7)]">
             <Sparkles className="w-4 h-4" />
           </span>
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
@@ -429,7 +448,7 @@ export const HomePage: React.FC = () => {
           type="button"
           onClick={() => setFactOffset((n) => n + 1)}
           aria-label={t('home.newRandom')}
-          className="shrink-0 p-2 rounded-full border border-slate-300 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:border-slate-400 transition"
+          className="shrink-0 p-2 rounded-full border border-slate-900/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.06] text-slate-500 dark:text-slate-300 hover:border-blue-500/40 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
         </button>

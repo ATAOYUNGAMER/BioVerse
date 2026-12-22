@@ -175,7 +175,7 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-white/10 bg-[#f7f8fa]/95 dark:bg-[#0e1317]/95 bio-glass">
+      <header className="sticky top-0 z-40 border-b border-slate-900/[0.06] dark:border-white/[0.08] bg-white/75 dark:bg-[#050912]/70 bio-glass shadow-[0_18px_40px_-28px_rgba(15,23,42,0.35)] dark:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.9)]">
         <div className="max-w-[1880px] mx-auto px-2 sm:px-4 lg:px-4 h-16 flex items-center gap-1.5 sm:gap-2 lg:gap-2">
           <button
             type="button"
@@ -186,9 +186,9 @@ export const Header: React.FC = () => {
             <img
               src={bioverseLogo}
               alt="Bioverse"
-              className="w-8 h-8 sm:w-11 sm:h-11 rounded-full object-cover ring-1 ring-slate-300/80 dark:ring-white/20 shrink-0 shadow-sm"
+              className="w-8 h-8 sm:w-11 sm:h-11 rounded-full object-cover ring-2 ring-white/80 dark:ring-white/15 shrink-0 shadow-[0_8px_22px_-8px_rgba(37,99,235,0.65)]"
             />
-            <span className="hidden xl:inline font-display font-bold tracking-tight text-slate-900 dark:text-white text-sm sm:text-base">
+            <span className="hidden xl:inline font-display font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-blue-700 to-sky-600 dark:from-white dark:via-blue-100 dark:to-cyan-200 bg-clip-text text-transparent text-sm sm:text-base">
               BIOVERSE
             </span>
           </button>
@@ -294,12 +294,12 @@ export const Header: React.FC = () => {
           )}
 
           {/* Sağ Araçlar (Masaüstü Mac Adası açıkken sadece mobilde görünür) */}
-          <div className={`${ENABLE_DESKTOP_MAC_ISLAND ? 'md:hidden ' : ''}ms-auto md:ms-0 flex items-center gap-0.5 sm:gap-1 shrink-0 pe-1.5 sm:pe-0`}>
+          <div className={`${ENABLE_DESKTOP_MAC_ISLAND ? 'md:hidden ' : ''}ms-auto md:ms-0 flex items-center gap-0.5 shrink-0 rounded-full border border-slate-900/[0.06] dark:border-white/10 bg-slate-900/[0.04] dark:bg-white/[0.06] p-1 me-0.5 sm:me-0`}>
             <button
               type="button"
               onClick={() => go('search')}
               aria-label={t('nav.search')}
-              className={`p-1.5 sm:p-2 rounded-lg transition-colors ${
+              className={`p-1.5 sm:p-2 rounded-full transition-colors ${
                 activeSection === 'search'
                   ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5'
@@ -312,7 +312,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setLanguageModalOpen(true)}
               aria-label="Language"
-              className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors"
+              className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors"
             >
               <Globe2 className="w-4 h-4" />
               <span className="hidden sm:inline">{langMeta.code.toUpperCase()}</span>
@@ -322,7 +322,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t('common.lightTheme') : t('common.darkTheme')}
-              className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5 transition-colors"
+              className="p-1.5 sm:p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -331,7 +331,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => go('settings')}
               aria-label={t('nav.settings')}
-              className={`hidden md:inline-flex p-2 rounded-lg transition-colors ${
+              className={`hidden md:inline-flex p-2 rounded-full transition-colors ${
                 activeSection === 'settings'
                   ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5'
@@ -393,10 +393,10 @@ export const Header: React.FC = () => {
             onClick={() => setMobileMenuOpen(false)}
             className="absolute inset-0 bg-slate-950/50"
           />
-          <div className="relative h-full overflow-y-auto bg-[#f7f8fa] dark:bg-[#0e1317] px-4 pt-4 pb-10">
+          <div className="relative h-full overflow-y-auto bg-gradient-to-b from-[#eef4fc] via-[#f6f9fe] to-[#eaf1fb] dark:from-[#060b16] dark:via-[#081120] dark:to-[#050912] px-4 pt-4 pb-10">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
               <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-teal-700 dark:bg-teal-500 grid place-items-center text-white dark:text-slate-950">
+                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 grid place-items-center text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.7)]">
                   <Dna className="w-4 h-4" />
                 </span>
                 <span className="font-display font-bold text-sm text-slate-900 dark:text-white">
@@ -414,7 +414,7 @@ export const Header: React.FC = () => {
             </div>
 
             <div className="mt-4 space-y-5">
-              <div className="grid grid-cols-1 gap-1 bg-white dark:bg-[#151b21] rounded-xl border border-slate-200 dark:border-white/10 p-1.5">
+              <div className="grid grid-cols-1 gap-1 bg-white/85 dark:bg-white/[0.05] rounded-2xl border border-slate-900/[0.06] dark:border-white/10 p-1.5 backdrop-blur-xl shadow-[0_18px_40px_-30px_rgba(15,23,42,0.35)]">
                 {DIRECT_LINKS.filter((link) => link.id === 'viruses').map((link) => {
                   const active = activeSection === link.id;
                   return (
@@ -442,7 +442,7 @@ export const Header: React.FC = () => {
                   <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
                     {loc({ tr: group.labelTr, en: group.labelEn })}
                   </div>
-                  <div className="grid grid-cols-1 gap-1 bg-white dark:bg-[#151b21] rounded-xl border border-slate-200 dark:border-white/10 p-1.5">
+                  <div className="grid grid-cols-1 gap-1 bg-white/85 dark:bg-white/[0.05] rounded-2xl border border-slate-900/[0.06] dark:border-white/10 p-1.5 backdrop-blur-xl shadow-[0_18px_40px_-30px_rgba(15,23,42,0.35)]">
                     {group.items.map((item) => {
                       const active = activeSection === item.id;
                       return (

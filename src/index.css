@@ -37,59 +37,59 @@
 
 @layer base {
   :root {
-    /* Açık tema: parlak beyaz yerine göz yormayan sıcak kâğıt tonları */
-    --bio-accent: #2352a8;
-    --bio-accent-soft: rgba(35, 82, 168, 0.08);
-    --bio-surface: #fbf9f5;
-    --bio-surface-strong: #fdfcf9;
-    --bio-surface-muted: #f0ece4;
-    --bio-page: #f3f0ea;
-    --bio-line: #e3ded4;
-    --bio-line-strong: #cbc4b6;
-    --bio-ink: #2b313a;
-    --bio-ink-soft: #5c6572;
-    --bio-glow: rgba(60, 50, 35, 0.06);
+    /* Açık tema: dinamik adanın cam estetiğine uyumlu, serin mavi-beyaz yüzeyler */
+    --bio-accent: #2563eb;
+    --bio-accent-soft: rgba(37, 99, 235, 0.1);
+    --bio-surface: #ffffff;
+    --bio-surface-strong: #ffffff;
+    --bio-surface-muted: #eff4fb;
+    --bio-page: #edf3fb;
+    --bio-line: rgba(15, 23, 42, 0.08);
+    --bio-line-strong: rgba(15, 23, 42, 0.16);
+    --bio-ink: #0f172a;
+    --bio-ink-soft: #5b6b82;
+    --bio-glow: rgba(37, 99, 235, 0.1);
     color-scheme: light;
 
-    /* Açık temada saf siyah/beyaz yerine yumuşak nötr tonlar */
-    --color-slate-950: #1c2128;
-    --color-slate-900: #262c35;
-    --color-slate-800: #333a45;
-    --color-slate-700: #434b58;
-    --color-slate-600: #5a6371;
-    --color-slate-500: #737c8a;
-    --color-slate-400: #949ca8;
-    --color-slate-300: #c2c7cf;
-    --color-slate-200: #e2ddd4;
-    --color-slate-100: #efebe3;
-    --color-slate-50: #f6f3ed;
+    /* Açık temada serin çelik-mavi nötr tonlar */
+    --color-slate-950: #0b1220;
+    --color-slate-900: #111a2c;
+    --color-slate-800: #1e293b;
+    --color-slate-700: #334155;
+    --color-slate-600: #475569;
+    --color-slate-500: #64748b;
+    --color-slate-400: #94a3b8;
+    --color-slate-300: #cbd5e1;
+    --color-slate-200: #e2e8f0;
+    --color-slate-100: #eff4fa;
+    --color-slate-50: #f7fafd;
   }
 
   html.dark {
     --bio-accent: #60a5fa;
-    --bio-accent-soft: rgba(96, 165, 250, 0.12);
-    --bio-surface: #14171d;
-    --bio-surface-strong: #191d25;
-    --bio-surface-muted: #101217;
-    --bio-page: #0c0e12;
-    --bio-line: rgba(255, 255, 255, 0.09);
-    --bio-line-strong: rgba(255, 255, 255, 0.16);
-    --bio-ink: #f1f5f9;
-    --bio-ink-soft: #94a3b8;
-    --bio-glow: rgba(0, 0, 0, 0.35);
+    --bio-accent-soft: rgba(96, 165, 250, 0.14);
+    --bio-surface: #0f1626;
+    --bio-surface-strong: #121a2c;
+    --bio-surface-muted: #0b1220;
+    --bio-page: #050912;
+    --bio-line: rgba(148, 163, 184, 0.14);
+    --bio-line-strong: rgba(148, 163, 184, 0.24);
+    --bio-ink: #e8eefc;
+    --bio-ink-soft: #93a4bf;
+    --bio-glow: rgba(0, 0, 0, 0.45);
     color-scheme: dark;
 
-    --color-slate-950: #090b0f;
-    --color-slate-900: #11141a;
-    --color-slate-800: #1a1f28;
-    --color-slate-700: #272d3a;
-    --color-slate-600: #3d4556;
-    --color-slate-500: #6b7280;
-    --color-slate-400: #9ca3af;
-    --color-slate-300: #d1d5db;
-    --color-slate-200: #e5e7eb;
-    --color-slate-100: #f3f4f6;
-    --color-slate-50: #f9fafb;
+    --color-slate-950: #050912;
+    --color-slate-900: #0c1322;
+    --color-slate-800: #131c30;
+    --color-slate-700: #1e2a44;
+    --color-slate-600: #33415e;
+    --color-slate-500: #64748b;
+    --color-slate-400: #94a3b8;
+    --color-slate-300: #cbd5e1;
+    --color-slate-200: #e2e8f0;
+    --color-slate-100: #f1f5f9;
+    --color-slate-50: #f8fafc;
 
     /* Sakin, editoryal safir-mavi vurgu (AI neon yeşili yerine) */
     --color-emerald-300: #93c5fd;
@@ -151,44 +151,77 @@
     text-rendering: optimizeLegibility;
     color: var(--bio-ink);
     background-color: var(--bio-page);
+    background-image:
+      radial-gradient(1100px 620px at 12% -10%, rgba(59, 130, 246, 0.14), transparent 62%),
+      radial-gradient(900px 540px at 92% 0%, rgba(124, 58, 237, 0.1), transparent 62%),
+      radial-gradient(950px 620px at 50% 112%, rgba(14, 165, 233, 0.12), transparent 60%);
+    background-attachment: fixed;
     overflow-x: clip;
   }
 }
 
 html.dark body {
   background-color: var(--bio-page);
+  background-image:
+    radial-gradient(1050px 620px at 10% -12%, rgba(37, 99, 235, 0.24), transparent 62%),
+    radial-gradient(900px 540px at 92% 2%, rgba(124, 58, 237, 0.18), transparent 62%),
+    radial-gradient(950px 640px at 50% 114%, rgba(6, 182, 212, 0.14), transparent 60%);
 }
 
-::selection { background: rgba(35, 82, 168, 0.18); }
+::selection { background: rgba(59, 130, 246, 0.24); }
 
 /* Açık temada saf beyaz kart zeminlerini sıcak yüzeye çevir */
 html:not(.dark) .bg-white {
   background-color: var(--bio-surface);
 }
 
-/* ---------- Yüzeyler ---------- */
+/* ---------- Yüzeyler (dinamik ada uyumlu cam paneller) ---------- */
 .bio-glass {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
 .bio-panel {
-  background: var(--bio-surface);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.74));
   border: 1px solid var(--bio-line);
-  border-radius: 0.75rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 20px 45px -28px rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+html.dark .bio-panel {
+  background: linear-gradient(165deg, rgba(20, 30, 52, 0.78), rgba(9, 15, 29, 0.72));
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 28px 60px -32px rgba(0, 0, 0, 0.85);
 }
 
 /* Ana sayfa gibi yerlerde kutuları daha oval göstermek için isteğe bağlı yuvarlak varyant. */
 .bio-panel-round {
-  border-radius: 1.5rem;
+  border-radius: 1.9rem;
 }
 
 .bio-panel-strong {
-  background: var(--bio-surface-strong);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.8));
   border: 1px solid var(--bio-line);
-  border-radius: 0.75rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 22px 50px -26px rgba(15, 23, 42, 0.26);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+html.dark .bio-panel-strong {
+  background: linear-gradient(165deg, rgba(22, 33, 58, 0.86), rgba(9, 15, 29, 0.8));
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 28px 64px -30px rgba(0, 0, 0, 0.85);
 }
 
 .bio-hairline { border: 1px solid var(--bio-line); }
@@ -197,14 +230,21 @@ html:not(.dark) .bg-white {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 0.375rem;
-  border: 1px solid var(--bio-line);
-  background: var(--bio-surface-muted);
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(14, 165, 233, 0.08));
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--bio-accent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html.dark .bio-chip {
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.16), rgba(34, 211, 238, 0.08));
+  border-color: rgba(125, 211, 252, 0.24);
 }
 
 .bio-label {
@@ -215,17 +255,60 @@ html:not(.dark) .bg-white {
 }
 
 .bio-glow {
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 34px -20px rgba(37, 99, 235, 0.5);
 }
 
 .bio-lift {
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .bio-lift:hover {
+  transform: translateY(-3px);
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 26px 50px -26px rgba(37, 99, 235, 0.45);
+}
+
+html.dark .bio-lift:hover {
+  border-color: rgba(125, 211, 252, 0.3);
+  box-shadow: 0 28px 55px -26px rgba(2, 6, 23, 0.9), 0 0 0 1px rgba(96, 165, 250, 0.12);
+}
+
+/* ---------- Modern yardımcılar ---------- */
+.bio-text-gradient {
+  background: linear-gradient(120deg, #1d4ed8 0%, #0284c7 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .bio-text-gradient {
+  background: linear-gradient(120deg, #bfdbfe 0%, #67e8f9 50%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bio-cta {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 14px 30px -12px rgba(37, 99, 235, 0.65);
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bio-cta:hover {
   transform: translateY(-1px);
-  border-color: var(--bio-line-strong);
-  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.1);
+  filter: brightness(1.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 18px 36px -12px rgba(37, 99, 235, 0.75);
+}
+
+.bio-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
 }
 
 /* ---------- Arka plan katmanları (kaldırıldı: sade düz zemin) ---------- */
