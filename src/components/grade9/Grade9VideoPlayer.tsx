@@ -715,7 +715,7 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
       <audio
         ref={audioRef}
         src={hasAudio ? track.src : undefined}
-        preload="auto"
+        preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onWaiting={() => setBuffering(true)}

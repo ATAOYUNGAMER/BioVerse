@@ -287,3 +287,22 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Kontrol edilen, hata bulunmayanlar:** 19 bölümde konsol hatası yok, kırık görsel yok, yatay taşma yok; geri tuşu sayfayı doğru değiştiriyor; Türkçe–İngilizce geçişi çalışıyor ve hata vermiyor; arama "mitokondri" için 19 sonuç veriyor.
 - **Not:** Dil listesi yalnızca Türkçe ve İngilizce içeriyor ([languages.ts](src/i18n/languages.ts)); diğer dillerin çeviri altyapısı bu yüzden arayüzden açılamıyor. Bu bir hata değil, kapsam kararı; değiştirilmedi.
 - **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅.
+
+---
+
+## 28. Sayfa Yükleme Hızı Ölçümü ve 9. Sınıf Akış Testi (2026-12-23)
+- **Yayın ölçümü (ana sayfa, soğuk):** TTFB 149 ms, ilk boya 872 ms, ilk içerik boyası (FCP) 1004 ms, DOM hazır 846 ms, toplam indirme 1,75 MB.
+- **Dosya dağılımı:** JavaScript 1,05 MB (sıkıştırılmış; ham 3,6 MB, tek parça), CSS 28 KB, logo 679 KB, yazı tipleri Google'dan.
+- **Sıcak ikinci yükleme:** TTFB 43 ms, DOM hazır 161 ms.
+- **Bulunan hız hatası 1 – ses dosyası:** 9. sınıf sayfası açılır açılmaz ders anlatım sesi (2,37 MB MP3) indiriliyordu; kullanıcı oynat'a basmadan. Sebep: `Grade9VideoPlayer` içinde `preload="auto"` ([Grade9VideoPlayer.tsx](src/components/grade9/Grade9VideoPlayer.tsx)). `preload="metadata"` yapıldı. Ölçüm: 9. sınıf sayfası 2,37 MB'tan 0,79 MB'a indi (yerel), ses yine sorunsuz çalıyor (4 saniyede 3,95 sn, hazır durum 4).
+- **Bulunan hız hatası 2 – logo:** 679 KB'lık JPEG, 44 px'lik başlık simgesi ve favicon olarak iniyordu. 192×192 sürüm üretildi: `src/assets/images/bioverse-logo-kucuk.jpg` (13 KB). `Header`, `HomePage` ve `index.html` bu sürümü kullanıyor. Kazanç: 666 KB.
+- **Kalan öneri:** JavaScript tek parça ve 3,6 MB (sıkıştırılmış 1 MB). `three`, `motion` ve ağır laboratuvar bileşenleri ilk yüklemede geliyor. Sayfa bazlı tembel yükleme ayrı bir iş olarak yapılabilir.
+- **9. sınıf akış testi (yerel, tarayıcıda gerçek tıklamalarla):**
+  - Dersler: video oynatma, duraklatma, sahne listesi, mini kontrol (2 doğru yanıt, +30 XP), "Tamamla" (+40 XP, 1/15 konu).
+  - Etkinlikler: 3D WebGL etkinliği açıldı (canvas çizildi), "Tamamla" (+35 XP, 1 etkinlik).
+  - Sınav ve Test: 5 soruluk kolay test başlatıldı, cevaplandı, bitirildi; sonuç raporu %40, +16 XP, geçmişe kayıt ve zayıf kazanım listesi doğru.
+  - Yazılılar: 20 soruluk yazılı açıldı, cevaplar otomatik kaydedildi, rubrik puanı girildi, "Yazılıyı Tamamla" ile tamamlandı (+60 XP, puan 15).
+  - Oyunlarla Öğren: görev ilerlemeleri 2/2, 0/3, 1/2, 1/1 doğru; tamamlanan görevden +50 XP alındı.
+  - İlerleme: toplam 271 XP, Seviye 2 göründü.
+  - Hızlı geçiş düğmeleri (Test çöz, Bu konunun yazılısı) doğru bölümü açtı. Konsol hatası yok.
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅.

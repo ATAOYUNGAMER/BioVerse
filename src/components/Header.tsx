@@ -29,7 +29,7 @@ import { useBioverse } from '../context/BioverseContext';
 import { getLanguageMeta } from '../i18n/languages';
 import type { UIKey } from '../i18n/translations';
 import type { BiologySectionId } from '../types/bioverse';
-import bioverseLogo from '../assets/images/bioverse-logo.jpg';
+import bioverseLogo from '../assets/images/bioverse-logo-kucuk.jpg';
 import { DynamicIslandNav } from './DynamicIslandNav';
 import { DesktopMacIslandNav } from './DesktopMacIslandNav';
 

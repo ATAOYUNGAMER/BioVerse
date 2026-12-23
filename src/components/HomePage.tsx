@@ -18,7 +18,7 @@ import { SCIENTISTS, SCIENTIST_FIELDS } from '../data/scientists';
 import type { BiologySectionId } from '../types/bioverse';
 import { computeLevelFromXp } from '../utils/grade9Engine';
 import { buildFlagshipLabs } from './home/homeBuilders';
-import bioverseLogo from '../assets/images/bioverse-logo.jpg';
+import bioverseLogo from '../assets/images/bioverse-logo-kucuk.jpg';
 import { SectionLogo } from './SectionLogo';
 
 const RING_RADIUS = 40;
