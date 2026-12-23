@@ -355,3 +355,11 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Kalan tek alan adı:** `bioverse-source.vercel.app`.
 - **Doğrulama:** Yeni adres → HTTP 200. Eski adres → HTTP 404 ("The deployment could not be found on Vercel").
 - **Not:** Vercel projesinin adı hâlâ `bioverse-source1rr`. Adres etkilenmiyor; istenirse proje adı da değiştirilebilir.
+
+---
+
+## 35. Vercel Projesi Yeniden Adlandırıldı: `bioverse-source` (2026-12-23)
+- **Yapılan:** Vercel API `PATCH /v9/projects/prj_1Z4M7E58g4JBBDHte2LkrnmVWicz` ile proje adı `bioverse-source1rr` → `bioverse-source` oldu (HTTP 200). Proje kimliği değişmedi.
+- **Alan adları:** Yalnız `bioverse-source.vercel.app`. Yeni derlemeler artık `bioverse-source-*.vercel.app` biçiminde adres alır.
+- **Yerel bağlantı:** `.vercel/project.json` içindeki `projectName` yeni ada göre güncellendi.
+- **Doğrulama:** `https://bioverse-source.vercel.app/` → HTTP 200, başlık "BIOVERSE — Kapsamlı Biyoloji Platformu". Eski adres `https://bioverse-source1rr.vercel.app/` → HTTP 404.
