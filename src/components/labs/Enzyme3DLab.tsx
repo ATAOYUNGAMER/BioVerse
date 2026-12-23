@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import * as THREE from 'three';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
@@ -411,7 +412,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       controlsRef.current = null;
       enzymeMatRef.current = null;
     };
-  }, [isDark, retryKey]);
+  }, [isDark, isFullscreen, retryKey]);
 
   useEffect(() => {
     if (controlsRef.current) controlsRef.current.autoRotate = autoRotate;
@@ -485,11 +486,11 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
           'The enzyme recognises the substrate at its active site, forms an enzyme–substrate complex, and releases products unchanged.',
         );
 
-  return (
+  const content = (
     <div
       className={
         isFullscreen
-          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 sm:p-5 overflow-auto shadow-2xl space-y-4'
+          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 sm:p-5 overflow-y-auto overscroll-contain shadow-2xl space-y-4'
           : 'p-4 sm:p-5 space-y-4'
       }
     >
@@ -570,7 +571,7 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className={isFullscreen ? 'h-[calc(100dvh-14rem)] min-h-[460px]' : 'h-[clamp(260px,48vh,420px)] sm:h-[520px]'}
+              className={isFullscreen ? 'h-[calc(100dvh-14rem)] min-h-[220px]' : 'h-[clamp(260px,46dvh,420px)] sm:h-[clamp(280px,68dvh,520px)]'}
               topLeft={
                 <span
                   className={`inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-medium shadow-sm backdrop-blur-sm ${
@@ -709,4 +710,8 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       </div>
     </div>
   );
+
+  return isFullscreen && typeof document !== 'undefined'
+    ? createPortal(content, document.body)
+    : content;
 };

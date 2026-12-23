@@ -82,20 +82,24 @@ export const SettingsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-16 max-w-5xl mx-auto">
-      <div className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] px-5 sm:px-7 py-5 sm:py-6">
-        <div className="bio-orb -top-24 -end-16 w-64 h-64 bg-blue-400/15" aria-hidden="true" />
-        <span className="bio-chip">
-          {loc({ tr: 'Sistem ve kullanıcı tercihleri', en: 'System & preferences'})}
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-extrabold bio-text-gradient tracking-tight mt-2.5">
-          {t('settings.title')}
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5">{t('settings.subtitle')}</p>
+      <div className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9">
+        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/25" aria-hidden="true" />
+        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-violet-500/15 dark:bg-violet-600/20" aria-hidden="true" />
+        <div className="relative">
+          <span className="bio-chip mb-3.5">
+            <SlidersHorizontal className="w-3 h-3" />
+            {loc({ tr: 'Sistem ve kullanıcı tercihleri', en: 'System & preferences'})}
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-tight leading-[1.06] bio-text-gradient">
+            {t('settings.title')}
+          </h1>
+          <p className="mt-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">{t('settings.subtitle')}</p>
+        </div>
       </div>
 
       {/* 1. Appearance */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5 shadow-xs">
-        <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
+      <section className="bio-card rounded-[2rem] sm:rounded-[2.6rem] p-5 sm:p-6 space-y-5">
+        <div className="flex items-center gap-2.5 border-b border-slate-900/[0.06] dark:border-white/10 pb-3">
           <Palette className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <h2 className="text-base font-bold text-slate-900 dark:text-white">{t('settings.appearance')}</h2>
         </div>
@@ -117,8 +121,8 @@ export const SettingsPage: React.FC = () => {
                     aria-pressed={active}
                     className={`flex flex-col items-center justify-center gap-1.5 px-3 py-3 rounded-xl border text-xs font-semibold transition ${
                       active
-                        ? 'border-slate-900 dark:border-emerald-500 bg-slate-900 dark:bg-emerald-600 text-white shadow-xs'
-                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'bio-cta border-transparent text-white'
+                        : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     {opt.icon}
@@ -145,8 +149,8 @@ export const SettingsPage: React.FC = () => {
                     aria-pressed={active}
                     className={`px-3.5 py-3 rounded-xl border text-xs font-semibold transition ${
                       active
-                        ? 'border-slate-900 dark:border-emerald-500 bg-slate-900 dark:bg-emerald-600 text-white'
-                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:border-slate-300'
+                        ? 'bio-cta border-transparent text-white'
+                        : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:border-slate-300'
                     }`}
                   >
                     {opt.label}
@@ -173,8 +177,8 @@ export const SettingsPage: React.FC = () => {
                   aria-pressed={active}
                   className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-xs font-semibold transition ${
                     active
-                      ? 'border-slate-900 dark:border-emerald-500 bg-slate-50 dark:bg-slate-950 ring-1 ring-slate-900/10 dark:ring-emerald-500/30'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-slate-300 dark:hover:border-slate-700'
+                      ? 'border-blue-500 bg-blue-50/80 dark:border-blue-400 dark:bg-blue-950/40 ring-1 ring-blue-500/25'
+                      : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
                   <span
@@ -191,7 +195,7 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         {/* Auto-play Animations Toggle */}
-        <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-3">
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-4 py-3">
           <div>
             <div className="text-sm font-semibold text-slate-900 dark:text-white">{t('settings.autoPlay')}</div>
             <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -207,7 +211,7 @@ export const SettingsPage: React.FC = () => {
             aria-checked={settings.autoPlayAnimations}
             onClick={() => updateSettings({ autoPlayAnimations: !settings.autoPlayAnimations })}
             className={`w-11 h-6 rounded-full transition-colors p-0.5 shrink-0 ${
-              settings.autoPlayAnimations ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'
+              settings.autoPlayAnimations ? 'bg-gradient-to-r from-blue-600 to-cyan-500' : 'bg-slate-300 dark:bg-slate-700'
             }`}
           >
             <span
@@ -220,8 +224,8 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* 2. Language */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+      <section className="bio-card rounded-[2rem] sm:rounded-[2.6rem] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/[0.06] dark:border-white/10 pb-3">
           <div className="flex items-center gap-2.5">
             <Globe2 className="w-4 h-4 text-sky-600 dark:text-sky-400" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">{t('settings.language')}</h2>
@@ -243,8 +247,8 @@ export const SettingsPage: React.FC = () => {
                 onClick={() => setLang(item.code)}
                 className={`flex items-center justify-between px-3 py-2 rounded-xl border text-start transition ${
                   active
-                    ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'border-blue-500 bg-blue-50/80 dark:border-blue-400 dark:bg-blue-950/40 text-slate-900 dark:text-slate-100'
+                    : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="min-w-0">
@@ -261,7 +265,7 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         {/* Verified Translation Coverage & Audit Report */}
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 p-4 space-y-3">
+        <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -286,8 +290,8 @@ export const SettingsPage: React.FC = () => {
                 key={entry.code}
                 className={`rounded-lg border px-2.5 py-2 text-[11px] flex items-center justify-between gap-1.5 ${
                   entry.code === lang
-                    ? 'border-emerald-500/60 bg-emerald-50/60 dark:bg-emerald-950/30'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                    ? 'border-blue-500/60 bg-blue-50/70 dark:border-blue-400/50 dark:bg-blue-950/30'
+                    : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04]'
                 }`}
               >
                 <div className="min-w-0">
@@ -310,8 +314,8 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* 3. Accessibility */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5 shadow-xs">
-        <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
+      <section className="bio-card rounded-[2rem] sm:rounded-[2.6rem] p-5 sm:p-6 space-y-5">
+        <div className="flex items-center gap-2.5 border-b border-slate-900/[0.06] dark:border-white/10 pb-3">
           <Accessibility className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           <h2 className="text-base font-bold text-slate-900 dark:text-white">{t('settings.accessibility')}</h2>
         </div>
@@ -332,8 +336,8 @@ export const SettingsPage: React.FC = () => {
                   aria-pressed={active}
                   className={`px-3 py-2.5 rounded-xl border text-xs font-semibold transition ${
                     active
-                      ? 'border-slate-900 dark:border-indigo-500 bg-slate-900 dark:bg-indigo-600 text-white'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:border-slate-300'
+                      ? 'bio-cta border-transparent text-white'
+                      : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:border-slate-300'
                   }`}
                 >
                   {opt.label}
@@ -374,7 +378,7 @@ export const SettingsPage: React.FC = () => {
             return (
               <div
                 key={item.key}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 flex flex-col justify-between gap-3"
+                className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3.5 flex flex-col justify-between gap-3"
               >
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white">{item.title}</div>
@@ -387,7 +391,7 @@ export const SettingsPage: React.FC = () => {
                     aria-checked={enabled}
                     onClick={() => updateSettings({ [item.key]: !enabled })}
                     className={`w-10 h-5.5 rounded-full transition-colors p-0.5 ${
-                      enabled ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+                      enabled ? 'bg-gradient-to-r from-blue-600 to-cyan-500' : 'bg-slate-300 dark:bg-slate-700'
                     }`}
                   >
                     <span
@@ -404,8 +408,8 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* 4. Personalization & Learning */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5 shadow-xs">
-        <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
+      <section className="bio-card rounded-[2rem] sm:rounded-[2.6rem] p-5 sm:p-6 space-y-5">
+        <div className="flex items-center gap-2.5 border-b border-slate-900/[0.06] dark:border-white/10 pb-3">
           <UserCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           <h2 className="text-base font-bold text-slate-900 dark:text-white">{t('settings.personalization')}</h2>
         </div>
@@ -417,7 +421,7 @@ export const SettingsPage: React.FC = () => {
             {t('settings.learningDefaults')}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-2">
+            <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3.5 space-y-2">
               <div className="text-[11px] font-mono text-slate-500">{t('test.selectDifficulty')}</div>
               <div className="flex gap-1.5">
                 {(['easy', 'medium', 'hard'] as const).map((diff) => (
@@ -427,7 +431,7 @@ export const SettingsPage: React.FC = () => {
                     onClick={() => updateSettings({ defaultTestDifficulty: diff })}
                     className={`flex-1 py-1.5 rounded-lg text-xs font-semibold border transition ${
                       settings.defaultTestDifficulty === diff
-                        ? 'border-slate-900 dark:border-sky-500 bg-slate-900 dark:bg-sky-600 text-white'
+                        ? 'bio-cta border-transparent text-white'
                         : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
                     }`}
                   >
@@ -437,7 +441,7 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-2">
+            <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3.5 space-y-2">
               <div className="text-[11px] font-mono text-slate-500">{t('test.selectSize')}</div>
               <div className="flex gap-1.5">
                 {([10, 15, 20] as const).map((sz) => (
@@ -447,7 +451,7 @@ export const SettingsPage: React.FC = () => {
                     onClick={() => updateSettings({ defaultTestSize: sz })}
                     className={`flex-1 py-1.5 rounded-lg text-xs font-mono font-bold border transition ${
                       settings.defaultTestSize === sz
-                        ? 'border-slate-900 dark:border-amber-500 bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950'
+                        ? 'bio-cta border-transparent text-white'
                         : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200'
                     }`}
                   >
@@ -461,7 +465,7 @@ export const SettingsPage: React.FC = () => {
 
         {/* Stored Data Controls */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 flex flex-col justify-between gap-3">
+          <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-4 flex flex-col justify-between gap-3">
             <div>
               <div className="text-xs font-mono text-slate-500">{t('tools.favorites')}</div>
               <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">
@@ -488,7 +492,7 @@ export const SettingsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 flex flex-col justify-between gap-3">
+          <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-4 flex flex-col justify-between gap-3">
             <div>
               <div className="text-xs font-mono text-slate-500 flex items-center gap-1.5">
                 <History className="w-3.5 h-3.5" />
@@ -509,7 +513,7 @@ export const SettingsPage: React.FC = () => {
             </button>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 flex flex-col justify-between gap-3">
+          <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-4 flex flex-col justify-between gap-3">
             <div>
               <div className="text-xs font-mono text-slate-500">{t('grade9.history')}</div>
               <div className="text-xl font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums">

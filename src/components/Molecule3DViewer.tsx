@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import { locText, useTranslationStoreSnapshot } from '../i18n/translationStore';
 import { createLab3DFrame } from '../utils/lab3DFrame';
+import { attachTapPicker } from '../utils/labInteraction';
 import type { Atom3D, MoleculeEntry } from '../types/bioverse';
 
 const ELEMENT_STYLE: Record<
@@ -49,10 +50,15 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
 
   const autoRotateRef = useRef(autoRotate);
   autoRotateRef.current = autoRotate;
+  const autoRotateStarterRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     setSelectedAtom(null);
   }, [molecule.id]);
+
+  useEffect(() => {
+    autoRotateStarterRef.current?.();
+  }, [autoRotate]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -89,16 +95,27 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
     }
 
     setWebglError(false);
-    const { renderer, scene, camera, isSoftwareGl } = frame;
+    const { renderer, scene, camera, isSoftwareGl, isLowPower } = frame;
     const controls = frame.controls!;
     cameraRef.current = camera;
     controlsRef.current = controls;
-    controls.autoRotate = autoRotateRef.current;
+    const canAutoRotate = () => autoRotateRef.current && !isSoftwareGl;
+    controls.autoRotate = canAutoRotate();
     controls.autoRotateSpeed = 1.1;
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
-    scene.environment = envTarget.texture;
+    // Düşük güçlü / yazılım GL cihazlarda PMREM çevre haritasını atla: ilk açılış hızlı kalır.
+    let disposeEnvironment: (() => void) | null = null;
+    if (!isLowPower) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+      scene.environment = envTarget.texture;
+      disposeEnvironment = () => {
+        envTarget.dispose();
+        pmrem.dispose();
+      };
+    } else {
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.1));
+    }
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
     keyLight.position.set(5, 7, 6);
@@ -265,19 +282,10 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let downX = 0;
-    let downY = 0;
-
-    const onPointerDown = (e: PointerEvent) => {
-      downX = e.clientX;
-      downY = e.clientY;
-    };
-
-    const onPointerUp = (e: PointerEvent) => {
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+    const detachTapPicker = attachTapPicker(renderer.domElement, (clientX, clientY) => {
       const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(clickableMeshes, false);
       if (hits.length > 0) {
@@ -286,28 +294,36 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
           setSelectedAtom(atom);
         }
       }
-    };
-
-    renderer.domElement.addEventListener('pointerdown', onPointerDown);
-    renderer.domElement.addEventListener('pointerup', onPointerUp);
+    });
 
     const renderTick = () => {
-      controls.autoRotate = autoRotateRef.current;
+      controls.autoRotate = canAutoRotate();
       controls.update();
     };
-    frame.start(renderTick);
+    autoRotateStarterRef.current = () => {
+      if (canAutoRotate()) {
+        frame.start(renderTick);
+      } else {
+        frame.stop();
+        requestRenderRef.current?.();
+      }
+    };
+    if (canAutoRotate()) {
+      frame.start(renderTick);
+    } else {
+      frame.requestRender();
+    }
 
     requestRenderRef.current = () => frame.requestRender();
 
     controls.addEventListener('change', () => frame.requestRender());
 
     return () => {
-      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-      renderer.domElement.removeEventListener('pointerup', onPointerUp);
+      autoRotateStarterRef.current = null;
+      detachTapPicker();
       disposableGeometries.forEach((g) => g.dispose());
       disposableMaterials.forEach((m) => m.dispose());
-      envTarget.dispose();
-      pmrem.dispose();
+      disposeEnvironment?.();
       frame.dispose();
       requestRenderRef.current = null;
     };
@@ -391,7 +407,7 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
       </div>
 
       {webglError ? (
-        <div className="h-[360px] flex flex-col items-center justify-center gap-1 p-6 text-center bg-slate-50 dark:bg-slate-950">
+        <div className="h-[clamp(240px,44dvh,360px)] flex flex-col items-center justify-center gap-1 p-6 text-center bg-slate-50 dark:bg-slate-950">
           <p className="text-lg font-mono font-semibold text-slate-800 dark:text-slate-100">{molecule.formula}</p>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-md">{molecule.atomComposition}</p>
           <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 max-w-sm">
@@ -399,12 +415,12 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
           </p>
         </div>
       ) : (
-        <div ref={mountRef} className="w-full h-[360px] cursor-grab active:cursor-grabbing" />
+        <div ref={mountRef} className="w-full h-[clamp(240px,44dvh,360px)] cursor-grab active:cursor-grabbing" />
       )}
 
       <div className="px-4 sm:px-5 py-3.5 border-t border-slate-900/[0.06] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
         {selectedAtom ? (
-          <div className="flex items-center gap-3 text-sm">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <span
               className="inline-block w-3.5 h-3.5 rounded-full border border-slate-400"
               style={{ backgroundColor: (ELEMENT_STYLE[selectedAtom.element] ?? ELEMENT_STYLE.C).hex }}

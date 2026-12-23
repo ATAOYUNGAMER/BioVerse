@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import * as THREE from 'three';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
@@ -333,7 +334,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
       cameraRef.current = null;
       controlsRef.current = null;
     };
-  }, [isDark, sequence, retryKey]);
+  }, [isDark, isFullscreen, sequence, retryKey]);
 
   const resetCamera = () => {
     cameraRef.current?.position.set(0, 0.4, 9.4);
@@ -350,11 +351,11 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
 
   const selectedBondCount = selected ? BONDS_OF[selected.left] : 0;
 
-  return (
+  const content = (
     <div
       className={
         isFullscreen
-          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 sm:p-5 overflow-auto shadow-2xl space-y-4'
+          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 sm:p-5 overflow-y-auto overscroll-contain shadow-2xl space-y-4'
           : 'p-4 sm:p-5 space-y-4'
       }
     >
@@ -422,7 +423,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className={isFullscreen ? 'h-[calc(100dvh-11rem)] min-h-[460px]' : 'h-[clamp(260px,48vh,420px)] sm:h-[520px]'}
+              className={isFullscreen ? 'h-[calc(100dvh-11rem)] min-h-[220px]' : 'h-[clamp(260px,46dvh,420px)] sm:h-[clamp(280px,68dvh,520px)]'}
               topLeft={
                 <span className="inline-flex items-center rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-2.5 py-1 text-[11px] font-medium text-slate-800 dark:text-slate-100 shadow-sm backdrop-blur-sm">
                   {selected
@@ -538,4 +539,8 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
       </div>
     </div>
   );
+
+  return isFullscreen && typeof document !== 'undefined'
+    ? createPortal(content, document.body)
+    : content;
 };

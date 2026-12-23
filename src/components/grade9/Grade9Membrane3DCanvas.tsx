@@ -65,58 +65,67 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
     }
 
     setWebglError(false);
-    const { renderer, scene, camera, isSoftwareGl } = frame;
+    const { renderer, scene, camera, isSoftwareGl, isLowPower } = frame;
     const controls = frame.controls!;
     cameraRef.current = camera;
     controlsRef.current = controls;
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
-    scene.environment = envTarget.texture;
+    // Düşük güçlü / yazılım GL cihazlarda PMREM çevre haritasını atla.
+    let disposeEnvironment: (() => void) | null = null;
+    if (!isLowPower) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+      scene.environment = envTarget.texture;
+      disposeEnvironment = () => {
+        envTarget.dispose();
+        pmrem.dispose();
+      };
+    }
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    const keyLight = new THREE.DirectionalLight(0xffffff, isLowPower ? 1.9 : 1.35);
     keyLight.position.set(5, 8, 6);
     scene.add(keyLight);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+    scene.add(new THREE.AmbientLight(0xffffff, isLowPower ? 0.7 : 0.45));
 
-    // Build Phospholipid Bilayer
+    // Build Phospholipid Bilayer (instanced: tek çizim çağrısı, düşük güçlü cihazlarda akıcı)
     const membraneGroup = new THREE.Group();
     const headGeo = new THREE.SphereGeometry(0.18, isSoftwareGl ? 10 : 16, isSoftwareGl ? 8 : 12);
     const tailGeo = new THREE.CylinderGeometry(0.032, 0.028, 0.72, isSoftwareGl ? 6 : 10);
     const headMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35, metalness: 0.08 });
     const tailMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.65 });
 
+    const lipidPositions: Array<[number, number]> = [];
     for (let xi = -4.2; xi <= 4.2; xi += 0.48) {
       for (let zi = -1.6; zi <= 1.6; zi += 0.52) {
         // Leave gap around x ≈ 0 for transmembrane protein channel
         if (Math.abs(xi) < 0.75 && Math.abs(zi) < 0.75) continue;
-        // Top leaflet
-        const topHead = new THREE.Mesh(headGeo, headMat);
-        topHead.position.set(xi, 1.05, zi);
-        membraneGroup.add(topHead);
-        const topTailL = new THREE.Mesh(tailGeo, tailMat);
-        topTailL.position.set(xi - 0.06, 0.56, zi);
-        topTailL.rotation.z = 0.06;
-        membraneGroup.add(topTailL);
-        const topTailR = new THREE.Mesh(tailGeo, tailMat);
-        topTailR.position.set(xi + 0.06, 0.56, zi);
-        topTailR.rotation.z = -0.06;
-        membraneGroup.add(topTailR);
-
-        // Bottom leaflet
-        const botHead = new THREE.Mesh(headGeo, headMat);
-        botHead.position.set(xi, -1.05, zi);
-        membraneGroup.add(botHead);
-        const botTailL = new THREE.Mesh(tailGeo, tailMat);
-        botTailL.position.set(xi - 0.06, -0.56, zi);
-        botTailL.rotation.z = -0.06;
-        membraneGroup.add(botTailL);
-        const botTailR = new THREE.Mesh(tailGeo, tailMat);
-        botTailR.position.set(xi + 0.06, -0.56, zi);
-        botTailR.rotation.z = 0.06;
-        membraneGroup.add(botTailR);
+        lipidPositions.push([xi, zi]);
       }
     }
+    const dummy = new THREE.Object3D();
+    const headInst = new THREE.InstancedMesh(headGeo, headMat, lipidPositions.length * 2);
+    const tailInst = new THREE.InstancedMesh(tailGeo, tailMat, lipidPositions.length * 4);
+    let headIdx = 0;
+    let tailIdx = 0;
+    const placeLipid = (inst: THREE.InstancedMesh, idx: number, x: number, y: number, z: number, rz: number) => {
+      dummy.position.set(x, y, z);
+      dummy.rotation.set(0, 0, rz);
+      dummy.updateMatrix();
+      inst.setMatrixAt(idx, dummy.matrix);
+    };
+    lipidPositions.forEach(([xi, zi]) => {
+      // Top leaflet
+      placeLipid(headInst, headIdx++, xi, 1.05, zi, 0);
+      placeLipid(tailInst, tailIdx++, xi - 0.06, 0.56, zi, 0.06);
+      placeLipid(tailInst, tailIdx++, xi + 0.06, 0.56, zi, -0.06);
+      // Bottom leaflet
+      placeLipid(headInst, headIdx++, xi, -1.05, zi, 0);
+      placeLipid(tailInst, tailIdx++, xi - 0.06, -0.56, zi, -0.06);
+      placeLipid(tailInst, tailIdx++, xi + 0.06, -0.56, zi, 0.06);
+    });
+    headInst.instanceMatrix.needsUpdate = true;
+    tailInst.instanceMatrix.needsUpdate = true;
+    membraneGroup.add(headInst, tailInst);
 
     // Integral Channel / Carrier Protein at center
     const proteinMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.4, metalness: 0.1 });
@@ -194,8 +203,7 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
     frame.start(animate);
 
     return () => {
-      envTarget.dispose();
-      pmrem.dispose();
+      disposeEnvironment?.();
       headGeo.dispose();
       tailGeo.dispose();
       particleGeo.dispose();
@@ -218,8 +226,8 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
 
   if (webglError) {
     return (
-      <div className="h-72 rounded-[1.5rem] border border-slate-900/[0.06] dark:border-white/10 bg-slate-900 text-slate-200 flex flex-col items-center justify-center gap-2 p-5 text-center text-xs leading-relaxed">
-        <span className="rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-semibold text-amber-300">
+      <div className="h-72 rounded-[1.5rem] border border-slate-900/[0.06] dark:border-white/10 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex flex-col items-center justify-center gap-2 p-5 text-center text-xs leading-relaxed">
+        <span className="rounded-full bg-amber-500/15 dark:bg-amber-400/15 px-3 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
           {loc({ tr: '3D görünüm kullanılamıyor', en: '3D view unavailable' })}
         </span>
         {loc({
@@ -231,9 +239,9 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
   }
 
   return (
-    <div className="relative rounded-[1.5rem] border border-slate-900/[0.06] dark:border-white/10 overflow-hidden bg-slate-950">
+    <div className="relative rounded-[1.5rem] border border-slate-900/[0.06] dark:border-white/10 overflow-hidden bg-slate-100 dark:bg-slate-950">
       <div ref={mountRef} data-testid="membrane-3d-canvas" className="w-full h-72 sm:h-80 cursor-grab active:cursor-grabbing" />
-      <div className="absolute top-3 start-3 end-20 sm:end-auto pointer-events-none rounded-[1rem] bg-slate-900/85 border border-slate-700 px-3 py-1.5 text-[11px] leading-snug text-slate-100">
+      <div className="absolute top-3 start-3 end-28 sm:end-auto pointer-events-none rounded-[1rem] bg-slate-900/85 border border-slate-700 px-3 py-1.5 text-[11px] leading-snug text-slate-100">
         <div><strong>Üst:</strong> Hücre Dışı · <strong>Orta:</strong> Fosfolipit Çift Tabaka & Kanal Protein</div>
         <div><strong>Alt:</strong> Sitoplazma (Glikoprotein antene dikkat et)</div>
       </div>
@@ -241,7 +249,7 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
         type="button"
         onClick={resetCamera}
         aria-label="Kamerayı Sıfırla"
-        className="absolute top-3 end-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-900/85 border border-slate-700 text-[11px] font-semibold text-white hover:bg-slate-800"
+        className="absolute top-3 end-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-900/85 border border-slate-700 text-[11px] font-semibold text-white hover:bg-slate-800 whitespace-nowrap"
       >
         <RotateCcw className="w-3.5 h-3.5" /> Sıfırla
       </button>

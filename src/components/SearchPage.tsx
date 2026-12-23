@@ -16,6 +16,9 @@ const POPULAR_SEARCHES: Array<{ key: string; label?: LocalizedString; fixed?: st
   { key: 'crispr', fixed: 'CRISPR' },
 ];
 
+const CHIP_CLASS =
+  'px-3 py-1.5 rounded-full border border-slate-900/[0.07] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-500/50 hover:text-blue-700 dark:hover:text-blue-200 transition';
+
 export const SearchPage: React.FC = () => {
   const {
     lang,
@@ -59,38 +62,46 @@ export const SearchPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6 pb-16">
-      <div className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] px-5 sm:px-7 py-5 sm:py-6">
-        <div className="bio-orb -top-24 -end-16 w-64 h-64 bg-sky-400/15" aria-hidden="true" />
-        <span className="bio-chip !text-sky-600 dark:!text-sky-300">
-          {loc({ tr: 'Akıllı arama', en: 'Smart search'})}
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-extrabold bio-text-gradient tracking-tight mt-2.5">
-          {t('search.title')}
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5">
-          {loc({
-            tr: 'Yazım hatalarına toleranslı akıllı arama; bilimsel isimler, eş anlamlılar ve kavramlar arasında anında eşleşme sağlar.',
-            en: 'Typo-tolerant smart search across scientific names, common names, synonyms, and biological concepts.',
-          })}
-        </p>
+    <div className="space-y-4 sm:space-y-5 pb-16">
+      <div className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9">
+        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/25" aria-hidden="true" />
+        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-violet-500/15 dark:bg-violet-600/20" aria-hidden="true" />
+        <div className="relative">
+          <span className="bio-chip mb-3.5">
+            <Sparkles className="w-3 h-3" />
+            {loc({ tr: 'Akıllı arama', en: 'Smart search' })}
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-tight leading-[1.06] bio-text-gradient">
+            {t('search.title')}
+          </h1>
+          <p className="mt-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+            {loc({
+              tr: 'Yazım hatalarına toleranslı akıllı arama; bilimsel isimler, eş anlamlılar ve kavramlar arasında anında eşleşme sağlar.',
+              en: 'Typo-tolerant smart search across scientific names, common names, synonyms, and biological concepts.',
+            })}
+          </p>
+        </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
-        <div className="relative flex-1">
-          <Search className="w-5 h-5 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5 p-1.5 rounded-[1.6rem] sm:rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] backdrop-blur-xl shadow-[0_18px_40px_-26px_rgba(37,99,235,0.55)] focus-within:border-blue-500/50 focus-within:ring-4 focus-within:ring-blue-500/10 transition"
+      >
+        <div className="relative flex-1 min-w-0">
+          <Search className="w-5 h-5 text-blue-600/70 dark:text-blue-300/70 absolute start-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('search.placeholder')}
-            className="w-full ps-11 pe-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="w-full ps-12 pe-4 py-3 rounded-full bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
           />
         </div>
         <button
           type="submit"
-          className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shrink-0"
+          className="bio-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white text-sm font-semibold shrink-0"
         >
+          <Search className="w-4 h-4" />
           {t('hero.searchButton')}
         </button>
       </form>
@@ -102,10 +113,10 @@ export const SearchPage: React.FC = () => {
             key={btn.id}
             type="button"
             onClick={() => setEntityFilter(btn.id)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+            className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition ${
               entityFilter === btn.id
-                ? 'bg-emerald-600 text-white'
-                : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                ? 'bio-cta border-transparent text-white'
+                : 'border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-blue-500/45'
             }`}
           >
             {btn.label}
@@ -115,9 +126,9 @@ export const SearchPage: React.FC = () => {
 
       {/* Popular + History */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs font-mono uppercase text-slate-500 mb-2 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="bio-card rounded-[2rem] p-5">
+          <div className="text-[11px] font-mono uppercase tracking-wider text-blue-600/80 dark:text-blue-300/80 mb-3 flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" />
             {t('search.popular')}
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -128,7 +139,7 @@ export const SearchPage: React.FC = () => {
                   key={preset.key}
                   type="button"
                   onClick={() => applyPreset(term)}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition"
+                  className={CHIP_CLASS}
                 >
                   {term}
                 </button>
@@ -137,9 +148,9 @@ export const SearchPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs font-mono uppercase text-slate-500 mb-2 flex items-center gap-1.5">
-            <History className="w-3.5 h-3.5 text-sky-600" />
+        <div className="bio-card rounded-[2rem] p-5">
+          <div className="text-[11px] font-mono uppercase tracking-wider text-blue-600/80 dark:text-blue-300/80 mb-3 flex items-center gap-1.5">
+            <History className="w-3.5 h-3.5" />
             {t('search.history')}
           </div>
           {searchHistory.length > 0 ? (
@@ -149,7 +160,7 @@ export const SearchPage: React.FC = () => {
                   key={term}
                   type="button"
                   onClick={() => setSearchQuery(term)}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/50 transition"
+                  className={CHIP_CLASS}
                 >
                   {term}
                 </button>
@@ -162,12 +173,14 @@ export const SearchPage: React.FC = () => {
       </div>
 
       {/* Results Count */}
-      <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-        {formatLocaleNumber(results.length, lang)} {t('search.resultsCount')}
+      <div>
+        <span className="bio-chip">
+          {formatLocaleNumber(results.length, lang)} {t('search.resultsCount')}
+        </span>
       </div>
 
       {results.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">
+        <div className="bio-card rounded-[2rem] p-8 text-center text-sm text-slate-500 dark:text-slate-400">
           {t('common.noResults')}
         </div>
       ) : (
@@ -183,17 +196,17 @@ export const SearchPage: React.FC = () => {
                   if (searchQuery.trim()) recordSearch(searchQuery);
                   navigate(item.targetSection, item.entityType === 'glossary' ? 'glossary' : item.id);
                 }}
-                className="text-start rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-emerald-500/60 hover:shadow-md transition flex gap-4 items-start"
+                className="bio-card bio-lift text-start rounded-[1.8rem] p-4 flex gap-4 items-start min-w-0"
               >
                 {item.image && (
                   <img
                     src={item.image}
                     alt={displayTitle}
-                    className="w-20 h-20 rounded-xl object-cover shrink-0 border border-slate-200 dark:border-slate-800"
+                    className="w-20 h-20 rounded-[1.1rem] object-cover shrink-0 border border-slate-200 dark:border-slate-800"
                   />
                 )}
                 <div className="flex-1 min-w-0 space-y-1">
-                  <div className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 truncate">
+                  <div className="text-[11px] font-mono text-blue-600 dark:text-blue-300 truncate">
                     {item.categoryLabel}
                   </div>
                   <h2 className="text-base font-bold text-slate-900 dark:text-white truncate">{displayTitle}</h2>
@@ -209,7 +222,7 @@ export const SearchPage: React.FC = () => {
                   )}
                   <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">{displaySubtitle}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 shrink-0 mt-1 rtl:rotate-180" />
+                <ArrowRight className="w-4 h-4 text-blue-500/70 shrink-0 mt-1 rtl:rotate-180" />
               </button>
             );
           })}

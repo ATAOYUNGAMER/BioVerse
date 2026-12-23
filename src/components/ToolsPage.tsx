@@ -239,26 +239,30 @@ export const ToolsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-16">
-      <div className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] px-5 sm:px-7 py-5 sm:py-6">
-        <div className="bio-orb -top-24 -end-16 w-64 h-64 bg-blue-400/15" aria-hidden="true" />
-        <span className="bio-chip">
-          {loc({ tr: 'Çalışma, karşılaştırma ve simülasyon merkezi', en: 'Study, comparison & simulation workbench'})}
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-extrabold bio-text-gradient tracking-tight mt-2.5">
-          {t('nav.tools')}
-        </h1>
+      <div className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9">
+        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/25" aria-hidden="true" />
+        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-violet-500/15 dark:bg-violet-600/20" aria-hidden="true" />
+        <div className="relative">
+          <span className="bio-chip mb-3.5">
+            <Layers className="w-3 h-3" />
+            {loc({ tr: 'Çalışma, karşılaştırma ve simülasyon merkezi', en: 'Study, comparison & simulation workbench'})}
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-tight leading-[1.06] bio-text-gradient">
+            {t('nav.tools')}
+          </h1>
+        </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="bio-card rounded-[2rem] p-2 flex flex-wrap gap-1.5">
         {tabs.map((tb) => (
           <button
             key={tb.id}
             type="button"
             onClick={() => setTab(tb.id)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition ${
               tab === tb.id
-                ? 'border-slate-900 dark:border-emerald-600 bg-slate-900 dark:bg-emerald-600 text-white'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-emerald-400'
+                ? 'bio-cta border-transparent text-white'
+                : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07] hover:text-blue-700 dark:hover:text-blue-200'
             }`}
           >
             {tb.icon}
@@ -268,10 +272,10 @@ export const ToolsPage: React.FC = () => {
       </div>
 
       {tab === 'favorites' && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+        <div className="bio-card rounded-[2rem] p-5 sm:p-6">
           {favorites.length === 0 ? (
             <div className="flex flex-col items-center text-center py-10 px-4">
-              <span className="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+              <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/15 to-cyan-500/15 ring-1 ring-blue-500/15 text-blue-600 dark:text-blue-300 flex items-center justify-center mb-3">
                 <Bookmark className="w-6 h-6" />
               </span>
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
@@ -289,7 +293,7 @@ export const ToolsPage: React.FC = () => {
               {favorites.map((fav) => (
                 <div
                   key={fav.id}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 flex items-center justify-between gap-3"
+                  className="rounded-[1.5rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-4 flex items-center justify-between gap-3"
                 >
                   <button
                     type="button"
@@ -308,7 +312,7 @@ export const ToolsPage: React.FC = () => {
                     }}
                     className="text-start flex-1 min-w-0"
                   >
-                    <div className="text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400">
+                    <div className="text-[10px] font-mono uppercase text-blue-600 dark:text-blue-300">
                       {getEntityTypeLabel(fav.entityType)}
                     </div>
                     <div className="text-sm font-bold text-slate-900 dark:text-white truncate">{fav.title}</div>
@@ -332,15 +336,15 @@ export const ToolsPage: React.FC = () => {
       )}
 
       {tab === 'compare' && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-5">
+        <div className="bio-card rounded-[2rem] p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-1">
+            <div className="inline-flex rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] p-1">
               <button
                 type="button"
                 onClick={() => setCompareMode('organisms')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                   compareMode === 'organisms'
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bio-cta text-white'
                     : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
@@ -349,9 +353,9 @@ export const ToolsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCompareMode('viruses')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                   compareMode === 'viruses'
-                    ? 'bg-purple-600 text-white'
+                    ? 'bio-cta text-white'
                     : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
@@ -363,7 +367,7 @@ export const ToolsPage: React.FC = () => {
               value={compareSearch}
               onChange={(e) => setCompareSearch(e.target.value)}
               placeholder={loc({ tr: 'Listeyi filtrele...', en: 'Filter dropdown species...' })}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white"
+              className="px-3.5 py-2 rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500/60 focus:ring-4 focus:ring-blue-500/10"
             />
           </div>
 
@@ -375,7 +379,7 @@ export const ToolsPage: React.FC = () => {
                     key={slot}
                     value={slot === 0 ? orgA.id : orgB.id}
                     onChange={(e) => setCompareSlot(slot as 0 | 1, e.target.value)}
-                    className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold text-slate-900 dark:text-white"
+                    className="rounded-2xl border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-blue-500/60 focus:ring-4 focus:ring-blue-500/10"
                   >
                     {compareOrganismOptions.map((o) => (
                       <option key={o.id} value={o.id}>
@@ -445,7 +449,7 @@ export const ToolsPage: React.FC = () => {
                       const val = e.target.value;
                       setVirusCompareIds((prev) => (slot === 0 ? [val, prev[1]] : [prev[0], val]));
                     }}
-                    className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2.5 text-sm font-semibold text-slate-900 dark:text-white"
+                    className="rounded-2xl border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-blue-500/60 focus:ring-4 focus:ring-blue-500/10"
                   >
                     {compareVirusOptions.map((v) => (
                       <option key={v.id} value={v.id}>
@@ -494,7 +498,7 @@ export const ToolsPage: React.FC = () => {
               value={glossaryFilter}
               onChange={(e) => setGlossaryFilter(e.target.value)}
               placeholder={t('search.placeholder')}
-              className="w-full max-w-md px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white"
+              className="w-full max-w-md px-4 py-2.5 rounded-2xl border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500/60 focus:ring-4 focus:ring-blue-500/10"
             />
             <div className="flex flex-wrap gap-1.5">
               {glossaryCategories.map((cat) => (
@@ -502,10 +506,10 @@ export const ToolsPage: React.FC = () => {
                   key={cat}
                   type="button"
                   onClick={() => setGlossaryCategory(cat)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
                     glossaryCategory === cat
-                      ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                      ? 'bio-cta border-transparent text-white'
+                      : 'border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-blue-500/45'
                   }`}
                 >
                   {cat === 'all' ? t('common.all') : cat}
@@ -515,8 +519,8 @@ export const ToolsPage: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {filteredGlossary.map((g) => (
-              <div key={g.id} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-                <div className="flex items-center justify-between text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+              <div key={g.id} className="bio-card bio-lift rounded-[1.8rem] p-4">
+                <div className="flex items-center justify-between text-[11px] font-mono text-blue-600 dark:text-blue-300">
                   <span>{g.category}</span>
                   {g.scientificRoot && <span className="text-slate-400">{g.scientificRoot}</span>}
                 </div>
@@ -534,9 +538,9 @@ export const ToolsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setFlipped((f) => !f)}
-              className="w-full min-h-[250px] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center flex flex-col items-center justify-center gap-3 shadow-sm hover:border-emerald-500 transition"
+              className="bio-card bio-lift w-full min-h-[250px] rounded-[2rem] p-8 text-center flex flex-col items-center justify-center gap-3"
             >
-              <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-mono text-blue-600 dark:text-blue-300">
                 {loc(activeCard.category)} · {(cardIndex % allCards.length) + 1}/{allCards.length}
               </span>
               <p className="text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
@@ -555,7 +559,7 @@ export const ToolsPage: React.FC = () => {
                     setFlipped(false);
                     setCardIndex((i) => (i - 1 + allCards.length) % allCards.length);
                   }}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  className="px-4 py-2 rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/45 transition"
                 >
                   {t('common.previous')}
                 </button>
@@ -565,7 +569,7 @@ export const ToolsPage: React.FC = () => {
                     setFlipped(false);
                     setCardIndex((i) => (i + 1) % allCards.length);
                   }}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold"
+                  className="px-4 py-2 rounded-full bio-cta text-white text-xs font-semibold"
                 >
                   {t('common.next')}
                 </button>
@@ -576,8 +580,8 @@ export const ToolsPage: React.FC = () => {
                 onClick={() => toggleMastered(activeCard.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
                   masteredIds.includes(activeCard.id)
-                    ? 'border-emerald-600 bg-emerald-600 text-white'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                    ? 'bio-cta border-transparent text-white'
+                    : 'border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200'
                 }`}
               >
                 {masteredIds.includes(activeCard.id)
@@ -589,11 +593,11 @@ export const ToolsPage: React.FC = () => {
 
           <form
             onSubmit={handleAddCustomCard}
-            className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3"
+            className="bio-card lg:col-span-5 rounded-[2rem] p-5 sm:p-6 space-y-3"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                <Plus className="w-4 h-4 text-emerald-600" />
+                <Plus className="w-4 h-4 text-blue-600 dark:text-blue-300" />
                 {loc({ tr: 'Kişisel Bilgi Kartı Oluştur', en: 'Create Custom Flashcard' })}
               </h3>
               <span className="text-[11px] font-mono text-slate-500">
@@ -605,25 +609,25 @@ export const ToolsPage: React.FC = () => {
               value={newFront}
               onChange={(e) => setNewFront(e.target.value)}
               placeholder={loc({ tr: 'Ön yüz (Soru / Kavram)...', en: 'Front (Question / Concept)...' })}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500/60 focus:ring-4 focus:ring-blue-500/10"
             />
             <textarea
               rows={3}
               value={newBack}
               onChange={(e) => setNewBack(e.target.value)}
               placeholder={loc({ tr: 'Arka yüz (Bilimsel açıklama)...', en: 'Back (Scientific answer)...' })}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500/60 focus:ring-4 focus:ring-blue-500/10"
             />
             <input
               type="text"
               value={newHint}
               onChange={(e) => setNewHint(e.target.value)}
               placeholder={loc({ tr: 'İpucu (İsteğe bağlı)', en: 'Hint (Optional)' })}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500/60 focus:ring-4 focus:ring-blue-500/10"
             />
             <button
               type="submit"
-              className="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+              className="w-full py-2.5 rounded-full bio-cta text-white text-xs font-bold"
             >
               {loc({ tr: 'Kart Ekle', en: 'Add Flashcard' })}
             </button>
@@ -634,7 +638,7 @@ export const ToolsPage: React.FC = () => {
       {tab === 'paths' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {LEARNING_PATHS.map((lp) => (
-            <div key={lp.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+            <div key={lp.id} className="bio-card bio-lift rounded-[2rem] p-5 space-y-3">
               <div className="text-[11px] font-mono uppercase text-sky-600 dark:text-sky-400">
                 {getLearningLevelLabel(lp.level)}
               </div>
@@ -646,10 +650,10 @@ export const ToolsPage: React.FC = () => {
                     key={m.id}
                     type="button"
                     onClick={() => navigate(m.targetSection, m.targetItemId ?? null)}
-                    className="w-full text-start px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-emerald-500 flex items-center justify-between"
+                    className="w-full text-start px-3.5 py-2.5 rounded-[1.1rem] bg-white/70 dark:bg-white/[0.05] border border-slate-900/[0.06] dark:border-white/10 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-blue-500/50 flex items-center justify-between"
                   >
                     <span>{loc(m.title)}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-emerald-600" />
+                    <ArrowRight className="w-3.5 h-3.5 text-blue-600 dark:text-blue-300" />
                   </button>
                 ))}
               </div>
@@ -672,7 +676,7 @@ export const ToolsPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <form
             onSubmit={handleAddNote}
-            className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3"
+            className="bio-card lg:col-span-5 rounded-[2rem] p-5 sm:p-6 space-y-3"
           >
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('common.addNote')}</h3>
             <input
@@ -680,18 +684,18 @@ export const ToolsPage: React.FC = () => {
               value={noteTitle}
               onChange={(e) => setNoteTitle(e.target.value)}
               placeholder={t('tools.noteTitlePlaceholder')}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500/60 focus:ring-4 focus:ring-blue-500/10"
             />
             <textarea
               rows={4}
               value={noteContent}
               onChange={(e) => setNoteContent(e.target.value)}
               placeholder="..."
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white"
+              className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-blue-500/60 focus:ring-4 focus:ring-blue-500/10"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+              className="px-4 py-2.5 rounded-full bio-cta text-white text-xs font-bold"
             >
               {t('common.addNote')}
             </button>
@@ -699,14 +703,14 @@ export const ToolsPage: React.FC = () => {
 
           <div className="lg:col-span-7 space-y-3">
             {notes.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500">
+              <div className="bio-card rounded-[2rem] p-6 text-sm text-slate-500 dark:text-slate-400">
                 —
               </div>
             ) : (
               notes.map((n) => (
                 <div
                   key={n.id}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex justify-between gap-3"
+                  className="bio-card rounded-[1.8rem] p-4 flex justify-between gap-3"
                 >
                   <div>
                     <div className="text-sm font-bold text-slate-900 dark:text-white">{n.title}</div>
@@ -735,7 +739,7 @@ export const ToolsPage: React.FC = () => {
             return (
               <div
                 key={m.id}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex items-start justify-between gap-4"
+                className="bio-card bio-lift rounded-[2rem] p-5 flex items-start justify-between gap-4"
               >
                 <div className="space-y-1.5">
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">{loc(m.title)}</h3>
@@ -743,7 +747,7 @@ export const ToolsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigate(m.targetSection)}
-                    className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1 pt-1"
+                    className="text-xs font-semibold text-blue-600 dark:text-blue-300 inline-flex items-center gap-1 pt-1"
                   >
                     {t('home.openEntry')} <ArrowRight className="w-3.5 h-3.5" />
                   </button>
@@ -753,8 +757,8 @@ export const ToolsPage: React.FC = () => {
                   onClick={() => toggleMission(m.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 ${
                     done
-                      ? 'bg-emerald-600 text-white'
-                      : 'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                      ? 'bio-cta text-white'
+                      : 'border border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   {done ? '✓' : t('tools.markDone')}

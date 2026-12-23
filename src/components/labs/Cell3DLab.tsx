@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import * as THREE from 'three';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { AnimatePresence, motion } from 'motion/react';
@@ -1509,7 +1510,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       cutawayUpdaterRef.current = null;
       autoRotateStarterRef.current = null;
     };
-  }, [cellId, isDark, retryKey]);
+  }, [cellId, isDark, isFullscreen, retryKey]);
 
   // Update cutaway geometry in-place without destroying WebGLRenderer or camera
   useEffect(() => {
@@ -1563,14 +1564,14 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     { id: 'cytoskeleton', label: L(lang, 'İskelet & Hareket', 'Cytoskeleton & Motility') },
   ];
 
-  return (
+  const content = (
     <div
       ref={containerOuterRef}
       className={`${
         isFullscreen
           ? 'fixed inset-3 z-50 overflow-y-auto shadow-2xl'
-          : 'relative'
-      } min-w-0 w-full max-w-full rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm`}
+          : 'relative w-full'
+      } min-w-0 max-w-full rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm`}
     >
       {/* Top Header & Core 4 + Specialized Cell Selector */}
       <div className="px-3.5 sm:px-5 py-3 sm:py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-2.5 sm:space-y-3">
@@ -1851,7 +1852,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className={isFullscreen ? 'h-[calc(100dvh-19rem)] min-h-[480px]' : 'h-[clamp(260px,48vh,430px)] sm:h-[430px]'}
+              className={isFullscreen ? 'h-[calc(100dvh-19rem)] min-h-[220px]' : 'h-[clamp(260px,46dvh,430px)] sm:h-[clamp(260px,64dvh,430px)]'}
               topLeft={
                 labelMode === 'selected' && activeOrganelle ? (
                   <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm backdrop-blur-sm">
@@ -2031,4 +2032,8 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       </div>
     </div>
   );
+
+  return isFullscreen && typeof document !== 'undefined'
+    ? createPortal(content, document.body)
+    : content;
 };

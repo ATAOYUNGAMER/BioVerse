@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import * as THREE from 'three';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
@@ -642,7 +643,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       cutawayUpdaterRef.current = null;
       autoRotateStarterRef.current = null;
     };
-  }, [isDark, retryKey]);
+  }, [isDark, isFullscreen, retryKey]);
 
   useEffect(() => {
     cutawayUpdaterRef.current?.(cutawayPct);
@@ -669,12 +670,12 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
 
   const toggleFullscreen = () => setIsFullscreen((v) => !v);
 
-  return (
+  const content = (
     <div
       ref={outerRef}
       className={
         isFullscreen
-          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-y-auto shadow-2xl'
+          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-y-auto overscroll-contain shadow-2xl'
           : 'bg-white dark:bg-slate-950 overflow-hidden'
       }
     >
@@ -795,7 +796,7 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
                 setWebglError(false);
                 setRetryKey((k) => k + 1);
               }}
-              className={isFullscreen ? 'h-[calc(100dvh-16rem)] min-h-[440px]' : 'h-[clamp(240px,45vh,360px)] sm:h-[400px]'}
+              className={isFullscreen ? 'h-[calc(100dvh-16rem)] min-h-[220px]' : 'h-[clamp(240px,44dvh,360px)] sm:h-[clamp(240px,56dvh,400px)]'}
               topLeft={
                 labelMode === 'selected' && activePart ? (
                   <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm backdrop-blur-sm">
@@ -1234,4 +1235,8 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       </div>
     </div>
   );
+
+  return isFullscreen && typeof document !== 'undefined'
+    ? createPortal(content, document.body)
+    : content;
 };

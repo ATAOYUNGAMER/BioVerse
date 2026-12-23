@@ -535,7 +535,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                 </div>
               </div>
 
-              <div className="h-[340px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+              <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
                 <Molecule3DViewer
                   molecule={activeMolecule}
                   lang="tr"
