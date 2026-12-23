@@ -101,7 +101,7 @@ export const BiochemistryPage: React.FC = () => {
       </section>
 
       {/* Molecule Picker Strip */}
-      <div className="bio-card rounded-[2rem] sm:rounded-[2.6rem] p-2.5 sm:p-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
+      <div className="bio-card rounded-[2rem] sm:rounded-[2.6rem] p-2.5 sm:p-3 max-h-[190px] sm:max-h-[210px] overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
         {filteredMolecules.map((mol) => {
           const active = mol.id === activeMolecule.id;
           return (
@@ -109,7 +109,7 @@ export const BiochemistryPage: React.FC = () => {
               key={mol.id}
               type="button"
               onClick={() => navigate('biochemistry', mol.id)}
-              className={`text-start px-3.5 py-2.5 rounded-[1.3rem] transition-all ${
+              className={`text-start px-3.5 py-2.5 rounded-[1.3rem] transition-colors ${
                 active
                   ? 'bio-cta text-white'
                   : 'border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] text-slate-800 dark:text-slate-200 hover:border-blue-500/40 hover:bg-blue-500/[0.05] dark:hover:bg-white/[0.06]'

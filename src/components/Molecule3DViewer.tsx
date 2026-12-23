@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import { locText, useTranslationStoreSnapshot } from '../i18n/translationStore';
 import { createLab3DFrame } from '../utils/lab3DFrame';
@@ -45,7 +44,7 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
   const requestRenderRef = useRef<(() => void) | null>(null);
 
   const [selectedAtom, setSelectedAtom] = useState<Atom3D | null>(null);
-  const [autoRotate, setAutoRotate] = useState(true);
+  const [autoRotate, setAutoRotate] = useState(false);
   const [webglError, setWebglError] = useState(false);
 
   const autoRotateRef = useRef(autoRotate);
@@ -103,19 +102,8 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
     controls.autoRotate = canAutoRotate();
     controls.autoRotateSpeed = 1.1;
 
-    // Düşük güçlü / yazılım GL cihazlarda PMREM çevre haritasını atla: ilk açılış hızlı kalır.
-    let disposeEnvironment: (() => void) | null = null;
-    if (!isLowPower) {
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
-      scene.environment = envTarget.texture;
-      disposeEnvironment = () => {
-        envTarget.dispose();
-        pmrem.dispose();
-      };
-    } else {
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.1));
-    }
+    // Hafif 3 noktalı stüdyo aydınlatması: ağır PMREM shader derlemesini önler
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.05));
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
     keyLight.position.set(5, 7, 6);
@@ -316,14 +304,15 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
 
     requestRenderRef.current = () => frame.requestRender();
 
-    controls.addEventListener('change', () => frame.requestRender());
+    controls.addEventListener('change', () => {
+      if (!autoRotateRef.current) frame.requestRender();
+    });
 
     return () => {
       autoRotateStarterRef.current = null;
       detachTapPicker();
       disposableGeometries.forEach((g) => g.dispose());
       disposableMaterials.forEach((m) => m.dispose());
-      disposeEnvironment?.();
       frame.dispose();
       requestRenderRef.current = null;
     };

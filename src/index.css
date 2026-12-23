@@ -216,8 +216,8 @@ html:not(.dark) .bg-white {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.75) inset,
     0 20px 45px -28px rgba(15, 23, 42, 0.28);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
 }
 
 html.dark .bio-panel {
@@ -240,8 +240,8 @@ html.dark .bio-panel {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.85) inset,
     0 22px 50px -26px rgba(15, 23, 42, 0.26);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
 }
 
 html.dark .bio-panel-strong {
@@ -261,8 +261,8 @@ html.dark .bio-panel-strong {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.85) inset,
     0 24px 55px -32px rgba(15, 23, 42, 0.32);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
 }
 
 html.dark .bio-card {
@@ -371,7 +371,8 @@ html.dark .bio-text-gradient {
 .bio-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.75) 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.75) 0%, transparent 70%);
   pointer-events: none;
 }
 
