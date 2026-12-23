@@ -252,3 +252,11 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **İyileştirme 2 – sıralama:** Uçlar ölçülen hıza göre sıralandı: kilo-auto-free, apiaifree, ovh-qwen3.8-27b, ovh-gpt-oss-120b, ovh-gpt-oss-20b.
 - **İyileştirme 3 – kısa yanıt:** Yedek yolda isteme “KISA YANIT KURALI” eklendi ve `max_tokens` 1400/1800 → 550/800 düşürüldü. Uzun yanıt süresi yarıya yakın kısaldı.
 - **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Bozuk anahtarla 4 soru: 5,9 s / 7,4 s / 4,6 s / 11,3 s (öncesi 6,6 / 12,1 / 3,4 / 12,5). Yanıtlar doğru, `$` yok.
+
+---
+
+## 24. Mobilde Klavye Açılınca Sayfa Yakınlaşması (2026-12-23)
+- **Belirti:** Telefonda yazı alanına dokununca klavye açılıyor ve site yakınlaşıyor (zoom).
+- **Neden:** iOS Safari, yazı alanının yazı boyutu 16 px'in altındaysa klavye açılırken sayfayı büyütür. Biyo AI sohbet kutusu `text-sm` (14 px) kullanıyordu.
+- **Çözüm:** `src/index.css` içindeki mobil bloğa kural eklendi: 767 px altı ekranlarda tüm `input`, `textarea` ve `select` alanları en az 16 px yazı boyutu kullanır. Kural tüm site için geçerli, yalnızca sohbet kutusu için değil.
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅; derlenen CSS içinde kuralın varlığı kontrol edildi. Telefonla gerçek klavye testi bu ortamda yapılamadı.
