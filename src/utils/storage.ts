@@ -18,6 +18,7 @@ const KEYS = {
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
   themeMode: 'dark',
+  accentPalette: 'sapphire',
   density: 'comfortable',
   autoPlayAnimations: true,
   fontSize: 'normal',

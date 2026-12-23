@@ -64,11 +64,13 @@ export type HumanAnatomyLayerId =
   | 'reproductive';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
+export type AccentPalette = 'sapphire' | 'emerald' | 'teal' | 'amber' | 'slate';
 export type UiDensity = 'comfortable' | 'compact';
 export type FontSizeScale = 'normal' | 'large' | 'xlarge';
 
 export interface UserSettings {
   themeMode: ThemeMode;
+  accentPalette: AccentPalette;
   density: UiDensity;
   autoPlayAnimations: boolean;
   fontSize: FontSizeScale;

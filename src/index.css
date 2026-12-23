@@ -49,6 +49,22 @@
     --bio-ink: #0f172a;
     --bio-ink-soft: #5b6b82;
     --bio-glow: rgba(37, 99, 235, 0.1);
+    --bio-glow-bg-1: 59 130 246;
+    --bio-glow-bg-2: 124 58 237;
+    --bio-glow-bg-3: 14 165 233;
+    --bio-card-edge: 59 130 246;
+    --bio-chip-edge: 59 130 246;
+    --bio-chip-from: 59 130 246;
+    --bio-chip-to: 14 165 233;
+    --bio-glow-shadow: 37 99 235;
+    --bio-lift-edge: 59 130 246;
+    --bio-lift-shadow: 37 99 235;
+    --bio-grad-1: #1d4ed8;
+    --bio-grad-2: #0284c7;
+    --bio-grad-3: #4f46e5;
+    --bio-cta-1: #2563eb;
+    --bio-cta-2: #0ea5e9;
+    --bio-cta-glow: 37 99 235;
     color-scheme: light;
 
     /* Açık temada serin çelik-mavi nötr tonlar */
@@ -77,6 +93,18 @@
     --bio-ink: #e8eefc;
     --bio-ink-soft: #93a4bf;
     --bio-glow: rgba(0, 0, 0, 0.45);
+    --bio-glow-bg-1: 37 99 235;
+    --bio-glow-bg-2: 124 58 237;
+    --bio-glow-bg-3: 6 182 212;
+    --bio-card-edge: 125 211 252;
+    --bio-chip-edge: 125 211 252;
+    --bio-chip-from: 96 165 250;
+    --bio-chip-to: 34 211 238;
+    --bio-lift-edge: 125 211 252;
+    --bio-lift-shadow: 96 165 250;
+    --bio-grad-1: #bfdbfe;
+    --bio-grad-2: #67e8f9;
+    --bio-grad-3: #c4b5fd;
     color-scheme: dark;
 
     --color-slate-950: #050912;
@@ -152,9 +180,9 @@
     color: var(--bio-ink);
     background-color: var(--bio-page);
     background-image:
-      radial-gradient(1100px 620px at 12% -10%, rgba(59, 130, 246, 0.14), transparent 62%),
-      radial-gradient(900px 540px at 92% 0%, rgba(124, 58, 237, 0.1), transparent 62%),
-      radial-gradient(950px 620px at 50% 112%, rgba(14, 165, 233, 0.12), transparent 60%);
+      radial-gradient(1100px 620px at 12% -10%, rgb(var(--bio-glow-bg-1) / 0.14), transparent 62%),
+      radial-gradient(900px 540px at 92% 0%, rgb(var(--bio-glow-bg-2) / 0.1), transparent 62%),
+      radial-gradient(950px 620px at 50% 112%, rgb(var(--bio-glow-bg-3) / 0.12), transparent 60%);
     background-attachment: fixed;
     overflow-x: clip;
   }
@@ -163,12 +191,12 @@
 html.dark body {
   background-color: var(--bio-page);
   background-image:
-    radial-gradient(1050px 620px at 10% -12%, rgba(37, 99, 235, 0.24), transparent 62%),
-    radial-gradient(900px 540px at 92% 2%, rgba(124, 58, 237, 0.18), transparent 62%),
-    radial-gradient(950px 640px at 50% 114%, rgba(6, 182, 212, 0.14), transparent 60%);
+    radial-gradient(1050px 620px at 10% -12%, rgb(var(--bio-glow-bg-1) / 0.24), transparent 62%),
+    radial-gradient(900px 540px at 92% 2%, rgb(var(--bio-glow-bg-2) / 0.18), transparent 62%),
+    radial-gradient(950px 640px at 50% 114%, rgb(var(--bio-glow-bg-3) / 0.14), transparent 60%);
 }
 
-::selection { background: rgba(59, 130, 246, 0.24); }
+::selection { background: rgb(var(--bio-chip-from) / 0.24); }
 
 /* Açık temada saf beyaz kart zeminlerini sıcak yüzeye çevir */
 html:not(.dark) .bg-white {
@@ -229,7 +257,7 @@ html.dark .bio-panel-strong {
   border: 1px solid transparent;
   background:
     linear-gradient(165deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.76)) padding-box,
-    linear-gradient(140deg, rgba(255, 255, 255, 0.95), rgba(148, 163, 184, 0.35) 45%, rgba(59, 130, 246, 0.4)) border-box;
+    linear-gradient(140deg, rgba(255, 255, 255, 0.95), rgba(148, 163, 184, 0.35) 45%, rgb(var(--bio-card-edge) / 0.4)) border-box;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.85) inset,
     0 24px 55px -32px rgba(15, 23, 42, 0.32);
@@ -240,7 +268,7 @@ html.dark .bio-panel-strong {
 html.dark .bio-card {
   background:
     linear-gradient(165deg, rgba(20, 30, 52, 0.84), rgba(8, 13, 26, 0.8)) padding-box,
-    linear-gradient(140deg, rgba(125, 211, 252, 0.55), rgba(148, 163, 184, 0.16) 42%, rgba(255, 255, 255, 0.06)) border-box;
+    linear-gradient(140deg, rgb(var(--bio-card-edge) / 0.55), rgba(148, 163, 184, 0.16) 42%, rgba(255, 255, 255, 0.06)) border-box;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.08) inset,
     0 30px 65px -34px rgba(0, 0, 0, 0.9);
@@ -254,8 +282,8 @@ html.dark .bio-card {
   gap: 0.35rem;
   padding: 0.3rem 0.75rem;
   border-radius: 9999px;
-  border: 1px solid rgba(59, 130, 246, 0.22);
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(14, 165, 233, 0.08));
+  border: 1px solid rgb(var(--bio-chip-edge) / 0.22);
+  background: linear-gradient(135deg, rgb(var(--bio-chip-from) / 0.12), rgb(var(--bio-chip-to) / 0.08));
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
@@ -265,8 +293,8 @@ html.dark .bio-card {
 }
 
 html.dark .bio-chip {
-  background: linear-gradient(135deg, rgba(96, 165, 250, 0.16), rgba(34, 211, 238, 0.08));
-  border-color: rgba(125, 211, 252, 0.24);
+  background: linear-gradient(135deg, rgb(var(--bio-chip-from) / 0.16), rgb(var(--bio-chip-to) / 0.08));
+  border-color: rgb(var(--bio-chip-edge) / 0.24);
 }
 
 .bio-label {
@@ -277,7 +305,7 @@ html.dark .bio-chip {
 }
 
 .bio-glow {
-  box-shadow: 0 14px 34px -20px rgba(37, 99, 235, 0.5);
+  box-shadow: 0 14px 34px -20px rgb(var(--bio-glow-shadow) / 0.5);
 }
 
 .bio-lift {
@@ -286,13 +314,13 @@ html.dark .bio-chip {
 
 .bio-lift:hover {
   transform: translateY(-3px);
-  border-color: rgba(59, 130, 246, 0.35);
-  box-shadow: 0 26px 50px -26px rgba(37, 99, 235, 0.45);
+  border-color: rgb(var(--bio-lift-edge) / 0.35);
+  box-shadow: 0 26px 50px -26px rgb(var(--bio-lift-shadow) / 0.45);
 }
 
 html.dark .bio-lift:hover {
-  border-color: rgba(125, 211, 252, 0.3);
-  box-shadow: 0 28px 55px -26px rgba(2, 6, 23, 0.9), 0 0 0 1px rgba(96, 165, 250, 0.12);
+  border-color: rgb(var(--bio-lift-edge) / 0.3);
+  box-shadow: 0 28px 55px -26px rgba(2, 6, 23, 0.9), 0 0 0 1px rgb(var(--bio-lift-shadow) / 0.12);
 }
 
 /* 9. sınıf ve 3D laboratuvar iç kartlarını daha yuvarlak göster */
@@ -307,24 +335,24 @@ html.dark .bio-lift:hover {
 
 /* ---------- Modern yardımcılar ---------- */
 .bio-text-gradient {
-  background: linear-gradient(120deg, #1d4ed8 0%, #0284c7 50%, #4f46e5 100%);
+  background: linear-gradient(120deg, var(--bio-grad-1) 0%, var(--bio-grad-2) 50%, var(--bio-grad-3) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 html.dark .bio-text-gradient {
-  background: linear-gradient(120deg, #bfdbfe 0%, #67e8f9 50%, #c4b5fd 100%);
+  background: linear-gradient(120deg, var(--bio-grad-1) 0%, var(--bio-grad-2) 50%, var(--bio-grad-3) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .bio-cta {
-  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  background: linear-gradient(135deg, var(--bio-cta-1) 0%, var(--bio-cta-2) 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.25) inset,
-    0 14px 30px -12px rgba(37, 99, 235, 0.65);
+    0 14px 30px -12px rgb(var(--bio-cta-glow) / 0.65);
   transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -333,7 +361,7 @@ html.dark .bio-text-gradient {
   filter: brightness(1.07);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.25) inset,
-    0 18px 36px -12px rgba(37, 99, 235, 0.75);
+    0 18px 36px -12px rgb(var(--bio-cta-glow) / 0.75);
 }
 
 .bio-orb {
@@ -411,7 +439,7 @@ html.reduce-motion *::after {
   border: 2px solid transparent;
   background-clip: content-box;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(59, 130, 246, 0.55); background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--bio-chip-from) / 0.55); background-clip: content-box; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -454,3 +482,193 @@ html.reduce-motion *::after {
 }
 
 .bio-video-range:disabled { cursor: not-allowed; opacity: 0.45; }
+
+/* ============================================================
+   RENK PALETLERİ — html[data-accent] ile vurgu tonu değişir.
+   Varsayılan (sapphire) için öznitelik kaldırılır; tasarım aynı kalır.
+   ============================================================ */
+
+/* ---------- ZÜMRÜT (yeşil) ---------- */
+html[data-accent="emerald"] {
+  --bio-cta-1: #059669;
+  --bio-cta-2: #14b8a6;
+  --bio-cta-glow: 5 150 105;
+}
+html:not(.dark)[data-accent="emerald"] {
+  --bio-accent: #047857;
+  --bio-accent-soft: rgba(4, 120, 87, 0.1);
+  --bio-glow-bg-1: 16 185 129;
+  --bio-glow-bg-2: 13 148 136;
+  --bio-glow-bg-3: 45 212 191;
+  --bio-card-edge: 16 185 129;
+  --bio-chip-edge: 16 185 129;
+  --bio-chip-from: 16 185 129;
+  --bio-chip-to: 20 184 166;
+  --bio-glow-shadow: 5 150 105;
+  --bio-lift-edge: 16 185 129;
+  --bio-lift-shadow: 5 150 105;
+  --bio-grad-1: #047857;
+  --bio-grad-2: #0d9488;
+  --bio-grad-3: #065f46;
+  --color-emerald-50: #ecfdf5; --color-emerald-100: #d1fae5; --color-emerald-200: #a7f3d0; --color-emerald-300: #6ee7b7; --color-emerald-400: #34d399; --color-emerald-500: #10b981; --color-emerald-600: #059669; --color-emerald-700: #047857; --color-emerald-800: #065f46; --color-emerald-900: #064e3b; --color-emerald-950: #022c22;
+  --color-blue-50: #ecfdf5; --color-blue-100: #d1fae5; --color-blue-200: #a7f3d0; --color-blue-300: #6ee7b7; --color-blue-400: #34d399; --color-blue-500: #10b981; --color-blue-600: #059669; --color-blue-700: #047857; --color-blue-800: #065f46; --color-blue-900: #064e3b; --color-blue-950: #022c22;
+  --color-sky-300: #5eead4; --color-sky-400: #2dd4bf; --color-sky-500: #14b8a6; --color-sky-600: #0d9488; --color-sky-700: #0f766e;
+}
+html.dark[data-accent="emerald"] {
+  --bio-accent: #34d399;
+  --bio-accent-soft: rgba(52, 211, 153, 0.14);
+  --bio-glow-bg-1: 5 150 105;
+  --bio-glow-bg-2: 13 148 136;
+  --bio-glow-bg-3: 20 184 166;
+  --bio-card-edge: 110 231 183;
+  --bio-chip-edge: 110 231 183;
+  --bio-chip-from: 52 211 153;
+  --bio-chip-to: 45 212 191;
+  --bio-lift-edge: 110 231 183;
+  --bio-lift-shadow: 52 211 153;
+  --bio-grad-1: #a7f3d0;
+  --bio-grad-2: #5eead4;
+  --bio-grad-3: #6ee7b7;
+  --color-emerald-50: #ecfdf5; --color-emerald-100: #d1fae5; --color-emerald-200: #a7f3d0; --color-emerald-300: #6ee7b7; --color-emerald-400: #34d399; --color-emerald-500: #10b981; --color-emerald-600: #059669; --color-emerald-700: #047857; --color-emerald-800: #065f46; --color-emerald-900: #064e3b; --color-emerald-950: #022c22;
+  --color-blue-50: #ecfdf5; --color-blue-100: #d1fae5; --color-blue-200: #a7f3d0; --color-blue-300: #6ee7b7; --color-blue-400: #34d399; --color-blue-500: #10b981; --color-blue-600: #059669; --color-blue-700: #047857; --color-blue-800: #065f46; --color-blue-900: #064e3b; --color-blue-950: #022c22;
+  --color-sky-300: #5eead4; --color-sky-400: #2dd4bf; --color-sky-500: #14b8a6; --color-sky-600: #0d9488; --color-sky-700: #0f766e;
+}
+
+/* ---------- DENİZ (turkuaz) ---------- */
+html[data-accent="teal"] {
+  --bio-cta-1: #0d9488;
+  --bio-cta-2: #06b6d4;
+  --bio-cta-glow: 13 148 136;
+}
+html:not(.dark)[data-accent="teal"] {
+  --bio-accent: #0f766e;
+  --bio-accent-soft: rgba(15, 118, 110, 0.1);
+  --bio-glow-bg-1: 20 184 166;
+  --bio-glow-bg-2: 8 145 178;
+  --bio-glow-bg-3: 34 211 238;
+  --bio-card-edge: 20 184 166;
+  --bio-chip-edge: 20 184 166;
+  --bio-chip-from: 20 184 166;
+  --bio-chip-to: 6 182 212;
+  --bio-glow-shadow: 13 148 136;
+  --bio-lift-edge: 20 184 166;
+  --bio-lift-shadow: 13 148 136;
+  --bio-grad-1: #0f766e;
+  --bio-grad-2: #0891b2;
+  --bio-grad-3: #115e59;
+  --bio-cta-glow: 13 148 136;
+  --color-emerald-50: #f0fdfa; --color-emerald-100: #ccfbf1; --color-emerald-200: #99f6e4; --color-emerald-300: #5eead4; --color-emerald-400: #2dd4bf; --color-emerald-500: #14b8a6; --color-emerald-600: #0d9488; --color-emerald-700: #0f766e; --color-emerald-800: #115e59; --color-emerald-900: #134e4a; --color-emerald-950: #042f2e;
+  --color-blue-50: #f0fdfa; --color-blue-100: #ccfbf1; --color-blue-200: #99f6e4; --color-blue-300: #5eead4; --color-blue-400: #2dd4bf; --color-blue-500: #14b8a6; --color-blue-600: #0d9488; --color-blue-700: #0f766e; --color-blue-800: #115e59; --color-blue-900: #134e4a; --color-blue-950: #042f2e;
+  --color-sky-300: #67e8f9; --color-sky-400: #22d3ee; --color-sky-500: #06b6d4; --color-sky-600: #0891b2; --color-sky-700: #0e7490;
+}
+html.dark[data-accent="teal"] {
+  --bio-accent: #5eead4;
+  --bio-accent-soft: rgba(94, 234, 212, 0.14);
+  --bio-glow-bg-1: 13 148 136;
+  --bio-glow-bg-2: 6 182 212;
+  --bio-glow-bg-3: 45 212 191;
+  --bio-card-edge: 153 246 228;
+  --bio-chip-edge: 153 246 228;
+  --bio-chip-from: 94 234 212;
+  --bio-chip-to: 34 211 238;
+  --bio-lift-edge: 153 246 228;
+  --bio-lift-shadow: 94 234 212;
+  --bio-grad-1: #99f6e4;
+  --bio-grad-2: #67e8f9;
+  --bio-grad-3: #5eead4;
+  --color-emerald-50: #f0fdfa; --color-emerald-100: #ccfbf1; --color-emerald-200: #99f6e4; --color-emerald-300: #5eead4; --color-emerald-400: #2dd4bf; --color-emerald-500: #14b8a6; --color-emerald-600: #0d9488; --color-emerald-700: #0f766e; --color-emerald-800: #115e59; --color-emerald-900: #134e4a; --color-emerald-950: #042f2e;
+  --color-blue-50: #f0fdfa; --color-blue-100: #ccfbf1; --color-blue-200: #99f6e4; --color-blue-300: #5eead4; --color-blue-400: #2dd4bf; --color-blue-500: #14b8a6; --color-blue-600: #0d9488; --color-blue-700: #0f766e; --color-blue-800: #115e59; --color-blue-900: #134e4a; --color-blue-950: #042f2e;
+  --color-sky-300: #67e8f9; --color-sky-400: #22d3ee; --color-sky-500: #06b6d4; --color-sky-600: #0891b2; --color-sky-700: #0e7490;
+}
+
+/* ---------- KEHRİBAR (sıcak amber) ---------- */
+html[data-accent="amber"] {
+  --bio-cta-1: #d97706;
+  --bio-cta-2: #ea580c;
+  --bio-cta-glow: 217 119 6;
+}
+html:not(.dark)[data-accent="amber"] {
+  --bio-accent: #b45309;
+  --bio-accent-soft: rgba(180, 83, 9, 0.1);
+  --bio-glow-bg-1: 245 158 11;
+  --bio-glow-bg-2: 234 88 12;
+  --bio-glow-bg-3: 251 146 60;
+  --bio-card-edge: 245 158 11;
+  --bio-chip-edge: 245 158 11;
+  --bio-chip-from: 245 158 11;
+  --bio-chip-to: 249 115 22;
+  --bio-glow-shadow: 217 119 6;
+  --bio-lift-edge: 245 158 11;
+  --bio-lift-shadow: 217 119 6;
+  --bio-grad-1: #b45309;
+  --bio-grad-2: #c2410c;
+  --bio-grad-3: #78350f;
+  --color-emerald-50: #fffbeb; --color-emerald-100: #fef3c7; --color-emerald-200: #fde68a; --color-emerald-300: #fcd34d; --color-emerald-400: #fbbf24; --color-emerald-500: #f59e0b; --color-emerald-600: #d97706; --color-emerald-700: #b45309; --color-emerald-800: #92400e; --color-emerald-900: #78350f; --color-emerald-950: #451a03;
+  --color-blue-50: #fffbeb; --color-blue-100: #fef3c7; --color-blue-200: #fde68a; --color-blue-300: #fcd34d; --color-blue-400: #fbbf24; --color-blue-500: #f59e0b; --color-blue-600: #d97706; --color-blue-700: #b45309; --color-blue-800: #92400e; --color-blue-900: #78350f; --color-blue-950: #451a03;
+  --color-sky-300: #fdba74; --color-sky-400: #fb923c; --color-sky-500: #f97316; --color-sky-600: #ea580c; --color-sky-700: #c2410c;
+}
+html.dark[data-accent="amber"] {
+  --bio-accent: #fbbf24;
+  --bio-accent-soft: rgba(251, 191, 36, 0.14);
+  --bio-glow-bg-1: 217 119 6;
+  --bio-glow-bg-2: 180 83 9;
+  --bio-glow-bg-3: 251 191 36;
+  --bio-card-edge: 253 230 138;
+  --bio-chip-edge: 253 230 138;
+  --bio-chip-from: 251 191 36;
+  --bio-chip-to: 251 146 60;
+  --bio-lift-edge: 253 230 138;
+  --bio-lift-shadow: 251 191 36;
+  --bio-grad-1: #fde68a;
+  --bio-grad-2: #fdba74;
+  --bio-grad-3: #fcd34d;
+  --color-emerald-50: #fffbeb; --color-emerald-100: #fef3c7; --color-emerald-200: #fde68a; --color-emerald-300: #fcd34d; --color-emerald-400: #fbbf24; --color-emerald-500: #f59e0b; --color-emerald-600: #d97706; --color-emerald-700: #b45309; --color-emerald-800: #92400e; --color-emerald-900: #78350f; --color-emerald-950: #451a03;
+  --color-blue-50: #fffbeb; --color-blue-100: #fef3c7; --color-blue-200: #fde68a; --color-blue-300: #fcd34d; --color-blue-400: #fbbf24; --color-blue-500: #f59e0b; --color-blue-600: #d97706; --color-blue-700: #b45309; --color-blue-800: #92400e; --color-blue-900: #78350f; --color-blue-950: #451a03;
+  --color-sky-300: #fdba74; --color-sky-400: #fb923c; --color-sky-500: #f97316; --color-sky-600: #ea580c; --color-sky-700: #c2410c;
+}
+
+/* ---------- GRAFİT (nötr antrasit) ---------- */
+html[data-accent="slate"] {
+  --bio-cta-1: #334155;
+  --bio-cta-2: #475569;
+  --bio-cta-glow: 51 65 85;
+}
+html:not(.dark)[data-accent="slate"] {
+  --bio-accent: #334155;
+  --bio-accent-soft: rgba(51, 65, 85, 0.1);
+  --bio-glow-bg-1: 100 116 139;
+  --bio-glow-bg-2: 71 85 105;
+  --bio-glow-bg-3: 148 163 184;
+  --bio-card-edge: 100 116 139;
+  --bio-chip-edge: 100 116 139;
+  --bio-chip-from: 100 116 139;
+  --bio-chip-to: 71 85 105;
+  --bio-glow-shadow: 51 65 85;
+  --bio-lift-edge: 100 116 139;
+  --bio-lift-shadow: 51 65 85;
+  --bio-grad-1: #334155;
+  --bio-grad-2: #475569;
+  --bio-grad-3: #1e293b;
+  --color-emerald-50: #f8fafc; --color-emerald-100: #f1f5f9; --color-emerald-200: #e2e8f0; --color-emerald-300: #cbd5e1; --color-emerald-400: #94a3b8; --color-emerald-500: #64748b; --color-emerald-600: #475569; --color-emerald-700: #334155; --color-emerald-800: #1e293b; --color-emerald-900: #0f172a; --color-emerald-950: #020617;
+  --color-blue-50: #f8fafc; --color-blue-100: #f1f5f9; --color-blue-200: #e2e8f0; --color-blue-300: #cbd5e1; --color-blue-400: #94a3b8; --color-blue-500: #64748b; --color-blue-600: #475569; --color-blue-700: #334155; --color-blue-800: #1e293b; --color-blue-900: #0f172a; --color-blue-950: #020617;
+  --color-sky-300: #cbd5e1; --color-sky-400: #94a3b8; --color-sky-500: #64748b; --color-sky-600: #475569; --color-sky-700: #334155;
+}
+html.dark[data-accent="slate"] {
+  --bio-accent: #cbd5e1;
+  --bio-accent-soft: rgba(203, 213, 225, 0.14);
+  --bio-glow-bg-1: 71 85 105;
+  --bio-glow-bg-2: 51 65 85;
+  --bio-glow-bg-3: 100 116 139;
+  --bio-card-edge: 226 232 240;
+  --bio-chip-edge: 226 232 240;
+  --bio-chip-from: 203 213 225;
+  --bio-chip-to: 148 163 184;
+  --bio-lift-edge: 226 232 240;
+  --bio-lift-shadow: 203 213 225;
+  --bio-grad-1: #f1f5f9;
+  --bio-grad-2: #cbd5e1;
+  --bio-grad-3: #e2e8f0;
+  --color-emerald-50: #f8fafc; --color-emerald-100: #f1f5f9; --color-emerald-200: #e2e8f0; --color-emerald-300: #cbd5e1; --color-emerald-400: #94a3b8; --color-emerald-500: #64748b; --color-emerald-600: #475569; --color-emerald-700: #334155; --color-emerald-800: #1e293b; --color-emerald-900: #0f172a; --color-emerald-950: #020617;
+  --color-blue-50: #f8fafc; --color-blue-100: #f1f5f9; --color-blue-200: #e2e8f0; --color-blue-300: #cbd5e1; --color-blue-400: #94a3b8; --color-blue-500: #64748b; --color-blue-600: #475569; --color-blue-700: #334155; --color-blue-800: #1e293b; --color-blue-900: #0f172a; --color-blue-950: #020617;
+  --color-sky-300: #cbd5e1; --color-sky-400: #94a3b8; --color-sky-500: #64748b; --color-sky-600: #475569; --color-sky-700: #334155;
+}

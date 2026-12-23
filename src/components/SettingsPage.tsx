@@ -18,7 +18,7 @@ import { useBioverse } from '../context/BioverseContext';
 import { auditTranslationCoverage } from '../i18n/audit';
 import { getLanguageMeta, WORLD_LANGUAGES } from '../i18n/languages';
 import { formatLocaleNumber } from '../i18n/translationStore';
-import type { FontSizeScale, ThemeMode, UiDensity } from '../types/bioverse';
+import type { AccentPalette, FontSizeScale, ThemeMode, UiDensity } from '../types/bioverse';
 
 export const SettingsPage: React.FC = () => {
   const {
@@ -59,6 +59,14 @@ export const SettingsPage: React.FC = () => {
     { id: 'light', label: t('settings.themeLight'), icon: <Sun className="w-4 h-4" /> },
     { id: 'dark', label: t('settings.themeDark'), icon: <Moon className="w-4 h-4" /> },
     { id: 'system', label: t('settings.themeSystem'), icon: <Monitor className="w-4 h-4" /> },
+  ];
+
+  const accentOptions: Array<{ id: AccentPalette; label: string; colors: [string, string] }> = [
+    { id: 'sapphire', label: loc({ tr: 'Safir', en: 'Sapphire' }), colors: ['#2563eb', '#0ea5e9'] },
+    { id: 'emerald', label: loc({ tr: 'Zümrüt', en: 'Emerald' }), colors: ['#047857', '#34d399'] },
+    { id: 'teal', label: loc({ tr: 'Deniz', en: 'Ocean' }), colors: ['#0f766e', '#22d3ee'] },
+    { id: 'amber', label: loc({ tr: 'Kehribar', en: 'Amber' }), colors: ['#b45309', '#fbbf24'] },
+    { id: 'slate', label: loc({ tr: 'Grafit', en: 'Graphite' }), colors: ['#334155', '#94a3b8'] },
   ];
 
   const densityOptions: Array<{ id: UiDensity; label: string }> = [
@@ -146,6 +154,39 @@ export const SettingsPage: React.FC = () => {
                 );
               })}
             </div>
+          </div>
+        </div>
+
+        {/* Accent Palette */}
+        <div className="space-y-2.5">
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+            {loc({ tr: 'Renk Paleti', en: 'Color Palette' })}
+          </label>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {accentOptions.map((opt) => {
+              const active = settings.accentPalette === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => updateSettings({ accentPalette: opt.id })}
+                  aria-pressed={active}
+                  className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-xs font-semibold transition ${
+                    active
+                      ? 'border-slate-900 dark:border-emerald-500 bg-slate-50 dark:bg-slate-950 ring-1 ring-slate-900/10 dark:ring-emerald-500/30'
+                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-6 h-6 rounded-full shrink-0 ring-1 ring-black/10 dark:ring-white/15"
+                    style={{ background: `linear-gradient(135deg, ${opt.colors[0]} 0%, ${opt.colors[1]} 100%)` }}
+                  />
+                  <span className="flex-1 text-start text-slate-800 dark:text-slate-100">{opt.label}</span>
+                  {active && <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />}
+                </button>
+              );
+            })}
           </div>
         </div>
 

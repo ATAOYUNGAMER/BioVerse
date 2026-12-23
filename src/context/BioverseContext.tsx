@@ -148,6 +148,12 @@ export const BioverseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
     storage.setTheme(theme);
 
+    if (settings.accentPalette && settings.accentPalette !== 'sapphire') {
+      root.setAttribute('data-accent', settings.accentPalette);
+    } else {
+      root.removeAttribute('data-accent');
+    }
+
     root.classList.remove('text-scale-lg', 'text-scale-xl');
     if (settings.fontSize === 'large') root.classList.add('text-scale-lg');
     if (settings.fontSize === 'xlarge') root.classList.add('text-scale-xl');
