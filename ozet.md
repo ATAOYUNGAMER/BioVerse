@@ -347,3 +347,11 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Karşılaştırma:** `bioverse-source.vercel.app` ile `bioverse-source1rr.vercel.app` aynı yayını veriyor. Ana sayfa HTML'i birebir aynı (1650 bayt). Aynı JavaScript ve CSS dosyaları aynı özetle (md5) indi. Yani iki adres arasında içerik farkı yok; ikisi de aynı projeye ve aynı derlemeye (`0fad61e`) bağlı.
 - **GitHub About:** Depo `ATAOYUNGAMER/BioVerse` için "Website" alanı `https://bioverse-source1rr.vercel.app` idi. Yeni adres `https://bioverse-source.vercel.app` olarak güncellendi. Açıklama (description) alanı boştu; istek olmadığı için dokunulmadı.
 - **Doğrulama:** GitHub API `PATCH /repos/ATAOYUNGAMER/BioVerse` → HTTP 200, alan yeni adresi döndürdü.
+
+---
+
+## 34. Eski Yayın Adresi Kaldırıldı (2026-12-23)
+- **Yapılan:** `bioverse-source1rr.vercel.app` alan adı projeden silindi (Vercel API `DELETE`, HTTP 200).
+- **Kalan tek alan adı:** `bioverse-source.vercel.app`.
+- **Doğrulama:** Yeni adres → HTTP 200. Eski adres → HTTP 404 ("The deployment could not be found on Vercel").
+- **Not:** Vercel projesinin adı hâlâ `bioverse-source1rr`. Adres etkilenmiyor; istenirse proje adı da değiştirilebilir.
