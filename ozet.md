@@ -226,3 +226,11 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Yanlış matematik:** Sistem talimatına iki kural eklendi: (7) işlem sırasına uy, adım adım yaz, sonucu ters işlemle kontrol et, sonucu "Sonuç: ..." satırında ver; (8) dolar işareti, LaTeX ve `\frac` gibi komutları kullanma, `12 × 3 = 36` biçiminde düz metin yaz ([biyoAi.ts](src/utils/biyoAi.ts)).
 - **Dikkatli mod:** Son kullanıcı mesajı hesap içeriyorsa (`looksLikeMathQuestion`) sunucu düşünme düzeyini artırıyor (MINIMAL → MEDIUM), sıcaklığı 0.15'e düşürüyor ve çıktı sınırını yükseltiyor. Anahtarsız yedek uçlarda da sıcaklık 0.15 oluyor ([biyoAiServer.ts](src/utils/biyoAiServer.ts)).
 - **Doğrulama:** `tsc --noEmit` ✅, `npm run build` ✅. Yerel API'de iki hesap sorusu denendi: “47 × 12” → 564, “480 TL %25 indirim” → 360 TL, ikisinde de `$` yok. Tarayıcıda LaTeX içeren örnek mesaj gösterildi: ekranda `47 × 2 = 94` göründü, `$` kalmadı. Canlı sohbete yazarak gönderme adımı bu ortamda otomatik doldurulamadı; klavyeyle normal yazınca çalışır.
+
+---
+
+## 21. Biyo AI Sunucu Hatası Düzeltmesi (2026-12-23)
+- **Belirti:** Yayındaki `/api/biyo-ai` her istekte `500 FUNCTION_INVOCATION_FAILED` döndürüyordu; sohbet yanıt vermiyordu.
+- **Neden:** Vercel fonksiyonu Node ESM olarak çalışır ve ESM uzantısız göreli içe aktarmayı çözemez. `src/utils/biyoAiServer.ts`, `looksLikeMathQuestion` fonksiyonunu `./biyoAi` (uzantısız) ile alıyordu; bu yüzden `api/biyo-ai` modülü yüklenirken `ERR_MODULE_NOT_FOUND` ile çöküyordu. Vercel çalışma günlüğü hatayı doğruladı: `Cannot find module '/var/task/src/utils/biyoAi' imported from /var/task/src/utils/biyoAiServer.js`.
+- **Çözüm:** Göreli içe aktarma kaldırıldı; aynı kural yerel `looksLikeMathQuestion` fonksiyonu olarak `biyoAiServer.ts` içine taşındı. Böylece API fonksiyonunun içe aktarma zincirinde uzantısız göreli yol kalmadı; davranış aynı (hesap sorusunda dikkatli mod).
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Yayın sonrası `/api/biyo-ai` uç noktası denendi.

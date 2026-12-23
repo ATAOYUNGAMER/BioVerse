@@ -1,5 +1,22 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
-import { looksLikeMathQuestion } from './biyoAi';
+
+/**
+ * Son mesajın hesap içerip içermediğini söyler.
+ * `biyoAi.ts` ile aynı kuralı kullanır; burada yerel tanımlıdır çünkü Vercel
+ * fonksiyonu ESM olarak çalışır ve uzantısız göreli içe aktarma dosyayı bulamaz.
+ */
+function looksLikeMathQuestion(text: string): boolean {
+  const t = (text || '').trim();
+  if (t.length === 0) return false;
+  const hasNumber = /\d/.test(t);
+  const hasOperator = /[+\-*/x×÷=^%]|\d\s*(kök|kok|kaç|kac|yüzde|yuzde|oran|çarpm|carpm|böl|bol|topla|çıkar|cikar|denklem|hesapla)/i.test(
+    t,
+  );
+  const hasMathWord = /\b(hesapla|çöz|cöz|denklem|türev|integral|yüzde|yuzde|oran|kök|kok|toplam|çarpım|carpi|bölme|bolme|kaç|kac|kaçtır|kactir|sonuç|sonuc|kalan)\b/i.test(
+    t,
+  );
+  return (hasNumber && hasOperator) || hasMathWord;
+}
 
 export interface BiyoAiServerResult {
   status: number;
