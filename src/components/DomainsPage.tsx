@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, Dna, FlaskConical, Leaf, Microscope, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
 import { DOMAIN_TOPICS } from '../data/domainsAndTools';
 import { BiologicalAnimationStage } from './BiologicalAnimationStage';
@@ -44,7 +44,6 @@ export const DomainsPage: React.FC<DomainsPageProps> = ({ section }) => {
         tr: 'Ökaryotik ve prokaryotik hücreler, 13 hücre mimarisi, zar taşınımı, apoptoz, kloroplast fotosentezi ve hücresel solunum.',
         en: 'Eukaryotic and prokaryotic cells, membrane transport, apoptosis, chloroplast photosynthesis, and cellular respiration.',
       }),
-      icon: <FlaskConical className="w-5 h-5" />,
       tone: 'from-blue-600 to-cyan-500',
       orbA: 'bg-blue-500/25',
       orbB: 'bg-cyan-400/15',
@@ -55,7 +54,6 @@ export const DomainsPage: React.FC<DomainsPageProps> = ({ section }) => {
         tr: 'DNA replikasyonu, transkripsiyon-translasyon, mayoz krossing-over, Mendel kalıtımı, epigenetik ve CRISPR-Cas9.',
         en: 'DNA replication, transcription-translation, meiotic crossing-over, Mendelian genetics, epigenetics, and CRISPR-Cas9.',
       }),
-      icon: <Dna className="w-5 h-5" />,
       tone: 'from-indigo-600 to-violet-500',
       orbA: 'bg-indigo-500/25',
       orbB: 'bg-violet-500/15',
@@ -66,7 +64,6 @@ export const DomainsPage: React.FC<DomainsPageProps> = ({ section }) => {
         tr: 'Ekosistemler, lojistik popülasyon büyümesi, karbon/azot döngüleri, besin ağları, biyomlar ve filogenetik evrim.',
         en: 'Ecosystems, logistic carrying capacity, carbon/nitrogen cycles, food webs, biomes, and evolutionary phylogeny.',
       }),
-      icon: <Leaf className="w-5 h-5" />,
       tone: 'from-emerald-600 to-teal-500',
       orbA: 'bg-emerald-500/20',
       orbB: 'bg-teal-400/15',
@@ -77,7 +74,6 @@ export const DomainsPage: React.FC<DomainsPageProps> = ({ section }) => {
         tr: 'Botanik, Zooloji, Mikrobiyoloji, İmmünoloji, Deniz Biyolojisi, Paleontoloji, Biyoteknoloji (CRISPR) ve Ölçek Laboratuvarı.',
         en: 'Botany, Zoology, Microbiology, Immunology, Marine Biology, Paleontology, Biotechnology (CRISPR), and Scale Workbench.',
       }),
-      icon: <Microscope className="w-5 h-5" />,
       tone: 'from-sky-600 to-blue-500',
       orbA: 'bg-sky-500/25',
       orbB: 'bg-blue-500/15',

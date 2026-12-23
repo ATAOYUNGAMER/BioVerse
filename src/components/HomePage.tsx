@@ -1,11 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Activity,
   ArrowRight,
-  Atom,
   BookOpen,
   Box,
-  HeartPulse,
   Microscope,
   RefreshCw,
   Search,
@@ -88,35 +85,30 @@ export const HomePage: React.FC = () => {
     id: BiologySectionId;
     title: string;
     subtitle: string;
-    icon: React.ReactNode;
     tone: string;
   }> = [
     {
       id: 'organisms',
       title: t('nav.organisms'),
       subtitle: loc({ tr: `${ORGANISMS.length} kayıtlı tür`, en: `${ORGANISMS.length} cataloged species` }),
-      icon: <Microscope className="w-4.5 h-4.5" />,
       tone: 'from-blue-600 to-cyan-500',
     },
     {
       id: 'human-biology',
       title: t('nav.humanBiology'),
       subtitle: loc({ tr: `${HUMAN_BODY_SYSTEMS.length} vücut sistemi`, en: `${HUMAN_BODY_SYSTEMS.length} body systems` }),
-      icon: <Activity className="w-4.5 h-4.5" />,
       tone: 'from-rose-500 to-orange-400',
     },
     {
       id: 'biochemistry',
       title: t('nav.biochemistry'),
       subtitle: loc({ tr: `${MOLECULES.length} 3B molekül`, en: `${MOLECULES.length} 3D molecules` }),
-      icon: <Atom className="w-4.5 h-4.5" />,
       tone: 'from-violet-600 to-fuchsia-500',
     },
     {
       id: 'everyday-biology',
       title: loc({ tr: 'Günlük Biyoloji', en: 'Everyday Biology' }),
       subtitle: loc({ tr: 'Gündelik süreçlerin bilimi', en: 'Science of daily physiology' }),
-      icon: <HeartPulse className="w-4.5 h-4.5" />,
       tone: 'from-sky-500 to-teal-500',
     },
   ];
