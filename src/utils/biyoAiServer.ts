@@ -1,4 +1,5 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { looksLikeMathQuestion } from './biyoAi';
 
 export interface BiyoAiServerResult {
   status: number;
@@ -90,6 +91,7 @@ async function generateWithKey(
   apiKey: string,
   history: ChatHistory,
   systemInstruction: string,
+  careful = false,
 ): Promise<KeyOutcome> {
   const ai = new GoogleGenAI({
     apiKey,
@@ -107,8 +109,10 @@ async function generateWithKey(
           contents: history,
           config: {
             systemInstruction,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
-            maxOutputTokens: 1600,
+            // Hesap sorularında modelin düşünmesine izin ver: yanlış aritmetiği azaltır.
+            thinkingConfig: { thinkingLevel: careful ? ThinkingLevel.MEDIUM : ThinkingLevel.MINIMAL },
+            temperature: careful ? 0.15 : 0.7,
+            maxOutputTokens: careful ? 2000 : 1600,
           },
         });
         const reply = (response.text ?? '').trim();
@@ -141,6 +145,7 @@ async function requestKeylessProvider(
   history: ChatHistory,
   systemInstruction: string,
   timeoutMs: number,
+  careful = false,
 ): Promise<string> {
   const messages = [
     { role: 'system', content: systemInstruction },
@@ -155,8 +160,8 @@ async function requestKeylessProvider(
     body: JSON.stringify({
       model: provider.model,
       messages,
-      max_tokens: 1400,
-      temperature: 0.4,
+      max_tokens: careful ? 1800 : 1400,
+      temperature: careful ? 0.15 : 0.4,
     }),
     signal: AbortSignal.timeout(timeoutMs),
   });
@@ -178,6 +183,7 @@ async function generateWithKeyless(
   history: ChatHistory,
   systemInstruction: string,
   deadline: number,
+  careful = false,
 ): Promise<string | null> {
   for (const provider of KEYLESS_PROVIDERS) {
     const remaining = deadline - Date.now();
@@ -188,6 +194,7 @@ async function generateWithKeyless(
         history,
         systemInstruction,
         Math.min(provider.timeoutMs, remaining),
+        careful,
       );
       if (reply) {
         console.info(`[biyo-ai] answered by keyless fallback: ${provider.name}`);
@@ -228,12 +235,15 @@ export async function handleBiyoAiRequest(
   }
 
   const systemInstruction = systemInstructionForLang(langCode);
+  // Son kullanıcı mesajı hesap içeriyorsa daha dikkatli ve yavaş mod kullanılır.
+  const lastUserText = [...history].reverse().find((item) => item.role === 'user')?.parts[0]?.text ?? '';
+  const careful = looksLikeMathQuestion(lastUserText);
   const overallDeadline = Date.now() + 50_000;
   const keys = getGeminiApiKeys();
   let sawQuota = false;
   let sawEmpty = false;
   for (const apiKey of keys) {
-    const outcome = await generateWithKey(apiKey, history, systemInstruction);
+    const outcome = await generateWithKey(apiKey, history, systemInstruction, careful);
     if (outcome.reply) {
       return { status: 200, body: { reply: outcome.reply } };
     }
@@ -241,7 +251,7 @@ export async function handleBiyoAiRequest(
     if (outcome.error === 'empty') sawEmpty = true;
   }
 
-  const fallbackReply = await generateWithKeyless(history, systemInstruction, overallDeadline);
+  const fallbackReply = await generateWithKeyless(history, systemInstruction, overallDeadline, careful);
   if (fallbackReply) {
     return { status: 200, body: { reply: fallbackReply } };
   }

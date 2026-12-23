@@ -250,6 +250,107 @@ export function findSiteGuideAnswer(question: string, lang: string): string | nu
     : `One of these may help:\n${lines.join('\n')}\n\nPath: Click the related heading in the top menu and pick the item from the list.`;
 }
 
+const SUPERSCRIPT: Record<string, string> = {
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹',
+  '-': '⁻',
+};
+
+const SUBSCRIPT: Record<string, string> = {
+  '0': '₀',
+  '1': '₁',
+  '2': '₂',
+  '3': '₃',
+  '4': '₄',
+  '5': '₅',
+  '6': '₆',
+  '7': '₇',
+  '8': '₈',
+  '9': '₉',
+};
+
+/**
+ * Bazı modeller sayıları LaTeX içinde (`$12 \times 3$`) yazıyor; sohbet düz metin
+gösterdiği için dolar işareti görünüyordu. Bu fonksiyon yanıtı sade metne çevirir.
+ */
+export function toPlainMathText(input: string): string {
+  let text = input;
+
+  // Matematik sınırlayıcıları: içeriği koru, işaretleri sil.
+  text = text.replace(/\$\$([\s\S]*?)\$\$/g, '$1');
+  text = text.replace(/\\\[([\s\S]*?)\\\]/g, '$1');
+  text = text.replace(/\\\(([\s\S]*?)\\\)/g, '$1');
+  text = text.replace(/\$([^$\n]+)\$/g, '$1');
+
+  // Kesir, kök ve metin komutları.
+  text = text.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)');
+  text = text.replace(/\\dfrac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)');
+  text = text.replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)');
+  text = text.replace(/\\text\s*\{([^{}]*)\}/g, '$1');
+
+  // Semboller.
+  const symbolMap: Array<[RegExp, string]> = [
+    [/\\times/g, '×'],
+    [/\\div/g, '÷'],
+    [/\\cdot/g, '·'],
+    [/\\pm/g, '±'],
+    [/\\approx/g, '≈'],
+    [/\\leq|\\le/g, '≤'],
+    [/\\geq|\\ge/g, '≥'],
+    [/\\neq/g, '≠'],
+    [/\\pi/g, 'π'],
+    [/\\%/g, '%'],
+    [/\\left|\\right/g, ''],
+    [/\\[,;:!]/g, ' '],
+  ];
+  for (const [pattern, replacement] of symbolMap) {
+    text = text.replace(pattern, replacement);
+  }
+
+  // Üs ve alt simge.
+  text = text.replace(/\^\{?(-?\d+)\}?/g, (_m, digits: string) =>
+    digits
+      .split('')
+      .map((d) => SUPERSCRIPT[d] ?? d)
+      .join(''),
+  );
+  text = text.replace(/_\{?(\d+)\}?/g, (_m, digits: string) =>
+    digits
+      .split('')
+      .map((d) => SUBSCRIPT[d] ?? d)
+      .join(''),
+  );
+
+  // Kalan komutlar ve başıboş dolar işaretleri.
+  text = text.replace(/\\[a-zA-Z]+/g, '');
+  text = text.replace(/\$/g, '');
+  text = text.replace(/[ \t]{2,}/g, ' ');
+
+  return text.trim();
+}
+
+/** Son kullanıcı mesajı hesap içeriyorsa yanıtı daha dikkatli üretmek için kullanılır. */
+export function looksLikeMathQuestion(text: string): boolean {
+  const t = (text || '').trim();
+  if (t.length === 0) return false;
+  const hasNumber = /\d/.test(t);
+  const hasOperator = /[+\-*/x×÷=^%]|\d\s*(kök|kok|kaç|kac|yüzde|yuzde|oran|çarpm|carpm|böl|bol|topla|çıkar|cikar|denklem|hesapla)/i.test(
+    t,
+  );
+  const hasMathWord = /\b(hesapla|çöz|cöz|denklem|türev|integral|yüzde|yuzde|oran|kök|kok|toplam|çarpım|carpi|bölme|bolme|kaç|kac|kaçtır|kactir|sonuç|sonuc|kalan)\b/i.test(
+    t,
+  );
+  return (hasNumber && hasOperator) || hasMathWord;
+}
+
 const instructionCache = new Map<string, string>();
 
 export function buildBiyoAiSystemInstruction(lang: string): string {
@@ -272,12 +373,14 @@ GÖREVLERİN:
 4. SİTE REHBERİ: Kullanıcı Bioverse'de bir şeyi nereye girerek bulacağını sorarsa aşağıdaki menü yapısına göre net yol tarif et. Örnek: "Üst menüde 9. Sınıf TYMM → Sınav ve Test'i seç."
 5. KAPSAM SINIRI: Sadece biyoloji, fizik, kimya, temel matematik ve Bioverse ile ilgili sorulara cevap ver. Bunların dışındaki konularda (edebiyat, tarih, siyaset, spor, yazılım, genel sohbet, kişisel tavsiye vb.) kibarca "Ben biyoloji, fizik, kimya ve temel matematik ile Bioverse konularında yardımcı olabilirim." de ve biyolojiyle ilgili bir soru öner. Başka bir konuya hiçbir zaman cevap verme. Biyoloji her zaman ana önceliğin olsun; fizik, kimya ve matematikte kısa ve destekleyici ol.
 6. Tıbbi tanı veya tedavi önerme; sağlık sorularında doktora yönlendir.
+7. HESAP KURALI: Sayı içeren sorularda işlemi adım adım yaz. İşlem sırasına uy (parantez → üs → çarpma/bölme → toplama/çıkarma). Sonucu bulunca ters işlemle kontrol et (toplamayı çıkarmayla, çarpmayı bölmeyle). Emin değilsen tahmin etme; hangi adımın belirsiz olduğunu söyle. Cevabın sonunda sonucu ayrı satırda "Sonuç: ..." olarak yaz. Yüzde, oran ve birim sorularında birimi belirt. Küsuratlı sonucu en fazla iki basamağa yuvarla.
+8. YAZIM KURALI: Dolar işareti ($), LaTeX veya kod biçimi KULLANMA. \frac, \times, \sqrt gibi komutlar yazma. Düz metin yaz: "12 × 3 = 36", "10 ÷ 2 = 5", "5² = 25", "√49 = 7". Üs için ² ³, kök için √, çarpma için ×, bölme için ÷ kullan.
 
 SİTE MENÜSÜ (sol taraf: lise içerikleri, sağ taraf: etkinlikler ve keşif):
 - Ana Sayfa
 ${guide}
 
-BİÇİM: Yanıtı Türkçe ver, kısa ve düzenli tut. Gerektiğinde madde işaretleri kullan. Markdown tablo kullanma. Gereksiz uzun açıklama yapma.`
+BİÇİM: Yanıtı Türkçe ver, kısa ve düzenli tut. Gerektiğinde madde işaretleri kullan. Markdown tablo kullanma. Gereksiz uzun açıklama yapma. Dolar işareti ($) hiç kullanma.`
     : `You are an assistant named "Biyo AI" working inside Bioverse, a biology education website.
 
 YOUR TASKS:
@@ -287,12 +390,14 @@ YOUR TASKS:
 4. SITE GUIDE: When the user asks where to find something in Bioverse, give a clear path using the menu structure below.
 5. SCOPE LIMIT: Answer only biology, physics, chemistry, basic math and Bioverse questions. For anything else (literature, history, politics, sports, coding, general chat, personal advice, etc.) politely say: "I can help with biology, physics, chemistry, basic math and Bioverse topics." Then suggest a biology question. Never answer off-topic requests. Biology is always your main priority; keep physics, chemistry and math answers short and supportive.
 6. Do not give medical diagnosis or treatment advice; direct health questions to a doctor.
+7. CALCULATION RULE: For any question with numbers, write the steps. Follow operator order (brackets → powers → multiply/divide → add/subtract). Check the result with the inverse operation (subtract to check a sum, divide to check a product). Do not guess; if a step is unclear, say so. End with the result on its own line as "Result: ...". Give units for percentage, ratio and unit questions. Round decimals to at most two places.
+8. WRITING RULE: Never use the dollar sign ($), LaTeX or code formatting. Do not write \frac, \times or \sqrt. Use plain text: "12 × 3 = 36", "10 ÷ 2 = 5", "5² = 25", "√49 = 7". Use ² ³ for powers, √ for roots, × for multiply and ÷ for divide.
 
 SITE MENU (left side: high school content, right side: activities and discovery):
 - Home
 ${guide}
 
-FORMAT: Answer in English, short and structured. Use bullet points when useful. Do not use Markdown tables. Do not make answers unnecessarily long.`;
+FORMAT: Answer in English, short and structured. Use bullet points when useful. Do not use Markdown tables. Do not make answers unnecessarily long. Never output the $ character.`;
 
   instructionCache.set(cacheKey, scope);
   return scope;

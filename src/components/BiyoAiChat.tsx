@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Eraser, Loader2, Send, User, X } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
 import type { BiyoAiChatMessage } from '../types/bioverse';
-import { findSiteGuideAnswer, toBiyoAiHistory } from '../utils/biyoAi';
+import { findSiteGuideAnswer, toBiyoAiHistory, toPlainMathText } from '../utils/biyoAi';
 import { storage } from '../utils/storage';
 import { BiyoAiLogo } from './BiyoAiLogo';
 
@@ -100,7 +100,8 @@ export const BiyoAiChat: React.FC<BiyoAiChatProps> = ({ variant = 'page', onClos
       const assistantMsg: BiyoAiChatMessage = {
         id: `assistant-${Date.now()}`,
         role: 'assistant',
-        content: reply,
+        // LaTeX/dolar işareti kalıntılarını sade metne çevir.
+        content: toPlainMathText(reply),
         at: Date.now(),
       };
       setMessages((prev) => [...prev, assistantMsg].slice(-40));
@@ -212,7 +213,7 @@ export const BiyoAiChat: React.FC<BiyoAiChatProps> = ({ variant = 'page', onClos
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'
               }`}
             >
-              {renderContent(m.content)}
+              {renderContent(m.role === 'assistant' ? toPlainMathText(m.content) : m.content)}
             </div>
             {m.role === 'user' && (
               <span className="w-7 h-7 rounded-lg bg-slate-900/10 dark:bg-white/10 text-slate-700 dark:text-slate-200 grid place-items-center shrink-0 mt-0.5">
