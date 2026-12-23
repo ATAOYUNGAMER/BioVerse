@@ -253,22 +253,33 @@ export const ToolsPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="bio-card rounded-[2rem] p-2 flex flex-wrap gap-1.5">
-        {tabs.map((tb) => (
-          <button
-            key={tb.id}
-            type="button"
-            onClick={() => setTab(tb.id)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition ${
-              tab === tb.id
-                ? 'bio-cta border-transparent text-white'
-                : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07] hover:text-blue-700 dark:hover:text-blue-200'
-            }`}
-          >
-            {tb.icon}
-            {tb.label}
-          </button>
-        ))}
+      <div className="bio-card rounded-[2.2rem] sm:rounded-[3rem] p-2 sm:p-2.5 flex flex-wrap gap-1.5">
+        {tabs.map((tb) => {
+          const active = tab === tb.id;
+          return (
+            <button
+              key={tb.id}
+              type="button"
+              onClick={() => setTab(tb.id)}
+              className={`inline-flex items-center gap-2 px-2 py-1.5 pe-3.5 rounded-full text-xs font-semibold transition ${
+                active
+                  ? 'bio-cta text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07]'
+              }`}
+            >
+              <span
+                className={`w-7 h-7 shrink-0 rounded-full grid place-items-center transition-colors ${
+                  active
+                    ? 'bg-white/20 text-white'
+                    : 'bg-gradient-to-br from-blue-600/15 to-cyan-500/15 ring-1 ring-blue-500/15 text-blue-700 dark:text-blue-300'
+                }`}
+              >
+                {tb.icon}
+              </span>
+              {tb.label}
+            </button>
+          );
+        })}
       </div>
 
       {tab === 'favorites' && (

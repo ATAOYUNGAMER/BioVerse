@@ -44,39 +44,59 @@ export const BiochemistryPage: React.FC = () => {
 
   return (
     <div className="space-y-4 sm:space-y-5 pb-16">
-      <section className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-wrap items-center justify-between gap-5">
-        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-violet-500/25" aria-hidden="true" />
-        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-sky-500/15" aria-hidden="true" />
-        <div className="relative">
-          <span className="bio-chip mb-2.5">
-            <Sparkles className="w-3 h-3" />
-            {loc({ tr: `${MOLECULES.length} molekül · 3B modeller`, en: `${MOLECULES.length} molecules · 3D models` })}
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold bio-text-gradient tracking-tight leading-[1.08]">
-            {t('molecules.title')}
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl leading-relaxed">{t('molecules.subtitle')}</p>
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="bio-card relative overflow-hidden lg:col-span-8 rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-col justify-center">
+          <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-violet-500/25" aria-hidden="true" />
+          <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-sky-500/15" aria-hidden="true" />
+          <div className="relative">
+            <span className="bio-chip mb-3">
+              <Sparkles className="w-3 h-3" />
+              {loc({ tr: `${MOLECULES.length} molekül · 3B modeller`, en: `${MOLECULES.length} molecules · 3D models` })}
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold bio-text-gradient tracking-tight leading-[1.06]">
+              {t('molecules.title')}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-3 max-w-2xl leading-relaxed">
+              {t('molecules.subtitle')}
+            </p>
+          </div>
         </div>
 
-        <div className="relative bio-card rounded-full p-1.5 flex items-center gap-1">
-          {[
-            { id: 'all', label: t('common.all') },
-            { id: 'inorganic', label: t('molecules.inorganic') },
-            { id: 'organic', label: t('molecules.organic') },
-          ].map((btn) => (
-            <button
-              key={btn.id}
-              type="button"
-              onClick={() => setGroupFilter(btn.id as typeof groupFilter)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                groupFilter === btn.id
-                  ? 'bio-cta text-white'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07]'
-              }`}
-            >
-              {btn.label}
-            </button>
-          ))}
+        <div className="bio-card relative overflow-hidden lg:col-span-4 rounded-[2.4rem] sm:rounded-[3rem] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div className="flex items-start justify-between gap-3">
+            <span className="w-12 h-12 shrink-0 rounded-full bio-cta text-white grid place-items-center">
+              <Atom className="w-5 h-5" />
+            </span>
+            <span className="bio-chip font-mono tabular-nums">{activeMolecule.formula}</span>
+          </div>
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              {loc({ tr: 'Seçili molekül', en: 'Active molecule' })}
+            </div>
+            <div className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white truncate">
+              {loc(activeMolecule.name)}
+            </div>
+          </div>
+          <div className="inline-flex w-full rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] p-1">
+            {[
+              { id: 'all', label: t('common.all') },
+              { id: 'inorganic', label: t('molecules.inorganic') },
+              { id: 'organic', label: t('molecules.organic') },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setGroupFilter(btn.id as typeof groupFilter)}
+                className={`flex-1 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                  groupFilter === btn.id
+                    ? 'bio-cta text-white'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07]'
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 

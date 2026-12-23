@@ -703,44 +703,53 @@ export const OrganismsPage: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 pb-16">
-      {/* Page Header + View Mode & Domain Comparison Switcher */}
-      <div className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-wrap items-center justify-between gap-5">
-        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/20" aria-hidden="true" />
-        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-emerald-500/15" aria-hidden="true" />
-        <div className="relative">
-          <span className="bio-chip mb-2.5">
-            <Compass className="w-3 h-3" />
-            {loc({ tr: 'Canlılar kataloğu', en: 'Living catalog' })}
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold bio-text-gradient tracking-tight leading-[1.08]">
-            {t('organisms.title')}
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl leading-relaxed">{t('organisms.subtitle')}</p>
+    <div className="space-y-5 sm:space-y-6 pb-16">
+      {/* Page Bento Hero + View Mode & Domain Comparison Switcher */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="bio-card relative overflow-hidden lg:col-span-8 rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-col justify-center">
+          <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/20" aria-hidden="true" />
+          <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-emerald-500/15" aria-hidden="true" />
+          <div className="relative">
+            <span className="bio-chip mb-3">
+              <Compass className="w-3 h-3" />
+              {loc({ tr: `${ORGANISMS.length} kayıtlı canlı türü`, en: `${ORGANISMS.length} cataloged species` })}
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold bio-text-gradient tracking-tight leading-[1.06]">
+              {t('organisms.title')}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-3 max-w-2xl leading-relaxed">
+              {t('organisms.subtitle')}
+            </p>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowDomainMatrix((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition ${
-              showDomainMatrix
-                ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
-                : 'border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200'
-            }`}
-          >
-            <Table2 className="w-3.5 h-3.5" />
-            {loc({ tr: '3 Üst Âlem Karşılaştırması', en: '3-Domain Matrix' })}
-          </button>
+        <div className="bio-card relative overflow-hidden lg:col-span-4 rounded-[2.4rem] sm:rounded-[3rem] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              {loc({ tr: 'Görünüm ve karşılaştırma', en: 'View & comparison' })}
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowDomainMatrix((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold transition ${
+                showDomainMatrix
+                  ? 'bio-cta text-white'
+                  : 'border border-slate-900/10 dark:border-white/12 bg-white/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200'
+              }`}
+            >
+              <Table2 className="w-3.5 h-3.5" />
+              {loc({ tr: '3 Üst Âlem', en: '3-Domain Matrix' })}
+            </button>
+          </div>
 
-          <div className="inline-flex rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-1 shadow-xs">
+          <div className="inline-flex w-full rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] p-1">
             <button
               type="button"
               onClick={() => setViewMode('visual')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition ${
                 viewMode === 'visual'
                   ? 'bio-cta text-white'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07]'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -749,10 +758,10 @@ export const OrganismsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setViewMode('tree')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition ${
                 viewMode === 'tree'
                   ? 'bio-cta text-white'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07]'
               }`}
             >
               <GitBranch className="w-3.5 h-3.5" />
@@ -760,7 +769,7 @@ export const OrganismsPage: React.FC = () => {
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Eukaryote vs Bacteria vs Archaea Comparison Matrix */}
       {showDomainMatrix && (

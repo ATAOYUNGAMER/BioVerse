@@ -183,53 +183,64 @@ export const HumanBiologyPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 pb-16">
-      <div className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-wrap items-center justify-between gap-5">
-        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-rose-500/20" aria-hidden="true" />
-        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-orange-400/15" aria-hidden="true" />
-        <div className="relative">
-          <span className="bio-chip mb-2.5">
-            <Activity className="w-3 h-3" />
-            {loc({ tr: 'İnsan vücudu atlası', en: 'Human body atlas' })}
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold bio-text-gradient tracking-tight leading-[1.08]">
-            {t('human.title')}
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-3xl leading-relaxed">{t('human.subtitle')}</p>
+    <div className="space-y-5 sm:space-y-6 pb-16">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="bio-card relative overflow-hidden lg:col-span-8 rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-col justify-center">
+          <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-rose-500/20" aria-hidden="true" />
+          <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-orange-400/15" aria-hidden="true" />
+          <div className="relative">
+            <span className="bio-chip mb-3">
+              <Activity className="w-3 h-3" />
+              {loc({ tr: 'İnsan vücudu atlası', en: 'Human body atlas' })}
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold bio-text-gradient tracking-tight leading-[1.06]">
+              {t('human.title')}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-3 max-w-3xl leading-relaxed">
+              {t('human.subtitle')}
+            </p>
+          </div>
         </div>
 
-        <div className="relative flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.06] backdrop-blur-xl p-1 shadow-xs">
+        <div className="bio-card relative overflow-hidden lg:col-span-4 rounded-[2.4rem] sm:rounded-[3rem] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div className="flex items-start justify-between gap-3">
+            <span className="w-12 h-12 shrink-0 rounded-full bio-cta text-white grid place-items-center">
+              <Activity className="w-5 h-5" />
+            </span>
+            <span className="bio-chip tabular-nums">
+              {HUMAN_BODY_SYSTEMS.length} {loc({ tr: 'Sistem', en: 'Systems' })} · 9 {loc({ tr: 'Katman', en: 'Layers' })}
+            </span>
+          </div>
+          <div className="inline-flex w-full rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] p-1">
             <button
               type="button"
               onClick={() => setViewMode('systems')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`flex-1 px-3 py-2 rounded-full text-xs font-semibold transition ${
                 viewMode === 'systems'
                   ? 'bio-cta text-white'
-                  : 'text-slate-600 dark:text-slate-300'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07]'
               }`}
             >
-              {HUMAN_BODY_SYSTEMS.length}{' '}
-              {loc({ tr: 'Vücut Sistemi', en: 'Body Systems'})}
+              {HUMAN_BODY_SYSTEMS.length} {loc({ tr: 'Sistem', en: 'Systems' })}
             </button>
             <button
               type="button"
               onClick={() => setViewMode('layered')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition ${
                 viewMode === 'layered'
                   ? 'bio-cta text-white'
-                  : 'text-slate-600 dark:text-slate-300'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
-              {loc({ tr: 'Katmanlı Anatomi (9 Katman)', en: 'Layered Anatomy (9 Layers)' })}
+              {loc({ tr: 'Katmanlı (9)', en: 'Layered (9)' })}
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
       {viewMode === 'layered' ? (
-        <div className="bio-card rounded-[2rem] sm:rounded-[2.4rem] p-5 sm:p-7 space-y-5 shadow-xs">
+        <div className="bio-card rounded-[2rem] sm:rounded-[2.6rem] p-5 sm:p-7 space-y-5 shadow-xs">
           {/* Presets & Layer Toggle Strip */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -237,21 +248,21 @@ export const HumanBiologyPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveLayers(LAYER_OPTIONS.map((l) => l.id))}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bio-cta text-white"
+                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold bio-cta text-white"
                 >
                   {loc({ tr: 'Tüm 9 Katman', en: 'All 9 Layers' })}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveLayers(['skeletal', 'circulatory', 'respiratory'])}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-rose-400"
+                  className="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-blue-400"
                 >
                   {loc({ tr: 'Göğüs Çekirdeği (Kalp+Akciğer)', en: 'Thoracic Core' })}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveLayers(['skeletal', 'nervous', 'circulatory'])}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-rose-400"
+                  className="px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-blue-400"
                 >
                   {loc({ tr: 'Nörovasküler Ekseni', en: 'Neurovascular Axis' })}
                 </button>

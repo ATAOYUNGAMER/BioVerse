@@ -341,24 +341,47 @@ export const VirusesPage: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 pb-16">
-      <div className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-wrap items-center justify-between gap-5">
-        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-purple-500/20" aria-hidden="true" />
-        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-indigo-500/15" aria-hidden="true" />
-        <div className="relative">
-          <span className="bio-chip mb-2.5">
-            <ShieldAlert className="w-3 h-3" />
-            {loc({ tr: 'Viroloji atlası', en: 'Virology atlas' })}
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold bio-text-gradient tracking-tight leading-[1.08]">
-            {t('viruses.title')}
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl leading-relaxed">{t('viruses.subtitle')}</p>
+    <div className="space-y-5 sm:space-y-6 pb-16">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="bio-card relative overflow-hidden lg:col-span-8 rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-col justify-center">
+          <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-purple-500/20" aria-hidden="true" />
+          <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-indigo-500/15" aria-hidden="true" />
+          <div className="relative">
+            <span className="bio-chip mb-3">
+              <ShieldAlert className="w-3 h-3" />
+              {loc({ tr: 'Viroloji atlası', en: 'Virology atlas' })}
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold bio-text-gradient tracking-tight leading-[1.06]">
+              {t('viruses.title')}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-3 max-w-2xl leading-relaxed">
+              {t('viruses.subtitle')}
+            </p>
+          </div>
         </div>
-        <span className="bio-chip relative tabular-nums">
-          {VIRUSES.length} ICTV · {loc({ tr: '7 Baltimore Grubu', en: '7 Baltimore Groups'})}
-        </span>
-      </div>
+
+        <div className="bio-card relative overflow-hidden lg:col-span-4 rounded-[2.4rem] sm:rounded-[3rem] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div className="flex items-start justify-between gap-3">
+            <span className="w-12 h-12 shrink-0 rounded-full bio-cta text-white grid place-items-center">
+              <ShieldAlert className="w-5 h-5" />
+            </span>
+            <span className="bio-chip tabular-nums">
+              {VIRUSES.length} ICTV · 7 {loc({ tr: 'Grup', en: 'Groups' })}
+            </span>
+          </div>
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              {loc({ tr: 'Filtrelenen sonuç', en: 'Filtered results' })}
+            </div>
+            <div className="mt-1 font-display text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+              {filtered.length} / {VIRUSES.length}
+            </div>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              {loc({ tr: 'Baltimore sınıflandırması ve konakçı aralığına göre süz', en: 'Filter by Baltimore class and host range' })}
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Collapsible Baltimore Classification Matrix */}
       <div className="bio-card rounded-[2rem] sm:rounded-[2.4rem] overflow-hidden">
@@ -401,8 +424,8 @@ export const VirusesPage: React.FC = () => {
         )}
       </div>
 
-      {/* Baltimore Genome Filter Chips */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      {/* Baltimore Genome Filter Dock */}
+      <div className="bio-card rounded-[2.2rem] sm:rounded-[3rem] p-2 sm:p-2.5 flex flex-wrap items-center gap-1.5">
         {GENOME_FILTERS.map((gf) => {
           const active = genomeFilter === gf.id;
           return (
@@ -410,14 +433,14 @@ export const VirusesPage: React.FC = () => {
               key={gf.id}
               type="button"
               onClick={() => setGenomeFilter(gf.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 rounded-full text-xs font-semibold transition inline-flex items-center gap-1.5 ${
                 active
-                  ? 'bio-cta border-transparent text-white font-semibold'
-                  : 'border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 hover:border-purple-400'
+                  ? 'bio-cta text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07]'
               }`}
             >
               <span>{gf.id === 'all' ? t('common.all') : gf.label}</span>
-              <span className={`text-[10px] font-mono tabular-nums ${active ? 'text-purple-100' : 'text-slate-400'}`}>
+              <span className={`text-[10px] font-mono tabular-nums ${active ? 'text-white/80' : 'text-slate-400'}`}>
                 {genomeCounts[gf.id] ?? 0}
               </span>
             </button>

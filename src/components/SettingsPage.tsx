@@ -119,7 +119,7 @@ export const SettingsPage: React.FC = () => {
                     type="button"
                     onClick={() => updateSettings({ themeMode: opt.id })}
                     aria-pressed={active}
-                    className={`flex flex-col items-center justify-center gap-1.5 px-3 py-3 rounded-xl border text-xs font-semibold transition ${
+                    className={`flex flex-col items-center justify-center gap-1.5 px-3 py-3 rounded-[1.4rem] border text-xs font-semibold transition ${
                       active
                         ? 'bio-cta border-transparent text-white'
                         : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
@@ -147,7 +147,7 @@ export const SettingsPage: React.FC = () => {
                     type="button"
                     onClick={() => updateSettings({ density: opt.id })}
                     aria-pressed={active}
-                    className={`px-3.5 py-3 rounded-xl border text-xs font-semibold transition ${
+                    className={`px-3.5 py-3 rounded-[1.4rem] border text-xs font-semibold transition ${
                       active
                         ? 'bio-cta border-transparent text-white'
                         : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:border-slate-300'
