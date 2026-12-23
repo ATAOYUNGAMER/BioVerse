@@ -363,3 +363,11 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Alan adları:** Yalnız `bioverse-source.vercel.app`. Yeni derlemeler artık `bioverse-source-*.vercel.app` biçiminde adres alır.
 - **Yerel bağlantı:** `.vercel/project.json` içindeki `projectName` yeni ada göre güncellendi.
 - **Doğrulama:** `https://bioverse-source.vercel.app/` → HTTP 200, başlık "BIOVERSE — Kapsamlı Biyoloji Platformu". Eski adres `https://bioverse-source1rr.vercel.app/` → HTTP 404.
+
+---
+
+## 36. GitHub Deposu Herkese Açıldı (2026-12-23)
+- **Yapılan:** `ATAOYUNGAMER/BioVerse` deposu gizli (private) → açık (public) yapıldı. GitHub API `PATCH /repos/ATAOYUNGAMER/BioVerse` → HTTP 200.
+- **Gizli bilgi kontrolü (önceden):** `.env` dosyası depoda izlenmiyor ve geçmişte hiç commit edilmemiş. `.env.example` yalnız örnek değerler içeriyor. İzlenen dosyalarda gerçek API anahtarı kalıbı (`AIza…`, `sk_…`, `ghp_…`) bulunmadı.
+- **Doğrulama (oturum açmadan):** Depo sayfası → HTTP 200. `main/.env` → HTTP 404. `main/.env.example` → HTTP 200.
+- **Not:** Vercel ortam değişkenleri depoda tutulmaz; yayın aynı şekilde çalışır.
