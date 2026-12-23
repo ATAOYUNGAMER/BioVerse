@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   ChevronLeft,
   ChevronRight,
@@ -23,13 +23,12 @@ import {
 import { pickLocalized } from '../../i18n/translations';
 import { locText as L, useTranslationStoreSnapshot } from '../../i18n/translationStore';
 import {
-  attachWebGLContextHandlers,
   createContactShadowPlane,
-  createSafeWebGLRenderer,
   createStudioEnvironment,
   setupStudioLighting,
   softenSceneMaterials,
 } from '../../utils/threeRealism';
+import { createLab3DFrame } from '../../utils/lab3DFrame';
 import { attachTapPicker } from '../../utils/labInteraction';
 import { LabViewportFrame } from './LabViewportFrame';
 
@@ -132,52 +131,47 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
     const container = mountRef.current;
     if (!container) return;
 
-    const renderer = createSafeWebGLRenderer({ isDark, enableShadows: true, exposure: 1.06 });
-    if (!renderer) {
+    const frame = createLab3DFrame({
+      container,
+      mount: container,
+      isDark,
+      enableShadows: true,
+      exposure: 1.06,
+      alpha: true,
+      camera: { fov: 42, near: 0.1, far: 100, position: [0.3, 3.2, 5.9] },
+      controls: {
+        enableDamping: true,
+        dampingFactor: 0.08,
+        minDistance: 3.0,
+        maxDistance: 12.0,
+      },
+      fallbackWidth: 640,
+      fallbackHeight: 420,
+      onContextLost: () => setWebglError(true),
+      onContextRestored: () => setWebglError(false),
+    });
+    if (!frame) {
       setWebglError(true);
       return;
     }
 
     setWebglError(false);
-    const gl = renderer.getContext();
-    const rendererInfo = gl ? String(gl.getParameter(gl.RENDERER) || '') : '';
-    const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererInfo);
-    if (isSoftwareGl) {
-      renderer.setPixelRatio(1);
-      renderer.shadowMap.enabled = false;
-    }
+    const { renderer, scene, camera } = frame;
+    const controls = frame.controls!;
+    const isSoftwareGl = frame.isSoftwareGl;
     renderer.setClearAlpha(0);
     const width = container.clientWidth || 640;
     const height = container.clientHeight || 420;
-    renderer.setSize(width, height);
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
+    cameraRef.current = camera;
+    controls.enableDamping = !isSoftwareGl;
+    controls.autoRotate = !isSoftwareGl && autoRotateRef.current;
+    controls.autoRotateSpeed = 0.65;
+    controlsRef.current = controls;
 
-    const detachContextHandlers = attachWebGLContextHandlers(
-      renderer.domElement,
-      () => setWebglError(true),
-      () => setWebglError(false),
-    );
-
-    const scene = new THREE.Scene();
-    scene.background = null;
     const studioEnv = createStudioEnvironment(renderer, scene);
     const studioLights = setupStudioLighting(scene, isDark, { enableShadows: !isSoftwareGl, keyPosition: [5, 7, 5] });
     const contactShadow = createContactShadowPlane(3.6, -1.65, isDark);
     scene.add(contactShadow.mesh);
-
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0.3, 3.2, 5.9);
-    cameraRef.current = camera;
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = !isSoftwareGl;
-    controls.dampingFactor = 0.08;
-    controls.autoRotate = !isSoftwareGl && autoRotateRef.current;
-    controls.autoRotateSpeed = 0.65;
-    controls.minDistance = 3.0;
-    controls.maxDistance = 12.0;
-    controlsRef.current = controls;
 
     const geos: THREE.BufferGeometry[] = [];
     const mats: THREE.Material[] = [];
@@ -591,8 +585,9 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       }
     };
 
-    requestRenderRef.current = syncGroupMaterialsAndRender;
-    syncGroupMaterialsAndRender();
+    frame.setDraw(syncGroupMaterialsAndRender);
+    requestRenderRef.current = () => frame.requestRender();
+    frame.requestRender();
 
     const detachTapPicker = attachTapPicker(renderer.domElement, (clientX, clientY) => {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -605,68 +600,44 @@ export const ChloroplastPhotosynthesisLab: React.FC<ChloroplastPhotosynthesisLab
       }
     });
 
-    let rafId = 0;
     let alive = true;
     const onControlsChange = () => {
-      if (alive) syncGroupMaterialsAndRender();
+      if (alive) frame.requestRender();
     };
     controls.addEventListener('change', onControlsChange);
 
-    const spinLoop = () => {
-      if (!alive) return;
-      if (autoRotateRef.current && !isSoftwareGl) {
-        controls.autoRotate = true;
-        controls.update();
-        syncGroupMaterialsAndRender();
-        rafId = requestAnimationFrame(spinLoop);
-      } else {
-        controls.autoRotate = false;
-        rafId = 0;
-      }
+    const spinTick = () => {
+      controls.update();
     };
     const startAutoRotate = () => {
       if (!alive || isSoftwareGl) return;
-      if (autoRotateRef.current && !rafId) {
-        rafId = requestAnimationFrame(spinLoop);
-      } else if (!autoRotateRef.current) {
+      if (autoRotateRef.current) {
+        controls.autoRotate = true;
+        frame.start(spinTick);
+        frame.requestRender();
+      } else {
         controls.autoRotate = false;
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
+        frame.stop();
+        frame.requestRender();
       }
     };
     autoRotateStarterRef.current = startAutoRotate;
     if (!isSoftwareGl && autoRotateRef.current) {
-      rafId = requestAnimationFrame(spinLoop);
+      controls.autoRotate = true;
+      frame.start(spinTick);
     }
-
-    const ro = new ResizeObserver(() => {
-      if (!container) return;
-      const w = container.clientWidth || 640;
-      const h = container.clientHeight || 420;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      syncGroupMaterialsAndRender();
-    });
-    ro.observe(container);
 
     return () => {
       alive = false;
-      cancelAnimationFrame(rafId);
-      ro.disconnect();
-      detachContextHandlers();
       controls.removeEventListener('change', onControlsChange);
       detachTapPicker();
-      controls.dispose();
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());
       disposeMaterialPass();
       contactShadow.dispose();
       studioLights.dispose();
       studioEnv.dispose();
-      renderer.dispose();
+      frame.dispose();
       requestRenderRef.current = null;
       cutawayUpdaterRef.current = null;
       autoRotateStarterRef.current = null;

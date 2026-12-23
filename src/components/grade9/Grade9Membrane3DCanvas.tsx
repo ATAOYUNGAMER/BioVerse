@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RotateCcw } from 'lucide-react';
+import { useBioverse } from '../../context/BioverseContext';
+import { createLab3DFrame } from '../../utils/lab3DFrame';
 
 export type MembraneModeId =
   | 'simple-diffusion'
@@ -22,6 +24,7 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
   tonicity,
   isDark,
 }) => {
+  const { loc } = useBioverse();
   const mountRef = useRef<HTMLDivElement | null>(null);
   const modeRef = useRef<MembraneModeId>(mode);
   modeRef.current = mode;
@@ -36,47 +39,40 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
     const container = mountRef.current;
     if (!container) return;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    } catch {
+    const frame = createLab3DFrame({
+      container,
+      mount: container,
+      isDark,
+      alpha: false,
+      enableShadows: false,
+      exposure: 1.05,
+      background: isDark ? 0x0b1220 : 0xf1f5f9,
+      camera: { fov: 42, near: 0.1, far: 100, position: [0, 3.2, 9.4] },
+      controls: {
+        enableDamping: true,
+        dampingFactor: 0.08,
+        minDistance: 4.5,
+        maxDistance: 16,
+      },
+      fallbackWidth: 640,
+      fallbackHeight: 360,
+      onContextLost: () => setWebglError(true),
+      onContextRestored: () => setWebglError(false),
+    });
+    if (!frame) {
       setWebglError(true);
       return;
     }
 
     setWebglError(false);
-    const gl = renderer.getContext();
-    const rendererInfo = gl ? String(gl.getParameter(gl.RENDERER) || '') : '';
-    const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererInfo);
-
-    const w = container.clientWidth || 640;
-    const h = container.clientHeight || 360;
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setSize(w, h);
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(isDark ? 0x0b1220 : 0xf1f5f9);
+    const { renderer, scene, camera, isSoftwareGl } = frame;
+    const controls = frame.controls!;
+    cameraRef.current = camera;
+    controlsRef.current = controls;
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
-
-    const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-    camera.position.set(0, 3.2, 9.4);
-    cameraRef.current = camera;
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.minDistance = 4.5;
-    controls.maxDistance = 16;
-    controlsRef.current = controls;
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
     keyLight.position.set(5, 8, 6);
@@ -151,15 +147,7 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
       particles.push({ mesh, phase: i / 6, laneX: (i - 2.5) * 1.1 });
     }
 
-    let rafId = 0;
-    let lastDraw = 0;
-    const minIntervalMs = isSoftwareGl ? 65 : 16;
-
-    const animate = (now: number) => {
-      rafId = window.requestAnimationFrame(animate);
-      if (now - lastDraw < minIntervalMs) return;
-      lastDraw = now;
-
+    const animate = (_dt: number, _elapsed: number, now: number) => {
       const t = now * 0.00055;
       const curMode = modeRef.current;
       const curTonicity = tonicityRef.current;
@@ -202,25 +190,10 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
       });
 
       controls.update();
-      renderer.render(scene, camera);
     };
-
-    rafId = window.requestAnimationFrame(animate);
-
-    const onResize = () => {
-      if (!container) return;
-      const nw = container.clientWidth || 640;
-      const nh = container.clientHeight || 360;
-      camera.aspect = nw / nh;
-      camera.updateProjectionMatrix();
-      renderer.setSize(nw, nh);
-    };
-    window.addEventListener('resize', onResize);
+    frame.start(animate);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', onResize);
-      controls.dispose();
       envTarget.dispose();
       pmrem.dispose();
       headGeo.dispose();
@@ -231,7 +204,7 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
       proteinMat.dispose();
       glycoMat.dispose();
       particles.forEach((p) => (p.mesh.material as THREE.Material).dispose());
-      renderer.dispose();
+      frame.dispose();
     };
   }, [isDark]);
 
@@ -245,16 +218,22 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
 
   if (webglError) {
     return (
-      <div className="h-72 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-200 flex items-center justify-center p-4 text-xs">
-        3D WebGL ortamı bu tarayıcıda başlatılamadı; aşağıdaki etkileşimli ozmoz beherini kullanabilirsiniz.
+      <div className="h-72 rounded-[1.5rem] border border-slate-900/[0.06] dark:border-white/10 bg-slate-900 text-slate-200 flex flex-col items-center justify-center gap-2 p-5 text-center text-xs leading-relaxed">
+        <span className="rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-semibold text-amber-300">
+          {loc({ tr: '3D görünüm kullanılamıyor', en: '3D view unavailable' })}
+        </span>
+        {loc({
+          tr: '3D WebGL ortamı bu cihazda başlatılamadı. Aşağıdaki etkileşimli ozmoz beherini kullanabilirsiniz.',
+          en: 'The 3D WebGL view could not start on this device. You can use the interactive osmosis beaker below.',
+        })}
       </div>
     );
   }
 
   return (
-    <div className="relative rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-950">
+    <div className="relative rounded-[1.5rem] border border-slate-900/[0.06] dark:border-white/10 overflow-hidden bg-slate-950">
       <div ref={mountRef} data-testid="membrane-3d-canvas" className="w-full h-72 sm:h-80 cursor-grab active:cursor-grabbing" />
-      <div className="absolute top-3 start-3 pointer-events-none rounded-lg bg-slate-900/85 border border-slate-700 px-3 py-1.5 text-[11px] text-slate-100">
+      <div className="absolute top-3 start-3 end-20 sm:end-auto pointer-events-none rounded-[1rem] bg-slate-900/85 border border-slate-700 px-3 py-1.5 text-[11px] leading-snug text-slate-100">
         <div><strong>Üst:</strong> Hücre Dışı · <strong>Orta:</strong> Fosfolipit Çift Tabaka & Kanal Protein</div>
         <div><strong>Alt:</strong> Sitoplazma (Glikoprotein antene dikkat et)</div>
       </div>
@@ -262,7 +241,7 @@ export const Grade9Membrane3DCanvas: React.FC<Grade9Membrane3DCanvasProps> = ({
         type="button"
         onClick={resetCamera}
         aria-label="Kamerayı Sıfırla"
-        className="absolute top-3 end-3 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900/85 border border-slate-700 text-[11px] font-semibold text-white hover:bg-slate-800"
+        className="absolute top-3 end-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-900/85 border border-slate-700 text-[11px] font-semibold text-white hover:bg-slate-800"
       >
         <RotateCcw className="w-3.5 h-3.5" /> Sıfırla
       </button>

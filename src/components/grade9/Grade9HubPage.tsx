@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowRight,
   Award,
   BarChart3,
   BookOpen,
@@ -194,7 +195,26 @@ export const Grade9HubPage: React.FC = () => {
                 en: 'Video lessons, summary notes, mini checks, 3D activities, written exams and tests in one place.',
               })}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => navigate('labs', 'cell-3d')}
+                className="bio-cta inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full text-white text-sm font-semibold"
+              >
+                <Box className="w-4 h-4" />
+                {loc({ tr: '3D Laboratuvarları Aç', en: 'Open 3D Labs' })}
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectSub('activities-3d')}
+                className="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-full border border-slate-900/10 dark:border-white/15 bg-white/70 dark:bg-white/[0.06] backdrop-blur-xl text-slate-800 dark:text-slate-100 text-sm font-semibold hover:border-blue-500/50 transition-all"
+              >
+                <Box className="w-4 h-4" />
+                {loc({ tr: '3D Etkinlikler', en: '3D Activities' })}
+              </button>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 dark:border-white/12 bg-white/70 dark:bg-white/[0.06] backdrop-blur-xl px-3.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
                 <BookOpen className="w-3.5 h-3.5 text-blue-700 dark:text-blue-300" />
                 {loc({

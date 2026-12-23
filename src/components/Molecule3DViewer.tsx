@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import { locText, useTranslationStoreSnapshot } from '../i18n/translationStore';
+import { createLab3DFrame } from '../utils/lab3DFrame';
 import type { Atom3D, MoleculeEntry } from '../types/bioverse';
 
 const ELEMENT_STYLE: Record<
@@ -57,42 +58,47 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
     const container = mountRef.current;
     if (!container) return;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    } catch {
+    const frame = createLab3DFrame({
+      container,
+      mount: container,
+      isDark,
+      alpha: false,
+      enableShadows: false,
+      exposure: 1.05,
+      background: isDark ? 0x0b1220 : 0xf1f5f9,
+      camera: {
+        fov: 42,
+        near: 0.1,
+        far: 100,
+        position: [0, 1.4, molecule.model3D.mode === 'dna-helix' ? 10 : 6.2],
+      },
+      controls: {
+        enableDamping: true,
+        dampingFactor: 0.07,
+        minDistance: 2.4,
+        maxDistance: 18,
+      },
+      fallbackWidth: 640,
+      fallbackHeight: 380,
+      onContextLost: () => setWebglError(true),
+      onContextRestored: () => setWebglError(false),
+    });
+    if (!frame) {
       setWebglError(true);
       return;
     }
 
     setWebglError(false);
-    const gl = renderer.getContext();
-    const rendererInfo = gl ? String(gl.getParameter(gl.RENDERER) || '') : '';
-    const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererInfo);
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setSize(container.clientWidth || 640, container.clientHeight || 380);
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(isDark ? 0x0b1220 : 0xf1f5f9);
+    const { renderer, scene, camera, isSoftwareGl } = frame;
+    const controls = frame.controls!;
+    cameraRef.current = camera;
+    controlsRef.current = controls;
+    controls.autoRotate = autoRotateRef.current;
+    controls.autoRotateSpeed = 1.1;
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
-
-    const camera = new THREE.PerspectiveCamera(
-      42,
-      (container.clientWidth || 640) / (container.clientHeight || 380),
-      0.1,
-      100
-    );
-    camera.position.set(0, 1.4, molecule.model3D.mode === 'dna-helix' ? 10 : 6.2);
-    cameraRef.current = camera;
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
     keyLight.position.set(5, 7, 6);
@@ -103,15 +109,6 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
     scene.add(fillLight);
 
     scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x334155, 0.65));
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.minDistance = 2.4;
-    controls.maxDistance = 18;
-    controls.autoRotate = autoRotateRef.current;
-    controls.autoRotateSpeed = 1.1;
-    controlsRef.current = controls;
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
@@ -294,51 +291,24 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
 
-    let animId = 0;
-    let running = true;
-    const renderFrame = () => {
-      if (!running) return;
+    const renderTick = () => {
       controls.autoRotate = autoRotateRef.current;
       controls.update();
-      renderer.render(scene, camera);
-      if (autoRotateRef.current || controls.enableDamping) {
-        animId = requestAnimationFrame(renderFrame);
-      }
     };
+    frame.start(renderTick);
 
-    requestRenderRef.current = () => {
-      renderer.render(scene, camera);
-    };
+    requestRenderRef.current = () => frame.requestRender();
 
-    controls.addEventListener('change', () => {
-      renderer.render(scene, camera);
-    });
-
-    renderFrame();
-
-    const ro = new ResizeObserver(() => {
-      if (!container) return;
-      const w = container.clientWidth || 640;
-      const h = container.clientHeight || 380;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      renderer.render(scene, camera);
-    });
-    ro.observe(container);
+    controls.addEventListener('change', () => frame.requestRender());
 
     return () => {
-      running = false;
-      cancelAnimationFrame(animId);
-      ro.disconnect();
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
-      controls.dispose();
       disposableGeometries.forEach((g) => g.dispose());
       disposableMaterials.forEach((m) => m.dispose());
       envTarget.dispose();
       pmrem.dispose();
-      renderer.dispose();
+      frame.dispose();
       requestRenderRef.current = null;
     };
   }, [molecule, isDark, lang]);
@@ -421,9 +391,12 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
       </div>
 
       {webglError ? (
-        <div className="h-[360px] flex flex-col items-center justify-center p-6 text-center bg-slate-100 dark:bg-slate-900">
+        <div className="h-[360px] flex flex-col items-center justify-center gap-1 p-6 text-center bg-slate-50 dark:bg-slate-950">
           <p className="text-lg font-mono font-semibold text-slate-800 dark:text-slate-100">{molecule.formula}</p>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-md">{molecule.atomComposition}</p>
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+            {locText(lang, 'Bu cihazda 3D (WebGL) görünümü açılamıyor; molekülün özeti gösteriliyor.', '3D (WebGL) view is unavailable on this device; showing the molecule summary.')}
+          </p>
         </div>
       ) : (
         <div ref={mountRef} className="w-full h-[360px] cursor-grab active:cursor-grabbing" />

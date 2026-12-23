@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   Activity,
   FlaskConical,
@@ -13,13 +13,12 @@ import {
 } from 'lucide-react';
 import { locText as L } from '../../i18n/translationStore';
 import {
-  attachWebGLContextHandlers,
   createContactShadowPlane,
-  createSafeWebGLRenderer,
   createStudioEnvironment,
   setupStudioLighting,
   softenSceneMaterials,
 } from '../../utils/threeRealism';
+import { createLab3DFrame } from '../../utils/lab3DFrame';
 import { LabViewportFrame } from './LabViewportFrame';
 
 interface Enzyme3DLabProps {
@@ -149,43 +148,35 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       return item;
     };
 
-    const renderer = createSafeWebGLRenderer({ isDark, enableShadows: true, exposure: 1.04 });
-    if (!renderer) {
+    const frame = createLab3DFrame({
+      container,
+      mount,
+      isDark,
+      enableShadows: true,
+      exposure: 1.04,
+      alpha: true,
+      camera: { fov: 45, near: 0.1, far: 100, position: [0, 2.6, 7.4] },
+      controls: {
+        enableDamping: true,
+        dampingFactor: 0.08,
+        minDistance: 4,
+        maxDistance: 14,
+        target: [0, 0.8, 0],
+      },
+      onContextLost: () => setWebglError(true),
+      onContextRestored: () => setWebglError(false),
+    });
+    if (!frame) {
       setWebglError(true);
       return;
     }
 
     setWebglError(false);
-    renderer.setSize(container.clientWidth || 640, container.clientHeight || 480);
+    const { renderer, scene, camera } = frame;
+    const controls = frame.controls!;
     renderer.setClearAlpha(0);
-    mount.innerHTML = '';
-    mount.appendChild(renderer.domElement);
     rendererRef.current = renderer;
-
-    const detachContextHandlers = attachWebGLContextHandlers(
-      renderer.domElement,
-      () => setWebglError(true),
-      () => setWebglError(false),
-    );
-
-    const scene = new THREE.Scene();
-    scene.background = null;
-
-    const camera = new THREE.PerspectiveCamera(
-      45,
-      (container.clientWidth || 640) / (container.clientHeight || 480),
-      0.1,
-      100,
-    );
-    camera.position.set(0, 2.6, 7.4);
     cameraRef.current = camera;
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.minDistance = 4;
-    controls.maxDistance = 14;
-    controls.target.set(0, 0.8, 0);
     controlsRef.current = controls;
     controls.autoRotate = autoRotate;
     controls.autoRotateSpeed = 0.65;
@@ -309,18 +300,13 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       return group;
     };
 
-    let frameId = 0;
-    const clock = new THREE.Clock();
     const spawnPoint = new THREE.Vector3(0, 1.75, 0);
     const normalColor = new THREE.Color(0x3b82a6);
     const coldColor = new THREE.Color(0x60a5fa);
     const denatColor = new THREE.Color(0x64748b);
     const awayVec = new THREE.Vector3();
 
-    const animate = () => {
-      frameId = requestAnimationFrame(animate);
-      const dt = Math.min(0.05, clock.getDelta());
-      const t = clock.getElapsedTime();
+    const animate = (dt: number, t: number) => {
       const act = activityRef.current;
       const isDenat = denaturedRef.current;
       const isCold = coldRef.current;
@@ -408,34 +394,16 @@ export const Enzyme3DLab: React.FC<Enzyme3DLabProps> = ({ lang, isDark }) => {
       }
 
       controls.update();
-      renderer.render(scene, camera);
     };
-    animate();
-
-    const handleResize = () => {
-      if (!containerRef.current) return;
-      const w = containerRef.current.clientWidth || 640;
-      const h = containerRef.current.clientHeight || 480;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    window.addEventListener('resize', handleResize);
-    const observer = new ResizeObserver(handleResize);
-    observer.observe(container);
+    frame.start(animate);
 
     return () => {
-      cancelAnimationFrame(frameId);
-      observer.disconnect();
-      window.removeEventListener('resize', handleResize);
-      detachContextHandlers();
-      controls.dispose();
       disposeMaterialPass();
       contactShadow.dispose();
       studioLights.dispose();
       studioEnv.dispose();
       for (const item of disposables) item.dispose();
-      renderer.dispose();
+      frame.dispose();
       mount.innerHTML = '';
       particlesRef.current = [];
       rendererRef.current = null;

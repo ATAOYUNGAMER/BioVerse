@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   Dna,
   Maximize2,
@@ -14,13 +14,12 @@ import {
 } from 'lucide-react';
 import { locText as L } from '../../i18n/translationStore';
 import {
-  attachWebGLContextHandlers,
   createContactShadowPlane,
-  createSafeWebGLRenderer,
   createStudioEnvironment,
   setupStudioLighting,
   softenSceneMaterials,
 } from '../../utils/threeRealism';
+import { createLab3DFrame } from '../../utils/lab3DFrame';
 import { attachTapPicker } from '../../utils/labInteraction';
 import { LabViewportFrame } from './LabViewportFrame';
 
@@ -109,42 +108,35 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
       return item;
     };
 
-    const renderer = createSafeWebGLRenderer({ isDark, enableShadows: true, exposure: 1.06 });
-    if (!renderer) {
+    const frame = createLab3DFrame({
+      container,
+      mount,
+      isDark,
+      enableShadows: true,
+      exposure: 1.06,
+      alpha: true,
+      camera: { fov: 45, near: 0.1, far: 100, position: [0, 0.4, 9.4] },
+      controls: {
+        enableDamping: true,
+        dampingFactor: 0.08,
+        minDistance: 4.5,
+        maxDistance: 16,
+        target: [0, 0, 0],
+      },
+      onContextLost: () => setWebglError(true),
+      onContextRestored: () => setWebglError(false),
+    });
+    if (!frame) {
       setWebglError(true);
       return;
     }
 
     setWebglError(false);
-    renderer.setSize(container.clientWidth || 640, container.clientHeight || 480);
+    const { renderer, scene, camera } = frame;
+    const controls = frame.controls!;
     renderer.setClearAlpha(0);
-    mount.innerHTML = '';
-    mount.appendChild(renderer.domElement);
     rendererRef.current = renderer;
-
-    const detachContextHandlers = attachWebGLContextHandlers(
-      renderer.domElement,
-      () => setWebglError(true),
-      () => setWebglError(false),
-    );
-
-    const scene = new THREE.Scene();
-    scene.background = null;
-    const camera = new THREE.PerspectiveCamera(
-      45,
-      (container.clientWidth || 640) / (container.clientHeight || 480),
-      0.1,
-      100,
-    );
-    camera.position.set(0, 0.4, 9.4);
     cameraRef.current = camera;
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.minDistance = 4.5;
-    controls.maxDistance = 16;
-    controls.target.set(0, 0, 0);
     controlsRef.current = controls;
 
     const studioEnv = createStudioEnvironment(renderer, scene);
@@ -297,13 +289,7 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
       if (info) setSelected({ index: info.index, left: info.left, right: info.right });
     });
 
-    let frameId = 0;
-    const clock = new THREE.Clock();
-    const animate = () => {
-      frameId = requestAnimationFrame(animate);
-      const dt = clock.getDelta();
-      const t = clock.getElapsedTime();
-
+    const animate = (dt: number, t: number) => {
       if (autoRotateRef.current && !replicateRef.current) {
         helix.rotation.y += dt * 0.28;
       }
@@ -331,35 +317,17 @@ export const Dna3DLab: React.FC<Dna3DLabProps> = ({ lang, isDark }) => {
       }
 
       controls.update();
-      renderer.render(scene, camera);
     };
-    animate();
-
-    const handleResize = () => {
-      if (!containerRef.current) return;
-      const w = containerRef.current.clientWidth || 640;
-      const h = containerRef.current.clientHeight || 480;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    window.addEventListener('resize', handleResize);
-    const observer = new ResizeObserver(handleResize);
-    observer.observe(container);
+    frame.start(animate);
 
     return () => {
-      cancelAnimationFrame(frameId);
-      observer.disconnect();
-      window.removeEventListener('resize', handleResize);
-      detachContextHandlers();
       detachTapPicker();
-      controls.dispose();
       disposeMaterialPass();
       contactShadow.dispose();
       studioLights.dispose();
       studioEnv.dispose();
       for (const item of disposables) item.dispose();
-      renderer.dispose();
+      frame.dispose();
       mount.innerHTML = '';
       rendererRef.current = null;
       cameraRef.current = null;

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Check,
@@ -25,12 +25,12 @@ import {
 import { pickLocalized } from '../../i18n/translations';
 import { locText as L, useTranslationStoreSnapshot } from '../../i18n/translationStore';
 import {
-  attachWebGLContextHandlers,
   createContactShadowPlane,
   createStudioEnvironment,
   setupStudioLighting,
   softenSceneMaterials,
 } from '../../utils/threeRealism';
+import { createLab3DFrame } from '../../utils/lab3DFrame';
 import { attachTapPicker } from '../../utils/labInteraction';
 import { CellLabMobileIsland } from './CellLabMobileIsland';
 import { LabViewportFrame } from './LabViewportFrame';
@@ -161,59 +161,65 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     const container = mountRef.current;
     if (!container) return;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    } catch {
+    const width = container.clientWidth || 680;
+    const height = container.clientHeight || 440;
+    let resizeHandler: ((w: number, h: number) => void) | null = null;
+    const frame = createLab3DFrame({
+      container,
+      mount: container,
+      isDark,
+      enableShadows: true,
+      exposure: 1.12,
+      alpha: true,
+      camera: {
+        fov: 42,
+        near: 0.1,
+        far: 120,
+        position: cameraHomePosition(cellId, width / height),
+      },
+      controls: {
+        enableDamping: true,
+        dampingFactor: 0.08,
+        minDistance: 2.6,
+        maxDistance: 15,
+      },
+      fallbackWidth: 680,
+      fallbackHeight: 440,
+      onContextLost: () => setWebglError(true),
+      onContextRestored: () => setWebglError(false),
+      onResize: (w, h) => resizeHandler?.(w, h),
+    });
+    if (!frame) {
       setWebglError(true);
       return;
     }
 
     setWebglError(false);
-    const gl = renderer.getContext();
-    const rendererInfo = gl ? String(gl.getParameter(gl.RENDERER) || '') : '';
-    const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererInfo);
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1 : 2));
-    renderer.domElement.style.touchAction = 'none';
-    renderer.domElement.style.display = 'block';
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const { renderer, scene, camera } = frame;
+    const controls = frame.controls!;
+    const isSoftwareGl = frame.isSoftwareGl;
     renderer.setClearAlpha(0);
-    const width = container.clientWidth || 680;
-    const height = container.clientHeight || 440;
-    renderer.setSize(width, height);
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
+    cameraRef.current = camera;
+    controls.enableDamping = !isSoftwareGl;
+    controls.autoRotate = !isSoftwareGl && autoRotateRef.current;
+    controls.autoRotateSpeed = 0.6;
+    controlsRef.current = controls;
+    let wasPortrait = camera.aspect < 1.05;
+    resizeHandler = (_w, h) => {
+      const nextAspect = camera.aspect;
+      // Yön değişimi (portre ↔ yatay) gibi büyük oran farklarında kadrajı yeniden sığdır.
+      if (wasPortrait !== (nextAspect < 1.05)) {
+        camera.position.set(...cameraHomePosition(cellId, nextAspect));
+        controls.update();
+      }
+      wasPortrait = nextAspect < 1.05;
+      void h;
+    };
 
-    const detachContextHandlers = attachWebGLContextHandlers(
-      renderer.domElement,
-      () => setWebglError(true),
-      () => setWebglError(false),
-    );
-
-    const scene = new THREE.Scene();
-    scene.background = null;
     const studioEnv = createStudioEnvironment(renderer, scene);
     const studioLights = setupStudioLighting(scene, isDark, { enableShadows: !isSoftwareGl });
     const contactShadow = createContactShadowPlane(4.4, cellId === 'plant' ? -2.45 : -2.6, isDark);
     scene.add(contactShadow.mesh);
-
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
-    camera.position.set(...cameraHomePosition(cellId, width / height));
-    cameraRef.current = camera;
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = !isSoftwareGl;
-    controls.dampingFactor = 0.08;
-    controls.autoRotate = !isSoftwareGl && autoRotateRef.current;
-    controls.autoRotateSpeed = 0.6;
-    controls.minDistance = 2.6;
-    controls.maxDistance = 15;
-    controlsRef.current = controls;
 
     const geos: THREE.BufferGeometry[] = [];
     const mats: THREE.Material[] = [];
@@ -1424,23 +1430,14 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       }
     };
 
-    let renderQueued = false;
-    let pendingRenderRaf = 0;
     const renderFrame = () => {
-      renderQueued = false;
-      pendingRenderRaf = 0;
       syncVisibilityAndHighlights();
       controls.update();
       renderer.render(scene, camera);
       projectAllLabels();
     };
-
-    const requestRender = () => {
-      if (!renderQueued) {
-        renderQueued = true;
-        pendingRenderRaf = requestAnimationFrame(renderFrame);
-      }
-    };
+    frame.setDraw(renderFrame);
+    const requestRender = () => frame.requestRender();
     requestRenderRef.current = requestRender;
 
     // Rich, realistic microscopy/BioDigital material pass with organic bump & roughness variation.
@@ -1456,7 +1453,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     };
 
     // Initial render
-    renderFrame();
+    frame.requestRender();
 
     const onControlChange = () => requestRender();
     controls.addEventListener('change', onControlChange);
@@ -1479,69 +1476,35 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
     });
 
     // Optional auto-rotate loop ONLY when enabled AND not SwiftShader
-    let rafLoop = 0;
     let alive = true;
-    const autoTick = () => {
-      if (!alive) return;
-      if (autoRotateRef.current && !isSoftwareGl) {
-        controls.autoRotate = true;
-        renderFrame();
-        rafLoop = requestAnimationFrame(autoTick);
-      } else {
-        controls.autoRotate = false;
-        rafLoop = 0;
-      }
-    };
     const startAutoRotate = () => {
       if (!alive || isSoftwareGl) return;
-      if (autoRotateRef.current && !rafLoop) {
-        rafLoop = requestAnimationFrame(autoTick);
-      } else if (!autoRotateRef.current) {
+      if (autoRotateRef.current) {
+        controls.autoRotate = true;
+        frame.start();
+      } else {
         controls.autoRotate = false;
-        if (rafLoop) {
-          cancelAnimationFrame(rafLoop);
-          rafLoop = 0;
-        }
+        frame.stop();
+        frame.requestRender();
       }
     };
     autoRotateStarterRef.current = startAutoRotate;
     if (autoRotateRef.current && !isSoftwareGl) {
-      rafLoop = requestAnimationFrame(autoTick);
+      controls.autoRotate = true;
+      frame.start();
     }
-
-    const ro = new ResizeObserver(() => {
-      if (!container) return;
-      const w = container.clientWidth || 680;
-      const h = container.clientHeight || 440;
-      const wasPortrait = camera.aspect < 1.05;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      // Yön değişimi (portre ↔ yatay) gibi büyük oran farklarında kadrajı yeniden sığdır.
-      if (wasPortrait !== (camera.aspect < 1.05)) {
-        camera.position.set(...cameraHomePosition(cellId, camera.aspect));
-        controls.update();
-      }
-      renderer.setSize(w, h);
-      requestRender();
-    });
-    ro.observe(container);
 
     return () => {
       alive = false;
-      cancelAnimationFrame(rafLoop);
-      if (pendingRenderRaf) cancelAnimationFrame(pendingRenderRaf);
-      ro.disconnect();
-      detachContextHandlers();
       controls.removeEventListener('change', onControlChange);
       detachTapPicker();
-      controls.dispose();
       disposeMaterialPass();
       contactShadow.dispose();
       studioLights.dispose();
       studioEnv.dispose();
       geos.forEach((g) => g.dispose());
       mats.forEach((m) => m.dispose());
-      renderer.dispose();
+      frame.dispose();
       requestRenderRef.current = null;
       cutawayUpdaterRef.current = null;
       autoRotateStarterRef.current = null;

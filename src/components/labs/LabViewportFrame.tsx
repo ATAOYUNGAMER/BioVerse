@@ -71,12 +71,12 @@ export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
     });
 
   const surfaceClasses = resolvedDark
-    ? 'border-white/10 bg-radial from-[#1d2733] via-[#121922] to-[#0c1117]'
-    : 'border-slate-200 bg-radial from-white via-slate-100 to-slate-200/90';
+    ? 'border-white/10 bg-radial from-[#141e34] via-[#0b1220] to-[#070b14]'
+    : 'border-slate-900/[0.06] bg-radial from-white via-slate-50 to-slate-100/90';
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-xl border shadow-inner select-none ${surfaceClasses} ${className}`}
+      className={`relative w-full overflow-hidden rounded-[1.6rem] border shadow-[0_18px_40px_-30px_rgba(15,23,42,0.45)] select-none ${surfaceClasses} ${className}`}
     >
       {/* 3D Canvas slot */}
       <div className="relative h-full w-full">{children}</div>
@@ -113,11 +113,13 @@ export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
       {error && (
         <div
           role="alert"
-          className="absolute inset-0 z-30 grid place-items-center bg-slate-950/75 p-6 text-center backdrop-blur-sm"
+          className="absolute inset-0 z-30 grid place-items-center bg-slate-950/70 p-4 sm:p-6 text-center backdrop-blur-sm"
         >
-          <div className="max-w-sm rounded-xl border border-white/15 bg-slate-900 p-5 text-white shadow-xl">
-            <AlertCircle className="mx-auto h-7 w-7 text-amber-400" />
-            <h3 className="mt-2.5 text-sm font-semibold">{resolvedErrorTitle}</h3>
+          <div className="max-w-sm rounded-[1.5rem] border border-white/15 bg-white/[0.06] p-5 text-white shadow-[0_24px_60px_-24px_rgba(2,6,23,0.85)] backdrop-blur-xl">
+            <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-amber-400/15 ring-1 ring-amber-300/30">
+              <AlertCircle className="h-5 w-5 text-amber-300" />
+            </span>
+            <h3 className="mt-3 text-sm font-semibold">{resolvedErrorTitle}</h3>
             <p className="mt-1 text-xs text-slate-300 leading-relaxed">
               {resolvedErrorDescription}
             </p>
@@ -125,7 +127,7 @@ export const LabViewportFrame: React.FC<LabViewportFrameProps> = ({
               <button
                 type="button"
                 onClick={onRetry}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {resolvedRetryLabel}
