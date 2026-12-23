@@ -436,6 +436,17 @@ html.reduce-motion *::after {
 }
 
 /* ---------- Kaydırma çubuğu ---------- */
+/* Dokunmatik cihazlarda küçük düğmelerin basma alanını büyüt (görünüm değişmez) */
+@media (pointer: coarse) {
+  .touch-hit { position: relative; }
+  .touch-hit::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: inherit;
+  }
+}
+
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {

@@ -17,8 +17,8 @@ export const LanguagePickerModal: React.FC = () => {
       aria-modal="true"
       aria-label={t('lang.title')}
     >
-      <div className="w-full max-w-2xl bio-card rounded-[2rem] shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="w-full max-w-2xl max-h-[calc(100dvh-2rem)] bio-card rounded-[2rem] shadow-2xl overflow-hidden flex flex-col">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
           <div className="flex items-center gap-2.5">
             <Globe2 className="w-5 h-5 text-blue-600 dark:text-blue-300" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">{t('lang.title')}</h2>
@@ -33,14 +33,14 @@ export const LanguagePickerModal: React.FC = () => {
           </button>
         </div>
 
-        <div className="px-5 py-3 border-b border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.05]">
+        <div className="px-5 py-3 border-b border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] shrink-0">
           <p className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-300 shrink-0" />
             {currentMeta.coverage === 'full' ? t('lang.coverageFull') : t('lang.coveragePartial')}
           </p>
         </div>
 
-        <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto overscroll-contain min-h-0">
           {WORLD_LANGUAGES.map((item) => {
             const active = item.code === lang;
             return (

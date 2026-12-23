@@ -196,7 +196,7 @@ const BioverseShell: React.FC = () => {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-20 md:bottom-6 end-5 z-50 rounded-full bg-slate-950/95 text-white px-5 py-3 text-xs font-semibold shadow-[0_18px_40px_-14px_rgba(2,6,23,0.7)] border border-white/15 backdrop-blur-xl"
+          className="fixed bottom-20 md:bottom-6 md:end-24 end-5 z-50 rounded-full bg-slate-950/95 text-white px-5 py-3 text-xs font-semibold shadow-[0_18px_40px_-14px_rgba(2,6,23,0.7)] border border-white/15 backdrop-blur-xl"
         >
           {toast}
         </div>

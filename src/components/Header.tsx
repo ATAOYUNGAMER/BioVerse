@@ -193,10 +193,10 @@ export const Header: React.FC = () => {
             </span>
           </button>
 
-          {/* Dinamik Ada Gezinmesi (sadece telefonlarda < 768px, tam ortalı) */}
+          {/* Dinamik Ada Gezinmesi (telefon ve tabletlerde < 1024px, tam ortalı) */}
           {ENABLE_DYNAMIC_ISLAND_NAV && (
-            <div className="md:hidden absolute inset-x-0 top-0 h-full flex items-center justify-center pointer-events-none">
-              <div className="pointer-events-auto">
+            <div className="lg:hidden flex-1 min-w-0 flex items-center justify-center pointer-events-none px-1">
+              <div className="pointer-events-auto min-w-0">
                 <DynamicIslandNav />
               </div>
             </div>
@@ -206,7 +206,7 @@ export const Header: React.FC = () => {
           {ENABLE_DESKTOP_MAC_ISLAND ? (
             <DesktopMacIslandNav />
           ) : (
-            <nav ref={navRef} className="hidden md:flex items-center gap-1 mx-auto" aria-label="Ana gezinme">
+            <nav ref={navRef}             className="hidden lg:flex items-center gap-1 mx-auto" aria-label="Ana gezinme">
             <button
               type="button"
               onClick={() => go('home')}
@@ -295,13 +295,13 @@ export const Header: React.FC = () => {
           </nav>
           )}
 
-          {/* Sağ Araçlar (Masaüstü Mac Adası açıkken sadece mobilde görünür) */}
-          <div className={`${ENABLE_DESKTOP_MAC_ISLAND ? 'md:hidden ' : ''}ms-auto md:ms-0 flex items-center gap-0.5 shrink-0 rounded-full border border-slate-900/[0.06] dark:border-white/10 bg-slate-900/[0.04] dark:bg-white/[0.06] p-1 me-0.5 sm:me-0`}>
+          {/* Sağ Araçlar (Masaüstü Mac Adası açıkken sadece telefon ve tablette görünür) */}
+          <div className={`${ENABLE_DESKTOP_MAC_ISLAND ? 'lg:hidden ' : ''}ms-auto flex items-center gap-0.5 shrink-0 rounded-full border border-slate-900/[0.06] dark:border-white/10 bg-slate-900/[0.04] dark:bg-white/[0.06] p-1 me-0.5 sm:me-0`}>
             <button
               type="button"
               onClick={() => go('search')}
               aria-label={t('nav.search')}
-              className={`p-1.5 sm:p-2 rounded-full transition-colors ${
+              className={`touch-hit p-1.5 sm:p-2 rounded-full transition-colors ${
                 activeSection === 'search'
                   ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5'
@@ -314,7 +314,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setLanguageModalOpen(true)}
               aria-label="Language"
-              className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors"
+              className="touch-hit inline-flex items-center gap-1 px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors"
             >
               <Globe2 className="w-4 h-4" />
               <span className="hidden sm:inline">{langMeta.code.toUpperCase()}</span>
@@ -324,7 +324,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t('common.lightTheme') : t('common.darkTheme')}
-              className="p-1.5 sm:p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors"
+              className="touch-hit p-1.5 sm:p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -333,7 +333,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => go('settings')}
               aria-label={t('nav.settings')}
-              className={`hidden md:inline-flex p-2 rounded-full transition-colors ${
+              className={`touch-hit inline-flex p-2 rounded-full transition-colors ${
                 activeSection === 'settings'
                   ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/5'

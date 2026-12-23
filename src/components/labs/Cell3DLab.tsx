@@ -1811,7 +1811,7 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       <div className="grid grid-cols-1 lg:grid-cols-12 min-w-0">
         <div className="lg:col-span-7 min-w-0 flex flex-col border-b lg:border-b-0 lg:border-e border-slate-200 dark:border-slate-800">
           {/* Layer Tabs + Cutaway Control */}
-          <div className="hidden sm:flex px-3 sm:px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex-wrap items-center justify-between gap-2">
+          <div className="flex px-3 sm:px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex-wrap items-center justify-between gap-2">
             <div className="flex flex-nowrap sm:flex-wrap gap-1 overflow-x-auto max-w-full pb-0.5 sm:pb-0">
               {layerTabs.map((lt) => (
                 <button

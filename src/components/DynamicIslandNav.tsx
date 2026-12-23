@@ -171,7 +171,7 @@ export const DynamicIslandNav: React.FC = () => {
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
         aria-label={loc({ tr: 'Dinamik Ada Menüsü', en: 'Dynamic Island Menu' })}
-        className="relative inline-flex items-center gap-1.5 sm:gap-3 rounded-full bg-gradient-to-b from-slate-900 via-[#070d1c] to-slate-950 text-white px-2.5 py-1.5 sm:px-4 sm:py-2 border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_8px_22px_-6px_rgba(2,6,23,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-sky-300/45 active:scale-95 touch-manipulation select-none cursor-pointer transition-[transform,border-color] duration-100 max-w-[min(172px,calc(100vw-228px))] sm:max-w-[280px]"
+        className="relative inline-flex items-center gap-1.5 sm:gap-3 rounded-full bg-gradient-to-b from-slate-900 via-[#070d1c] to-slate-950 text-white px-2.5 py-1.5 sm:px-4 sm:py-2 border border-white/15 ring-1 ring-inset ring-white/10 shadow-[0_8px_22px_-6px_rgba(2,6,23,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-sky-300/45 active:scale-95 touch-manipulation select-none cursor-pointer transition-[transform,border-color] duration-100 max-w-full sm:max-w-[280px]"
       >
         <span className="relative flex h-2 w-2 shrink-0 pointer-events-none">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />

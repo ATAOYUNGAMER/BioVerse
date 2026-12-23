@@ -167,7 +167,20 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 
 ---
 
-## 15. Video Anlatım Kalitesi: Whiteboard Slaytlar ve Daha Hızlı Türkçe Ses (2026-12-07)
+## 15. Cihaz Uyumluluğu: Telefon, Tablet ve Büyük Ekran Düzeltmeleri (2026-12-23)
+- **Tablet üst menüsü (768–1023 px):** Masaüstü ada menüsü bu genişlikte ~760 px içerik istiyordu ve sağdaki bağlantılar (Biyo AI) ile sistem araçları kırpılıyordu. Masaüstü ada artık yalnızca `lg` (≥1024 px) ve üzerinde açılıyor; tabletlerde telefonlarla aynı Dinamik Ada kullanılıyor ([Header.tsx](src/components/Header.tsx), [DesktopMacIslandNav.tsx](src/components/DesktopMacIslandNav.tsx)).
+- **Tablet araç çubuğu konumu:** Arama, dil, tema ve ayarlar kapsülü tabletlerde logonun hemen yanında (ortada) kalıyordu; artık her genişlikte sağ kenarda.
+- **Büyük yazı boyutunda (Ayarlar > Yazı boyutu) üst menü çakışması:** Dinamik Ada mutlak konumlandırma yerine akışa alındı; %120–%140 yazı boyutunda ada ile araç düğmeleri artık üst üste binmiyor.
+- **Telefon video tam ekranı:** `h-screen w-screen` yerine `fixed inset-0 h-[100dvh] w-full` kullanılıyor; mobil tarayıcı çubuklarında sayfa kaymıyor ve video gerçekten tüm ekranı kaplıyor, sayfa üst menüsü tam ekranın üstüne binmiyor ([Grade9VideoPlayer.tsx](src/components/grade9/Grade9VideoPlayer.tsx)).
+- **Bildirim ve Biyo AI düğmesi çakışması:** Masaüstünde sağ alttaki bildirim, Biyo AI düğmesinin üstüne biniyordu; bildirim artık `end-24` ile düğmenin solunda ([App.tsx](src/App.tsx)).
+- **Dil seçimi penceresi:** Küçük ekran ve yatay telefonda liste ekranı aşabiliyordu; pencere yüksekliği `100dvh` ile sınırlandı ve liste kendi içinde kayıyor.
+- **3D hücre laboratuvarı katman sekmeleri:** Telefonda gizliydi; artık görünür ve yatay kaydırılabilir ([Cell3DLab.tsx](src/components/labs/Cell3DLab.tsx)).
+- **Dokunma hedefleri:** Üst menü ve video denetim düğmeleri 28 px'ti; `touch-hit` yardımcı sınıfı ile yalnızca dokunmatik cihazlarda basma alanı ±8 px büyütüldü, görünüm değişmedi ([index.css](src/index.css)).
+- **Doğrulama:** `tsc --noEmit` ✅ ve `npm run build` ✅; 375, 768 ve 1024 px genişliklerde 18 bölüm ve tüm 9. sınıf / laboratuvar alt sayfalarında yatay taşma taraması yapıldı (kalan taşmalar yalnızca dekoratif bulanık görseller ve kaydırılabilir tablo/ağaç alanları).
+
+---
+
+## 16. Video Anlatım Kalitesi: Whiteboard Slaytlar ve Daha Hızlı Türkçe Ses (2026-12-07)
 - **Slaytlar yeniden tasarlandı** ([video-pipeline/src/slides.mjs](video-pipeline/src/slides.mjs)): koyu neon yerine açık “whiteboard” estetiği - krem zemin, mürekkep tipografi, bölüm noktaları, numaralı madde kartları ve ilerleme çubuğu.
 - **Ekranda isim/kavram vurgusu:** Anlatımın içinden özel isimler ve teknik terimler çıkarılıp (`Akşemseddin`, `Hooke`, `DNA`, `ATP` gibi) başlık altında çip olarak gösteriliyor; böylece kişi anlatılırken adı da ekranda oluyor.
 - **Ses hızı:** Edge neural sesi `rate: +6%`, `pitch: -2%` ile yeniden ayarlandı; yavaş anlatım düzeltildi. Ses üretimine üç denemeli otomatik yeniden deneme eklendi.

@@ -335,7 +335,7 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
       onTouchStart={isFullscreen ? revealFsHud : undefined}
       className={`overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
         isFullscreen
-          ? `relative h-screen w-screen bg-[#020617] ${!fsHudVisible ? 'cursor-none' : ''}`
+          ? `fixed inset-0 z-[70] h-[100dvh] w-full bg-[#020617] ${!fsHudVisible ? 'cursor-none' : ''}`
           : 'rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0d1517]'
       }`}
     >
@@ -407,7 +407,7 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
             toggleFullscreen();
           }}
           aria-label={isFullscreen ? loc({ tr: 'Tam ekrandan çık', en: 'Exit fullscreen' }) : loc({ tr: 'Tam ekran', en: 'Fullscreen' })}
-          className={`absolute right-3 top-3 z-30 rounded-lg bg-black/50 p-1.5 text-white/85 backdrop-blur transition-opacity duration-300 hover:bg-black/70 ${
+          className={`touch-hit absolute right-3 top-3 z-30 rounded-lg bg-black/50 p-1.5 text-white/85 backdrop-blur transition-opacity duration-300 hover:bg-black/70 ${
             showChrome ? 'opacity-100' : 'pointer-events-none opacity-0'
           }`}
         >
@@ -516,7 +516,7 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
               onClick={() => seekTo(time - 10)}
               disabled={!hasAudio}
               aria-label={loc({ tr: '10 saniye geri', en: 'Back 10 seconds' })}
-              className="rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40"
+              className="touch-hit rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40"
             >
               <SkipBack className="h-3.5 w-3.5" />
             </button>
@@ -525,7 +525,7 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
               onClick={() => seekTo(time + 10)}
               disabled={!hasAudio}
               aria-label={loc({ tr: '10 saniye ileri', en: 'Forward 10 seconds' })}
-              className="rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40"
+              className="touch-hit rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40"
             >
               <SkipForward className="h-3.5 w-3.5" />
             </button>
@@ -534,7 +534,7 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
               onClick={restart}
               disabled={!hasAudio}
               aria-label={loc({ tr: 'Başa sar', en: 'Restart' })}
-              className="rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40"
+              className="touch-hit rounded-lg border border-slate-200 dark:border-white/10 p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -548,7 +548,7 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
               type="button"
               onClick={() => setMuted((v) => !v)}
               aria-label={loc({ tr: 'Sesi aç/kapat', en: 'Mute/unmute' })}
-              className={`rounded-lg border p-1.5 transition ${
+              className={`touch-hit rounded-lg border p-1.5 transition ${
                 muted
                   ? 'border-rose-300 bg-rose-50 text-rose-600 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-300'
                   : 'border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
@@ -560,7 +560,7 @@ export const Grade9VideoPlayer: React.FC<Grade9VideoPlayerProps> = ({
               type="button"
               onClick={() => setShowSubtitles((v) => !v)}
               aria-label={loc({ tr: 'Altyazı', en: 'Subtitles' })}
-              className={`rounded-lg border p-1.5 transition ${
+              className={`touch-hit rounded-lg border p-1.5 transition ${
                 showSubtitles
                   ? 'border-sky-300 bg-sky-50 text-sky-700 dark:border-sky-500/40 dark:bg-sky-500/10 dark:text-sky-300'
                   : 'border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'

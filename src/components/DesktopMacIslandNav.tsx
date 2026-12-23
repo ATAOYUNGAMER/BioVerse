@@ -288,7 +288,7 @@ export const DesktopMacIslandNav: React.FC = () => {
   };
 
   return (
-    <div ref={barRef} className="hidden md:block relative flex-1 min-w-0 h-11">
+    <div ref={barRef} className="hidden lg:block relative flex-1 min-w-0 h-11">
       <div
         // Sabit 26px yarıçap: kapalıyken yükseklik kısa olduğu için tarayıcı zaten
         // yarıya kırpar (tam yuvarlak görünür). Böylece açılırken köşe yarıçapı
