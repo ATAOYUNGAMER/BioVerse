@@ -203,7 +203,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
               className={`text-start rounded-2xl border p-3.5 transition-all ${
                 active
                   ? 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 shadow-sm ring-1 ring-emerald-500/30'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
+                  : 'border-slate-900/[0.06] dark:border-white/10 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
@@ -226,7 +226,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
       </div>
 
       {/* Active Activity Header Bar */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bio-card rounded-[2rem] p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200">
@@ -246,7 +246,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-colors ${
             isCompleted
               ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700'
-              : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+              : 'bg-gradient-to-r from-blue-600 to-cyan-500 hover:bg-emerald-700 text-white shadow-sm'
           }`}
         >
           <Award className="w-4 h-4" />
@@ -257,9 +257,9 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
       {/* Activity 1: Milestones */}
       {activeId === 'act-milestones' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="lg:col-span-7 bio-card rounded-[2rem] p-5 space-y-4">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-              <History className="w-4 h-4 text-emerald-600" />
+              <History className="w-4 h-4 text-blue-600 dark:text-blue-300" />
               Biyoloji Tarihinde Dönüm Noktaları (Kronolojik İnceleme)
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -273,10 +273,10 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                     className={`text-start rounded-xl border p-3.5 transition-all ${
                       chosen
                         ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40'
-                        : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
+                        : 'border-slate-900/[0.06] dark:border-white/10 hover:border-slate-300'
                     }`}
                   >
-                    <div className="text-xs font-black text-emerald-600 dark:text-emerald-400">{card.year}</div>
+                    <div className="text-xs font-black text-blue-600 dark:text-blue-300">{card.year}</div>
                     <div className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">{card.name}</div>
                     <div className="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2">{card.contribution}</div>
                   </button>
@@ -290,7 +290,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="lg:col-span-5 bio-card rounded-[2rem] p-5 space-y-4">
             <div className="text-sm font-bold text-slate-900 dark:text-white">Hızlı Bilim İnsanı – Keşif Eşleştirme Testi</div>
             {[
               { qId: 'm1', prompt: 'Bulaşıcı hastalıkların görünmez canlı etkenlerle yayıldığını öngördü:', expected: 'Akşemseddin' },
@@ -300,7 +300,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
               const chosen = matchSelections[item.qId] ?? '';
               const ok = chosen === item.expected;
               return (
-                <div key={item.qId} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+                <div key={item.qId} className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 p-3 space-y-2">
                   <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">{item.prompt}</div>
                   <div className="flex flex-wrap gap-1.5">
                     {['Akşemseddin', 'Louis Pasteur', 'Rosalind Franklin', 'Gregor Mendel'].map((opt) => (
@@ -311,7 +311,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                         className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
                           chosen === opt
                             ? ok
-                              ? 'bg-emerald-600 text-white border-emerald-600'
+                              ? 'bio-cta text-white border-emerald-600'
                               : 'bg-rose-600 text-white border-rose-600'
                             : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                         }`}
@@ -330,10 +330,10 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
       {/* Activity 2: Scientific Method & Variable Detective */}
       {activeId === 'act-scientific-method' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="lg:col-span-6 bio-card rounded-[2rem] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                <Compass className="w-4 h-4 text-emerald-600" />
+                <Compass className="w-4 h-4 text-blue-600 dark:text-blue-300" />
                 Bilimsel Araştırma Basamaklarını Doğru Sırala
               </div>
               <button
@@ -359,7 +359,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                     className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
                       used
                         ? 'opacity-40 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
-                        : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-emerald-500'
+                        : 'border-slate-900/[0.08] dark:border-white/10 bg-slate-50 dark:bg-slate-800/60 hover:border-emerald-500'
                     }`}
                   >
                     {step}
@@ -389,7 +389,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
             </div>
           </div>
 
-          <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="lg:col-span-6 bio-card rounded-[2rem] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="text-sm font-bold text-slate-900 dark:text-white">Kontrollü Deney Değişken Dedektifi</div>
               <div className="flex gap-1.5">
@@ -403,7 +403,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                     }}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
                       scenarioIdx === i
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bio-cta text-white'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                     }`}
                   >
@@ -447,7 +447,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
 
       {/* Activity 3: Living Traits & Virus Position */}
       {activeId === 'act-living-virus' && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-5">
+        <div className="bio-card rounded-[2rem] p-5 space-y-5">
           <div className="flex flex-wrap gap-2">
             {LIVING_SPECIMENS.map((sp) => (
               <button
@@ -456,7 +456,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                 onClick={() => setSelectedSpecimenId(sp.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
                   selectedSpecimenId === sp.id
-                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    ? 'bio-cta text-white border-emerald-600'
                     : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
@@ -466,25 +466,25 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+            <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 p-3.5">
               <div className="text-[11px] font-bold uppercase text-slate-500">Hücresel Yapı</div>
-              <div className={`text-sm font-extrabold mt-1 ${activeSpecimen.cellular ? 'text-emerald-600' : 'text-rose-600'}`}>
+              <div className={`text-sm font-extrabold mt-1 ${activeSpecimen.cellular ? 'text-blue-600 dark:text-blue-300' : 'text-rose-600'}`}>
                 {activeSpecimen.cellular ? 'Var ✓' : 'Yok ✗'}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+            <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 p-3.5">
               <div className="text-[11px] font-bold uppercase text-slate-500">Ribozom & Enzim Sistemi</div>
-              <div className={`text-sm font-extrabold mt-1 ${activeSpecimen.ribosome ? 'text-emerald-600' : 'text-rose-600'}`}>
+              <div className={`text-sm font-extrabold mt-1 ${activeSpecimen.ribosome ? 'text-blue-600 dark:text-blue-300' : 'text-rose-600'}`}>
                 {activeSpecimen.ribosome ? 'Kendi ribozomuna sahip ✓' : 'Yok ✗'}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+            <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 p-3.5">
               <div className="text-[11px] font-bold uppercase text-slate-500">Kendi Başına ATP Üretimi</div>
-              <div className={`text-sm font-extrabold mt-1 ${activeSpecimen.ownAtp ? 'text-emerald-600' : 'text-rose-600'}`}>
+              <div className={`text-sm font-extrabold mt-1 ${activeSpecimen.ownAtp ? 'text-blue-600 dark:text-blue-300' : 'text-rose-600'}`}>
                 {activeSpecimen.ownAtp ? 'Üretebilir ✓' : 'Üretemez ✗'}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+            <div className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 p-3.5">
               <div className="text-[11px] font-bold uppercase text-slate-500">Nükleik Asit</div>
               <div className="text-sm font-extrabold mt-1 text-slate-900 dark:text-white">{activeSpecimen.genetic}</div>
             </div>
@@ -507,10 +507,10 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
       {activeId === 'act-molecules-foodtest' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+            <div className="lg:col-span-7 bio-card rounded-[2rem] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                  <Atom className="w-4 h-4 text-emerald-600" />
+                  <Atom className="w-4 h-4 text-blue-600 dark:text-blue-300" />
                   3D Biyomolekül İnceleme
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -524,7 +524,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                         onClick={() => setSelectedMolId(m.id)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
                           selectedMolId === m.id
-                            ? 'bg-emerald-600 text-white'
+                            ? 'bio-cta text-white'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -535,7 +535,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+              <div className="rounded-xl overflow-hidden border border-slate-900/[0.06] dark:border-white/10">
                 <Molecule3DViewer
                   molecule={activeMolecule}
                   lang="tr"
@@ -553,9 +553,9 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
 
             <div className="lg:col-span-5 space-y-4">
               {/* Interactive Food Reagent Bench */}
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+              <div className="bio-card rounded-[2rem] p-5 space-y-4">
                 <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                  <FlaskConical className="w-4 h-4 text-emerald-600" />
+                  <FlaskConical className="w-4 h-4 text-blue-600 dark:text-blue-300" />
                   Besinlerde Organik Madde Tayini Laboratuvarı
                 </div>
 
@@ -609,10 +609,10 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                   <button
                     type="button"
                     onClick={() => setHeatOn((h) => !h)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold border ${
                       heatOn
                         ? 'bg-orange-500 text-white border-orange-500'
-                        : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                        : 'border-slate-900/[0.08] dark:border-white/10 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     Isıtıcı (Su Banyosu): {heatOn ? 'AÇIK 🔥' : 'KAPALI'}
@@ -620,14 +620,14 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                   <button
                     type="button"
                     onClick={runFoodReagentTest}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:bg-emerald-700 text-white text-xs font-bold"
                   >
                     Ayıracı Damlat & Test Et
                   </button>
                 </div>
 
                 {reagentRunResult && (
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-3 flex items-center gap-3 bg-slate-50 dark:bg-slate-800/60">
+                  <div className="rounded-2xl border border-slate-900/[0.06] dark:border-white/10 p-3 flex items-center gap-3 bg-white/70 dark:bg-white/[0.05]">
                     <div
                       className="w-8 h-14 rounded-b-full border-2 border-slate-400 shrink-0 transition-colors"
                       style={{ backgroundColor: reagentRunResult.color }}
@@ -644,10 +644,10 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
               </div>
 
               {/* Monomer-Polymer Reference */}
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2">
+              <div className="bio-card rounded-[2rem] p-4 space-y-2">
                 <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Monomer – Polimer – Bağ Özeti</div>
                 {MONOMER_PAIRS.map((row) => (
-                  <div key={row.polymer} className="text-xs flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                  <div key={row.polymer} className="text-xs flex items-center justify-between gap-2 py-1 border-b border-slate-900/[0.05] dark:border-white/10 last:border-0">
                     <span className="font-semibold text-slate-800 dark:text-slate-200">{row.polymer}</span>
                     <span className="text-emerald-700 dark:text-emerald-300 font-bold">{row.monomer} ({row.bond})</span>
                   </div>
@@ -661,7 +661,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
       {/* Activity 5: Enzyme Kinetics Lab */}
       {activeId === 'act-enzyme-lab' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="lg:col-span-5 bio-card rounded-[2rem] p-5 space-y-4">
             <div className="text-sm font-bold text-slate-900 dark:text-white">Enzim Seçimi ve Ortam Koşulları</div>
             <div className="grid grid-cols-3 gap-2">
               {[
@@ -680,7 +680,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                   }}
                   className={`px-2.5 py-2 rounded-xl text-xs font-bold border ${
                     enzymeType === e.id
-                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      ? 'bio-cta text-white border-emerald-600'
                       : 'border-slate-200 dark:border-slate-700'
                   }`}
                 >
@@ -692,7 +692,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
             <div className="space-y-2">
               <div className="flex justify-between text-xs font-bold">
                 <span>Sıcaklık (°C)</span>
-                <span className={enzymeTemp > 58 ? 'text-rose-600' : 'text-emerald-600'}>{enzymeTemp} °C</span>
+                <span className={enzymeTemp > 58 ? 'text-rose-600' : 'text-blue-600 dark:text-blue-300'}>{enzymeTemp} °C</span>
               </div>
               <input
                 type="range"
@@ -735,7 +735,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                     setIsDenaturedLatch(false);
                     setEnzymeTemp(37);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold"
                 >
                   <RefreshCw className="w-3.5 h-3.5" /> Taze Enzim Ekle ve 37 °C’ye Sıfırla
                 </button>
@@ -747,14 +747,14 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
             ) : null}
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="lg:col-span-7 bio-card rounded-[2rem] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="text-sm font-bold text-slate-900 dark:text-white">Canlı Tepkime Hızı & İndüklenmiş Uyum Modeli</div>
-              <div className="text-lg font-black text-emerald-600 dark:text-emerald-400">Hız: %{enzymeRate}</div>
+              <div className="text-lg font-black text-blue-600 dark:text-blue-300">Hız: %{enzymeRate}</div>
             </div>
             <div className="w-full h-4 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <div
-                className={`h-full transition-all duration-300 ${isDenaturedLatch ? 'bg-rose-500' : 'bg-emerald-500'}`}
+                className={`h-full transition-all duration-300 ${isDenaturedLatch ? 'bg-rose-500' : 'bg-blue-500'}`}
                 style={{ width: `${enzymeRate}%` }}
               />
             </div>
@@ -806,7 +806,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                 onClick={() => setCellPreset(p.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold border ${
                   cellPreset === p.id
-                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    ? 'bio-cta text-white border-emerald-600'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'
                 }`}
               >
@@ -815,7 +815,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
             ))}
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div className="rounded-2xl overflow-hidden border border-slate-900/[0.06] dark:border-white/10 bg-white dark:bg-slate-900">
             <Cell3DLab key={cellPreset} lang="tr" isDark={isDark} initialCellId={cellPreset} />
           </div>
         </div>
@@ -839,7 +839,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                   onClick={() => setMembraneMode(m.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold border ${
                     membraneMode === m.id
-                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      ? 'bio-cta text-white border-emerald-600'
                       : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'
                   }`}
                 >
@@ -851,7 +851,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
             <Grade9Membrane3DCanvas mode={membraneMode} tonicity={tonicity} isDark={isDark} />
           </div>
 
-          <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="lg:col-span-4 bio-card rounded-[2rem] p-5 space-y-4">
             <div>
               <div className="text-xs font-bold uppercase text-slate-500 mb-2">Çözelti Ortamı (Ozmoz Durumu)</div>
               <div className="grid grid-cols-3 gap-1.5">
@@ -880,7 +880,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
               <div className="font-bold text-slate-900 dark:text-white">Bitki vs Hayvan (Alyuvar) Tepkisi</div>
               {tonicity === 'hypotonic' && (
                 <>
-                  <p><strong className="text-emerald-600">Bitki Hücresi:</strong> Su alır, koful büyür ve <strong>Turgor</strong> durumuna geçer; selüloz çeper patlamayı önler.</p>
+                  <p><strong className="text-blue-600 dark:text-blue-300">Bitki Hücresi:</strong> Su alır, koful büyür ve <strong>Turgor</strong> durumuna geçer; selüloz çeper patlamayı önler.</p>
                   <p><strong className="text-rose-600">Alyuvar (Hayvan):</strong> Çeper olmadığı için aşırı su girişiyle şişer ve <strong>Hemoliz</strong> (patlama) yaşayabilir.</p>
                 </>
               )}
@@ -907,10 +907,10 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
       {/* Activity 8: Taxonomy Ranks & 3 Domains */}
       {activeId === 'act-taxonomy-domains' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+          <div className="lg:col-span-6 bio-card rounded-[2rem] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                <Layers className="w-4 h-4 text-emerald-600" />
+                <Layers className="w-4 h-4 text-blue-600 dark:text-blue-300" />
                 Tür → Üst Âlem Sıralama Merdiveni
               </div>
               <button
@@ -931,10 +931,10 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                     type="button"
                     disabled={used}
                     onClick={() => setTaxOrder((prev) => [...prev, rank])}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border ${
+                    className={`px-2.5 py-1.5 rounded-full text-xs font-bold border ${
                       used
                         ? 'opacity-40 bg-slate-100 dark:bg-slate-800'
-                        : 'border-slate-300 dark:border-slate-700 hover:border-emerald-500'
+                        : 'border-slate-900/[0.08] dark:border-white/10 hover:border-emerald-500'
                     }`}
                   >
                     {rank}
@@ -948,7 +948,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                 return (
                   <div
                     key={r}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex justify-between ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold flex justify-between ${
                       ok
                         ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200'
                         : 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200'
@@ -962,9 +962,9 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
             </div>
           </div>
 
-          <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="lg:col-span-6 bio-card rounded-[2rem] p-5 space-y-4">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-              <GitBranch className="w-4 h-4 text-emerald-600" />
+              <GitBranch className="w-4 h-4 text-blue-600 dark:text-blue-300" />
               3 Üst Âlem (Domains) ve İkili Adlandırma Analizi
             </div>
             <div className="flex gap-2">
@@ -975,7 +975,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                   onClick={() => setSelectedDomainTab(dom)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
                     selectedDomainTab === dom
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bio-cta text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                   }`}
                 >
@@ -1016,10 +1016,10 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
       {/* Activity 9: Turkey Biodiversity & Endemic Map */}
       {activeId === 'act-turkey-biodiversity' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+          <div className="lg:col-span-7 bio-card rounded-[2rem] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                <MapPin className="w-4 h-4 text-emerald-600" />
+                <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-300" />
                 Türkiye Endemik Türler & Tehdit Haritası
               </div>
               <div className="flex flex-wrap gap-1">
@@ -1030,7 +1030,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
                     onClick={() => setThreatFilter(tf)}
                     className={`px-2 py-1 rounded-lg text-[11px] font-bold ${
                       threatFilter === tf
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bio-cta text-white'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                     }`}
                   >
@@ -1087,7 +1087,7 @@ export const Grade9ActivitiesLab: React.FC<Grade9ActivitiesLabProps> = ({ initia
             </svg>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="lg:col-span-5 bio-card rounded-[2rem] p-5 space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-emerald-700 dark:text-emerald-300">
               <Sparkles className="w-4 h-4" />
               {activeHotspot.region}

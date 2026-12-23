@@ -17,10 +17,10 @@ export const LanguagePickerModal: React.FC = () => {
       aria-modal="true"
       aria-label={t('lang.title')}
     >
-      <div className="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-2xl bio-card rounded-[2rem] shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
-            <Globe2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <Globe2 className="w-5 h-5 text-blue-600 dark:text-blue-300" />
             <h2 className="text-base font-bold text-slate-900 dark:text-white">{t('lang.title')}</h2>
           </div>
           <button
@@ -33,9 +33,9 @@ export const LanguagePickerModal: React.FC = () => {
           </button>
         </div>
 
-        <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60">
+        <div className="px-5 py-3 border-b border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.05]">
           <p className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-300 shrink-0" />
             {currentMeta.coverage === 'full' ? t('lang.coverageFull') : t('lang.coveragePartial')}
           </p>
         </div>
@@ -53,8 +53,8 @@ export const LanguagePickerModal: React.FC = () => {
                 }}
                 className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-start transition ${
                   active
-                    ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900'
+                    ? 'border-blue-500 bg-blue-50/80 dark:border-blue-400/60 dark:bg-blue-950/40 text-slate-900 dark:text-slate-100'
+                    : 'border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-800 dark:text-slate-200 hover:border-blue-500/45'
                 }`}
               >
                 <div>
@@ -64,7 +64,7 @@ export const LanguagePickerModal: React.FC = () => {
                     {item.rtl ? ' · RTL' : ''}
                   </div>
                 </div>
-                {active && <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />}
+                {active && <Check className="w-4 h-4 text-blue-600 dark:text-blue-300 shrink-0" />}
               </button>
             );
           })}

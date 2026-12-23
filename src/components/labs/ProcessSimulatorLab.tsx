@@ -134,11 +134,11 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
     <div
       className={
         isFullscreen
-          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-y-auto shadow-2xl'
+          ? 'fixed inset-3 z-50 rounded-[2rem] border border-slate-900/[0.08] dark:border-white/10 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl overflow-y-auto shadow-2xl'
           : 'bg-white dark:bg-slate-950 overflow-hidden'
       }
     >
-      <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-4 py-3 border-b border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400">
             {L(lang, 'Etkileşimli Biyolojik Süreç Simülatörü', 'Interactive Quantitative Biology Simulator')}
@@ -156,7 +156,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
               className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition ${
                 modelId === m.id
                   ? 'bg-sky-600 border-sky-600 text-white'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                  : 'bg-white dark:bg-slate-900 border-slate-900/[0.08] dark:border-white/10 text-slate-700 dark:text-slate-200'
               }`}
             >
               {m.icon}
@@ -167,7 +167,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
             type="button"
             onClick={() => setIsFullscreen((v) => !v)}
             aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-1.5 rounded-lg border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-blue-500/45"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -178,7 +178,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
         {/* Controls Column */}
         <div className="lg:col-span-5 space-y-4">
           {modelId === 'enzyme-temp' && (
-            <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="space-y-3 rounded-xl p-4 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span>{L(lang, 'Ortam Sıcaklığı', 'Reaction Temperature')}</span>
@@ -193,13 +193,13 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
                 </div>
                 <input type="range" min={20} max={75} value={optTempC} onChange={(e) => setOptTempC(Number(e.target.value))} className="w-full accent-amber-500" />
                 <div className="flex gap-1.5 mt-2">
-                  <button type="button" onClick={() => setOptTempC(37)} className="px-2 py-1 text-[11px] rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Human (37°C)</button>
-                  <button type="button" onClick={() => setOptTempC(72)} className="px-2 py-1 text-[11px] rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Taq Polymerase (72°C)</button>
+                  <button type="button" onClick={() => setOptTempC(37)} className="px-2 py-1 text-[11px] rounded bg-white dark:bg-slate-800 border border-slate-900/[0.08] dark:border-white/10">Human (37°C)</button>
+                  <button type="button" onClick={() => setOptTempC(72)} className="px-2 py-1 text-[11px] rounded bg-white dark:bg-slate-800 border border-slate-900/[0.08] dark:border-white/10">Taq Polymerase (72°C)</button>
                 </div>
               </div>
-              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-900/[0.06] dark:border-white/10">
                 <div className="text-xs text-slate-500">{L(lang, 'Bağıl Tepkime Hızı', 'Relative Enzyme Activity')}</div>
-                <div className="text-2xl font-bold font-mono text-emerald-600">{currentEnzymeTemp}%</div>
+                <div className="text-2xl font-bold font-mono text-blue-600 dark:text-blue-300">{currentEnzymeTemp}%</div>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                   {tempC > optTempC + 10
                     ? L(lang, 'Hidrojen bağları koptuğu için tersinmez denatürasyon gerçekleşiyor.', 'Thermal unfolding denatures the 3D active site.')
@@ -210,7 +210,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
           )}
 
           {modelId === 'enzyme-ph' && (
-            <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="space-y-3 rounded-xl p-4 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span>{L(lang, 'Çözelti pH Değeri', 'Solution pH')}</span>
@@ -219,11 +219,11 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
                 <input type="range" min={0} max={14} step={0.2} value={phVal} onChange={(e) => setPhVal(Number(e.target.value))} className="w-full accent-sky-600" />
               </div>
               <div className="flex flex-wrap gap-1.5">
-                <button type="button" onClick={() => { setOptPhVal(2.0); setPhVal(2.0); }} className="px-2.5 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">Pepsin (pH 2.0)</button>
-                <button type="button" onClick={() => { setOptPhVal(6.8); setPhVal(6.8); }} className="px-2.5 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">Amylase (pH 6.8)</button>
-                <button type="button" onClick={() => { setOptPhVal(8.2); setPhVal(8.2); }} className="px-2.5 py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">Trypsin (pH 8.2)</button>
+                <button type="button" onClick={() => { setOptPhVal(2.0); setPhVal(2.0); }} className="px-2.5 py-1 text-xs rounded border border-slate-900/[0.08] dark:border-white/10 bg-white dark:bg-slate-800">Pepsin (pH 2.0)</button>
+                <button type="button" onClick={() => { setOptPhVal(6.8); setPhVal(6.8); }} className="px-2.5 py-1 text-xs rounded border border-slate-900/[0.08] dark:border-white/10 bg-white dark:bg-slate-800">Amylase (pH 6.8)</button>
+                <button type="button" onClick={() => { setOptPhVal(8.2); setPhVal(8.2); }} className="px-2.5 py-1 text-xs rounded border border-slate-900/[0.08] dark:border-white/10 bg-white dark:bg-slate-800">Trypsin (pH 8.2)</button>
               </div>
-              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-900/[0.06] dark:border-white/10">
                 <div className="text-xs text-slate-500">{L(lang, 'Katalitik Aktivite', 'Catalytic Activity')}</div>
                 <div className="text-2xl font-bold font-mono text-indigo-600">{currentEnzymePh}%</div>
               </div>
@@ -231,7 +231,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
           )}
 
           {modelId === 'photosynthesis-curve' && (
-            <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="space-y-3 rounded-xl p-4 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span>{L(lang, 'Işık Şiddeti (PAR)', 'Light Intensity (PAR)')}</span>
@@ -242,19 +242,19 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span>CO₂ {L(lang, 'Derişimi', 'Concentration')}</span>
-                  <span className="font-mono text-emerald-600">{co2Ppm} ppm</span>
+                  <span className="font-mono text-blue-600 dark:text-blue-300">{co2Ppm} ppm</span>
                 </div>
                 <input type="range" min={80} max={1200} step={20} value={co2Ppm} onChange={(e) => setCo2Ppm(Number(e.target.value))} className="w-full accent-emerald-600" />
               </div>
-              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-900/[0.06] dark:border-white/10">
                 <div className="text-xs text-slate-500">{L(lang, 'Net Fotosentez Hızı', 'Net Carbon Fixation Index')}</div>
-                <div className="text-2xl font-bold font-mono text-emerald-600">{currentPsRate}%</div>
+                <div className="text-2xl font-bold font-mono text-blue-600 dark:text-blue-300">{currentPsRate}%</div>
               </div>
             </div>
           )}
 
           {modelId === 'respiration-atp' && (
-            <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="space-y-3 rounded-xl p-4 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span>{L(lang, 'Glikoz Molekülü', 'Glucose Molecules')}</span>
@@ -269,7 +269,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
                 </div>
                 <input type="range" min={0} max={25} value={oxygenPct} onChange={(e) => setOxygenPct(Number(e.target.value))} className="w-full accent-sky-600" />
               </div>
-              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-900/[0.06] dark:border-white/10">
                 <div className="text-xs text-slate-500">{L(lang, 'Tahmini Net ATP Kazancı', 'Estimated Net ATP Yield')}</div>
                 <div className="text-2xl font-bold font-mono text-orange-600">{totalAtp} ATP</div>
                 <div className="text-xs text-slate-600 dark:text-slate-300 mt-1">
@@ -282,7 +282,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
           )}
 
           {modelId === 'osmosis-tonicity' && (
-            <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="space-y-3 rounded-xl p-4 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span>{L(lang, 'Dış Ortam Çözünen Derişimi (Hücre İçi = 0.30 M)', 'External Solute Molarity (Cytosol = 0.30 M)')}</span>
@@ -290,7 +290,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
                 </div>
                 <input type="range" min={0.05} max={0.8} step={0.05} value={extMolar} onChange={(e) => setExtMolar(Number(e.target.value))} className="w-full accent-sky-600" />
               </div>
-              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-900/[0.06] dark:border-white/10">
                 <div className="text-xs uppercase font-mono font-bold text-sky-600">{tonicityState}</div>
                 <p className="text-xs text-slate-700 dark:text-slate-300 mt-1">
                   {tonicityState === 'hypotonic'
@@ -304,11 +304,11 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
           )}
 
           {modelId === 'bacterial-growth' && (
-            <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="space-y-3 rounded-xl p-4 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span>{L(lang, 'İkiye Katlanma Süresi (Generasyon)', 'Doubling Time (Generation Time)')}</span>
-                  <span className="font-mono text-emerald-600">{doublingMin} min</span>
+                  <span className="font-mono text-blue-600 dark:text-blue-300">{doublingMin} min</span>
                 </div>
                 <input type="range" min={15} max={90} step={5} value={doublingMin} onChange={(e) => setDoublingMin(Number(e.target.value))} className="w-full accent-emerald-600" />
               </div>
@@ -319,11 +319,11 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
           )}
 
           {modelId === 'population-ecology' && (
-            <div className="space-y-3 rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="space-y-3 rounded-xl p-4 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span>{L(lang, 'İçsel Büyüme Hızı (r)', 'Intrinsic Growth Rate (r)')}</span>
-                  <span className="font-mono text-emerald-600">{growthRateR.toFixed(2)}</span>
+                  <span className="font-mono text-blue-600 dark:text-blue-300">{growthRateR.toFixed(2)}</span>
                 </div>
                 <input type="range" min={0.15} max={0.95} step={0.05} value={growthRateR} onChange={(e) => setGrowthRateR(Number(e.target.value))} className="w-full accent-emerald-600" />
               </div>
@@ -339,7 +339,7 @@ export const ProcessSimulatorLab: React.FC<ProcessSimulatorLabProps> = ({ lang, 
         </div>
 
         {/* Visualization Column */}
-        <div className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-4 flex items-center justify-center">
+        <div className="lg:col-span-7 rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-4 flex items-center justify-center">
           {modelId === 'osmosis-tonicity' ? (
             <svg viewBox="0 0 560 220" className="w-full h-56" role="img" aria-label="Osmosis animal vs plant cell tonicity">
               <text x="140" y="24" textAnchor="middle" fontSize="12" fontWeight="700" fill={isDark ? '#cbd5e1' : '#334155'}>

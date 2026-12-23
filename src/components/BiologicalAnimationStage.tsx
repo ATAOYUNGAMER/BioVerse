@@ -243,10 +243,10 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
   const badgeText = pickLocalized(ANIMATION_BADGE_LABELS[animationType], lang);
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
+    <div className="bio-card rounded-[2rem] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-3 border-b border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.05]">
         <div>
-          <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-blue-700 dark:text-blue-300">
             {badgeText}
           </span>
           <h4 className="text-sm font-semibold text-slate-900 dark:text-white">{title}</h4>
@@ -263,7 +263,7 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
                 setIsPlaying((p) => !p);
               }
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 dark:bg-emerald-600 text-white hover:bg-slate-800 dark:hover:bg-emerald-500 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bio-cta text-white transition"
           >
             {isPlaying && !stepMode ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             {isPlaying && !stepMode ? translateUI(lang, 'common.pause') : translateUI(lang, 'common.play')}
@@ -272,13 +272,13 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
           <button
             type="button"
             onClick={handleRestart}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-blue-500/45 transition"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             {translateUI(lang, 'common.restart')}
           </button>
 
-          <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
+          <div className="flex items-center rounded-lg border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] overflow-hidden">
             {[0.5, 1, 1.5, 2].map((sp) => (
               <button
                 key={sp}
@@ -287,7 +287,7 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
                 className={`px-2 py-1.5 text-xs font-mono transition ${
                   speed === sp
                     ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-semibold'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    : 'text-slate-600 dark:text-slate-300 hover:border-blue-500/45'
                 }`}
               >
                 {sp}x
@@ -301,7 +301,7 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
               showAnnotations
                 ? 'border-sky-500/60 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                : 'border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300'
             }`}
           >
             {showAnnotations ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -327,7 +327,7 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
               className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
                 stepMode
                   ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300'
-                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                  : 'border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300'
               }`}
             >
               {translateUI(lang, 'common.stepByStep')}
@@ -338,11 +338,11 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
 
       {/* Circulation Dual-Loop Switcher (Pulmonary / Systemic / Double) */}
       {animationType === 'circulation' && (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04]">
           <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
             {translateUI(lang, 'human.anatomyLab')}
           </span>
-          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+          <div className="inline-flex rounded-lg border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] p-0.5">
             {(
               [
                 { id: 'all', labelKey: 'human.circAll' },
@@ -359,7 +359,7 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
                   className={`px-2.5 py-1 rounded-md text-xs font-medium transition ${
                     active
                       ? 'bg-rose-600 text-white shadow-xs'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      : 'text-slate-600 dark:text-slate-300 hover:border-blue-500/45'
                   }`}
                 >
                   {translateUI(lang, opt.labelKey)}
@@ -394,7 +394,7 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
       </div>
 
       {steps && steps.length > 0 && (
-        <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70">
+        <div className="px-4 py-3 border-t border-slate-900/[0.06] dark:border-white/10 bg-slate-50 dark:bg-slate-900/70">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums">
@@ -408,7 +408,7 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
               <button
                 type="button"
                 onClick={() => goStep(-1)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs border border-slate-900/[0.08] dark:border-white/10 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:border-blue-500/45 transition"
               >
                 <SkipBack className="w-3.5 h-3.5" />
                 {translateUI(lang, 'common.prevStep')}
@@ -416,7 +416,7 @@ export const BiologicalAnimationStage: React.FC<BiologicalAnimationStageProps> =
               <button
                 type="button"
                 onClick={() => goStep(1)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs border border-slate-900/[0.08] dark:border-white/10 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:border-blue-500/45 transition"
               >
                 {translateUI(lang, 'common.nextStep')}
                 <SkipForward className="w-3.5 h-3.5" />

@@ -147,7 +147,7 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
     <div
       className={
         isFullscreen
-          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-5 space-y-5 overflow-y-auto shadow-2xl'
+          ? 'fixed inset-3 z-50 rounded-[2rem] border border-slate-900/[0.08] dark:border-white/10 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl p-5 space-y-5 overflow-y-auto shadow-2xl'
           : 'p-5 space-y-5'
       }
     >
@@ -165,7 +165,7 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
           <button
             type="button"
             onClick={() => setLogScale((v) => Math.max(-9.8, Number((v - 0.5).toFixed(1))))}
-            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+            className="p-2 rounded-lg border border-slate-900/[0.08] dark:border-white/10 text-slate-700 dark:text-slate-200"
             aria-label="Zoom in to smaller scale"
           >
             <ZoomIn className="w-4 h-4" />
@@ -176,7 +176,7 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
           <button
             type="button"
             onClick={() => setLogScale((v) => Math.min(1.5, Number((v + 0.5).toFixed(1))))}
-            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+            className="p-2 rounded-lg border border-slate-900/[0.08] dark:border-white/10 text-slate-700 dark:text-slate-200"
             aria-label="Zoom out to larger scale"
           >
             <ZoomOut className="w-4 h-4" />
@@ -185,7 +185,7 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
             type="button"
             onClick={() => setIsFullscreen((v) => !v)}
             aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
-            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-2 rounded-lg border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-blue-500/45"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -222,7 +222,7 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
             className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
               closest.id === sp.id
                 ? 'bg-teal-600 border-teal-600 text-white'
-                : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-400'
+                : 'border-slate-900/[0.06] dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-teal-400'
             }`}
           >
             {pickLocalized(sp.name, lang).split(' (')[0]} · {sp.sizeLabel}
@@ -231,8 +231,8 @@ export const MicroscopeScaleLab: React.FC<MicroscopeScaleLabProps> = ({ lang }) 
       </div>
 
       {/* Active Scale Card */}
-      <div className="rounded-xl p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        <div className="md:col-span-4 flex flex-col items-center justify-center p-4 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+      <div className="rounded-xl p-4 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div className="md:col-span-4 flex flex-col items-center justify-center p-4 rounded-xl bg-white dark:bg-slate-950 border border-slate-900/[0.06] dark:border-white/10">
           <div
             className="rounded-full transition-all duration-300 border-4"
             style={{

@@ -113,18 +113,18 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
   if (phase === 'setup') {
     return (
       <div className="space-y-5">
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+        <div className="bio-card rounded-[2rem] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <ClipboardList className="w-5 h-5 text-emerald-600" />
+                <ClipboardList className="w-5 h-5 text-blue-600 dark:text-blue-300" />
                 9. Sınıf Test Çözme Merkezi
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
                 14 kazanım havuzundan ({GRADE9_TEST_POOL.length} soru) seçtiğin konu ve zorlukta, tekrar etmeyen akıllı sıralamayla test oluştur.
               </p>
             </div>
-            <div className="font-mono text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 tabular-nums">
+            <div className="font-mono text-xs px-3 py-1.5 rounded-2xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] tabular-nums">
               Uygun Havuz: <strong>{matchingPool.length}</strong> Soru
             </div>
           </div>
@@ -139,7 +139,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
                 id="test-outcome-select"
                 value={outcomeFilter}
                 onChange={(e) => setOutcomeFilter(e.target.value as typeof outcomeFilter)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
               >
                 <option value="all">Tüm 9. Sınıf Biyoloji (14 Kazanım Karma)</option>
                 <option value="yasam">1. Tema: Yaşam (BİY.9.1.1 – BİY.9.1.8)</option>
@@ -167,9 +167,9 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
                       key={d.id}
                       type="button"
                       onClick={() => setDifficultyFilter(d.id as typeof difficultyFilter)}
-                      className={`py-1.5 rounded-lg border text-xs font-semibold transition ${
+                      className={`py-1.5 rounded-full border text-xs font-semibold transition ${
                         difficultyFilter === d.id
-                          ? 'border-slate-900 dark:border-emerald-500 bg-slate-900 dark:bg-emerald-600 text-white'
+                          ? 'bio-cta border-transparent text-white'
                           : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
@@ -187,9 +187,9 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
                       key={sz}
                       type="button"
                       onClick={() => setRequestedSize(sz)}
-                      className={`py-1.5 rounded-lg border font-mono text-xs font-semibold tabular-nums transition ${
+                      className={`py-1.5 rounded-full border font-mono text-xs font-semibold tabular-nums transition ${
                         requestedSize === sz
-                          ? 'border-slate-900 dark:border-emerald-500 bg-slate-900 dark:bg-emerald-600 text-white'
+                          ? 'bio-cta border-transparent text-white'
                           : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
@@ -201,7 +201,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
             </div>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-5 pt-4 border-t border-slate-900/[0.06] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs text-slate-500 dark:text-slate-400">
               Çözülen benzersiz soru sayısı: <strong className="font-mono text-slate-800 dark:text-slate-200">{grade9Progress.testSolvedIds.length}</strong> / {GRADE9_TEST_POOL.length}
             </div>
@@ -209,7 +209,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
               type="button"
               onClick={startTest}
               disabled={matchingPool.length === 0}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 disabled:opacity-50 transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bio-cta text-white text-sm font-semibold hover:bg-emerald-700 disabled:opacity-50 transition"
             >
               <Play className="w-4 h-4" />
               Testi Başlat
@@ -228,13 +228,13 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
     const progressPct = Math.round(((currentIndex + 1) / questions.length) * 100);
 
     return (
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div className="bio-card rounded-[2rem] p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-900/[0.06] dark:border-white/10">
           <div className="flex items-center gap-2 text-xs font-mono">
             <span className="font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded tabular-nums">
               Soru {currentIndex + 1} / {questions.length}
             </span>
-            <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
+            <span className="text-blue-700 dark:text-blue-300 font-semibold">
               {q.outcomeId.replace('BIY.', 'BİY.')}
             </span>
             <span className="text-slate-500">· {q.topicTitle}</span>
@@ -262,7 +262,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
         {/* Oyunlaştırılmış HUD */}
         <div className="rounded-2xl border border-white/10 bg-white/40 dark:bg-white/[0.04] px-3.5 py-3 space-y-2">
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-500/15 text-emerald-700 dark:text-emerald-300">
               <CheckCircle2 className="w-3.5 h-3.5" /> {correctSoFar} doğru
             </span>
             <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg transition ${
@@ -332,17 +332,17 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
         </div>
 
         {answered && (
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+          <div className="rounded-2xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
             <strong>Bilimsel Açıklama:</strong> {q.explanation}
           </div>
         )}
 
-        <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-slate-900/[0.06] dark:border-white/10 flex items-center justify-between gap-2">
           <button
             type="button"
             disabled={currentIndex === 0}
             onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-slate-900/[0.08] dark:border-white/10 text-xs font-semibold disabled:opacity-40"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Önceki
           </button>
@@ -351,7 +351,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
             <button
               type="button"
               onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bio-cta text-white text-xs font-semibold"
             >
               Sonraki <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -359,7 +359,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
             <button
               type="button"
               onClick={finishTest}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bio-cta text-white text-xs font-semibold hover:bg-emerald-700"
             >
               Testi Bitir ve Analizi Gör
             </button>
@@ -374,10 +374,10 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
     <div className="space-y-5">
       {evaluation && (
         <>
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+          <div className="bio-card rounded-[2rem] p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+                <div className="text-xs font-mono text-blue-600 dark:text-blue-300 font-semibold">
                   Test Sonuç Raporu
                 </div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
@@ -396,7 +396,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
                 <button
                   type="button"
                   onClick={() => setPhase('setup')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-900/[0.08] dark:border-white/10 text-xs font-semibold"
                 >
                   <RotateCcw className="w-3.5 h-3.5" /> Yeni Test Oluştur
                 </button>
@@ -416,13 +416,13 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
                   {evaluation.attempt.wrongCount}
                 </div>
               </div>
-              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3">
+              <div className="rounded-2xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3">
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">Boş</div>
                 <div className="text-xl font-bold font-mono text-slate-700 dark:text-slate-300 tabular-nums">
                   {evaluation.attempt.blankCount}
                 </div>
               </div>
-              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3">
+              <div className="rounded-2xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3">
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">Süre</div>
                 <div className="text-xl font-bold font-mono text-slate-900 dark:text-white tabular-nums">
                   {evaluation.attempt.durationSeconds} sn
@@ -455,7 +455,7 @@ export const Grade9TestCenterView: React.FC<Grade9TestCenterViewProps> = ({ onJu
                     <button
                       type="button"
                       onClick={() => onJumpToLesson(rec.lessonId)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bio-cta text-white text-xs font-semibold"
                     >
                       <BookOpen className="w-3.5 h-3.5" /> Konuyu Çalış
                     </button>

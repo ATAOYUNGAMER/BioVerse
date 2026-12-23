@@ -47,10 +47,10 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="bio-card rounded-[2rem] p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-emerald-600" />
+            <BarChart3 className="w-5 h-5 text-blue-600 dark:text-blue-300" />
             9. Sınıf Biyoloji Öğrenme İlerlemesi
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -63,7 +63,7 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
             resetGrade9Progress();
             showToast('9. Sınıf ilerleme verileri sıfırlandı.');
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-300 dark:border-rose-900/60 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-rose-300 dark:border-rose-900/60 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/30"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           İlerlemeyi Sıfırla
@@ -72,16 +72,16 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
 
       {/* Top 4 KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+        <div className="bio-card rounded-[2rem] p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Tamamlanan Dersler</span>
-            <BookOpen className="w-4 h-4 text-emerald-600" />
+            <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-300" />
           </div>
           <div className="text-2xl font-bold font-mono text-slate-900 dark:text-white mt-2 tabular-nums">
             {grade9Progress.watchedLessonIds.length} / {GRADE9_LESSONS.length}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+        <div className="bio-card rounded-[2rem] p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Bitirilen Etkinlik</span>
             <Activity className="w-4 h-4 text-sky-600" />
@@ -90,16 +90,16 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
             {grade9Progress.completedActivityIds.length} / 9
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+        <div className="bio-card rounded-[2rem] p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Test Başarı Ort.</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-300" />
           </div>
           <div className="text-2xl font-bold font-mono text-slate-900 dark:text-white mt-2 tabular-nums">
             %{avgTestPct}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+        <div className="bio-card rounded-[2rem] p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Seviye & XP</span>
             <Award className="w-4 h-4 text-amber-500" />
@@ -111,16 +111,16 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
       </div>
 
       {/* Written Exams Summary */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="bio-card rounded-[2rem] p-5">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-3">
-          <ClipboardCheck className="w-4 h-4 text-emerald-600" />
+          <ClipboardCheck className="w-4 h-4 text-blue-600 dark:text-blue-300" />
           Açık Uçlu Yazılı Sınav Puanları ({completedWrittens.length} / 12 Deneme Kayıtlı)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {(['exam-1-1', 'exam-1-2', 'exam-2-1', 'exam-2-2'] as Grade9ExamSlotId[]).map((slotId) => {
             const papers = WRITTEN_EXAMS_BY_SLOT[slotId];
             return (
-              <div key={slotId} className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3">
+              <div key={slotId} className="rounded-2xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-slate-900 dark:text-white">
                     {slotId === 'exam-1-1'
@@ -134,7 +134,7 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onJumpToWritten(slotId)}
-                    className="text-[11px] font-semibold text-emerald-600 hover:underline"
+                    className="text-[11px] font-semibold text-blue-600 dark:text-blue-300 hover:underline"
                   >
                     Aç
                   </button>
@@ -160,7 +160,7 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
 
       {/* Test History & Weak Outcomes */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+        <div className="bio-card rounded-[2rem] p-5">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3">
             Son Test Çöz Oturumları
           </h3>
@@ -171,7 +171,7 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
           ) : (
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {grade9Progress.testHistory.map((att) => (
-                <div key={att.id} className="flex items-center justify-between rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2.5 text-xs">
+                <div key={att.id} className="flex items-center justify-between rounded-2xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-2.5 text-xs">
                   <div>
                     <div className="font-semibold text-slate-900 dark:text-white">
                       {att.outcomeFilter === 'all' ? 'Tüm 9. Sınıf' : att.outcomeFilter.replace('BIY.', 'BİY.')} ({att.difficultyFilter})
@@ -180,7 +180,7 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
                       {att.correctCount}D / {att.wrongCount}Y / {att.blankCount}B · {att.durationSeconds} sn
                     </div>
                   </div>
-                  <div className="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                  <div className="font-mono font-bold text-blue-700 dark:text-blue-300 tabular-nums">
                     %{att.percentage}
                   </div>
                 </div>
@@ -189,7 +189,7 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+        <div className="bio-card rounded-[2rem] p-5">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3">
             Zayıf Kalan Kazanımlar & Çalışma Tavsiyesi
           </h3>
@@ -212,7 +212,7 @@ export const Grade9ProgressView: React.FC<Grade9ProgressViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onJumpToLesson(outcome.relatedLessonIds[0])}
-                      className="px-2.5 py-1 rounded bg-slate-900 dark:bg-emerald-600 text-white text-[11px] font-semibold shrink-0"
+                      className="px-2.5 py-1 rounded bio-cta text-white text-[11px] font-semibold shrink-0"
                     >
                       Dersi Aç
                     </button>

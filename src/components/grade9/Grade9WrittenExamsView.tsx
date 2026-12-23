@@ -158,10 +158,10 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
   return (
     <div className="space-y-5">
       {/* Official Guide & Scope Card */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="bio-card rounded-[2rem] p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <div className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+            <div className="text-xs font-mono font-semibold text-blue-700 dark:text-blue-300">
               {guide.termLabel} · Açık Uçlu Yazılı Simülasyonu
             </div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white mt-1">{guide.title}</h2>
@@ -172,15 +172,15 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
           <button
             type="button"
             onClick={() => onJumpToReview(examSlotId)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-900/[0.08] dark:border-white/10 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0"
           >
-            <BookCheck className="w-4 h-4 text-emerald-600" />
+            <BookCheck className="w-4 h-4 text-blue-600 dark:text-blue-300" />
             Bu Yazılının Genel Tekrarına Git
           </button>
         </div>
 
         <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3">
+          <div className="rounded-2xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3">
             <div className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">
               Kapsanan Kazanımlar
             </div>
@@ -193,7 +193,7 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
               ))}
             </ul>
           </div>
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3">
+          <div className="rounded-2xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3">
             <div className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">
               Sınav Odak İpuçları
             </div>
@@ -212,7 +212,7 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
       </div>
 
       {/* Paper Selector (Deneme 1 / 2 / 3) & Live Score Bar */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bio-card rounded-[2rem] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {papers.map((p) => {
             const active = p.paperNumber === selectedPaperNum;
@@ -226,10 +226,10 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
                   setRevealedMap({});
                   setShowAllAnswers(false);
                 }}
-                className={`px-3.5 py-2 rounded-lg border text-xs font-semibold transition flex items-center gap-2 ${
+                className={`px-3.5 py-2 rounded-full border text-xs font-semibold transition flex items-center gap-2 ${
                   active
-                    ? 'border-slate-900 dark:border-emerald-500 bg-slate-900 dark:bg-emerald-600 text-white'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bio-cta border-transparent text-white'
+                    : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -245,14 +245,14 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs tabular-nums">
-            Puan: <strong className="text-emerald-600 dark:text-emerald-400">{scoreSummary.totalScore} / 100</strong>{' '}
+          <div className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-white/[0.04] font-mono text-xs tabular-nums">
+            Puan: <strong className="text-blue-600 dark:text-blue-300">{scoreSummary.totalScore} / 100</strong>{' '}
             <span className="text-slate-500">({scoreSummary.gradedCount}/20 rubrik)</span>
           </div>
           <button
             type="button"
             onClick={() => setShowAllAnswers((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             {showAllAnswers ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
             {showAllAnswers ? 'Tüm Cevapları Gizle' : 'Tüm Cevapları Göster'}
@@ -260,7 +260,7 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
           <button
             type="button"
             onClick={handleResetPaper}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Sıfırla
           </button>
@@ -276,9 +276,9 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
           return (
             <article
               key={q.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5"
+              className="bio-card rounded-[2rem] p-4 sm:p-5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-900/[0.05] dark:border-white/10">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="font-mono font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                     Soru {q.questionNumber} / 20
@@ -290,13 +290,13 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
                     · {TYPE_LABELS[q.type]}
                   </span>
                 </div>
-                <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-300 tabular-nums">
                   {q.points} Puan
                 </span>
               </div>
 
               {q.scenarioContext && (
-                <div className="mt-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 italic">
+                <div className="mt-3 rounded-lg bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10 px-3 py-2 text-xs text-slate-700 dark:text-slate-300 italic">
                   {q.scenarioContext}
                 </div>
               )}
@@ -317,7 +317,7 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
                   value={answers[q.id] ?? ''}
                   onChange={(e) => handleAnswerChange(q.id, e.target.value)}
                   placeholder="Bilimsel gerekçeleriyle yanıtınızı buraya yazınız..."
-                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full rounded-lg border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -325,7 +325,7 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setRevealedMap((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-900/[0.08] dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
                   {isOpen ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   {isOpen ? 'Model Cevabı Gizle' : 'Model Cevap & Puanlama Rubriğini Göster'}
@@ -344,7 +344,7 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
                       onClick={() => handleSetRubricScore(q.id, opt.val)}
                       className={`px-2.5 py-1 rounded-md border text-[11px] font-mono tabular-nums transition ${
                         myScore === opt.val
-                          ? 'border-emerald-600 bg-emerald-600 text-white font-semibold'
+                          ? 'bio-cta border-transparent text-white font-semibold'
                           : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
@@ -355,7 +355,7 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
               </div>
 
               {isOpen && (
-                <div className="mt-3 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/25 p-3.5 space-y-2 text-xs">
+                <div className="mt-3 rounded-lg border border-blue-200 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/25 p-3.5 space-y-2 text-xs">
                   <div>
                     <div className="font-bold text-emerald-900 dark:text-emerald-300 mb-0.5">
                       Örnek Tam Puan Cevabı:
@@ -385,9 +385,9 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
       </div>
 
       {/* Bottom Finalize Banner */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bio-card rounded-[2rem] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <span className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-blue-600 dark:text-blue-300 flex items-center justify-center">
             <Award className="w-5 h-5" />
           </span>
           <div>
@@ -402,7 +402,7 @@ export const Grade9WrittenExamsView: React.FC<Grade9WrittenExamsViewProps> = ({
         <button
           type="button"
           onClick={handleFinalizeExam}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bio-cta text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition"
         >
           <ClipboardCheck className="w-4 h-4" />
           {savedAttempt?.completed ? 'Puanı Güncelle' : 'Yazılıyı Tamamla & Kaydet (+60 XP)'}

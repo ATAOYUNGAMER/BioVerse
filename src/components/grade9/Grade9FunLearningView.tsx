@@ -45,14 +45,14 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
   return (
     <div className="space-y-6">
       {/* XP & Level Header */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="bio-card rounded-[2rem] p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-mono text-lg font-bold">
+            <span className="w-12 h-12 rounded-xl bio-cta text-white flex items-center justify-center font-mono text-lg font-bold">
               S{levelStatus.level}
             </span>
             <div>
-              <div className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
+              <div className="text-xs font-mono text-blue-700 dark:text-blue-300 font-semibold">
                 Seviye {levelStatus.level} · {levelStatus.title}
               </div>
               <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
@@ -72,7 +72,7 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
           </div>
           <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
             <div
-              className="h-full bg-emerald-600 transition-all duration-300"
+              className="h-full bg-gradient-to-r from-blue-600 to-cyan-500 transition-all duration-300"
               style={{ width: `${levelStatus.progressPct}%` }}
             />
           </div>
@@ -80,9 +80,9 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
       </div>
 
       {/* Quests Section */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="bio-card rounded-[2rem] p-5">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
-          <Compass className="w-4 h-4 text-emerald-600" />
+          <Compass className="w-4 h-4 text-blue-600 dark:text-blue-300" />
           Aktif Öğrenme Görevleri
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -91,12 +91,12 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
             return (
               <div
                 key={q.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 p-4 flex flex-col justify-between gap-3"
+                className="rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-4 flex flex-col justify-between gap-3"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-bold text-slate-900 dark:text-white">{q.title}</span>
-                    <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                    <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-300 tabular-nums">
                       +{q.xpReward} XP
                     </span>
                   </div>
@@ -110,7 +110,7 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
                   </div>
                   <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                     <div
-                      className="h-full bg-emerald-500"
+                      className="h-full bg-blue-500"
                       style={{ width: `${Math.round((st.currentValue / Math.max(1, st.targetValue)) * 100)}%` }}
                     />
                   </div>
@@ -118,12 +118,12 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onJumpSubSection(q.targetSubSection)}
-                      className="text-xs font-semibold text-slate-700 dark:text-slate-200 underline hover:text-emerald-600"
+                      className="text-xs font-semibold text-slate-700 dark:text-slate-200 underline hover:text-blue-600 dark:text-blue-300"
                     >
                       İlgili Bölüme Git
                     </button>
                     {st.claimed ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-300">
                         <CheckCircle2 className="w-3.5 h-3.5" /> Ödül Alındı
                       </span>
                     ) : (
@@ -131,7 +131,7 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
                         type="button"
                         disabled={!st.completed}
                         onClick={() => claimQuest(q.id, q.xpReward)}
-                        className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold disabled:opacity-40"
+                        className="px-3 py-1 rounded-lg bio-cta text-white text-xs font-semibold disabled:opacity-40"
                       >
                         XP Topla
                       </button>
@@ -145,7 +145,7 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
       </div>
 
       {/* 6 Specialization Badges */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="bio-card rounded-[2rem] p-5">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
           <Award className="w-4 h-4 text-amber-500" />
           6 Uzmanlık Rozeti
@@ -156,8 +156,8 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
               key={b.id}
               className={`rounded-xl border p-4 transition ${
                 b.earned
-                  ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30'
-                  : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/50 opacity-85'
+                  ? 'border-blue-500 bg-blue-50/70 dark:border-blue-400/60 dark:bg-blue-950/30'
+                  : 'border-slate-900/[0.06] dark:border-white/10 bg-slate-50/40 dark:bg-slate-950/50 opacity-85'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -179,11 +179,11 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
       </div>
 
       {/* Interactive Connected Curriculum Prerequisite Map */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+      <div className="bio-card rounded-[2rem] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <GitBranch className="w-4 h-4 text-emerald-600" />
+              <GitBranch className="w-4 h-4 text-blue-600 dark:text-blue-300" />
               Bağlantılı 9. Sınıf Kavram & Önkoşul Haritası (14 Kazanım)
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -201,14 +201,14 @@ export const Grade9FunLearningView: React.FC<Grade9FunLearningViewProps> = ({
                 key={node.outcomeId}
                 className={`rounded-xl border p-3.5 flex flex-col justify-between gap-2.5 ${
                   lessonDone
-                    ? 'border-emerald-500/70 bg-emerald-50/40 dark:bg-emerald-950/20'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950'
+                    ? 'border-blue-500/70 bg-blue-50/60 dark:border-blue-400/50 dark:bg-blue-950/25'
+                    : 'border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="font-bold text-emerald-700 dark:text-emerald-400">{outcome.codeLabel}</span>
-                    {lessonDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
+                    <span className="font-bold text-blue-700 dark:text-blue-300">{outcome.codeLabel}</span>
+                    {lessonDone && <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-300" />}
                   </div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white mt-1">{node.shortLabel}</div>
                   {outcome.prerequisites.length > 0 && (

@@ -105,12 +105,12 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
     <div
       className={
         isFullscreen
-          ? 'fixed inset-3 z-50 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-y-auto shadow-2xl'
+          ? 'fixed inset-3 z-50 rounded-[2rem] border border-slate-900/[0.08] dark:border-white/10 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl overflow-y-auto shadow-2xl'
           : 'bg-white dark:bg-slate-950 overflow-hidden'
       }
     >
       {/* Header Toolbar */}
-      <div className="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 py-3.5 border-b border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.05] flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-400">
             <Dna className="w-3.5 h-3.5" />
@@ -142,7 +142,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
               className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition ${
                 viewMode === id
                   ? 'bg-indigo-600 border-indigo-600 text-white'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
+                  : 'bg-white dark:bg-slate-900 border-slate-900/[0.08] dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
               }`}
             >
               {id === 'compare' && <Table2 className="w-3.5 h-3.5" />}
@@ -153,7 +153,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
             type="button"
             onClick={() => setIsFullscreen((v) => !v)}
             aria-label={L(lang, 'Tam ekran', 'Fullscreen')}
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-1.5 rounded-lg border border-slate-900/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-blue-500/45"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -162,12 +162,12 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
 
       {viewMode === 'compare' ? (
         <div className="p-5 space-y-4">
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <div className="overflow-x-auto rounded-xl border border-slate-900/[0.06] dark:border-white/10">
             <table className="w-full text-start text-xs sm:text-sm">
               <thead className="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200">
                 <tr>
                   <th className="p-3 font-bold">{L(lang, 'Ölçüt', 'Criterion')}</th>
-                  <th className="p-3 font-bold text-emerald-700 dark:text-emerald-400">
+                  <th className="p-3 font-bold text-blue-700 dark:text-blue-300">
                     {L(lang, 'Mitoz Bölünme (2n → 2 × 2n)', 'Mitosis (2n → 2 × 2n)')}
                   </th>
                   <th className="p-3 font-bold text-indigo-700 dark:text-indigo-400">
@@ -196,7 +196,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
           {/* Side-by-Side Visual Outcome Summary */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="rounded-xl p-4 border border-emerald-200 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/20">
-              <h4 className="font-bold text-sm text-emerald-800 dark:text-emerald-300 mb-2">
+              <h4 className="font-bold text-sm text-blue-800 dark:text-blue-300 mb-2">
                 {L(lang, 'Mitoz: Eşitlikçi (Klon) Bölünme', 'Mitosis: Equational Clonal Division')}
               </h4>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -224,13 +224,13 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
           {/* Controls & Live Ploidy Telemetry */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono">
+              <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-900/[0.06] dark:border-white/10 font-mono">
                 <strong className="text-indigo-600 dark:text-indigo-400">Ploidy:</strong> {activePhase.ploidy}
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono">
+              <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-900/[0.06] dark:border-white/10 font-mono">
                 <strong className="text-rose-600 dark:text-rose-400">DNA:</strong> {activePhase.dnaAmount}
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono">
+              <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-900/[0.06] dark:border-white/10 font-mono">
                 <strong className="text-sky-600 dark:text-sky-400">Chromatids:</strong> {activePhase.chromatidsPerCell}
               </span>
             </div>
@@ -240,7 +240,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                 type="button"
                 onClick={() => selectPhase(phaseIdx > 0 ? phaseIdx - 1 : phases.length - 1)}
                 aria-label="Previous Division Phase"
-                className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                className="p-1.5 rounded-lg border border-slate-900/[0.08] dark:border-white/10 text-slate-700 dark:text-slate-200"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -256,7 +256,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                 type="button"
                 onClick={() => selectPhase((phaseIdx + 1) % phases.length)}
                 aria-label="Next Division Phase"
-                className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                className="p-1.5 rounded-lg border border-slate-900/[0.08] dark:border-white/10 text-slate-700 dark:text-slate-200"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -266,7 +266,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                   setSpeed((s) => (s === 0.25 ? 0.5 : s === 0.5 ? 1 : s === 1 ? 2 : 0.25))
                 }
                 title="Slow-motion / Playback Speed"
-                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-200"
+                className="px-2.5 py-1.5 rounded-lg border border-slate-900/[0.08] dark:border-white/10 text-xs font-mono text-slate-700 dark:text-slate-200"
               >
                 {speed}x
               </button>
@@ -277,7 +277,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                 className={`p-1.5 rounded-lg border transition ${
                   looping
                     ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-500'
+                    : 'border-slate-900/[0.08] dark:border-white/10 text-slate-500'
                 }`}
               >
                 <Repeat className="w-3.5 h-3.5" />
@@ -295,7 +295,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                 className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
                   idx === phaseIdx
                     ? 'bg-indigo-600 border-indigo-600 text-white'
-                    : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400'
+                    : 'border-slate-900/[0.06] dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-indigo-400'
                 }`}
               >
                 {pickLocalized(p.name, lang).split(' (')[0]}
@@ -305,7 +305,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
 
           {/* Synchronized Interactive Cellular & Chromosomal Mechanics Stage */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-3 flex flex-col justify-between gap-2">
+            <div className="lg:col-span-7 rounded-xl border border-slate-900/[0.06] dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-3 flex flex-col justify-between gap-2">
               <DivisionStageSvg phaseId={activePhase.id} progress={phaseProgress} isDark={isDark} lang={lang} />
               {/* Phase Intra-Step Scrubber */}
               <div className="flex items-center gap-2.5 px-2">
@@ -360,7 +360,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                 </h4>
               </div>
 
-              <div className="rounded-xl p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div className="rounded-xl p-3 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
                 <div className="text-[11px] font-semibold uppercase text-slate-500">
                   {L(lang, 'Kromozom Davranışı', 'Chromosome Behavior')}
                 </div>
@@ -370,7 +370,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div className="rounded-xl p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div className="rounded-xl p-3 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
                   <div className="text-[11px] font-semibold uppercase text-slate-500">
                     {L(lang, 'Çekirdek Zarı', 'Nuclear Envelope')}
                   </div>
@@ -378,7 +378,7 @@ export const CellDivisionLab: React.FC<CellDivisionLabProps> = ({ lang, isDark }
                     {pickLocalized(activePhase.nuclearEnvelope, lang)}
                   </p>
                 </div>
-                <div className="rounded-xl p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div className="rounded-xl p-3 bg-white/70 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10">
                   <div className="text-[11px] font-semibold uppercase text-slate-500">
                     {L(lang, 'İğ İplikleri / Sitokinez', 'Spindle / Cytokinesis')}
                   </div>
