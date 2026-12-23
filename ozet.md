@@ -234,3 +234,11 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Neden:** Vercel fonksiyonu Node ESM olarak çalışır ve ESM uzantısız göreli içe aktarmayı çözemez. `src/utils/biyoAiServer.ts`, `looksLikeMathQuestion` fonksiyonunu `./biyoAi` (uzantısız) ile alıyordu; bu yüzden `api/biyo-ai` modülü yüklenirken `ERR_MODULE_NOT_FOUND` ile çöküyordu. Vercel çalışma günlüğü hatayı doğruladı: `Cannot find module '/var/task/src/utils/biyoAi' imported from /var/task/src/utils/biyoAiServer.js`.
 - **Çözüm:** Göreli içe aktarma kaldırıldı; aynı kural yerel `looksLikeMathQuestion` fonksiyonu olarak `biyoAiServer.ts` içine taşındı. Böylece API fonksiyonunun içe aktarma zincirinde uzantısız göreli yol kalmadı; davranış aynı (hesap sorusunda dikkatli mod).
 - **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Yayın sonrası `/api/biyo-ai` uç noktası denendi.
+
+---
+
+## 22. Biyo AI Yanıt Kontrolü ve Terim Kuralı (2026-12-23)
+- **Test:** Yayındaki `/api/biyo-ai` ucuna 6 soru gönderildi: “376 + 489”, “240 TL %15 indirim”, “kenarı 7 cm kare”, “3(x - 4) = 2x + 5”, “mitokondrinin görevi”, “DNA'nın yapı taşı”. Altısı da HTTP 200 döndü ve doğru yanıtladı (865, 204 TL, alan 49 cm² / çevre 28 cm, x = 17, ATP üretimi, nükleotit). Hiçbir yanıtta `$` veya LaTeX komutu yok.
+- **Bulunan hata:** Mitokondri yanıtında “kas ve sinir hücreleri gibi çok enerji gerektiren organellerde sayıları çok daha fazladır” yazdı; doğrusu “hücrelerde” olmalı. Bu bir terim karışması.
+- **Düzeltme:** Sistem talimatına 8. TERİM KURALI eklendi: hücre ile organel sözcükleri karıştırılmaz, organelin bol bulunduğu doku veya hücre türü yazılır. Eski 8. kural 9. YAZIM KURALI oldu ([biyoAi.ts](src/utils/biyoAi.ts)).
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Yayın sonrası aynı soru yeniden denendi.
