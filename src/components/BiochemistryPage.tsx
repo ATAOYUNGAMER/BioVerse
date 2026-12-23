@@ -5,6 +5,7 @@ import { MOLECULES } from '../data/molecules';
 import type { LocalizedString, MoleculeEntry } from '../types/bioverse';
 import { DetailActionBar } from './DetailActionBar';
 import { Molecule3DViewer } from './Molecule3DViewer';
+import { SectionLogo } from './SectionLogo';
 import { SourcesPanel } from './SourcesPanel';
 
 const SUBGROUP_LABELS: Record<string, LocalizedString> = {
@@ -49,10 +50,13 @@ export const BiochemistryPage: React.FC = () => {
           <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-violet-500/25" aria-hidden="true" />
           <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-sky-500/15" aria-hidden="true" />
           <div className="relative">
-            <span className="bio-chip mb-3">
-              <Sparkles className="w-3 h-3" />
-              {loc({ tr: `${MOLECULES.length} molekül · 3B modeller`, en: `${MOLECULES.length} molecules · 3D models` })}
-            </span>
+            <div className="flex items-center gap-3 mb-3">
+              <SectionLogo section="biochemistry" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
+              <span className="bio-chip">
+                <Sparkles className="w-3 h-3" />
+                {loc({ tr: `${MOLECULES.length} molekül · 3B modeller`, en: `${MOLECULES.length} molecules · 3D models` })}
+              </span>
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold bio-text-gradient tracking-tight leading-[1.06]">
               {t('molecules.title')}
             </h1>

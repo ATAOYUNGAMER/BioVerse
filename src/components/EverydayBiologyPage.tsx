@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, HeartPulse, Search } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
+import { SectionLogo } from './SectionLogo';
 import { EVERYDAY_TOPICS } from '../data/everydayBiology';
 
 export const EverydayBiologyPage: React.FC = () => {
@@ -25,10 +26,13 @@ export const EverydayBiologyPage: React.FC = () => {
         <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-rose-500/20" aria-hidden="true" />
         <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-orange-400/15" aria-hidden="true" />
         <div className="relative">
-          <span className="bio-chip !text-rose-600 dark:!text-rose-300">
-            <HeartPulse className="w-3.5 h-3.5" />
-            {loc({ tr: 'Vücudun ve günlük yaşamın biyolojisi', en: 'Biology of the body & everyday life' })}
-          </span>
+          <div className="flex items-center gap-3">
+            <SectionLogo section="everyday-biology" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
+            <span className="bio-chip !text-rose-600 dark:!text-rose-300">
+              <HeartPulse className="w-3.5 h-3.5" />
+              {loc({ tr: 'Vücudun ve günlük yaşamın biyolojisi', en: 'Biology of the body & everyday life' })}
+            </span>
+          </div>
           <h1 className="mt-2.5 text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight leading-[1.08] bio-text-gradient">
             {loc({ tr: 'Günlük Biyoloji', en: 'Everyday Biology' })}
           </h1>

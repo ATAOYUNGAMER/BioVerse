@@ -18,6 +18,7 @@ import type { VirusEntry } from '../types/bioverse';
 import { buildSpecimenPlate } from '../utils/speciesImage';
 import { fetchNcbiTaxonomy } from '../utils/taxonomyClient';
 import { BiologicalAnimationStage } from './BiologicalAnimationStage';
+import { SectionLogo } from './SectionLogo';
 import { DetailActionBar } from './DetailActionBar';
 import { SourcesPanel } from './SourcesPanel';
 
@@ -347,10 +348,13 @@ export const VirusesPage: React.FC = () => {
           <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-purple-500/20" aria-hidden="true" />
           <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-indigo-500/15" aria-hidden="true" />
           <div className="relative">
-            <span className="bio-chip mb-3">
-              <ShieldAlert className="w-3 h-3" />
-              {loc({ tr: 'Viroloji atlası', en: 'Virology atlas' })}
-            </span>
+            <div className="flex items-center gap-3 mb-3">
+              <SectionLogo section="viruses" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
+              <span className="bio-chip">
+                <ShieldAlert className="w-3 h-3" />
+                {loc({ tr: 'Viroloji atlası', en: 'Virology atlas' })}
+              </span>
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold bio-text-gradient tracking-tight leading-[1.06]">
               {t('viruses.title')}
             </h1>

@@ -21,6 +21,7 @@ import { Grade9FunLearningView } from './Grade9FunLearningView';
 import { Grade9LessonsView } from './Grade9LessonsView';
 import { Grade9ProgressView } from './Grade9ProgressView';
 import { Grade9ReviewView } from './Grade9ReviewView';
+import { SectionLogo } from '../SectionLogo';
 import { Grade9StudyView } from './Grade9StudyView';
 import { Grade9TestCenterView } from './Grade9TestCenterView';
 import { Grade9WrittenExamsView } from './Grade9WrittenExamsView';
@@ -182,10 +183,13 @@ export const Grade9HubPage: React.FC = () => {
           <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/25 dark:bg-blue-500/25" aria-hidden="true" />
           <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-violet-500/15 dark:bg-violet-600/20" aria-hidden="true" />
           <div className="relative">
-            <span className="bio-chip mb-3.5">
-              <Sparkles className="w-3 h-3" />
-              {loc({ tr: 'Türkiye Yüzyılı Maarif Modeli · 9. Sınıf', en: 'Türkiye Century Education Model · Grade 9' })}
-            </span>
+            <div className="flex items-center gap-3 mb-3.5">
+              <SectionLogo section="grade9" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
+              <span className="bio-chip">
+                <Sparkles className="w-3 h-3" />
+                {loc({ tr: 'Türkiye Yüzyılı Maarif Modeli · 9. Sınıf', en: 'Türkiye Century Education Model · Grade 9' })}
+              </span>
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-tight leading-[1.06] bio-text-gradient">
               {loc({ tr: '9. Sınıf Biyoloji', en: 'Grade 9 Biology' })}
             </h1>

@@ -22,6 +22,7 @@ import type { BiologySectionId } from '../types/bioverse';
 import { computeLevelFromXp } from '../utils/grade9Engine';
 import { buildFlagshipLabs } from './home/homeBuilders';
 import bioverseLogo from '../assets/images/bioverse-logo.jpg';
+import { SectionLogo } from './SectionLogo';
 
 const RING_RADIUS = 40;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
@@ -263,9 +264,7 @@ export const HomePage: React.FC = () => {
               onClick={() => navigate(item.id)}
               className="group rounded-[1.7rem] sm:rounded-full px-3.5 py-2.5 text-start flex items-center gap-3 transition-colors hover:bg-blue-500/[0.08] dark:hover:bg-white/[0.07] focus-visible:bg-blue-500/[0.08] dark:focus-visible:bg-white/[0.07]"
             >
-              <span className={`w-10 h-10 shrink-0 rounded-full bg-gradient-to-br ${item.tone} text-white grid place-items-center shadow-[0_12px_26px_-12px_rgba(37,99,235,0.65)] ring-1 ring-white/20`}>
-                {item.icon}
-              </span>
+              <SectionLogo section={item.id} className="w-10 h-10 shrink-0 drop-shadow-sm" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-slate-900 dark:text-white truncate">
                   {item.title}

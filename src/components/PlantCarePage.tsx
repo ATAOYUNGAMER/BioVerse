@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Droplets, ExternalLink, Leaf, Search, Sun, ThermometerSnowflake } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
+import { SectionLogo } from './SectionLogo';
 import { ORGANISMS } from '../data/organisms';
 import { PLANT_CARE_GUIDES, PLANT_CARE_PRINCIPLES, PLANT_CARE_SOURCES } from '../data/plantCare';
 
@@ -30,10 +31,13 @@ export const PlantCarePage: React.FC = () => {
         <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-emerald-500/20" aria-hidden="true" />
         <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-lime-400/15" aria-hidden="true" />
         <div className="relative">
-          <span className="bio-chip">
-            <Leaf className="w-3.5 h-3.5" />
-            {loc({ tr: 'Pratik bitki bilimi', en: 'Practical plant science' })}
-          </span>
+          <div className="flex items-center gap-3">
+            <SectionLogo section="plant-care" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
+            <span className="bio-chip">
+              <Leaf className="w-3.5 h-3.5" />
+              {loc({ tr: 'Pratik bitki bilimi', en: 'Practical plant science' })}
+            </span>
+          </div>
           <h1 className="mt-2.5 text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight leading-[1.08] bio-text-gradient">
             {loc({ tr: 'Bitki Bakımı', en: 'Plant Care' })}
           </h1>

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useBioverse } from '../context/BioverseContext';
+import { SectionLogo } from './SectionLogo';
 import {
   SCIENTISTS,
   SCIENTIST_FIELDS,
@@ -324,9 +325,12 @@ export const ScientistsPage: React.FC = () => {
         <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/20" aria-hidden="true" />
         <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-emerald-500/15" aria-hidden="true" />
         <div className="relative">
-          <span className="bio-chip">
-            {loc({ tr: 'Bilim tarihi ve insanları', en: 'History & people of science' })}
-          </span>
+          <div className="flex items-center gap-3">
+            <SectionLogo section="scientists" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
+            <span className="bio-chip">
+              {loc({ tr: 'Bilim tarihi ve insanları', en: 'History & people of science' })}
+            </span>
+          </div>
           <h1 className="mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight bio-text-gradient">
             {loc({ tr: 'Bilim İnsanları', en: 'Scientists' })}
           </h1>

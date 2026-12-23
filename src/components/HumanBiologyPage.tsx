@@ -6,6 +6,7 @@ import type { BodySystemEntry, HumanAnatomyLayerId, LocalizedString } from '../t
 import { LayeredHumanAnatomySvg, type CirculationLoopMode } from './animations/HumanSystemsSvg';
 import { BiologicalAnimationStage } from './BiologicalAnimationStage';
 import { DetailActionBar } from './DetailActionBar';
+import { SectionLogo } from './SectionLogo';
 import { SourcesPanel } from './SourcesPanel';
 
 interface MajorOrganAtlasCard {
@@ -189,10 +190,13 @@ export const HumanBiologyPage: React.FC = () => {
           <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-rose-500/20" aria-hidden="true" />
           <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-orange-400/15" aria-hidden="true" />
           <div className="relative">
-            <span className="bio-chip mb-3">
-              <Activity className="w-3 h-3" />
-              {loc({ tr: 'İnsan vücudu atlası', en: 'Human body atlas' })}
-            </span>
+            <div className="flex items-center gap-3 mb-3">
+              <SectionLogo section="human-biology" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
+              <span className="bio-chip">
+                <Activity className="w-3 h-3" />
+                {loc({ tr: 'İnsan vücudu atlası', en: 'Human body atlas' })}
+              </span>
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold bio-text-gradient tracking-tight leading-[1.06]">
               {t('human.title')}
             </h1>

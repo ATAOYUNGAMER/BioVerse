@@ -260,3 +260,10 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Neden:** iOS Safari, yazı alanının yazı boyutu 16 px'in altındaysa klavye açılırken sayfayı büyütür. Biyo AI sohbet kutusu `text-sm` (14 px) kullanıyordu.
 - **Çözüm:** `src/index.css` içindeki mobil bloğa kural eklendi: 767 px altı ekranlarda tüm `input`, `textarea` ve `select` alanları en az 16 px yazı boyutu kullanır. Kural tüm site için geçerli, yalnızca sohbet kutusu için değil.
 - **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅; derlenen CSS içinde kuralın varlığı kontrol edildi. Telefonla gerçek klavye testi bu ortamda yapılamadı.
+
+---
+
+## 25. Her Bölüme Özel Amblem (2026-12-23)
+- **Yeni bileşen:** `src/components/SectionLogo.tsx`. Her bölüm için ayrı renk geçişi ve ayrı beyaz çizgi simge çizer (64×64 SVG): canlılar → böcek, virüsler → kapsit, insan biyolojisi → insan silueti ve kalp, hücre ve moleküler → çekirdekli hücre, genetik → çift sarmal, ekoloji → güneş + yaprak + damla, biyokimya → halka yapı, evrim → dallanan soy ağacı, 9. sınıf → açık kitap, bilim insanları → mikroskop, günlük biyoloji → nabızlı kalp, bitki bakımı → saksı ve filiz, laboratuvar → balon joje, keşfet → pusula, Biyo AI → yaprak.
+- **Nereye eklendi:** Canlılar, Virüsler, İnsan Biyolojisi, Biyokimya, Biyoloji Alanları sayfası (Hücre ve Moleküler / Genetik / Ekoloji / Keşfet için alan adına göre), 9. Sınıf, Bilim İnsanları, Günlük Biyoloji, Evrim, Bitki Bakımı ve 3D Laboratuvarlar sayfa başlıklarına; ayrıca ana sayfadaki 4 hızlı geçiş kartına. `DomainsPage` içindeki eski tek renkli simge yuvarlağı bu amblemle değiştirildi.
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Yerel geliştirme sunucusunda Canlılar, Genetik, 9. Sınıf ve ana sayfa 1280 px genişlikte açılıp ekran görüntüsüyle kontrol edildi; amblemler başlığın solunda, renkleri bölüm tonuyla uyumlu ve birbirinden farklı görünüyor.

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Clock, GitBranch, Sparkles } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
+import { SectionLogo } from './SectionLogo';
 import { EVOLUTION_CONCEPTS, EVOLUTION_TIMELINE } from '../data/evolutionTimeline';
 
 export const EvolutionPage: React.FC = () => {
@@ -12,10 +13,13 @@ export const EvolutionPage: React.FC = () => {
         <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-violet-500/25" aria-hidden="true" />
         <div className="bio-orb -bottom-28 start-10 h-64 w-64 bg-blue-500/15" aria-hidden="true" />
         <div className="relative">
-          <span className="bio-chip !text-violet-600 dark:!text-violet-300">
-            <GitBranch className="w-3.5 h-3.5" />
-            {loc({ tr: 'Evrim ve yaşamın tarihi', en: 'Evolution & the history of life' })}
-          </span>
+          <div className="flex items-center gap-3">
+            <SectionLogo section="evolution" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
+            <span className="bio-chip !text-violet-600 dark:!text-violet-300">
+              <GitBranch className="w-3.5 h-3.5" />
+              {loc({ tr: 'Evrim ve yaşamın tarihi', en: 'Evolution & the history of life' })}
+            </span>
+          </div>
           <h1 className="mt-2.5 text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight leading-[1.08] bio-text-gradient">
             {loc({ tr: 'Evrim Merkezi', en: 'Evolution Center' })}
           </h1>

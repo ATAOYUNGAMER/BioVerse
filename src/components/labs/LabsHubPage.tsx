@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Activity, Box, Dna, FlaskConical, GitBranch, Microscope, PlayCircle, Sparkles, Sun } from 'lucide-react';
 import { useBioverse } from '../../context/BioverseContext';
+import { SectionLogo } from '../SectionLogo';
 import { Cell3DLab } from './Cell3DLab';
 import { CellDivisionLab } from './CellDivisionLab';
 import { ChloroplastPhotosynthesisLab } from './ChloroplastPhotosynthesisLab';
@@ -137,10 +138,13 @@ export const LabsHubPage: React.FC = () => {
           <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/25 dark:bg-blue-500/25" aria-hidden="true" />
           <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-violet-500/15 dark:bg-violet-600/20" aria-hidden="true" />
           <div className="relative">
-            <span className="bio-chip mb-3.5">
-              <Sparkles className="w-3 h-3" />
-              {L(lang, '3B sahneler · Gerçek zamanlı deneyler', '3D scenes · Real-time experiments')}
-            </span>
+            <div className="flex items-center gap-3 mb-3.5">
+              <SectionLogo section="labs" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
+              <span className="bio-chip">
+                <Sparkles className="w-3 h-3" />
+                {L(lang, '3B sahneler · Gerçek zamanlı deneyler', '3D scenes · Real-time experiments')}
+              </span>
+            </div>
             <h1 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-tight leading-[1.06] bio-text-gradient">
               {L(lang, '3D Laboratuvarlar', '3D Laboratories')}
             </h1>

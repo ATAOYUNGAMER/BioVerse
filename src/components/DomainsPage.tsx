@@ -11,6 +11,7 @@ import { PhylogenyAndRangeLab } from './labs/PhylogenyAndRangeLab';
 import { ProcessSimulatorLab } from './labs/ProcessSimulatorLab';
 import { DetailActionBar } from './DetailActionBar';
 import { SourcesPanel } from './SourcesPanel';
+import { SectionLogo } from './SectionLogo';
 
 interface DomainsPageProps {
   section: 'cell-molecular' | 'genetics' | 'ecology' | 'discover';
@@ -89,9 +90,7 @@ export const DomainsPage: React.FC<DomainsPageProps> = ({ section }) => {
         <div className={`bio-orb -top-24 -end-16 h-72 w-72 ${sectionHeader.orbA}`} aria-hidden="true" />
         <div className={`bio-orb -bottom-28 -start-16 h-72 w-72 ${sectionHeader.orbB}`} aria-hidden="true" />
         <div className="relative flex items-start gap-4 max-w-3xl">
-          <span className={`w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-gradient-to-br ${sectionHeader.tone} text-white grid place-items-center ring-1 ring-white/25 shadow-[0_14px_30px_-12px_rgb(var(--bio-cta-glow)/0.7)]`}>
-            {sectionHeader.icon}
-          </span>
+          <SectionLogo section={section} className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 drop-shadow-sm" />
           <div>
             <span className="bio-chip mb-2.5">
               <Sparkles className="w-3 h-3" />
