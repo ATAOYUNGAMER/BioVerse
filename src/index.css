@@ -488,187 +488,186 @@ html.reduce-motion *::after {
    Varsayılan (sapphire) için öznitelik kaldırılır; tasarım aynı kalır.
    ============================================================ */
 
-/* ---------- ZÜMRÜT (yeşil) ---------- */
+/* ---------- ZÜMRÜT (yeşil + lime + turkuaz) ---------- */
 html[data-accent="emerald"] {
   --bio-cta-1: #059669;
-  --bio-cta-2: #14b8a6;
+  --bio-cta-2: #65a30d;
   --bio-cta-glow: 5 150 105;
 }
 html:not(.dark)[data-accent="emerald"] {
   --bio-accent: #047857;
   --bio-accent-soft: rgba(4, 120, 87, 0.1);
   --bio-glow-bg-1: 16 185 129;
-  --bio-glow-bg-2: 13 148 136;
-  --bio-glow-bg-3: 45 212 191;
+  --bio-glow-bg-2: 132 204 22;
+  --bio-glow-bg-3: 20 184 166;
   --bio-card-edge: 16 185 129;
   --bio-chip-edge: 16 185 129;
   --bio-chip-from: 16 185 129;
-  --bio-chip-to: 20 184 166;
+  --bio-chip-to: 132 204 22;
   --bio-glow-shadow: 5 150 105;
   --bio-lift-edge: 16 185 129;
   --bio-lift-shadow: 5 150 105;
   --bio-grad-1: #047857;
-  --bio-grad-2: #0d9488;
-  --bio-grad-3: #065f46;
+  --bio-grad-2: #65a30d;
+  --bio-grad-3: #0d9488;
   --color-emerald-50: #ecfdf5; --color-emerald-100: #d1fae5; --color-emerald-200: #a7f3d0; --color-emerald-300: #6ee7b7; --color-emerald-400: #34d399; --color-emerald-500: #10b981; --color-emerald-600: #059669; --color-emerald-700: #047857; --color-emerald-800: #065f46; --color-emerald-900: #064e3b; --color-emerald-950: #022c22;
-  --color-blue-50: #ecfdf5; --color-blue-100: #d1fae5; --color-blue-200: #a7f3d0; --color-blue-300: #6ee7b7; --color-blue-400: #34d399; --color-blue-500: #10b981; --color-blue-600: #059669; --color-blue-700: #047857; --color-blue-800: #065f46; --color-blue-900: #064e3b; --color-blue-950: #022c22;
-  --color-sky-300: #5eead4; --color-sky-400: #2dd4bf; --color-sky-500: #14b8a6; --color-sky-600: #0d9488; --color-sky-700: #0f766e;
+  --color-blue-50: #f7fee7; --color-blue-100: #ecfccb; --color-blue-200: #d9f99d; --color-blue-300: #bef264; --color-blue-400: #a3e635; --color-blue-500: #84cc16; --color-blue-600: #65a30d; --color-blue-700: #4d7c0f; --color-blue-800: #3f6212; --color-blue-900: #365314; --color-blue-950: #1a2e05;
+  --color-sky-50: #f0fdfa; --color-sky-100: #ccfbf1; --color-sky-200: #99f6e4; --color-sky-300: #5eead4; --color-sky-400: #2dd4bf; --color-sky-500: #14b8a6; --color-sky-600: #0d9488; --color-sky-700: #0f766e; --color-sky-800: #115e59; --color-sky-900: #134e4a; --color-sky-950: #042f2e;
 }
 html.dark[data-accent="emerald"] {
   --bio-accent: #34d399;
   --bio-accent-soft: rgba(52, 211, 153, 0.14);
   --bio-glow-bg-1: 5 150 105;
-  --bio-glow-bg-2: 13 148 136;
+  --bio-glow-bg-2: 101 163 13;
   --bio-glow-bg-3: 20 184 166;
   --bio-card-edge: 110 231 183;
   --bio-chip-edge: 110 231 183;
   --bio-chip-from: 52 211 153;
-  --bio-chip-to: 45 212 191;
+  --bio-chip-to: 163 230 53;
   --bio-lift-edge: 110 231 183;
   --bio-lift-shadow: 52 211 153;
   --bio-grad-1: #a7f3d0;
-  --bio-grad-2: #5eead4;
-  --bio-grad-3: #6ee7b7;
+  --bio-grad-2: #bef264;
+  --bio-grad-3: #5eead4;
   --color-emerald-50: #ecfdf5; --color-emerald-100: #d1fae5; --color-emerald-200: #a7f3d0; --color-emerald-300: #6ee7b7; --color-emerald-400: #34d399; --color-emerald-500: #10b981; --color-emerald-600: #059669; --color-emerald-700: #047857; --color-emerald-800: #065f46; --color-emerald-900: #064e3b; --color-emerald-950: #022c22;
-  --color-blue-50: #ecfdf5; --color-blue-100: #d1fae5; --color-blue-200: #a7f3d0; --color-blue-300: #6ee7b7; --color-blue-400: #34d399; --color-blue-500: #10b981; --color-blue-600: #059669; --color-blue-700: #047857; --color-blue-800: #065f46; --color-blue-900: #064e3b; --color-blue-950: #022c22;
-  --color-sky-300: #5eead4; --color-sky-400: #2dd4bf; --color-sky-500: #14b8a6; --color-sky-600: #0d9488; --color-sky-700: #0f766e;
+  --color-blue-50: #f7fee7; --color-blue-100: #ecfccb; --color-blue-200: #d9f99d; --color-blue-300: #bef264; --color-blue-400: #a3e635; --color-blue-500: #84cc16; --color-blue-600: #65a30d; --color-blue-700: #4d7c0f; --color-blue-800: #3f6212; --color-blue-900: #365314; --color-blue-950: #1a2e05;
+  --color-sky-50: #f0fdfa; --color-sky-100: #ccfbf1; --color-sky-200: #99f6e4; --color-sky-300: #5eead4; --color-sky-400: #2dd4bf; --color-sky-500: #14b8a6; --color-sky-600: #0d9488; --color-sky-700: #0f766e; --color-sky-800: #115e59; --color-sky-900: #134e4a; --color-sky-950: #042f2e;
 }
 
-/* ---------- DENİZ (turkuaz) ---------- */
+/* ---------- DENİZ (turkuaz + çivit + mor) ---------- */
 html[data-accent="teal"] {
-  --bio-cta-1: #0d9488;
-  --bio-cta-2: #06b6d4;
-  --bio-cta-glow: 13 148 136;
+  --bio-cta-1: #0891b2;
+  --bio-cta-2: #6366f1;
+  --bio-cta-glow: 8 145 178;
 }
 html:not(.dark)[data-accent="teal"] {
-  --bio-accent: #0f766e;
-  --bio-accent-soft: rgba(15, 118, 110, 0.1);
-  --bio-glow-bg-1: 20 184 166;
-  --bio-glow-bg-2: 8 145 178;
-  --bio-glow-bg-3: 34 211 238;
-  --bio-card-edge: 20 184 166;
-  --bio-chip-edge: 20 184 166;
-  --bio-chip-from: 20 184 166;
-  --bio-chip-to: 6 182 212;
-  --bio-glow-shadow: 13 148 136;
-  --bio-lift-edge: 20 184 166;
-  --bio-lift-shadow: 13 148 136;
-  --bio-grad-1: #0f766e;
-  --bio-grad-2: #0891b2;
-  --bio-grad-3: #115e59;
-  --bio-cta-glow: 13 148 136;
-  --color-emerald-50: #f0fdfa; --color-emerald-100: #ccfbf1; --color-emerald-200: #99f6e4; --color-emerald-300: #5eead4; --color-emerald-400: #2dd4bf; --color-emerald-500: #14b8a6; --color-emerald-600: #0d9488; --color-emerald-700: #0f766e; --color-emerald-800: #115e59; --color-emerald-900: #134e4a; --color-emerald-950: #042f2e;
-  --color-blue-50: #f0fdfa; --color-blue-100: #ccfbf1; --color-blue-200: #99f6e4; --color-blue-300: #5eead4; --color-blue-400: #2dd4bf; --color-blue-500: #14b8a6; --color-blue-600: #0d9488; --color-blue-700: #0f766e; --color-blue-800: #115e59; --color-blue-900: #134e4a; --color-blue-950: #042f2e;
-  --color-sky-300: #67e8f9; --color-sky-400: #22d3ee; --color-sky-500: #06b6d4; --color-sky-600: #0891b2; --color-sky-700: #0e7490;
+  --bio-accent: #0e7490;
+  --bio-accent-soft: rgba(14, 116, 144, 0.1);
+  --bio-glow-bg-1: 6 182 212;
+  --bio-glow-bg-2: 99 102 241;
+  --bio-glow-bg-3: 139 92 246;
+  --bio-card-edge: 6 182 212;
+  --bio-chip-edge: 6 182 212;
+  --bio-chip-from: 6 182 212;
+  --bio-chip-to: 99 102 241;
+  --bio-glow-shadow: 8 145 178;
+  --bio-lift-edge: 6 182 212;
+  --bio-lift-shadow: 8 145 178;
+  --bio-grad-1: #0e7490;
+  --bio-grad-2: #4f46e5;
+  --bio-grad-3: #8b5cf6;
+  --color-emerald-50: #ecfeff; --color-emerald-100: #cffafe; --color-emerald-200: #a5f3fc; --color-emerald-300: #67e8f9; --color-emerald-400: #22d3ee; --color-emerald-500: #06b6d4; --color-emerald-600: #0891b2; --color-emerald-700: #0e7490; --color-emerald-800: #155e75; --color-emerald-900: #164e63; --color-emerald-950: #083344;
+  --color-blue-50: #eef2ff; --color-blue-100: #e0e7ff; --color-blue-200: #c7d2fe; --color-blue-300: #a5b4fc; --color-blue-400: #818cf8; --color-blue-500: #6366f1; --color-blue-600: #4f46e5; --color-blue-700: #4338ca; --color-blue-800: #3730a3; --color-blue-900: #312e81; --color-blue-950: #1e1b4b;
+  --color-sky-50: #f5f3ff; --color-sky-100: #ede9fe; --color-sky-200: #ddd6fe; --color-sky-300: #c4b5fd; --color-sky-400: #a78bfa; --color-sky-500: #8b5cf6; --color-sky-600: #7c3aed; --color-sky-700: #6d28d9; --color-sky-800: #5b21b6; --color-sky-900: #4c1d95; --color-sky-950: #2e1065;
 }
 html.dark[data-accent="teal"] {
-  --bio-accent: #5eead4;
-  --bio-accent-soft: rgba(94, 234, 212, 0.14);
-  --bio-glow-bg-1: 13 148 136;
-  --bio-glow-bg-2: 6 182 212;
-  --bio-glow-bg-3: 45 212 191;
-  --bio-card-edge: 153 246 228;
-  --bio-chip-edge: 153 246 228;
-  --bio-chip-from: 94 234 212;
-  --bio-chip-to: 34 211 238;
-  --bio-lift-edge: 153 246 228;
-  --bio-lift-shadow: 94 234 212;
-  --bio-grad-1: #99f6e4;
-  --bio-grad-2: #67e8f9;
-  --bio-grad-3: #5eead4;
-  --color-emerald-50: #f0fdfa; --color-emerald-100: #ccfbf1; --color-emerald-200: #99f6e4; --color-emerald-300: #5eead4; --color-emerald-400: #2dd4bf; --color-emerald-500: #14b8a6; --color-emerald-600: #0d9488; --color-emerald-700: #0f766e; --color-emerald-800: #115e59; --color-emerald-900: #134e4a; --color-emerald-950: #042f2e;
-  --color-blue-50: #f0fdfa; --color-blue-100: #ccfbf1; --color-blue-200: #99f6e4; --color-blue-300: #5eead4; --color-blue-400: #2dd4bf; --color-blue-500: #14b8a6; --color-blue-600: #0d9488; --color-blue-700: #0f766e; --color-blue-800: #115e59; --color-blue-900: #134e4a; --color-blue-950: #042f2e;
-  --color-sky-300: #67e8f9; --color-sky-400: #22d3ee; --color-sky-500: #06b6d4; --color-sky-600: #0891b2; --color-sky-700: #0e7490;
+  --bio-accent: #22d3ee;
+  --bio-accent-soft: rgba(34, 211, 238, 0.14);
+  --bio-glow-bg-1: 8 145 178;
+  --bio-glow-bg-2: 79 70 229;
+  --bio-glow-bg-3: 139 92 246;
+  --bio-card-edge: 165 243 252;
+  --bio-chip-edge: 165 243 252;
+  --bio-chip-from: 34 211 238;
+  --bio-chip-to: 129 140 248;
+  --bio-lift-edge: 165 243 252;
+  --bio-lift-shadow: 34 211 238;
+  --bio-grad-1: #a5f3fc;
+  --bio-grad-2: #a5b4fc;
+  --bio-grad-3: #c4b5fd;
+  --color-emerald-50: #ecfeff; --color-emerald-100: #cffafe; --color-emerald-200: #a5f3fc; --color-emerald-300: #67e8f9; --color-emerald-400: #22d3ee; --color-emerald-500: #06b6d4; --color-emerald-600: #0891b2; --color-emerald-700: #0e7490; --color-emerald-800: #155e75; --color-emerald-900: #164e63; --color-emerald-950: #083344;
+  --color-blue-50: #eef2ff; --color-blue-100: #e0e7ff; --color-blue-200: #c7d2fe; --color-blue-300: #a5b4fc; --color-blue-400: #818cf8; --color-blue-500: #6366f1; --color-blue-600: #4f46e5; --color-blue-700: #4338ca; --color-blue-800: #3730a3; --color-blue-900: #312e81; --color-blue-950: #1e1b4b;
+  --color-sky-50: #f5f3ff; --color-sky-100: #ede9fe; --color-sky-200: #ddd6fe; --color-sky-300: #c4b5fd; --color-sky-400: #a78bfa; --color-sky-500: #8b5cf6; --color-sky-600: #7c3aed; --color-sky-700: #6d28d9; --color-sky-800: #5b21b6; --color-sky-900: #4c1d95; --color-sky-950: #2e1065;
 }
 
-/* ---------- KEHRİBAR (sıcak amber) ---------- */
+/* ---------- KEHRİBAR (altın + gül + turuncu) ---------- */
 html[data-accent="amber"] {
   --bio-cta-1: #d97706;
-  --bio-cta-2: #ea580c;
+  --bio-cta-2: #e11d48;
   --bio-cta-glow: 217 119 6;
 }
 html:not(.dark)[data-accent="amber"] {
   --bio-accent: #b45309;
   --bio-accent-soft: rgba(180, 83, 9, 0.1);
   --bio-glow-bg-1: 245 158 11;
-  --bio-glow-bg-2: 234 88 12;
-  --bio-glow-bg-3: 251 146 60;
+  --bio-glow-bg-2: 244 63 94;
+  --bio-glow-bg-3: 249 115 22;
   --bio-card-edge: 245 158 11;
   --bio-chip-edge: 245 158 11;
   --bio-chip-from: 245 158 11;
-  --bio-chip-to: 249 115 22;
+  --bio-chip-to: 244 63 94;
   --bio-glow-shadow: 217 119 6;
   --bio-lift-edge: 245 158 11;
   --bio-lift-shadow: 217 119 6;
   --bio-grad-1: #b45309;
-  --bio-grad-2: #c2410c;
-  --bio-grad-3: #78350f;
+  --bio-grad-2: #e11d48;
+  --bio-grad-3: #c2410c;
   --color-emerald-50: #fffbeb; --color-emerald-100: #fef3c7; --color-emerald-200: #fde68a; --color-emerald-300: #fcd34d; --color-emerald-400: #fbbf24; --color-emerald-500: #f59e0b; --color-emerald-600: #d97706; --color-emerald-700: #b45309; --color-emerald-800: #92400e; --color-emerald-900: #78350f; --color-emerald-950: #451a03;
-  --color-blue-50: #fffbeb; --color-blue-100: #fef3c7; --color-blue-200: #fde68a; --color-blue-300: #fcd34d; --color-blue-400: #fbbf24; --color-blue-500: #f59e0b; --color-blue-600: #d97706; --color-blue-700: #b45309; --color-blue-800: #92400e; --color-blue-900: #78350f; --color-blue-950: #451a03;
+  --color-blue-50: #fff1f2; --color-blue-100: #ffe4e6; --color-blue-200: #fecdd3; --color-blue-300: #fda4af; --color-blue-400: #fb7185; --color-blue-500: #f43f5e; --color-blue-600: #e11d48; --color-blue-700: #be123c; --color-blue-800: #9f1239; --color-blue-900: #881337; --color-blue-950: #4c0519;
   --color-sky-300: #fdba74; --color-sky-400: #fb923c; --color-sky-500: #f97316; --color-sky-600: #ea580c; --color-sky-700: #c2410c;
 }
 html.dark[data-accent="amber"] {
   --bio-accent: #fbbf24;
   --bio-accent-soft: rgba(251, 191, 36, 0.14);
   --bio-glow-bg-1: 217 119 6;
-  --bio-glow-bg-2: 180 83 9;
-  --bio-glow-bg-3: 251 191 36;
+  --bio-glow-bg-2: 225 29 72;
+  --bio-glow-bg-3: 234 88 12;
   --bio-card-edge: 253 230 138;
   --bio-chip-edge: 253 230 138;
   --bio-chip-from: 251 191 36;
-  --bio-chip-to: 251 146 60;
+  --bio-chip-to: 251 113 133;
   --bio-lift-edge: 253 230 138;
   --bio-lift-shadow: 251 191 36;
   --bio-grad-1: #fde68a;
-  --bio-grad-2: #fdba74;
-  --bio-grad-3: #fcd34d;
+  --bio-grad-2: #fda4af;
+  --bio-grad-3: #fdba74;
   --color-emerald-50: #fffbeb; --color-emerald-100: #fef3c7; --color-emerald-200: #fde68a; --color-emerald-300: #fcd34d; --color-emerald-400: #fbbf24; --color-emerald-500: #f59e0b; --color-emerald-600: #d97706; --color-emerald-700: #b45309; --color-emerald-800: #92400e; --color-emerald-900: #78350f; --color-emerald-950: #451a03;
-  --color-blue-50: #fffbeb; --color-blue-100: #fef3c7; --color-blue-200: #fde68a; --color-blue-300: #fcd34d; --color-blue-400: #fbbf24; --color-blue-500: #f59e0b; --color-blue-600: #d97706; --color-blue-700: #b45309; --color-blue-800: #92400e; --color-blue-900: #78350f; --color-blue-950: #451a03;
+  --color-blue-50: #fff1f2; --color-blue-100: #ffe4e6; --color-blue-200: #fecdd3; --color-blue-300: #fda4af; --color-blue-400: #fb7185; --color-blue-500: #f43f5e; --color-blue-600: #e11d48; --color-blue-700: #be123c; --color-blue-800: #9f1239; --color-blue-900: #881337; --color-blue-950: #4c0519;
   --color-sky-300: #fdba74; --color-sky-400: #fb923c; --color-sky-500: #f97316; --color-sky-600: #ea580c; --color-sky-700: #c2410c;
 }
 
-/* ---------- GRAFİT (nötr antrasit) ---------- */
+/* ---------- GRAFİT (grafit + bakır + çelik mavi) ---------- */
 html[data-accent="slate"] {
   --bio-cta-1: #334155;
-  --bio-cta-2: #475569;
+  --bio-cta-2: #b87333;
   --bio-cta-glow: 51 65 85;
 }
 html:not(.dark)[data-accent="slate"] {
   --bio-accent: #334155;
   --bio-accent-soft: rgba(51, 65, 85, 0.1);
   --bio-glow-bg-1: 100 116 139;
-  --bio-glow-bg-2: 71 85 105;
-  --bio-glow-bg-3: 148 163 184;
+  --bio-glow-bg-2: 184 115 51;
+  --bio-glow-bg-3: 91 132 166;
   --bio-card-edge: 100 116 139;
   --bio-chip-edge: 100 116 139;
   --bio-chip-from: 100 116 139;
-  --bio-chip-to: 71 85 105;
+  --bio-chip-to: 184 115 51;
   --bio-glow-shadow: 51 65 85;
   --bio-lift-edge: 100 116 139;
   --bio-lift-shadow: 51 65 85;
   --bio-grad-1: #334155;
-  --bio-grad-2: #475569;
-  --bio-grad-3: #1e293b;
+  --bio-grad-2: #b87333;
+  --bio-grad-3: #5b84a6;
   --color-emerald-50: #f8fafc; --color-emerald-100: #f1f5f9; --color-emerald-200: #e2e8f0; --color-emerald-300: #cbd5e1; --color-emerald-400: #94a3b8; --color-emerald-500: #64748b; --color-emerald-600: #475569; --color-emerald-700: #334155; --color-emerald-800: #1e293b; --color-emerald-900: #0f172a; --color-emerald-950: #020617;
-  --color-blue-50: #f8fafc; --color-blue-100: #f1f5f9; --color-blue-200: #e2e8f0; --color-blue-300: #cbd5e1; --color-blue-400: #94a3b8; --color-blue-500: #64748b; --color-blue-600: #475569; --color-blue-700: #334155; --color-blue-800: #1e293b; --color-blue-900: #0f172a; --color-blue-950: #020617;
-  --color-sky-300: #cbd5e1; --color-sky-400: #94a3b8; --color-sky-500: #64748b; --color-sky-600: #475569; --color-sky-700: #334155;
+  --color-blue-50: #fdf8f3; --color-blue-100: #f8ede2; --color-blue-200: #efd9c3; --color-blue-300: #e0bc98; --color-blue-400: #cc9663; --color-blue-500: #b87333; --color-blue-600: #9a5b26; --color-blue-700: #7c481f; --color-blue-800: #633a1c; --color-blue-900: #4f2f1a; --color-blue-950: #2b180c;
+  --color-sky-50: #f3f7fb; --color-sky-100: #e4eef6; --color-sky-200: #c9dcea; --color-sky-300: #a8c0d6; --color-sky-400: #7fa3c0; --color-sky-500: #5b84a6; --color-sky-600: #466a8a; --color-sky-700: #38546e; --color-sky-800: #2d4459; --color-sky-900: #253749; --color-sky-950: #16232f;
 }
 html.dark[data-accent="slate"] {
   --bio-accent: #cbd5e1;
   --bio-accent-soft: rgba(203, 213, 225, 0.14);
   --bio-glow-bg-1: 71 85 105;
-  --bio-glow-bg-2: 51 65 85;
-  --bio-glow-bg-3: 100 116 139;
+  --bio-glow-bg-2: 184 115 51;
+  --bio-glow-bg-3: 127 163 192;
   --bio-card-edge: 226 232 240;
   --bio-chip-edge: 226 232 240;
   --bio-chip-from: 203 213 225;
-  --bio-chip-to: 148 163 184;
+  --bio-chip-to: 217 160 107;
   --bio-lift-edge: 226 232 240;
   --bio-lift-shadow: 203 213 225;
   --bio-grad-1: #f1f5f9;
-  --bio-grad-2: #cbd5e1;
-  --bio-grad-3: #e2e8f0;
+  --bio-grad-2: #e0bc98;
+  --bio-grad-3: #a8c0d6;
   --color-emerald-50: #f8fafc; --color-emerald-100: #f1f5f9; --color-emerald-200: #e2e8f0; --color-emerald-300: #cbd5e1; --color-emerald-400: #94a3b8; --color-emerald-500: #64748b; --color-emerald-600: #475569; --color-emerald-700: #334155; --color-emerald-800: #1e293b; --color-emerald-900: #0f172a; --color-emerald-950: #020617;
-  --color-blue-50: #f8fafc; --color-blue-100: #f1f5f9; --color-blue-200: #e2e8f0; --color-blue-300: #cbd5e1; --color-blue-400: #94a3b8; --color-blue-500: #64748b; --color-blue-600: #475569; --color-blue-700: #334155; --color-blue-800: #1e293b; --color-blue-900: #0f172a; --color-blue-950: #020617;
-  --color-sky-300: #cbd5e1; --color-sky-400: #94a3b8; --color-sky-500: #64748b; --color-sky-600: #475569; --color-sky-700: #334155;
+  --color-blue-50: #fdf8f3; --color-blue-100: #f8ede2; --color-blue-200: #efd9c3; --color-blue-300: #e0bc98; --color-blue-400: #cc9663; --color-blue-500: #b87333; --color-blue-600: #9a5b26; --color-blue-700: #7c481f; --color-blue-800: #633a1c; --color-blue-900: #4f2f1a; --color-blue-950: #2b180c;
+  --color-sky-50: #f3f7fb; --color-sky-100: #e4eef6; --color-sky-200: #c9dcea; --color-sky-300: #a8c0d6; --color-sky-400: #7fa3c0; --color-sky-500: #5b84a6; --color-sky-600: #466a8a; --color-sky-700: #38546e; --color-sky-800: #2d4459; --color-sky-900: #253749; --color-sky-950: #16232f;
 }
