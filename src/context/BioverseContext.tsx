@@ -82,7 +82,16 @@ function parseHashRoute(): { section: BiologySectionId; id: string | null } {
   if (!raw) return { section: 'home', id: null };
   const [sec, itemId] = raw.split('/');
   if (VALID_SECTIONS.has(sec as BiologySectionId)) {
-    return { section: sec as BiologySectionId, id: itemId ? decodeURIComponent(itemId) : null };
+    // Bozuk yüzde kodlaması (ör. "%E0%A4%A") çökme yaratmasın: ham metne düş.
+    let decodedId: string | null = null;
+    if (itemId) {
+      try {
+        decodedId = decodeURIComponent(itemId);
+      } catch {
+        decodedId = itemId;
+      }
+    }
+    return { section: sec as BiologySectionId, id: decodedId };
   }
   return { section: 'home', id: null };
 }

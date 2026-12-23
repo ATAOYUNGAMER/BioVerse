@@ -1,13 +1,21 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronDown, HeartPulse, Search } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
 import { SectionLogo } from './SectionLogo';
 import { EVERYDAY_TOPICS } from '../data/everydayBiology';
 
 export const EverydayBiologyPage: React.FC = () => {
-  const { loc } = useBioverse();
+  const { loc, selectedId } = useBioverse();
   const [query, setQuery] = useState('');
-  const [openId, setOpenId] = useState<string | null>(EVERYDAY_TOPICS[0]?.id ?? null);
+  // Arama sonucundan gelen bağlantı: "#everyday-biology/everyday-<konu>"
+  const routeTopicId = selectedId?.startsWith('everyday-') ? selectedId.slice('everyday-'.length) : null;
+  const [openId, setOpenId] = useState<string | null>(routeTopicId ?? EVERYDAY_TOPICS[0]?.id ?? null);
+
+  useEffect(() => {
+    if (!routeTopicId) return;
+    setOpenId(routeTopicId);
+    document.getElementById(`everyday-${routeTopicId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [routeTopicId]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -61,6 +69,7 @@ export const EverydayBiologyPage: React.FC = () => {
           return (
             <article
               key={topic.id}
+              id={`everyday-${topic.id}`}
               className={`bio-card overflow-hidden transition-all ${open ? 'rounded-[2.1rem] sm:rounded-[2.6rem]' : 'rounded-[1.8rem] sm:rounded-[2.2rem]'}`}
             >
               <button

@@ -1,11 +1,18 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowRight, Clock, GitBranch, Sparkles } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
 import { SectionLogo } from './SectionLogo';
 import { EVOLUTION_CONCEPTS, EVOLUTION_TIMELINE } from '../data/evolutionTimeline';
 
 export const EvolutionPage: React.FC = () => {
-  const { loc, navigate } = useBioverse();
+  const { loc, navigate, selectedId } = useBioverse();
+  // Arama sonucundan gelen bağlantı: "#evolution/evrim-<olay>"
+  const routeEventId = selectedId?.startsWith('evrim-') ? selectedId.slice('evrim-'.length) : null;
+
+  useEffect(() => {
+    if (!routeEventId) return;
+    document.getElementById(`evrim-${routeEventId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [routeEventId]);
 
   return (
     <div className="space-y-4 sm:space-y-5 pb-16">
@@ -49,7 +56,7 @@ export const EvolutionPage: React.FC = () => {
         </h2>
         <ol className="relative border-s-2 border-slate-900/[0.08] dark:border-white/10 ms-4 space-y-3.5">
           {EVOLUTION_TIMELINE.map((event, index) => (
-            <li key={event.id} className="ms-5 relative">
+            <li key={event.id} id={`evrim-${event.id}`} className="ms-5 relative">
               <span className="absolute -start-[29px] top-4 w-4 h-4 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 border-4 border-white dark:border-slate-950 shadow-[0_6px_14px_-4px_rgb(var(--bio-cta-glow)/0.8)]" />
               <div className="rounded-[1.5rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-4 hover:border-blue-500/30 transition-colors">
                 <div className="flex flex-wrap items-center gap-2">

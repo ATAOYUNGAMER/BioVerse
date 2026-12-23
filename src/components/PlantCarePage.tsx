@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Droplets, ExternalLink, Leaf, Search, Sun, ThermometerSnowflake } from 'lucide-react';
 import { useBioverse } from '../context/BioverseContext';
 import { SectionLogo } from './SectionLogo';
@@ -6,8 +6,15 @@ import { ORGANISMS } from '../data/organisms';
 import { PLANT_CARE_GUIDES, PLANT_CARE_PRINCIPLES, PLANT_CARE_SOURCES } from '../data/plantCare';
 
 export const PlantCarePage: React.FC = () => {
-  const { loc, navigate } = useBioverse();
+  const { loc, navigate, selectedId } = useBioverse();
   const [query, setQuery] = useState('');
+  // Arama sonucundan gelen bağlantı: "#plant-care/bitki-<rehber>"
+  const routeGuideId = selectedId?.startsWith('bitki-') ? selectedId.slice('bitki-'.length) : null;
+
+  useEffect(() => {
+    if (!routeGuideId) return;
+    document.getElementById(`bitki-${routeGuideId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [routeGuideId]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -88,7 +95,10 @@ export const PlantCarePage: React.FC = () => {
           {filtered.map((guide) => (
             <article
               key={guide.id}
-              className="bio-card rounded-[2.1rem] sm:rounded-[2.6rem] p-5 space-y-3.5"
+              id={`bitki-${guide.id}`}
+              className={`bio-card rounded-[2.1rem] sm:rounded-[2.6rem] p-5 space-y-3.5 transition-shadow ${
+                routeGuideId === guide.id ? 'ring-2 ring-emerald-500/50' : ''
+              }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
