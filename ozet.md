@@ -209,3 +209,12 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
   - Hücreler: kan hücreleri ve impulslar rotada yumuşak hızlanma/yavaşlama ile ilerliyor, arkalarında gradyan ışıma taşıyor.
 - **Anatomi detayı:** Akciğerler lob ve fissür çizgileriyle, beyin girus/sulkus, beyincik ve beyin sapıyla, karaciğer iki lob ve safra kesesiyle, mide büyük/küçük kurvatur ve ruga kıvrımlarıyla, ince bağırsak gerçek kıvrımlarla, böbrek medulla piramitleriyle, iskelet klavikula, sternum, gerçek kaburga yayları, pelvis kanatları ve omur gövdeleriyle, deri ise stratum korneum, dermal papilla, kıl folikülü, kılcal ilmek ve ter bezi kangalıyla çizildi.
 - **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Dolaşım ve solunum sistemleri 1280 px genişlikte tarayıcıda açılıp ekran görüntüsüyle kontrol edildi; gradyanlar, lob/fissür çizgileri ve yumuşak boşluk gölgesi doğru görünüyor.
+
+---
+
+## 19. Hücre Genetik Katmanı ve Biyo AI Sayfası Kalitesi (2026-12-23)
+- **Çekirdek modeli (genetik katman):** `Cell3DLab.tsx` içindeki `addNucleus` yenilendi. Çift zar artık parlak dış zar + saydam iç zar olarak ayrıldı, araya jel etkisi veren nükleoplazma ve zarın altına nükleer lamina filamenti eklendi. Çekirdekçik iki loblu, düzensiz ve granüllü hale geldi; kromatin tek kıvrım yerine açık (ökromatin) ve yoğun (heterokromatin) iki lif oldu. Lif üzerine DNA'nın sarıldığı histon boncukları (nükleozom) instanced mesh olarak dizildi. Nükleer por sayısı 22'den 30'a çıktı ve porlar hafif ışıma kazandı.
+- **Ribozom modeli:** Tek küre yerine gerçek ribozom gibi iki alt birim (büyük 60S gövde + küçük 40S başlık) kullanılıyor.
+- **Seçim vurgusu:** Seçili organel tüm malzemelerine `0xfacc15` / 0.72 yoğunlukta sarı ışıma basıyordu; bu, özellikle çekirdeğin içini bembeyaz yapıp kromatini görünmez kılıyordu. Vurgu yumuşak kehribar ışımaya (0.26) ve daha küçük saydamlık artışına çevrildi; doku renkleri korunuyor.
+- **Biyo AI sayfası:** Sağ sütun eklendi: “Neler yapabilir” (4 yetenek kartı), “Hızlı konu seçimi”, “Daha iyi yanıt için” ipuçları, “Doğrudan git” kısayolları (3D hücre laboratuvarı, insan vücudu atlası, genetik, 9. sınıf dersleri) ve yapay zekâ uyarısı. Sohbet masaüstünde daha uzun (`lg:h-[min(76vh,760px)]`). Sohbet akışı ve API çağrısı değişmedi.
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Biyo AI sayfası ve 3D hücre laboratuvarının genetik katmanı 1280 px genişlikte tarayıcıda açılıp ekran görüntüsüyle kontrol edildi; çekirdek içi kromatin, porlar ve çekirdekçik artık görünüyor.

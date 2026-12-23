@@ -137,7 +137,7 @@ export const BiyoAiChat: React.FC<BiyoAiChatProps> = ({ variant = 'page', onClos
   const rootClass =
     variant === 'drawer'
       ? 'flex flex-col flex-1 min-h-0 bg-white dark:bg-slate-900'
-      : 'rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col h-[62vh] min-h-[420px]';
+      : 'rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col h-[62vh] lg:h-[min(76vh,760px)] min-h-[420px]';
 
   return (
     <div className={rootClass}>

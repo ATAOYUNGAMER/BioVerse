@@ -298,13 +298,20 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       envelopeGroup.position.set(...pos);
       envelopeGroup.rotation.y = -0.35;
 
+      // Glossy outer membrane: clearcoat fakes the phospholipid bilayer sheen
       const outerMat = registerMat(
-        new THREE.MeshStandardMaterial({
-          color: 0x4f46e5,
-          roughness: 0.32,
+        new THREE.MeshPhysicalMaterial({
+          color: 0x6366f1,
+          emissive: 0x312e81,
+          emissiveIntensity: 0.2,
+          roughness: 0.52,
+          metalness: 0,
+          clearcoat: 0.18,
+          clearcoatRoughness: 0.35,
+          envMapIntensity: 0.35,
           side: THREE.FrontSide,
           transparent: true,
-          opacity: 0.82,
+          opacity: 0.5,
           depthWrite: false,
         }),
       );
@@ -312,51 +319,150 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
       outerMesh.renderOrder = 4;
       envelopeGroup.add(outerMesh);
 
+      // Inner membrane sits just inside the outer one, slightly translucent
       const innerGeo = registerGeo(new THREE.SphereGeometry(radius * 0.9, seg, seg, 0, Math.PI * 1.48, 0, Math.PI));
       const innerMat = registerMat(
-        new THREE.MeshStandardMaterial({ color: 0x818cf8, roughness: 0.45, side: THREE.DoubleSide }),
+        new THREE.MeshStandardMaterial({
+          color: 0x818cf8,
+          emissive: 0x312e81,
+          emissiveIntensity: 0.24,
+          roughness: 0.48,
+          envMapIntensity: 0.3,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.26,
+          depthWrite: false,
+        }),
       );
       const innerMesh = tagMesh(new THREE.Mesh(innerGeo, innerMat), 'nucleus');
       innerMesh.renderOrder = 2;
       envelopeGroup.add(innerMesh);
 
-      // Nucleolus core
-      const nucleolusGeo = registerGeo(new THREE.SphereGeometry(radius * 0.36, seg, seg));
+      // Nucleoplasm haze: the nucleus reads as gel-filled volume, not empty space
+      const nucleoplasmGeo = registerGeo(new THREE.SphereGeometry(radius * 0.86, seg, seg));
+      const nucleoplasmMat = registerMat(
+        new THREE.MeshBasicMaterial({
+          color: 0xa5b4fc,
+          transparent: true,
+          opacity: 0.06,
+          side: THREE.BackSide,
+          depthWrite: false,
+        }),
+      );
+      const nucleoplasm = tagMesh(new THREE.Mesh(nucleoplasmGeo, nucleoplasmMat), 'nucleus');
+      nucleoplasm.renderOrder = 1;
+      envelopeGroup.add(nucleoplasm);
+
+      // Nuclear lamina: filament web right under the envelope
+      const laminaGeo = registerGeo(new THREE.IcosahedronGeometry(radius * 0.93, 2));
+      const laminaMat = registerMat(
+        new THREE.MeshBasicMaterial({
+          color: 0xc7d2fe,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.1,
+          depthWrite: false,
+        }),
+      );
+      const lamina = tagMesh(new THREE.Mesh(laminaGeo, laminaMat), 'nucleus');
+      lamina.renderOrder = 3;
+      envelopeGroup.add(lamina);
+
+      // Nucleolus: dense irregular body (two fused lobes) that builds ribosome subunits
+      const nucleolusGeo = registerGeo(new THREE.SphereGeometry(radius * 0.38, seg, seg));
       const nucleolusMat = registerMat(
-        new THREE.MeshStandardMaterial({
-          color: 0xc084fc,
-          emissive: 0x4c1d95,
-          emissiveIntensity: 0.55,
-          roughness: 0.2,
+        new THREE.MeshPhysicalMaterial({
+          color: 0x9333ea,
+          emissive: 0x6b21a8,
+          emissiveIntensity: 0.85,
+          roughness: 0.24,
+          clearcoat: 0.45,
+          clearcoatRoughness: 0.28,
         }),
       );
       const nucleolus = tagMesh(new THREE.Mesh(nucleolusGeo, nucleolusMat), 'nucleus');
       nucleolus.position.set(pos[0], pos[1], pos[2]);
       grp.add(nucleolus);
 
-      // Chromatin fiber coils
-      const chromPts: THREE.Vector3[] = [];
-      for (let i = 0; i < 24; i++) {
-        const a = i * 0.55;
-        const r = radius * (0.46 + 0.18 * Math.sin(i * 1.3));
-        chromPts.push(
-          new THREE.Vector3(
-            pos[0] + Math.cos(a) * r,
-            pos[1] + Math.sin(i * 0.8) * radius * 0.38,
-            pos[2] + Math.sin(a) * r,
-          ),
+      const nucleolusLobeGeo = registerGeo(
+        new THREE.SphereGeometry(radius * 0.2, Math.max(14, seg - 10), Math.max(14, seg - 10)),
+      );
+      const nucleolusLobe = tagMesh(new THREE.Mesh(nucleolusLobeGeo, nucleolusMat), 'nucleus');
+      nucleolusLobe.position.set(pos[0] + radius * 0.23, pos[1] - radius * 0.16, pos[2] + radius * 0.12);
+      grp.add(nucleolusLobe);
+
+      // Granules clinging to the nucleolus surface (pre-ribosome particles)
+      const granuleGeo = registerGeo(new THREE.SphereGeometry(radius * 0.03, 8, 8));
+      const granuleMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xf5d0fe, roughness: 0.45 }));
+      const granuleCount = 20;
+      const granules = new THREE.InstancedMesh(granuleGeo, granuleMat, granuleCount);
+      const gDummy = new THREE.Object3D();
+      for (let i = 0; i < granuleCount; i++) {
+        const ga = i * 2.399963;
+        const gb = Math.acos(1 - (2 * (i + 0.5)) / granuleCount);
+        const gr = radius * 0.41;
+        gDummy.position.set(
+          pos[0] + Math.sin(gb) * Math.cos(ga) * gr,
+          pos[1] + Math.cos(gb) * gr,
+          pos[2] + Math.sin(gb) * Math.sin(ga) * gr,
         );
+        gDummy.updateMatrix();
+        granules.setMatrixAt(i, gDummy.matrix);
       }
-      const chromCurve = new THREE.CatmullRomCurve3(chromPts);
-      const chromGeo = registerGeo(new THREE.TubeGeometry(chromCurve, 44, 0.032, 6, false));
-      const chromMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.35 }));
-      grp.add(tagMesh(new THREE.Mesh(chromGeo, chromMat), 'nucleus'));
+      granules.instanceMatrix.needsUpdate = true;
+      grp.add(tagMesh(granules, 'nucleus'));
+
+      // Chromatin: loose euchromatin and dense heterochromatin fibres
+      const makeChromatinFiber = (seed: number, tubeR: number, color: number, radialK: number) => {
+        const pts: THREE.Vector3[] = [];
+        const turns = 3.4;
+        for (let i = 0; i < 34; i++) {
+          const t = i / 33;
+          const a = t * Math.PI * 2 * turns + seed;
+          const r = radius * (radialK + 0.14 * Math.sin(t * Math.PI * 4 + seed));
+          pts.push(
+            new THREE.Vector3(
+              pos[0] + Math.cos(a) * r,
+              pos[1] + Math.sin(t * Math.PI * 2 + seed) * radius * 0.5,
+              pos[2] + Math.sin(a) * r,
+            ),
+          );
+        }
+        const geo = registerGeo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, tubeR, 8, false));
+        const mat = registerMat(
+          new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.08, roughness: 0.34 }),
+        );
+        grp.add(tagMesh(new THREE.Mesh(geo, mat), 'nucleus'));
+        return pts;
+      };
+
+      const euchromatinPts = makeChromatinFiber(0, radius * 0.045, 0xf472b6, 0.52);
+      makeChromatinFiber(1.9, radius * 0.052, 0xbe185d, 0.4);
+
+      // Nucleosomes: the "beads on a string" that DNA wraps around
+      const nucleosomeGeo = registerGeo(new THREE.SphereGeometry(radius * 0.058, 10, 10));
+      const nucleosomeMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0xf9a8d4, emissive: 0x831843, emissiveIntensity: 0.16, roughness: 0.3 }),
+      );
+      const nucleosomeCount = 22;
+      const nucleosomes = new THREE.InstancedMesh(nucleosomeGeo, nucleosomeMat, nucleosomeCount);
+      const nDummy = new THREE.Object3D();
+      for (let i = 0; i < nucleosomeCount; i++) {
+        const idx = Math.round((i / (nucleosomeCount - 1)) * (euchromatinPts.length - 1));
+        nDummy.position.copy(euchromatinPts[idx]);
+        nDummy.updateMatrix();
+        nucleosomes.setMatrixAt(i, nDummy.matrix);
+      }
+      nucleosomes.instanceMatrix.needsUpdate = true;
+      grp.add(tagMesh(nucleosomes, 'nucleus'));
 
       // Nuclear Pore Complexes (InstancedMesh) placed strictly on the solid envelope arc
       // using Three.js SphereGeometry coordinates: x = -r*cos(phi)*sin(theta), y = r*cos(theta), z = r*sin(phi)*sin(theta)
-      const poreGeo = registerGeo(new THREE.TorusGeometry(0.052, 0.018, 6, 12));
-      const poreMat = registerMat(new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }));
-      const poreCount = 22;
+      const poreGeo = registerGeo(new THREE.TorusGeometry(0.056, 0.019, 8, 14));
+      const poreMat = registerMat(
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0c4a6e, emissiveIntensity: 0.35, roughness: 0.28 }),
+      );
+      const poreCount = 30;
       const pores = new THREE.InstancedMesh(poreGeo, poreMat, poreCount);
       const dummy = new THREE.Object3D();
       const phiMin = 0.2;
@@ -456,22 +562,33 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
 
       if (includeRibosomes && riboCoords.length > 0) {
         const rGrp = getGroup('ribosomes', [center[0] + 0.7, center[1] + 0.1, center[2] + 0.7], [0.4, 0.7, 0.4]);
-        const ribGeo = registerGeo(new THREE.SphereGeometry(0.036, 8, 8));
-        const ribMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.3 }));
+        // A ribosome is two subunits: large 60S body plus small 40S cap
+        const ribLargeGeo = registerGeo(new THREE.SphereGeometry(0.042, 10, 10));
+        const ribLargeMat = registerMat(
+          new THREE.MeshStandardMaterial({ color: 0xec4899, emissive: 0x831843, emissiveIntensity: 0.2, roughness: 0.32 }),
+        );
+        const ribSmallGeo = registerGeo(new THREE.SphereGeometry(0.027, 8, 8));
+        const ribSmallMat = registerMat(new THREE.MeshStandardMaterial({ color: 0xf9a8d4, roughness: 0.35 }));
         // Add cytosolic polysomes too
         for (let f = 0; f < 18; f++) {
           const a = f * 0.85;
           riboCoords.push(new THREE.Vector3(Math.cos(a) * 1.55, -0.35 + (f % 3) * 0.16, Math.sin(a) * 1.35));
         }
-        const inst = new THREE.InstancedMesh(ribGeo, ribMat, riboCoords.length);
+        const largeInst = new THREE.InstancedMesh(ribLargeGeo, ribLargeMat, riboCoords.length);
+        const smallInst = new THREE.InstancedMesh(ribSmallGeo, ribSmallMat, riboCoords.length);
         const dummy = new THREE.Object3D();
         riboCoords.forEach((pt, idx) => {
           dummy.position.copy(pt);
           dummy.updateMatrix();
-          inst.setMatrixAt(idx, dummy.matrix);
+          largeInst.setMatrixAt(idx, dummy.matrix);
+          dummy.position.set(pt.x + 0.022, pt.y + 0.034, pt.z + 0.012);
+          dummy.updateMatrix();
+          smallInst.setMatrixAt(idx, dummy.matrix);
         });
-        inst.instanceMatrix.needsUpdate = true;
-        rGrp.add(tagMesh(inst, 'ribosomes'));
+        largeInst.instanceMatrix.needsUpdate = true;
+        smallInst.instanceMatrix.needsUpdate = true;
+        rGrp.add(tagMesh(largeInst, 'ribosomes'));
+        rGrp.add(tagMesh(smallInst, 'ribosomes'));
       }
 
       if (activeCell.organelleIds.includes('smooth-er')) {
@@ -1398,11 +1515,11 @@ export const Cell3DLab: React.FC<Cell3DLabProps> = ({ lang, isDark, initialCellI
               std.userData.__origColor = std.color.getHex();
             }
             if (isSelected) {
-              // Bright, unmistakable gold-amber highlight that preserves texture & structure
-              std.emissive.setHex(0xfacc15);
-              std.emissiveIntensity = 0.72;
+              // Soft warm rim glow: marks the target without bleaching its tissue colours
+              std.emissive.setHex(0xfbbf24);
+              std.emissiveIntensity = 0.26;
               if (std.transparent) {
-                std.opacity = Math.min(0.92, Number(std.userData.__origOpacity) + 0.22);
+                std.opacity = Math.min(0.95, Number(std.userData.__origOpacity) + 0.08);
               }
             } else {
               std.emissive.setHex(std.userData.__origEmissive as number);
