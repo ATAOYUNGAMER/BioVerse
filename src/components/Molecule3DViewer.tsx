@@ -377,8 +377,8 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
   const resetCamLabel = locText(lang, 'Kamerayı sıfırla', 'Reset camera');
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div className="bio-card relative overflow-hidden rounded-[2.1rem] sm:rounded-[2.6rem]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-slate-900/[0.06] dark:border-white/10">
         <div>
           <span className="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400">
             3D WebGL · {molecule.formula}
@@ -429,7 +429,7 @@ export const Molecule3DViewer: React.FC<Molecule3DViewerProps> = ({
         <div ref={mountRef} className="w-full h-[360px] cursor-grab active:cursor-grabbing" />
       )}
 
-      <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 sm:px-5 py-3.5 border-t border-slate-900/[0.06] dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
         {selectedAtom ? (
           <div className="flex items-center gap-3 text-sm">
             <span

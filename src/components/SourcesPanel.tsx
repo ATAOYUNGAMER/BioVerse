@@ -23,23 +23,25 @@ export const SourcesPanel: React.FC<{ sources: ScientificSource[] }> = ({ source
   if (!sources || sources.length === 0) return null;
 
   return (
-    <section className="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 p-5">
-      <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
-        <BookCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+    <section className="bio-card relative overflow-hidden rounded-[2.1rem] sm:rounded-[2.6rem] p-5 sm:p-7">
+      <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4">
+        <span className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-white grid place-items-center ring-1 ring-white/25 shadow-[0_12px_26px_-12px_rgb(var(--bio-cta-glow)/0.65)]">
+          <BookCheck className="w-4 h-4" />
+        </span>
         <h3>{t('common.sources')}</h3>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">
         {sources.map((src, idx) => (
           <div
             key={`${src.url}-${idx}`}
-            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3.5 flex flex-col justify-between gap-2"
+            className="rounded-[1.4rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-4 flex flex-col justify-between gap-2"
           >
             <div>
               <a
                 href={src.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline inline-flex items-center gap-1.5"
+                className="text-sm font-semibold text-blue-700 dark:text-blue-300 hover:underline inline-flex items-center gap-1.5"
               >
                 {src.name}
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
