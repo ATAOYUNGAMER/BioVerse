@@ -306,3 +306,11 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
   - İlerleme: toplam 271 XP, Seviye 2 göründü.
   - Hızlı geçiş düğmeleri (Test çöz, Bu konunun yazılısı) doğru bölümü açtı. Konsol hatası yok.
 - **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅.
+
+---
+
+## 29. GitHub Eşitlik Kontrolü (2026-12-23)
+- **Soru:** Kaynak kodun tamamı GitHub'a birebir gönderildi mi?
+- **Kontrol:** `git fetch origin main`, ardından `HEAD` ile `origin/main` karşılaştırıldı → `f28f67f` = `f28f67f`, ileri/geri fark 0/0. İzlenmeyen dosya yok.
+- **Tek fark:** `data/i18n-cache/tr.json` yerelde değişmişti (test sırasında bir yeni çeviri girdisi yazıldı). Bu dosya depoda izleniyor, bu yüzden commit edildi.
+- **Sonuç:** Commit `8cb6650` push edildi. `HEAD` = `origin/main` = `8cb6650`. Çalışma ağacı temiz. Yayın adresi `https://bioverse-source1rr.vercel.app/` → HTTP 200.
