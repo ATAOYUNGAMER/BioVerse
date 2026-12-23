@@ -195,3 +195,17 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Çözüm:** Vercel GitHub uygulaması GitHub hesabına kuruldu ve proje depoya `POST /v9/projects/{id}/link` ile bağlandı. Proje kaydında `link.type = github`, `link.repo = BioVerse`, `link.org = ATAOYUNGAMER`, `productionBranch = main` görünüyor.
 - **Sonuç:** `main` dalına yapılan her `git push` artık production yayını tetikliyor; önizleme dalları ve PR'lar da Vercel'in kendi önizleme yayınlarını üretiyor. Elle token kullanımı gerekmiyor.
 - **Doğrulama:** Bağlantı sonrası `main` dalına yapılan push ile `source: git` bir production yayını oluştu ve `https://bioverse-source1rr.vercel.app` adresi bu yayına yönlendi.
+
+---
+
+## 18. İnsan Sistemleri Animasyonlarında Gerçekçilik ve Görsel Kalite (2026-12-23)
+- **Ortak gölgelendirme katmanı:** `HumanSystemsSvg.tsx` içine `AnatomyDefs` eklendi. Vücut, organ ve kan hücreleri artık düz renk yerine hacim veren radyal/doğrusal gradyanlarla boyanıyor (kalp odacıkları, akciğer dokusu, karaciğer, mide, bağırsak, böbrek, beyin, tiroid, pankreas, uterus, makrofaj, kemik iliği, alyuvarlar). Derinlik için blur filtresi **kullanılmadı**; tüm ışıma ve gölge efektleri gradyanla yapılıyor, böylece GPU maliyeti artmıyor.
+- **Sahne atmosferi:** Her animasyon sahnesine cerrahi aydınlatma (vücudun arkasında yumuşak ışık) ve köşe karanlıklaşması (`hsSurgicalLight`, `hsVignette`) eklendi; göğüs ve karın boşlukları sert elips yerine yumuşak geçişli gölgeyle çukurlaştırıldı.
+- **Gerçekçi hareket eğrileri:**
+  - Kalp: düz sinüs dalgası yerine gerçek kardiyak döngü (`cardiacCycle`): hızlı ventrikül ejeksiyonu, dikrotik geri tepme ve uzun diyastolik dolum; perikard ışıması sistolde parlıyor.
+  - Solunum: hızlı aktif inspirasyon ve yavaş pasif ekspirasyon (`respiratoryCycle`); diyafram kubbesi, hava partikülleri ve alveol gaz değişimi bu eğriye bağlandı.
+  - Kas: hızlı kasılma ve yavaş gevşeme (twitch) profili; sarkomerde Z çizgileri, A bandı gölgesi, miyozin başları ve M çizgisi eklendi.
+  - Besin bolusu: yutkunma → mide çalkalama → peristaltik ilerleme olarak üç evreye ayrıldı ve yumuşak geçişle hızlandı.
+  - Hücreler: kan hücreleri ve impulslar rotada yumuşak hızlanma/yavaşlama ile ilerliyor, arkalarında gradyan ışıma taşıyor.
+- **Anatomi detayı:** Akciğerler lob ve fissür çizgileriyle, beyin girus/sulkus, beyincik ve beyin sapıyla, karaciğer iki lob ve safra kesesiyle, mide büyük/küçük kurvatur ve ruga kıvrımlarıyla, ince bağırsak gerçek kıvrımlarla, böbrek medulla piramitleriyle, iskelet klavikula, sternum, gerçek kaburga yayları, pelvis kanatları ve omur gövdeleriyle, deri ise stratum korneum, dermal papilla, kıl folikülü, kılcal ilmek ve ter bezi kangalıyla çizildi.
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Dolaşım ve solunum sistemleri 1280 px genişlikte tarayıcıda açılıp ekran görüntüsüyle kontrol edildi; gradyanlar, lob/fissür çizgileri ve yumuşak boşluk gölgesi doğru görünüyor.
