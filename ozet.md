@@ -187,3 +187,11 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Videolar sadeleştirildi:** Ders ekranında video varken alttaki eski etkileşimli sahne ve oynatıcı kontrolleri gizleniyor.
 - **Doğrulama:** 15 ders videosu yeni slayt ve ses ayarlarıyla yeniden üretildi; `npm run build` ✅, `npm run lint` **0 hata**, birim testleri **13/13 geçti**.
 - **Doğrulama:** Geçici taşınabilir Node + TypeScript 7 kurularak `npm run build` başarıyla tamamlandı (1.739 modül). `npm run lint` çıktısında bu değişikliklerden kaynaklanan **0 hata** var; kalan 29 hata önceden var olan `Cell3DLab.tsx`, `CellDivisionLab.tsx` ve arşiv klasöründeki dosyalara ait.
+
+---
+
+## 17. Vercel Otomatik Yayın: GitHub Deposu Bağlantısı (2026-12-23)
+- **Sorun:** Proje yalnızca `vercel deploy --token` ile elle yayınlanıyordu; GitHub deposu (ATAOYUNGAMER/BioVerse) Vercel projesine bağlı değildi ve her yayın elle yapılmak zorundaydı.
+- **Çözüm:** Vercel GitHub uygulaması GitHub hesabına kuruldu ve proje depoya `POST /v9/projects/{id}/link` ile bağlandı. Proje kaydında `link.type = github`, `link.repo = BioVerse`, `link.org = ATAOYUNGAMER`, `productionBranch = main` görünüyor.
+- **Sonuç:** `main` dalına yapılan her `git push` artık production yayını tetikliyor; önizleme dalları ve PR'lar da Vercel'in kendi önizleme yayınlarını üretiyor. Elle token kullanımı gerekmiyor.
+- **Doğrulama:** Bağlantı sonrası `main` dalına yapılan push ile `source: git` bir production yayını oluştu ve `https://bioverse-source1rr.vercel.app` adresi bu yayına yönlendi.
