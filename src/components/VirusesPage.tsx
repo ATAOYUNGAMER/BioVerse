@@ -190,13 +190,13 @@ export const VirusesPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('viruses', null)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-purple-500/60 transition"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.06] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-purple-500/60 transition"
         >
           <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
           {t('common.back')}
         </button>
 
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
+        <div className="bio-card rounded-[2rem] sm:rounded-[2.4rem] overflow-hidden shadow-xs">
           <div className="grid grid-cols-1 md:grid-cols-12">
             {activeVirus.image ? (
               <div className="md:col-span-5 bg-slate-950">
@@ -248,7 +248,7 @@ export const VirusesPage: React.FC = () => {
         </div>
 
         {/* Living Status Scientific Debate Banner */}
-        <div className="rounded-2xl border border-purple-200 dark:border-purple-900/60 bg-purple-50/70 dark:bg-purple-950/30 p-5">
+        <div className="rounded-[1.8rem] sm:rounded-[2.2rem] border border-purple-500/20 dark:border-purple-400/20 bg-purple-500/[0.06] dark:bg-purple-500/[0.08] p-5 sm:p-6">
           <h2 className="text-sm font-bold text-purple-900 dark:text-purple-200 flex items-center gap-2 mb-1.5">
             <ShieldAlert className="w-4 h-4" />
             {t('viruses.livingDebate')}
@@ -266,7 +266,7 @@ export const VirusesPage: React.FC = () => {
             { k: loc({ tr: 'Cins', en: 'Genus'}), v: activeVirus.taxonomy.genus },
             { k: loc({ tr: 'Kapsit Simetrisi', en: 'Capsid Symmetry'}), v: loc(activeVirus.capsidSymmetry) },
           ].map((x) => (
-            <div key={x.k} className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5">
+            <div key={x.k} className="rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-3.5">
               <div className="text-[11px] font-mono text-slate-500">{x.k}</div>
               <div className="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">{x.v}</div>
             </div>
@@ -274,7 +274,7 @@ export const VirusesPage: React.FC = () => {
         </div>
 
         {/* Live NCBI Virology Verification */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+        <div className="bio-card rounded-[2rem] sm:rounded-[2.4rem] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
               {loc({ tr: 'Canlı NCBI Viroloji Taksonomi Doğrulaması', en: 'Live NCBI Virology Taxonomy Lookup' })}
@@ -283,7 +283,7 @@ export const VirusesPage: React.FC = () => {
               type="button"
               onClick={() => verifyVirusNcbi(activeVirus)}
               disabled={ncbiState.loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bio-cta text-white text-xs font-semibold disabled:opacity-60"
             >
               {ncbiState.loading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               {loc({ tr: 'NCBI’da Doğrula', en: 'Verify on NCBI' })}
@@ -291,7 +291,7 @@ export const VirusesPage: React.FC = () => {
           </div>
           {ncbiState.error && <p className="text-xs text-rose-500">{ncbiState.error}</p>}
           {ncbiState.taxId && (
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+            <div className="rounded-[1.3rem] bg-white/50 dark:bg-white/[0.04] border border-slate-900/[0.06] dark:border-white/10 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="font-mono font-bold text-purple-600 dark:text-purple-400">TaxID {ncbiState.taxId}</span>{' '}
                 · {ncbiState.scientificName} ({ncbiState.division || 'Viruses'})
@@ -328,7 +328,7 @@ export const VirusesPage: React.FC = () => {
             { title: t('organisms.ecology'), body: loc(activeVirus.ecologicalRole) },
             { title: t('viruses.researchHistory'), body: loc(activeVirus.researchHistory) },
           ].map((b) => (
-            <article key={b.title} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+            <article key={b.title} className="bio-card rounded-[2rem] sm:rounded-[2.4rem] p-5">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2">{b.title}</h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{b.body}</p>
             </article>
@@ -342,20 +342,26 @@ export const VirusesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-16">
-      <div className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] px-5 sm:px-7 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-extrabold bio-text-gradient tracking-tight">
+      <div className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-wrap items-center justify-between gap-5">
+        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-purple-500/20" aria-hidden="true" />
+        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-indigo-500/15" aria-hidden="true" />
+        <div className="relative">
+          <span className="bio-chip mb-2.5">
+            <ShieldAlert className="w-3 h-3" />
+            {loc({ tr: 'Viroloji atlası', en: 'Virology atlas' })}
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold bio-text-gradient tracking-tight leading-[1.08]">
             {t('viruses.title')}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{t('viruses.subtitle')}</p>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl leading-relaxed">{t('viruses.subtitle')}</p>
         </div>
-        <span className="bio-chip tabular-nums">
+        <span className="bio-chip relative tabular-nums">
           {VIRUSES.length} ICTV · {loc({ tr: '7 Baltimore Grubu', en: '7 Baltimore Groups'})}
         </span>
       </div>
 
       {/* Collapsible Baltimore Classification Matrix */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+      <div className="bio-card rounded-[2rem] sm:rounded-[2.4rem] overflow-hidden">
         <button
           type="button"
           onClick={() => setShowBaltimoreRef((v) => !v)}
@@ -404,10 +410,10 @@ export const VirusesPage: React.FC = () => {
               key={gf.id}
               type="button"
               onClick={() => setGenomeFilter(gf.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition inline-flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5 ${
                 active
-                  ? 'border-purple-600 bg-purple-600 text-white font-semibold'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-purple-400'
+                  ? 'bio-cta border-transparent text-white font-semibold'
+                  : 'border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 hover:border-purple-400'
               }`}
             >
               <span>{gf.id === 'all' ? t('common.all') : gf.label}</span>
@@ -428,14 +434,14 @@ export const VirusesPage: React.FC = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={loc({ tr: 'Virüs, familya veya konakçı ara...', en: 'Search virus, family, or host...' })}
-            className="w-full ps-10 pe-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white"
+            className="w-full ps-10 pe-4 py-2.5 rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.06] text-xs text-slate-900 dark:text-white"
           />
         </div>
         <div className="md:col-span-2">
           <select
             value={envelopeFilter}
             onChange={(e) => setEnvelopeFilter(e.target.value as EnvelopeFilter)}
-            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200"
+            className="w-full px-3 py-2 rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] text-xs text-slate-700 dark:text-slate-200"
           >
             <option value="all">{loc({ tr: 'Zarf: Tümü', en: 'Envelope: All' })}</option>
             <option value="enveloped">{envelopedLabel}</option>
@@ -446,7 +452,7 @@ export const VirusesPage: React.FC = () => {
           <select
             value={hostFilter}
             onChange={(e) => setHostFilter(e.target.value as HostFilter)}
-            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200"
+            className="w-full px-3 py-2 rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] text-xs text-slate-700 dark:text-slate-200"
           >
             <option value="all">{loc({ tr: 'Konakçı: Tümü', en: 'Host Range: All' })}</option>
             <option value="human">{loc({ tr: 'İnsan', en: 'Human' })}</option>
@@ -460,7 +466,7 @@ export const VirusesPage: React.FC = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortKey)}
-            className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-200"
+            className="w-full px-2.5 py-2 rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] text-xs text-slate-700 dark:text-slate-200"
           >
             <option value="popular">{loc({ tr: 'Öne Çıkan', en: 'Prominence' })}</option>
             <option value="az">A → Z</option>
@@ -486,7 +492,7 @@ export const VirusesPage: React.FC = () => {
             key={v.id}
             type="button"
             onClick={() => navigate('viruses', v.id)}
-            className="text-start rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:border-purple-500/60 hover:shadow-md transition flex flex-col justify-between"
+            className="text-start bio-card bio-lift overflow-hidden rounded-[2rem] flex flex-col justify-between"
           >
             {v.image ? (
               <img
@@ -532,7 +538,7 @@ export const VirusesPage: React.FC = () => {
             type="button"
             disabled={safePage <= 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40"
+            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.06] text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40"
           >
             <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
             {t('common.previous')}
@@ -544,7 +550,7 @@ export const VirusesPage: React.FC = () => {
             type="button"
             disabled={safePage >= totalPages}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40"
+            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.06] text-xs font-medium text-slate-700 dark:text-slate-200 disabled:opacity-40"
           >
             {t('common.next')}
             <ChevronRight className="w-4 h-4 rtl:rotate-180" />

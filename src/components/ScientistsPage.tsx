@@ -84,14 +84,14 @@ const ScientistCard: React.FC<{
       onClick={onToggle}
       aria-expanded={expanded}
       data-scientist-id={scientist.id}
-      className={`group text-start rounded-2xl border bg-white dark:bg-slate-900 p-4 sm:p-5 transition flex flex-col gap-2.5 sm:gap-3 ${
+      className={`group text-start bio-card bio-lift rounded-[1.8rem] sm:rounded-[2rem] p-4 sm:p-5 flex flex-col gap-2.5 sm:gap-3 ${
         expanded
-          ? 'border-emerald-500/70 shadow-lg ring-1 ring-emerald-500/20 sm:col-span-2 lg:col-span-3'
-          : 'border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 hover:shadow-lg'
+          ? 'ring-2 ring-emerald-500/45 sm:col-span-2 lg:col-span-3'
+          : ''
       }`}
     >
       <div className="flex items-center gap-3">
-        <span className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${avatarGradient(scientist.id)} text-white font-black text-sm grid place-items-center shrink-0`}>
+        <span className={`w-12 h-12 rounded-[1.1rem] bg-gradient-to-br ${avatarGradient(scientist.id)} text-white font-black text-sm grid place-items-center shrink-0`}>
           {initials(scientist.name)}
         </span>
         <div className="min-w-0 flex-1">
@@ -312,16 +312,17 @@ export const ScientistsPage: React.FC = () => {
   const visibleCount = grouped.reduce((sum, group) => sum + group.items.length, 0);
 
   const sidebarItemClass = (selected: boolean) =>
-    `group flex items-center gap-2.5 text-start rounded-lg px-3 py-2.5 transition-colors shrink-0 xl:shrink ${
+    `group flex items-center gap-2.5 text-start rounded-[1.1rem] px-3 py-2.5 transition-all shrink-0 xl:shrink ${
       selected
-        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+        ? 'bio-cta text-white'
         : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
     }`;
 
   return (
     <div className="space-y-5 pb-16">
-      <header className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] p-6 sm:p-8">
-        <div className="bio-orb -top-24 -end-16 w-72 h-72 bg-blue-400/15" aria-hidden="true" />
+      <header className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9">
+        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-blue-500/20" aria-hidden="true" />
+        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-emerald-500/15" aria-hidden="true" />
         <div className="relative">
           <span className="bio-chip">
             {loc({ tr: 'Bilim tarihi ve insanları', en: 'History & people of science' })}
@@ -348,7 +349,7 @@ export const ScientistsPage: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={loc({ tr: 'Bilim insanı veya çalışma alanı ara…', en: 'Search a scientist or field…' })}
-              className="w-full rounded-xl bg-white/70 dark:bg-white/5 border border-white/10 ps-10 pe-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/40"
+              className="w-full rounded-full bg-white/80 dark:bg-white/[0.06] border border-slate-900/[0.08] dark:border-white/10 ps-10 pe-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-blue-500/50 focus:ring-4 focus:ring-blue-500/10 transition"
             />
           </div>
         </div>
@@ -434,7 +435,7 @@ export const ScientistsPage: React.FC = () => {
           ))}
 
           {visibleCount === 0 && (
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">
+            <div className="bio-card rounded-[2rem] sm:rounded-[2.4rem] p-8 text-center text-sm text-slate-500">
               {loc({ tr: 'Aramanla eşleşen bilim insanı bulunamadı.', en: 'No scientist matched your search.' })}
             </div>
           )}

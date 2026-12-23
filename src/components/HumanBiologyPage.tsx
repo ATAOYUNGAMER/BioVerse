@@ -184,22 +184,28 @@ export const HumanBiologyPage: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-16">
-      <div className="bio-card relative overflow-hidden rounded-[2rem] sm:rounded-[2.6rem] px-5 sm:px-7 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold bio-text-gradient tracking-tight">
+      <div className="bio-card relative overflow-hidden rounded-[2.4rem] sm:rounded-[3rem] px-5 sm:px-8 lg:px-10 py-7 sm:py-9 flex flex-wrap items-center justify-between gap-5">
+        <div className="bio-orb -top-24 -end-16 h-72 w-72 bg-rose-500/20" aria-hidden="true" />
+        <div className="bio-orb -bottom-28 -start-16 h-72 w-72 bg-orange-400/15" aria-hidden="true" />
+        <div className="relative">
+          <span className="bio-chip mb-2.5">
+            <Activity className="w-3 h-3" />
+            {loc({ tr: 'İnsan vücudu atlası', en: 'Human body atlas' })}
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold bio-text-gradient tracking-tight leading-[1.08]">
             {t('human.title')}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">{t('human.subtitle')}</p>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-3xl leading-relaxed">{t('human.subtitle')}</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1">
+        <div className="relative flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-full border border-slate-900/[0.08] dark:border-white/10 bg-white/70 dark:bg-white/[0.06] backdrop-blur-xl p-1 shadow-xs">
             <button
               type="button"
               onClick={() => setViewMode('systems')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 viewMode === 'systems'
-                  ? 'bg-slate-900 dark:bg-rose-600 text-white'
+                  ? 'bio-cta text-white'
                   : 'text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -211,7 +217,7 @@ export const HumanBiologyPage: React.FC = () => {
               onClick={() => setViewMode('layered')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 viewMode === 'layered'
-                  ? 'bg-slate-900 dark:bg-rose-600 text-white'
+                  ? 'bio-cta text-white'
                   : 'text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -223,7 +229,7 @@ export const HumanBiologyPage: React.FC = () => {
       </div>
 
       {viewMode === 'layered' ? (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-5 shadow-xs">
+        <div className="bio-card rounded-[2rem] sm:rounded-[2.4rem] p-5 sm:p-7 space-y-5 shadow-xs">
           {/* Presets & Layer Toggle Strip */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -231,28 +237,28 @@ export const HumanBiologyPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveLayers(LAYER_OPTIONS.map((l) => l.id))}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-emerald-600 text-white"
+                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bio-cta text-white"
                 >
                   {loc({ tr: 'Tüm 9 Katman', en: 'All 9 Layers' })}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveLayers(['skeletal', 'circulatory', 'respiratory'])}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-rose-400"
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-rose-400"
                 >
                   {loc({ tr: 'Göğüs Çekirdeği (Kalp+Akciğer)', en: 'Thoracic Core' })}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveLayers(['skeletal', 'nervous', 'circulatory'])}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-rose-400"
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-rose-400"
                 >
                   {loc({ tr: 'Nörovasküler Ekseni', en: 'Neurovascular Axis' })}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveLayers(['skin', 'digestive', 'reproductive', 'lymphatic'])}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-rose-400"
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-rose-400"
                 >
                   {loc({ tr: 'Karın & İç Organlar', en: 'Visceral Organs' })}
                 </button>
@@ -260,7 +266,7 @@ export const HumanBiologyPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAtlasLabels((v) => !v)}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200"
               >
                 {t('common.annotations')}: {showAtlasLabels ? 'ON' : 'OFF'}
               </button>
@@ -274,10 +280,10 @@ export const HumanBiologyPage: React.FC = () => {
                     key={layer.id}
                     type="button"
                     onClick={() => toggleLayer(layer.id)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition ${
                       active
-                        ? 'border-slate-800 dark:border-rose-500 bg-slate-900/5 dark:bg-rose-950/40 text-slate-900 dark:text-white font-semibold'
-                        : 'border-slate-200 dark:border-slate-800 text-slate-400'
+                        ? 'border-rose-500/60 bg-rose-500/10 dark:bg-rose-500/15 text-slate-900 dark:text-white font-semibold'
+                        : 'border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] text-slate-400'
                     }`}
                   >
                     <span className={`w-2.5 h-2.5 rounded-full ${layer.color} ${active ? 'opacity-100' : 'opacity-35'}`} />
@@ -289,7 +295,7 @@ export const HumanBiologyPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div className="lg:col-span-7 aspect-[10/7] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
+            <div className="lg:col-span-7 aspect-[10/7] rounded-[1.6rem] overflow-hidden border border-slate-900/[0.06] dark:border-white/10">
               <LayeredHumanAnatomySvg
                 activeLayers={activeLayers}
                 selectedOrganKey={selectedAtlasOrgan}
@@ -317,10 +323,10 @@ export const HumanBiologyPage: React.FC = () => {
                           setActiveLayers((prev) => [...prev, org.layer]);
                         }
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
                         sel
-                          ? 'border-amber-500 bg-amber-500 text-slate-950'
-                          : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200'
+                          ? 'border-amber-400 bg-amber-400 text-slate-950 shadow-xs'
+                          : 'border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-amber-400/60'
                       }`}
                     >
                       {loc(org.name).split(' (')[0]}
@@ -329,7 +335,7 @@ export const HumanBiologyPage: React.FC = () => {
                 })}
               </div>
 
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-3">
+              <div className="rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-4 space-y-3">
                 <div>
                   <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     {activeAtlasOrganCard.latinName}
@@ -337,11 +343,11 @@ export const HumanBiologyPage: React.FC = () => {
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-0.5">
                     {loc(activeAtlasOrganCard.name)}
                   </h3>
-                  <div className="mt-2 inline-block px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-900 dark:text-white">
+                  <div className="mt-2 inline-block px-3 py-1 rounded-full bg-white/60 dark:bg-white/[0.06] border border-slate-900/[0.08] dark:border-white/10 text-xs font-semibold text-slate-900 dark:text-white">
                     {activeAtlasOrganCard.metric}
                   </div>
                 </div>
-                <details className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3 text-xs">
+                <details className="rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-3 text-xs">
                   <summary className="cursor-pointer font-semibold text-slate-800 dark:text-slate-200 select-none">
                     {loc({ tr: 'Detaylı Yapı ve Görev Bilgisi', en: 'Detailed Structure & Function' })}
                   </summary>
@@ -379,16 +385,16 @@ export const HumanBiologyPage: React.FC = () => {
                   key={sys.id}
                   type="button"
                   onClick={() => navigate('human-biology', sys.id)}
-                  className={`text-start px-3 py-2.5 rounded-xl border text-xs transition ${
+                  className={`text-start px-3.5 py-2.5 rounded-[1.2rem] border text-xs transition ${
                     active
-                      ? 'border-slate-900 dark:border-rose-500 bg-slate-900 dark:bg-rose-600 text-white shadow-sm font-semibold'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/70'
+                      ? 'bio-cta border-transparent text-white shadow-sm font-semibold'
+                      : 'border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-rose-400/50'
                   }`}
                 >
                   <div className="truncate font-semibold">{loc(sys.name)}</div>
                   <div
                     className={`text-[10px] font-mono italic truncate mt-0.5 ${
-                      active ? 'text-slate-300 dark:text-rose-100' : 'text-slate-400 dark:text-slate-500'
+                      active ? 'text-white/80' : 'text-slate-400 dark:text-slate-500'
                     }`}
                   >
                     {sys.latinName}
@@ -399,7 +405,7 @@ export const HumanBiologyPage: React.FC = () => {
           </div>
 
           {/* Active System Detail & Anatomical Simulation */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-5 shadow-xs">
+          <div className="bio-card rounded-[2rem] sm:rounded-[2.4rem] p-5 sm:p-7 space-y-5 shadow-xs">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
               <div className="space-y-1.5 max-w-3xl">
                 <div className="text-xs font-mono italic text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
@@ -441,7 +447,7 @@ export const HumanBiologyPage: React.FC = () => {
 
               {/* Interactive Organ Inspector */}
               <div className="lg:col-span-5 xl:col-span-4 space-y-4">
-                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 p-4 space-y-3.5">
+                <div className="rounded-[1.6rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-4 space-y-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
                       {t('human.selectOrgan')}
@@ -459,10 +465,10 @@ export const HumanBiologyPage: React.FC = () => {
                           key={org.id}
                           type="button"
                           onClick={() => setSelectedOrganId(org.id)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
                             sel
-                              ? 'border-amber-500 bg-amber-500 text-slate-950 font-semibold shadow-xs'
-                              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                              ? 'border-amber-400 bg-amber-400 text-slate-950 font-semibold shadow-xs'
+                              : 'border-slate-900/[0.08] dark:border-white/10 bg-white/60 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-amber-400/60'
                           }`}
                         >
                           {loc(org.name)}
@@ -488,7 +494,7 @@ export const HumanBiologyPage: React.FC = () => {
                       </div>
 
                       {/* Key Physiological Metric */}
-                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 flex items-center justify-between gap-2">
+                      <div className="rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] px-3 py-2 flex items-center justify-between gap-2">
                         <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           {loc({ tr: 'Fizyolojik Ölçüm', en: 'Key Metric'})}
                         </span>
@@ -499,7 +505,7 @@ export const HumanBiologyPage: React.FC = () => {
 
                       <div className="space-y-2.5 text-xs">
                         {activeOrgan.location && (
-                          <div className="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/70 p-2.5">
+                          <div className="rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-2.5">
                             <div className="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200 mb-0.5">
                               <MapPin className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
                               {t('human.organLocation')}
@@ -508,7 +514,7 @@ export const HumanBiologyPage: React.FC = () => {
                           </div>
                         )}
 
-                        <div className="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/70 p-2.5">
+                        <div className="rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-2.5">
                           <div className="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200 mb-0.5">
                             <Microscope className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             {t('human.organRole')}
@@ -517,7 +523,7 @@ export const HumanBiologyPage: React.FC = () => {
                         </div>
 
                         {activeOrgan.structure && (
-                          <div className="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/70 p-2.5">
+                          <div className="rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-2.5">
                             <div className="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200 mb-0.5">
                               <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                               {t('human.organStructure')}
@@ -527,7 +533,7 @@ export const HumanBiologyPage: React.FC = () => {
                         )}
 
                         {activeOrgan.systemRelation && (
-                          <div className="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/70 p-2.5">
+                          <div className="rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] p-2.5">
                             <div className="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200 mb-0.5">
                               <Network className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                               {t('human.organRelation')}
@@ -539,7 +545,7 @@ export const HumanBiologyPage: React.FC = () => {
                         )}
 
                         {activeOrgan.scientificNote && (
-                          <div className="rounded-xl border border-rose-200/70 dark:border-rose-900/50 bg-rose-50/60 dark:bg-rose-950/20 p-2.5">
+                          <div className="rounded-[1.3rem] border border-rose-500/25 dark:border-rose-400/20 bg-rose-500/[0.06] dark:bg-rose-500/[0.08] p-2.5">
                             <div className="flex items-center gap-1.5 font-semibold text-rose-800 dark:text-rose-300 mb-0.5">
                               <Sparkles className="w-3.5 h-3.5 shrink-0" />
                               {t('human.organScience')}
@@ -559,7 +565,7 @@ export const HumanBiologyPage: React.FC = () => {
                   {activeSystem.physiologyFacts.map((fact, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 flex items-center justify-between gap-2"
+                      className="rounded-[1.3rem] border border-slate-900/[0.06] dark:border-white/10 bg-white/50 dark:bg-white/[0.04] px-3.5 py-2.5 flex items-center justify-between gap-2"
                     >
                       <span className="text-xs text-slate-600 dark:text-slate-300">{loc(fact.label)}</span>
                       <span className="text-xs font-mono font-bold text-slate-900 dark:text-white tabular-nums text-end">
