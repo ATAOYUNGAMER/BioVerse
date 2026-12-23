@@ -39,7 +39,6 @@ import {
   validateWrittenExamPaper,
 } from './grade9Engine.ts';
 import { buildSearchIndex, findTaxonomyPath, normalizeSearchText, searchBioverse } from './searchEngine.ts';
-import { buildSourceZipBuffer, crc32 } from './sourceZip.ts';
 import { DEFAULT_GRADE9_PROGRESS, DEFAULT_USER_SETTINGS } from './storage.ts';
 import {
   collectSpeciesUnderNode,
@@ -422,20 +421,4 @@ test('Bilingual i18n audit verifies 100% UI key coverage for Turkish and English
   assert.equal(isNonTranslatable('Escherichia coli'), false);
 });
 
-test('Source code ZIP packager builds a valid PKZIP archive excluding secrets and build artifacts', () => {
-  assert.equal(crc32(Buffer.from('123456789', 'utf-8')), 0xcbf43926);
-
-  const { buffer, fileCount } = buildSourceZipBuffer(process.cwd());
-  assert.ok(fileCount >= 30, `Expected >= 30 project files in source ZIP, got ${fileCount}`);
-  assert.equal(buffer.subarray(0, 4).readUInt32LE(0), 0x04034b50, 'ZIP must start with local file header PK\\x03\\x04');
-  assert.equal(buffer.subarray(buffer.length - 22, buffer.length - 18).readUInt32LE(0), 0x06054b50, 'ZIP must end with EOCD signature');
-
-  const textView = buffer.toString('latin1');
-  assert.ok(textView.includes('bioverse-source/package.json'), 'package.json must be included');
-  assert.ok(textView.includes('bioverse-source/src/App.tsx'), 'src/App.tsx must be included');
-  assert.ok(textView.includes('bioverse-source/server.ts'), 'server.ts must be included');
-  assert.equal(textView.includes('bioverse-source/.env\0'), false);
-  assert.equal(textView.includes('node_modules/'), false);
-  assert.equal(textView.includes('dist/'), false);
-});
 

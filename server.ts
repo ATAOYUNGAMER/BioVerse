@@ -3,7 +3,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
-import { buildSourceZipBuffer } from './src/utils/sourceZip.ts';
 import { buildBiyoAiSystemInstruction } from './src/utils/biyoAi.ts';
 import { lookupGbif, lookupNcbi } from './src/utils/taxonomyLookup.ts';
 import { handleBiyoAiRequest } from './src/utils/biyoAiServer.ts';
@@ -30,29 +29,6 @@ app.get('/api/health', (_req, res) => {
     aiTranslationAvailable: Boolean(process.env.GEMINI_API_KEY),
     biyoAiAvailable: Boolean(process.env.GEMINI_API_KEY),
   });
-});
-
-let cachedSourceZip: { buffer: Buffer; fileCount: number; builtAt: number } | null = null;
-// Keep the archive fresh: it must always reflect the latest source edits.
-const SOURCE_ZIP_CACHE_MS = 10_000;
-
-app.get('/api/download-source', (_req, res) => {
-  try {
-    const now = Date.now();
-    if (!cachedSourceZip || now - cachedSourceZip.builtAt > SOURCE_ZIP_CACHE_MS) {
-      const built = buildSourceZipBuffer(__dirname);
-      cachedSourceZip = { ...built, builtAt: now };
-    }
-    res.setHeader('Content-Type', 'application/zip');
-    res.setHeader('Content-Disposition', 'attachment; filename="bioverse-kaynak-kodlari.zip"');
-    res.setHeader('Content-Length', String(cachedSourceZip.buffer.length));
-    res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    return res.status(200).send(cachedSourceZip.buffer);
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : 'Source archive could not be generated';
-    return res.status(500).json({ error: msg });
-  }
 });
 
 // Return full cached translation map for a language (instant hydration on language switch)

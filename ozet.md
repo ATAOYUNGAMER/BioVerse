@@ -322,3 +322,12 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Değişiklik ([App.tsx](src/App.tsx)):** Alt bilgideki "Kaynak kodlarını indir" düğmesi kaldırıldı. Artık kullanılmayan `downloadingSource` durumu, `fetchZipBlob`, `saveBlob`, `handleDownloadSource` işlevleri, `Download` simgesi ve `useState` importu silindi. Alt bilgide marka ve "Latince taksonomi ve SI birimleri korunur." metni kaldı.
 - **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Yerelde tarayıcıda kontrol: alt bilgide düğme sayısı 0, sayfada "kaynak" metni yok.
 - **Not:** Sunucudaki `/api/download-source` ucu ve derleme sırasında üretilen `public/bioverse-kaynak-kodlari.zip` duruyor. Artık arayüzden çağrılmıyor; istenirse ayrı bir işte kaldırılabilir.
+
+---
+
+## 31. Kullanılmayan Kaynak ZIP Kodu Silindi (2026-12-23)
+- **İstek:** Kullanılmayan `/api/download-source` ucu ve derlemede üretilen 8,36 MB'lık `public/bioverse-kaynak-kodlari.zip` silinsin.
+- **Silinen dosyalar:** `src/utils/sourceZip.ts` (ZIP paketleyici), `public/bioverse-kaynak-kodlari.zip` (8,77 MB).
+- **Temizlenen kod:** `server.ts` içindeki `/api/download-source` ucu ve `cachedSourceZip` önbelleği; `vite.config.ts` içindeki `generateSourceZip` eklentisi; `src/utils/bioverse.test.ts` içindeki ZIP testi ve `sourceZip` importu.
+- **Kazanç:** Her `npm run dev` ve `npm run build` sırasında 385 dosyadan 8,36 MB ZIP üretimi bitti. Depo 8,77 MB küçüldü. Dev sunucusu açılışı da hızlandı.
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Derleme sonrası `public/` ve `dist/` içinde ZIP yok. Kodda `download-source`, `sourceZip` veya `kaynak-kodlari.zip` referansı kalmadı. `/api/health` çalışıyor, `/api/download-source` artık 404.
