@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Download, Loader2 } from 'lucide-react';
+import React from 'react';
+import { Loader2 } from 'lucide-react';
 import { BiochemistryPage } from './components/BiochemistryPage';
 import { DomainsPage } from './components/DomainsPage';
 import { EvolutionPage } from './components/EvolutionPage';
@@ -22,61 +22,7 @@ import { BiyoAiPage } from './components/BiyoAiPage';
 import { BiyoAiFloating } from './components/BiyoAiFloating';
 
 const BioverseShell: React.FC = () => {
-  const { activeSection, toast, lang, isRtl, aiTranslating, settings, t, loc, showToast } = useBioverse();
-  const [downloadingSource, setDownloadingSource] = useState(false);
-
-  const fetchZipBlob = async (url: string): Promise<Blob> => {
-    const response = await fetch(url, { cache: 'no-store' });
-    const contentType = response.headers.get('content-type') ?? '';
-    if (!response.ok || !contentType.includes('zip')) {
-      throw new Error(`${url} → HTTP ${response.status} (${contentType || 'bilinmeyen içerik'})`);
-    }
-    const blob = await response.blob();
-    if (blob.size === 0) throw new Error('Boş arşiv');
-    return blob;
-  };
-
-  const saveBlob = (blob: Blob, filename: string) => {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  };
-
-  const handleDownloadSource = async () => {
-    if (downloadingSource) return;
-    setDownloadingSource(true);
-    try {
-      let blob: Blob;
-      try {
-        blob = await fetchZipBlob('/api/download-source');
-      } catch {
-        // Static hosting fallback: the archive generated at build time.
-        blob = await fetchZipBlob('/bioverse-kaynak-kodlari.zip');
-      }
-      saveBlob(blob, 'bioverse-kaynak-kodlari.zip');
-      showToast(
-        loc({
-          tr: 'Kaynak kodları (.zip) indiriliyor.',
-          en: 'Downloading source code (.zip).',
-        }),
-      );
-    } catch {
-      showToast(
-        loc({
-          tr: 'Kaynak arşivi şu anda indirilemiyor; lütfen daha sonra tekrar deneyin.',
-          en: 'The source archive is unavailable right now; please try again later.',
-        }),
-      );
-    } finally {
-      setDownloadingSource(false);
-    }
-  };
+  const { activeSection, toast, lang, isRtl, aiTranslating, settings, t, loc } = useBioverse();
 
   const renderSection = () => {
     switch (activeSection) {
@@ -170,23 +116,6 @@ const BioverseShell: React.FC = () => {
               <span className="hidden lg:inline text-slate-500 dark:text-slate-400">
                 {loc({ tr: 'Latince taksonomi ve SI birimleri korunur.', en: 'Latin taxonomy and SI units are preserved.' })}
               </span>
-              <button
-                type="button"
-                onClick={handleDownloadSource}
-                disabled={downloadingSource}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-900/10 dark:border-white/12 bg-white/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-100 hover:border-blue-500/50 hover:text-blue-700 dark:hover:text-blue-200 hover:shadow-[0_14px_30px_-18px_rgba(37,99,235,0.7)] font-semibold transition-all disabled:opacity-60 cursor-pointer"
-              >
-                {downloadingSource ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <Download className="w-3.5 h-3.5" />
-                )}
-                <span>
-                  {downloadingSource
-                    ? loc({ tr: 'Hazırlanıyor...', en: 'Preparing...' })
-                    : loc({ tr: 'Kaynak kodlarını indir', en: 'Download source code' })}
-                </span>
-              </button>
             </div>
           </div>
         </footer>

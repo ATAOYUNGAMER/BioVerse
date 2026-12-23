@@ -314,3 +314,11 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Kontrol:** `git fetch origin main`, ardından `HEAD` ile `origin/main` karşılaştırıldı → `f28f67f` = `f28f67f`, ileri/geri fark 0/0. İzlenmeyen dosya yok.
 - **Tek fark:** `data/i18n-cache/tr.json` yerelde değişmişti (test sırasında bir yeni çeviri girdisi yazıldı). Bu dosya depoda izleniyor, bu yüzden commit edildi.
 - **Sonuç:** Commit `8cb6650` push edildi. `HEAD` = `origin/main` = `8cb6650`. Çalışma ağacı temiz. Yayın adresi `https://bioverse-source1rr.vercel.app/` → HTTP 200.
+
+---
+
+## 30. Alt Bilgideki "Kaynak Kodlarını İndir" Bölümü Kaldırıldı (2026-12-23)
+- **İstek:** Sitenin alt tarafındaki kaynak kodları kısmı silinsin.
+- **Değişiklik ([App.tsx](src/App.tsx)):** Alt bilgideki "Kaynak kodlarını indir" düğmesi kaldırıldı. Artık kullanılmayan `downloadingSource` durumu, `fetchZipBlob`, `saveBlob`, `handleDownloadSource` işlevleri, `Download` simgesi ve `useState` importu silindi. Alt bilgide marka ve "Latince taksonomi ve SI birimleri korunur." metni kaldı.
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Yerelde tarayıcıda kontrol: alt bilgide düğme sayısı 0, sayfada "kaynak" metni yok.
+- **Not:** Sunucudaki `/api/download-source` ucu ve derleme sırasında üretilen `public/bioverse-kaynak-kodlari.zip` duruyor. Artık arayüzden çağrılmıyor; istenirse ayrı bir işte kaldırılabilir.
