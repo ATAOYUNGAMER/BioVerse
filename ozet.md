@@ -242,3 +242,13 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Bulunan hata:** Mitokondri yanıtında “kas ve sinir hücreleri gibi çok enerji gerektiren organellerde sayıları çok daha fazladır” yazdı; doğrusu “hücrelerde” olmalı. Bu bir terim karışması.
 - **Düzeltme:** Sistem talimatına 8. TERİM KURALI eklendi: hücre ile organel sözcükleri karıştırılmaz, organelin bol bulunduğu doku veya hücre türü yazılır. Eski 8. kural 9. YAZIM KURALI oldu ([biyoAi.ts](src/utils/biyoAi.ts)).
 - **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Yayın sonrası aynı soru yeniden denendi.
+
+---
+
+## 23. Biyo AI Yanıt Süreleri ve Yedek Yol Hızlandırması (2026-12-23)
+- **Ölçüm (yayın, ana yol):** Kısa biyoloji 1,9 s; matematik 2,6–2,8 s; site rehberi 4,9 s; uzun biyoloji 4,2 s. Ana yol (Gemini) 1–5 s arasında.
+- **8 saniyeyi aşan durum:** Yalnızca Gemini anahtarı çalışmadığında (kota doldu, anahtar geçersiz, kesinti) devreye giren anahtarsız ücretsiz uçlar. Aynı istemle ölçüm: kilo 23,3 s, apiaifree 10,2 s. Neden: ücretsiz uçların token üretimi yavaş; yanıt uzun oldukça süre doğrusal artıyor. Ayrıca iki OVH gpt-oss ucu sürekli 429 (hız sınırı), qwen ucu sık sık 400 döndü.
+- **İyileştirme 1 – paralel yedek:** `generateWithKeyless` artık uçları sırayla değil paralel dener. Her uç kendi sırasına göre 300 ms arayla başlar, ilk başarılı yanıt kazanır ve diğer istekler `AbortController` ile iptal edilir. Yavaş bir uç artık diğerlerini bekletmez.
+- **İyileştirme 2 – sıralama:** Uçlar ölçülen hıza göre sıralandı: kilo-auto-free, apiaifree, ovh-qwen3.8-27b, ovh-gpt-oss-120b, ovh-gpt-oss-20b.
+- **İyileştirme 3 – kısa yanıt:** Yedek yolda isteme “KISA YANIT KURALI” eklendi ve `max_tokens` 1400/1800 → 550/800 düşürüldü. Uzun yanıt süresi yarıya yakın kısaldı.
+- **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Bozuk anahtarla 4 soru: 5,9 s / 7,4 s / 4,6 s / 11,3 s (öncesi 6,6 / 12,1 / 3,4 / 12,5). Yanıtlar doğru, `$` yok.

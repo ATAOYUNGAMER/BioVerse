@@ -42,14 +42,10 @@ interface KeylessProvider {
  * Anahtar gerektirmeyen, OpenAI uyumlu ücretsiz sohbet uçları.
  * Gemini anahtarları çalışmadığında (kota, geçersiz anahtar, kesinti) sırayla denenir.
  * Her birinin kendi hız sınırı vardır; bu yüzden birden fazla uç ve model kullanılır.
+ * Sıra hıza göre: ölçümde kilo 1,6 s, apiaifree 3 s, qwen 0,8–1 s yanıt verdi.
+ * OVH gpt-oss uçları çoğu zaman 429 (hız sınırı) döndüğü için listenin sonunda.
  */
 const KEYLESS_PROVIDERS: KeylessProvider[] = [
-  {
-    name: 'ovh-gpt-oss-120b',
-    url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-    model: 'gpt-oss-120b',
-    timeoutMs: 15000,
-  },
   {
     name: 'kilo-auto-free',
     url: 'https://ai-gateway.kilo.ai/api/v1/chat/completions',
@@ -60,18 +56,24 @@ const KEYLESS_PROVIDERS: KeylessProvider[] = [
     name: 'apiaifree',
     url: 'https://api.apiaifree.com/v1/chat/completions',
     model: 'free-ai',
+    timeoutMs: 15000,
+  },
+  {
+    name: 'ovh-qwen3.8-27b',
+    url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
+    model: 'Qwen3.8-27B',
+    timeoutMs: 10000,
+  },
+  {
+    name: 'ovh-gpt-oss-120b',
+    url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
+    model: 'gpt-oss-120b',
     timeoutMs: 12000,
   },
   {
     name: 'ovh-gpt-oss-20b',
     url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
     model: 'gpt-oss-20b',
-    timeoutMs: 10000,
-  },
-  {
-    name: 'ovh-qwen3.8-27b',
-    url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-    model: 'Qwen3.8-27B',
     timeoutMs: 10000,
   },
 ];
@@ -163,6 +165,7 @@ async function requestKeylessProvider(
   systemInstruction: string,
   timeoutMs: number,
   careful = false,
+  cancelSignal?: AbortSignal,
 ): Promise<string> {
   const messages = [
     { role: 'system', content: systemInstruction },
@@ -177,10 +180,12 @@ async function requestKeylessProvider(
     body: JSON.stringify({
       model: provider.model,
       messages,
-      max_tokens: careful ? 1800 : 1400,
+      max_tokens: careful ? 800 : 550,
       temperature: careful ? 0.15 : 0.4,
     }),
-    signal: AbortSignal.timeout(timeoutMs),
+    signal: cancelSignal
+      ? AbortSignal.any([AbortSignal.timeout(timeoutMs), cancelSignal])
+      : AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) {
     throw new Error(`HTTP ${res.status}`);
@@ -195,34 +200,54 @@ async function requestKeylessProvider(
     .trim();
 }
 
-/** Anahtarsız uçları sırayla dener; ilk başarılı yanıtı döndürür. */
+/**
+ * Anahtarsız uçları paralel dener; ilk başarılı yanıtı döndürür.
+ * Sıra önemlidir: her uç kendi sırasına göre küçük bir gecikmeyle başlar, böylece
+ * üstteki uç sağlıklıysa o kazanır. Bir uç yavaşlarsa diğerleri beklemeden yanıt verir.
+ */
 async function generateWithKeyless(
   history: ChatHistory,
   systemInstruction: string,
   deadline: number,
   careful = false,
 ): Promise<string | null> {
-  for (const provider of KEYLESS_PROVIDERS) {
+  const controller = new AbortController();
+  // Ücretsiz uçlar yavaş: uzun yanıt 10–23 s sürüyor. Kısa yanıt kuralı süreyi yarıya indirir.
+  const shortInstruction = `${systemInstruction}\n\nKISA YANIT KURALI: Yanıtı en fazla 6 kısa satırda ver. Uzun açıklama ve tekrar yapma.`;
+  const attempts = KEYLESS_PROVIDERS.map(async (provider, index) => {
+    if (index > 0) {
+      await new Promise((resolve) => setTimeout(resolve, index * 300));
+    }
     const remaining = deadline - Date.now();
-    if (remaining < 3000) break;
+    if (remaining < 3000) throw new Error('deadline');
     try {
       const reply = await requestKeylessProvider(
         provider,
         history,
-        systemInstruction,
+        shortInstruction,
         Math.min(provider.timeoutMs, remaining),
         careful,
+        controller.signal,
       );
-      if (reply) {
-        console.info(`[biyo-ai] answered by keyless fallback: ${provider.name}`);
-        return reply;
-      }
+      if (!reply) throw new Error('empty');
+      return { provider, reply };
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      console.warn(`[biyo-ai] fallback ${provider.name} failed:`, message.slice(0, 120));
+      if (!controller.signal.aborted) {
+        console.warn(`[biyo-ai] fallback ${provider.name} failed:`, message.slice(0, 120));
+      }
+      throw err;
     }
+  });
+
+  try {
+    const { provider, reply } = await Promise.any(attempts);
+    controller.abort();
+    console.info(`[biyo-ai] answered by keyless fallback: ${provider.name}`);
+    return reply;
+  } catch {
+    return null;
   }
-  return null;
 }
 
 /**
