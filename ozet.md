@@ -331,3 +331,12 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Temizlenen kod:** `server.ts` içindeki `/api/download-source` ucu ve `cachedSourceZip` önbelleği; `vite.config.ts` içindeki `generateSourceZip` eklentisi; `src/utils/bioverse.test.ts` içindeki ZIP testi ve `sourceZip` importu.
 - **Kazanç:** Her `npm run dev` ve `npm run build` sırasında 385 dosyadan 8,36 MB ZIP üretimi bitti. Depo 8,77 MB küçüldü. Dev sunucusu açılışı da hızlandı.
 - **Doğrulama:** `npx tsc --noEmit` ✅, `npm run build` ✅. Derleme sonrası `public/` ve `dist/` içinde ZIP yok. Kodda `download-source`, `sourceZip` veya `kaynak-kodlari.zip` referansı kalmadı. `/api/health` çalışıyor, `/api/download-source` artık 404.
+
+---
+
+## 32. Yayın Adresi `bioverse-source.vercel.app` Yapıldı (2026-12-23)
+- **İstek:** `bioverse-source1rr.vercel.app` yerine `bioverse-source.vercel.app` kullanılsın. Hesapta aynı adı tutan eski bir proje varsa silinsin.
+- **Bulunan engel:** Hesapta `bioverse-source` adlı eski bir proje vardı (`prj_3rvDbW39aC1EDm6ehGXJh0VAkB1k`, 4 Aralık 2026, git bağlantısı yok, tek derlemesi `ERROR`). `bioverse-source.vercel.app` alan adını o tutuyordu.
+- **Yapılan:** Eski proje silindi. Alan adı asıl projeye (`prj_1Z4M7E58g4JBBDHte2LkrnmVWicz`) eklendi.
+- **Doğrulama:** `https://bioverse-source.vercel.app/` → HTTP 200, başlık "BIOVERSE — Kapsamlı Biyoloji Platformu". Aynı adreste `/bioverse-kaynak-kodlari.zip` → 404, yani son derleme (`0fad61e`) yayında.
+- **Not:** Eski adres `https://bioverse-source1rr.vercel.app/` da çalışıyor; yedek olarak bırakıldı.
