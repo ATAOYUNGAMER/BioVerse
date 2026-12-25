@@ -380,5 +380,9 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Sonuç:** Depo artık `Bioverse-Source/BioVerse`. Kimlik aynı (`1494349808`), geçmiş korundu. Tüm commit'ler, yıldızlar ve "Website" alanı (`https://bioverse-source.vercel.app`) taşındı. Depo yine herkese açık.
 - **Eski adres:** `github.com/ATAOYUNGAMER/BioVerse` → HTTP 301, yeni adrese yönleniyor.
 - **Yerel bağlantı:** `origin` → `https://github.com/Bioverse-Source/BioVerse.git`. Eski hesap artık çalışan (collaborator) yetkisinde: yazma izni var, yönetici izni yok.
-- **Beklemede:** Vercel'in GitHub uygulaması yeni hesaba kurulu değil. Bu yüzden Vercel projesinin bağlantısı resmî olarak yeni depoya çevrilemedi (`400: install the GitHub integration first`). Proje kişisel depo kimliğiyle (`1494349808`) eşleştiği için yayın çalışmaya devam ediyor.
-- **Not:** Bağlantıyı tam yapmak için `Bioverse-Source` hesabına Vercel GitHub uygulaması kurulmalı: `https://github.com/apps/vercel`.
+- **Push denemesi:** `ozet.md` commit'i (`ec3f787`) yeni depoya gönderildi. Push başarılı (`8e9ac1d..ec3f787  main -> main`).
+- **Vercel bağlantısı:** Vercel hâlâ eski sahip adını tutuyor (`org: ATAOYUNGAMER`). Bağlantı resmî olarak yeni depoya çevrilemedi: `POST /v2/projects/{id}/link` → `400: To link a GitHub repository, you need to install the GitHub integration first`.
+- **Otomatik derleme:** Yeni commit için kendiliğinden derleme başlamadı. Depo taşınınca GitHub webhook'u yeni depoya geçmiyor.
+- **Deneme derlemesi:** Vercel "deploy hook" ile elle derleme tetiklendi (`N2OvtMdNmD`). Derleme `READY` oldu (`ec3f787`), `githubCommitOrg: Bioverse-Source`. Yani Vercel yeni depodan kaynağı okuyabiliyor. Site: `https://bioverse-source.vercel.app/` → HTTP 200.
+- **Beklemede:** Her push'ta otomatik yayın için `Bioverse-Source` hesabına Vercel GitHub uygulaması kurulmalı: `https://github.com/apps/vercel`. Uygulama kurulunca proje bağlantısı da `Bioverse-Source/BioVerse` olarak güncellenir.
+- **Geçici çözüm:** Derleme şu an deploy hook adresiyle elle tetiklenebilir.
