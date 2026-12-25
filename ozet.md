@@ -371,3 +371,14 @@ Vercel build sırasında eksik olduğu için `UNRESOLVED_IMPORT` ve `MISSING_EXP
 - **Gizli bilgi kontrolü (önceden):** `.env` dosyası depoda izlenmiyor ve geçmişte hiç commit edilmemiş. `.env.example` yalnız örnek değerler içeriyor. İzlenen dosyalarda gerçek API anahtarı kalıbı (`AIza…`, `sk_…`, `ghp_…`) bulunmadı.
 - **Doğrulama (oturum açmadan):** Depo sayfası → HTTP 200. `main/.env` → HTTP 404. `main/.env.example` → HTTP 200.
 - **Not:** Vercel ortam değişkenleri depoda tutulmaz; yayın aynı şekilde çalışır.
+
+---
+
+## 37. GitHub Deposu Yeni Hesaba Taşındı (2026-12-25)
+- **İstek:** Yeni açılan GitHub hesabına (`Bioverse-Source`) tüm çalışma geçsin.
+- **Yöntem:** GitHub API `POST /repos/ATAOYUNGAMER/BioVerse/transfer` (`new_owner: Bioverse-Source`). Kişisel hesaba taşımada yeni sahip onayı gerekir; onay verildi.
+- **Sonuç:** Depo artık `Bioverse-Source/BioVerse`. Kimlik aynı (`1494349808`), geçmiş korundu. Tüm commit'ler, yıldızlar ve "Website" alanı (`https://bioverse-source.vercel.app`) taşındı. Depo yine herkese açık.
+- **Eski adres:** `github.com/ATAOYUNGAMER/BioVerse` → HTTP 301, yeni adrese yönleniyor.
+- **Yerel bağlantı:** `origin` → `https://github.com/Bioverse-Source/BioVerse.git`. Eski hesap artık çalışan (collaborator) yetkisinde: yazma izni var, yönetici izni yok.
+- **Beklemede:** Vercel'in GitHub uygulaması yeni hesaba kurulu değil. Bu yüzden Vercel projesinin bağlantısı resmî olarak yeni depoya çevrilemedi (`400: install the GitHub integration first`). Proje kişisel depo kimliğiyle (`1494349808`) eşleştiği için yayın çalışmaya devam ediyor.
+- **Not:** Bağlantıyı tam yapmak için `Bioverse-Source` hesabına Vercel GitHub uygulaması kurulmalı: `https://github.com/apps/vercel`.
